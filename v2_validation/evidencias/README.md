@@ -52,6 +52,30 @@ Pendente (não resgatado): nada — resgate completo em 2026-09-06.
   absolutos não comparáveis (DN sem correção atmosférica).
 - `taquari_v2_sr_25m.png` (SR 5/5 PASS G1/G2) e `taquari_v2_cbers_x_s2.png`.
 
+## v4 — crosscheck CBERS-4A na janela 2026 (2026-11-28)
+
+- `taquari_v4_cbers_x_s2.png` — barras S2×CBERS por trecho (144) + dispersão
+  (y=x), janela 2026-06..2026-08, ambos recortados pelo buffer de 200 m. O
+  offset DN-vs-reflectância é visível e sistemático.
+- `crosscheck.json` da v4 (backend e payload estático) — **144/144 trechos**,
+  janela `regen` 2026-06-01..2026-08-31 lida do manifest (a mesma do score),
+  máscara `rasterized_buffer_polygon` (buffer 200 m), com os IDs WPM por
+  trecho. **0 PASS / 1 WARN / 143 FAIL absolutos**; Spearman 0,226 (ordenação
+  fraca, inconclusiva); viés mediano S2−CBERS −0,2441.
+- Disponibilidade 2026: 4 cenas CBERS-4A/WPM na bacia; 130 trechos com 1 cena
+  e 14 com 2 (composição mediana do que existe na janela). **Não houve
+  fallback para 2025**; o job falharia com WARN explícito se não houvesse cena
+  2026.
+- `validate_basin` v4 (evidência local em `.agents-local/`, não commitada):
+  **430 checagens, 143 FAIL (todos V7 por trecho), 268 WARN**. V1–V6, V8 e V9
+  sem FAIL (V2 tem 262 WARN de `n_cenas` baixo nas janelas, tema do #7; V4
+  WARN por ausência de SR na v4; V6 WARN de proveniência). O V7 registra
+  PASS no gate de janela 2026 e na cobertura 144/144, WARN na ordenação
+  (Spearman < 0,5) e os 143 FAIL absolutos — DN sem correção atmosférica
+  domina o absoluto; o crosscheck não é prova de acurácia.
+- Checkpoint/resume em `.agents-local/crosscheck_taquari_v4_2026.jsonl`
+  (23,4 min, sem 429 persistente); retomada recusa janela diferente.
+
 ## Sessão completa do Colab (canônica)
 
 - `fase0_sessao_colab.ipynb` — notebook executado, 28 células (14 de código,
