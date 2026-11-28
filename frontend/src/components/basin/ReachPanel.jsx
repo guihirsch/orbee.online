@@ -203,6 +203,10 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
                   Segunda opinião (CBERS-4A).
                </strong>{" "}
                Status {detail.crosscheck.status}
+               {Array.isArray(detail.crosscheck.window) &&
+                  detail.crosscheck.window.length === 2 && (
+                  <> · janela {detail.crosscheck.window[0]}..{detail.crosscheck.window[1]}</>
+               )}
                {typeof detail.crosscheck.delta_ndvi_mean === "number" && (
                   <>
                      {" "}· Δ NDVI {detail.crosscheck.delta_ndvi_mean >= 0 ? "+" : ""}

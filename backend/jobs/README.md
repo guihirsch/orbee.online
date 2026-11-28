@@ -76,6 +76,41 @@ O gate V8 do `validate_basin.py` verifica buffer/máscara/bbox e rejeita
 `n_pixels_buffer=0`. O gate V9 exige a baseline jun–ago/2023 declarada no
 manifest/methods e `stats_baseline` em todos os trechos (mesma estação).
 
+## build_crosscheck.py
+
+Segunda opinião independente: compõe o NDVI CBERS-4A/WPM 8 m (INPE STAC) e
+compara com as stats S2 publicadas, trecho a trecho. O gate V7 do
+`validate_basin.py` lê esse `crosscheck.json`.
+
+```bash
+# taquari v4: janela regen 2026 (a mesma do score), com resume
+/tmp/orbee-jobs/bin/python backend/jobs/build_crosscheck.py \
+  --basin taquari --version v4 --sleep 3 --retries 6 \
+  --fig v2_validation/evidencias/taquari_v4_cbers_x_s2.png --publish
+```
+
+- **Janela do score**: a partir da v4, a janela vem de
+  `manifest.windows.regen` (2026-06-01..2026-08-31); a v4 falha cedo se o
+  manifest não a declarar. v1–v3 mantêm a janela legada 2025 (artefatos já
+  publicados), mas o gate V7 avisa se o crosscheck não cobre a regen da versão.
+- **Mesma pegada**: na v4 o CBERS é recortado pela máscara rasterizada do
+  buffer de 200 m (antes era o quadrado do centroide); `cbers_n_pixels_buffer` e
+  `cbers_mask_method` ficam no registro.
+- **Checkpoint/resume**: cada trecho concluído é anexado a
+  `.agents-local/crosscheck_<basin>_<version>_<ano>.jsonl` (`--checkpoint`
+  muda o caminho, `--refresh` recomeça). O cabeçalho assina versão/janela/máscara:
+  retomar com outra janela é recusado — 2025 nunca é misturado com 2026.
+- **429/erros**: cada trecho tem backoff (até `--retries`, 15–120 s) e o job
+  não morre no primeiro 429; uma falha persistente vira WARN rastreável no
+  registro, não interrompe os 144.
+- **Fallback WARN**: se não houver cenas CBERS na janela, o documento sai com
+  `status: "WARN"`, `availability.available: false` e nota explícita; o V7
+  publica WARN e **não** reutiliza 2025 em silêncio.
+- **Resultado honesto**: PASS/WARN/FAIL absolutos por trecho (DN vs
+  reflectância desloca o absoluto; o Spearman só mede a ordenação). O JSON final
+  é escrito atomicamente; `--publish` copia para
+  `frontend/public/data/basins/<basin>/<version>/crosscheck.json`.
+
 ## build_sr.py
 
 SR 2,5 m (SEN2SRLite `NonReference_RGBN_x4`) nos top-N trechos por score:
