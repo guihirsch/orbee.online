@@ -1,0 +1,52 @@
+# Metodologia v5 — Fase 0 (fundação)
+
+**Ticket:** #16 · **Spec pai:** #15 · **Base:** `feat/metodologia-v5`
+(`f55b6fd2`) · **Status:** fundação versionada; v4 congelada.
+
+Esta pasta reúne os entregáveis da Fase 0: inventário de dados e licenças,
+harness de convergência, protocolo de campo pré-registrado, template de kit e
+nota de congelamento da v4. Nada aqui altera score, dados, backend da API ou
+v1–v4.
+
+## Índice
+
+| Documento | Conteúdo |
+|---|---|
+| [`00-inventario-dados.md`](00-inventario-dados.md) | Fonte, licença, cobertura, limitação e papel de cada dataset (MapBiomas, alertas, Hansen/SOS, CAR, ANA/BHO, DEM, Sentinel-1/2, Landsat, OSM) |
+| [`01-protocolo-campo.md`](01-protocolo-campo.md) | Protocolo pré-registrado: estratos por banda, amostra aleatória, cego à banda, métricas, tamanho e cronograma |
+| [`02-kit-campo.md`](02-kit-campo.md) | Template do kit por trecho: coordenadas, acesso, o que medir, ficha, fotos e QA |
+| [`03-congelamento-v4.md`](03-congelamento-v4.md) | Nota de congelamento da v4 com hashes, contagens, validação e regras de mudança |
+| [`04-harness-convergencia.md`](04-harness-convergencia.md) | Métricas, blocos espaciais, seed, entrada/saída e uso do harness |
+
+## Código e testes
+
+- `backend/app/services/convergence.py` — métricas puras e relatório.
+- `backend/jobs/convergence_harness.py` — CLI para fixture/JSON.
+- `backend/tests/test_convergence.py` — 21 testes (métricas, blocos,
+  bootstrap, fixture, determinismo, CLI).
+- `backend/tests/fixtures/convergence/synthetic_v4.json` — fixture de 12
+  trechos em 3 blocos, com valores conferíveis à mão.
+
+```bash
+cd backend
+python -m pytest tests/test_convergence.py -q
+python -m pytest tests -q
+```
+
+## O que fica para as próximas fases
+
+- **#17:** rodar a convergência da v4 contra MapBiomas, alertas, Hansen/SOS,
+  CAR/APP e OSM, publicar `convergencia_v4.json` + relatório + figura + nota na
+  UI. O harness já aceita as referências; a agregação espacial real é do #17.
+- **#18:** modo campo (bases HOT/Topo, acesso, export GPX/GeoJSON, kit no
+  portal).
+- **Fases 2–4:** geometria, sinal, índice/portfólio/incerteza e congelamento
+  da v5.
+
+## Decisões pendentes
+
+Ver a seção final de [`00-inventario-dados.md`](00-inventario-dados.md):
+licença do MapBiomas Alerta, autorização SOS, k mínimo do CAR, uso comercial do
+FABDEM, provedor de tiles, escala ANA e footprint GLAD/RADD. Nenhuma delas
+bloqueia o harness ou o protocolo; todas precisam ser fechadas antes de
+publicar camadas derivadas ou o relatório final.

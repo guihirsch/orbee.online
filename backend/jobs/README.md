@@ -258,3 +258,26 @@ revalidados por trecho (`sr_status` PASS/FAILED + motivo). O
 A v4 publicada tem SR top-5 na janela 2026 (5/5 PASS), com os COGs/tiles apenas
 no payload estático (`frontend/public/data/basins/taquari/v4/sr/`) para não
 duplicar ~73 MB no backend; o `sr_summary.json` fica nos dois lados.
+
+## convergence_harness.py
+
+Harness da Fase 0 da v5 (ticket #16): métricas de convergência puras, sem
+rede/raster, com blocos espaciais, seed e IC por bootstrap. Não altera score
+nem artefatos v1–v4; a análise real da v4 é o ticket #17.
+
+```bash
+# fixture sintética (12 trechos, 3 blocos)
+python backend/jobs/convergence_harness.py \
+  --fixture backend/tests/fixtures/convergence/synthetic_v4.json \
+  --out /tmp/convergencia_sintetica.json --draws 200
+
+# testes do harness
+cd backend && python -m pytest tests/test_convergence.py -q
+```
+
+Entrada: JSON com `reaches` (`id`, `band`, `score`, `centroid`/`geometry`) e
+`references` (`binary.labels` ou `continuous.values`). Saída: matriz de
+confusão, IoU, precisão de Urgente/Alta e rank (Spearman/tau-b/top-k), com
+bootstrap por bloco. O padrão é bloco de 5 km e seed 42; `--block-size-m`,
+`--seed`, `--draws`, `--top-k` e `--reference-lat` sobrescrevem. A metodologia
+e as limitações estão em `docs/v5/04-harness-convergencia.md`.
