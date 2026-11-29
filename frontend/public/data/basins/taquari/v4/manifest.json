@@ -1,6 +1,6 @@
 {
   "basin": "taquari",
-  "built_at": "2026-11-28T18:41:11.211753+00:00",
+  "built_at": "2026-11-29T01:23:25.360431+00:00",
   "methods_version": "f2-2026-11",
   "region": "Lajeado, Rio Grande do Sul, Brasil",
   "buffer_m": 200.0,
@@ -63,6 +63,13 @@
     },
     "high": "nenhum gatilho de low e fora da faixa limítrofe",
     "seed": 42
+  },
+  "band_method": "percentile",
+  "band_cutoffs": {
+    "Urgente": 0.6794,
+    "Alta": 0.5657,
+    "Média": 0.4516,
+    "Baixa": 0.0
   },
   "search_bbox": [
     -52.002533,

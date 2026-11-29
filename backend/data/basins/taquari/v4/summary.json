@@ -2,15 +2,23 @@
   "basin": "taquari",
   "n_reaches": 144,
   "bands": {
-    "Urgente": 20,
-    "Alta": 100,
-    "Média": 24
+    "Urgente": 15,
+    "Alta": 26,
+    "Média": 67,
+    "Baixa": 36
   },
+  "band_counts": {
+    "Urgente": 15,
+    "Alta": 26,
+    "Média": 67,
+    "Baixa": 36
+  },
+  "band_method": "percentile",
   "confidence_counts": {
     "low": 140,
     "medium": 1,
     "high": 3
   },
   "score_mean": 0.522,
-  "frac_critical_reaches": 0.8333
+  "frac_critical_reaches": 0.2847
 }
