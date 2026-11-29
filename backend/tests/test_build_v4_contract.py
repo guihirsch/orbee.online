@@ -370,6 +370,7 @@ def test_v4_publica_confianca_e_intervalo_do_escore(v4_dir):
     methods = _load(v4_dir, "methods.json")
     rule = methods["confidence"]
     assert rule["method"] == "seeded_bootstrap"
+    assert rule["valid_fraction_window"] == "regen"
     assert rule["draws"] == 1000
     assert rule["quantiles"] == [5.0, 95.0]
     assert rule["low"]["valid_fraction_lt"] == 0.60
