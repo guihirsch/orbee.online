@@ -1,0 +1,3644 @@
+{
+  "schema": "convergencia_v4/v1",
+  "ticket": 17,
+  "spec": 15,
+  "analysis_date": "2026-11-29",
+  "score_unchanged": true,
+  "v4": {
+    "methods_version": "f2-2026-11",
+    "n_reaches": 144,
+    "band_counts": {
+      "Urgente": 15,
+      "Alta": 26,
+      "Média": 67,
+      "Baixa": 36
+    },
+    "buffer_m": 200.0,
+    "windows": {
+      "baseline": [
+        "2023-06-01",
+        "2023-08-31"
+      ],
+      "pre": [
+        "2024-01-01",
+        "2024-03-31"
+      ],
+      "pos": [
+        "2024-06-01",
+        "2024-08-31"
+      ],
+      "regen_2025": [
+        "2025-06-01",
+        "2025-08-31"
+      ],
+      "regen": [
+        "2026-06-01",
+        "2026-08-31"
+      ]
+    },
+    "files_sha256": {
+      "manifest.json": "8be075fe5becca048511970ccad63b333b244db9120b0cd5647d8d5438f8d155",
+      "methods.json": "f8e5fd383765c42ade22d9ac8f717b15b4b84b7e7e602576a605ff5c4e807e03",
+      "reaches.geojson": "bca8c7c181b119b5f2994c8a80f09bc30e5a488e220887c677b08c8197160e1b",
+      "summary.json": "c7563ba688cc8e179e3a12529565dd2522f4592474a5376ed809d75fe738945e",
+      "crosscheck.json": "e935c72a3b64a8d3c45fbbf75e7e2a0d7cd32283bd9e247bdf07e049c7092160",
+      "validation.json": "fcfd0909f8b7d8a1c957669bd5ddc2b73cecbb2ffd26dbeea9475fb2424d9a69",
+      "sr_summary.json": "5431abbca278ea11c72244793bf1612e903fd7dc3d42b9c3f6478c2f2d5e2879",
+      "field.json": "35ae7ad8a84ed6253db23898c924bc095a0b7eadf5c07a60aa9df6b661fdbb6b"
+    }
+  },
+  "design": {
+    "unit": "reach",
+    "buffer_m": 200.0,
+    "block_size_m": 5000.0,
+    "reference_lat": -30.0,
+    "seed": 42,
+    "draws": 1000,
+    "ci_level": 0.95,
+    "top_k": 20,
+    "positive_bands": [
+      "Urgente",
+      "Alta"
+    ],
+    "n_reaches": 144,
+    "n_blocks": 14,
+    "block_sizes": [
+      {
+        "block_id": "b-1002:-659",
+        "n_reaches": 7
+      },
+      {
+        "block_id": "b-1001:-659",
+        "n_reaches": 10
+      },
+      {
+        "block_id": "b-1002:-658",
+        "n_reaches": 11
+      },
+      {
+        "block_id": "b-1002:-657",
+        "n_reaches": 11
+      },
+      {
+        "block_id": "b-1001:-657",
+        "n_reaches": 2
+      },
+      {
+        "block_id": "b-1002:-656",
+        "n_reaches": 3
+      },
+      {
+        "block_id": "b-1001:-656",
+        "n_reaches": 15
+      },
+      {
+        "block_id": "b-1001:-655",
+        "n_reaches": 17
+      },
+      {
+        "block_id": "b-1000:-655",
+        "n_reaches": 10
+      },
+      {
+        "block_id": "b-1001:-654",
+        "n_reaches": 8
+      },
+      {
+        "block_id": "b-1000:-654",
+        "n_reaches": 19
+      },
+      {
+        "block_id": "b-1000:-653",
+        "n_reaches": 16
+      },
+      {
+        "block_id": "b-1000:-652",
+        "n_reaches": 14
+      },
+      {
+        "block_id": "b-999:-652",
+        "n_reaches": 1
+      }
+    ],
+    "mapbiomas_collection": 11,
+    "mapbiomas_years": [
+      2023,
+      2025
+    ],
+    "mapbiomas_legend": "coverage-bypu14",
+    "alert_window": [
+      "2023-06-01",
+      "2026-08-31"
+    ],
+    "alert_radii_m": [
+      200,
+      500,
+      1000,
+      2000
+    ],
+    "thresholds": {
+      "mapbiomas_agro_intenso": 0.85,
+      "mapbiomas_transicao": 0.02,
+      "hansen_perda": 0.01
+    },
+    "car_k_min": 5,
+    "osm_status": "used",
+    "sos_status": "refused",
+    "glad_radd_status": "unavailable",
+    "car_status": "used"
+  },
+  "sources": [
+    {
+      "name": "mapbiomas",
+      "product": "MapBiomas Collection 11 (30 m, 1985-2025), Coverage 30m",
+      "status": "used",
+      "n": 144,
+      "access": "MapBiomas Platform API /brazil/maps/image.png",
+      "accessed": "2026-11-29",
+      "license": "CC BY 4.0",
+      "citation": "Projeto MapBiomas – Coleção 11 do Mapeamento Anual de Cobertura e Uso da Terra do Brasil, acessado em 2026-11-29.",
+      "limitations": [
+        "Mapa anual de 30 m; ano 2025 é o mais recente e não coincide com as janelas 2023/2026 da v4.",
+        "Classes generalizadas; pastagem, silvicultura e vegetação secundária podem se confundir.",
+        "Transição 2023->2025 foi derivada de dois mapas anuais e pode ter ruído de borda; o núcleo 3x3 reduz, não elimina."
+      ]
+    },
+    {
+      "name": "mapbiomas_alerta",
+      "product": "MapBiomas Alerta (alertas publicados)",
+      "status": "used",
+      "n": 144,
+      "access": "GraphQL público /client/v2/graphql",
+      "accessed": "2026-11-29",
+      "license": "Creative Commons (versão a confirmar; derivados só agregados)",
+      "window": [
+        "2023-06-01",
+        "2026-08-31"
+      ],
+      "n_alerts_bbox": 23,
+      "limitations": [
+        "Alerta é positivo enviesado a eventos visíveis; não mede recall nem verdade completa.",
+        "Polígonos pequenos: no buffer de 200 m poucos alertas intersectam; a precisão é sensível ao raio.",
+        "Alertas de desmatamento não são específicos de APP ripária."
+      ]
+    },
+    {
+      "name": "hansen_gfw",
+      "product": "Hansen/GFW Global Forest Change GFC-2024-v1.12",
+      "status": "used",
+      "n": 144,
+      "access": "GCS público earthenginepartners-hansen",
+      "accessed": "2026-11-29",
+      "license": "CC BY 4.0",
+      "tile": "20S_060W",
+      "limitations": [
+        "Perda anual de dossel definida pelo produto; não é degradação nem ganho.",
+        "30 m e limiar de tree cover próprio; comparação com MapBiomas não é maçã-com-maçã.",
+        "2024 é o último ano fechado; 2026 não entra."
+      ]
+    },
+    {
+      "name": "sos_mata_atlantica",
+      "product": "Atlas/SAD SOS Mata Atlântica",
+      "status": "refused",
+      "n": 0,
+      "access": "não acessado",
+      "accessed": "2026-11-29",
+      "license": "sem licença aberta explícita; autorização necessária",
+      "limitations": [
+        "Não usada: a política do spec #15/inventário exige autorização formal antes de usar ou publicar derivados.",
+        "Nenhuma camada, geometria ou métrica SOS foi baixada ou publicada; Hansen/GFW e MapBiomas cobrem a referência."
+      ]
+    },
+    {
+      "name": "glad_radd",
+      "product": "GLAD Alerts / RADD via Global Forest Watch",
+      "status": "unavailable",
+      "n": 0,
+      "access": "GFW Data API exige chave; footprint regional não confirmado",
+      "accessed": "2026-11-29",
+      "license": "CC BY 4.0 (quando acessível)",
+      "limitations": [
+        "Não usados: a API do GFW respondeu 403 por falta de chave.",
+        "GLAD/RADD podem não cobrir a Mata Atlântica gaúcha; registrar a ausência em vez de reportar zero."
+      ]
+    },
+    {
+      "name": "car_sicar",
+      "product": "CAR/SICAR RS (imóveis rurais, agregado por bloco)",
+      "status": "used_aggregated",
+      "n": 144,
+      "access": "WFS público sicar:sicar_imoveis_rs",
+      "accessed": "2026-11-29",
+      "license": "dado público com restrições de privacidade (LGPD)",
+      "k_min": 5,
+      "n_properties_bbox": 4455,
+      "limitations": [
+        "Autodeclarado, incompleto e desatualizado; não é validação fundiária.",
+        "A camada pública usada é de imóveis, não de APP declarada; a sobreposição é proxy de presença fundiária, não APP legal.",
+        "Publicado só por bloco de 5 km com k>=5; sem código, titular ou geometria de imóvel."
+      ]
+    },
+    {
+      "name": "osm_landuse",
+      "product": "OpenStreetMap landuse (contexto)",
+      "status": "context_only",
+      "n": 144,
+      "access": "Overpass API",
+      "accessed": "2026-11-29",
+      "license": "ODbL 1.0; © OpenStreetMap contributors",
+      "n_elements": 474,
+      "limitations": [
+        "OSM não é verdade ecológica nem APP legal; completude rural é esparsa e variável.",
+        "landuse é usado só como contexto de acesso/uso, nunca como referência de acurácia."
+      ]
+    }
+  ],
+  "references": {
+    "mapbiomas_agro_intenso": {
+      "type": "binary",
+      "n": 144,
+      "confusion_matrix": {
+        "tp": 24,
+        "fp": 17,
+        "tn": 50,
+        "fn": 53,
+        "n": 144
+      },
+      "iou": {
+        "estimate": 0.2553191489361702,
+        "mean": 0.250873902058704,
+        "ci": [
+          0.14924579231502064,
+          0.336734693877551
+        ],
+        "ci_level": 0.95,
+        "draws": 1000,
+        "seed": 42,
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      "precision": {
+        "estimate": 0.5853658536585366,
+        "mean": 0.5893411664208132,
+        "ci": [
+          0.3333333333333333,
+          0.8039322250639387
+        ],
+        "ci_level": 0.95,
+        "draws": 1000,
+        "seed": 42,
+        "n_blocks": 14,
+        "n_units": 144,
+        "tp": 24,
+        "fp": 17,
+        "n_predicted": 41,
+        "n_positive": 77
+      },
+      "by_block": [
+        {
+          "block_id": "b-1002:-659",
+          "n_reaches": 7,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 2,
+            "fn": 5,
+            "n": 7
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-659",
+          "n_reaches": 10,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 1,
+            "tn": 4,
+            "fn": 4,
+            "n": 10
+          },
+          "iou": 0.16666666666666666,
+          "precision": 0.5
+        },
+        {
+          "block_id": "b-1002:-658",
+          "n_reaches": 11,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 1,
+            "fn": 9,
+            "n": 11
+          },
+          "iou": 0.1,
+          "precision": 1.0
+        },
+        {
+          "block_id": "b-1002:-657",
+          "n_reaches": 11,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 3,
+            "tn": 7,
+            "fn": 0,
+            "n": 11
+          },
+          "iou": 0.25,
+          "precision": 0.25
+        },
+        {
+          "block_id": "b-1001:-657",
+          "n_reaches": 2,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 2,
+            "fn": 0,
+            "n": 2
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1002:-656",
+          "n_reaches": 3,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 3,
+            "fn": 0,
+            "n": 3
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-656",
+          "n_reaches": 15,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 14,
+            "fn": 0,
+            "n": 15
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-655",
+          "n_reaches": 17,
+          "confusion_matrix": {
+            "tp": 4,
+            "fp": 1,
+            "tn": 6,
+            "fn": 6,
+            "n": 17
+          },
+          "iou": 0.36363636363636365,
+          "precision": 0.8
+        },
+        {
+          "block_id": "b-1000:-655",
+          "n_reaches": 10,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 4,
+            "fn": 5,
+            "n": 10
+          },
+          "iou": 0.16666666666666666,
+          "precision": 1.0
+        },
+        {
+          "block_id": "b-1001:-654",
+          "n_reaches": 8,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 7,
+            "tn": 0,
+            "fn": 0,
+            "n": 8
+          },
+          "iou": 0.125,
+          "precision": 0.125
+        },
+        {
+          "block_id": "b-1000:-654",
+          "n_reaches": 19,
+          "confusion_matrix": {
+            "tp": 7,
+            "fp": 1,
+            "tn": 2,
+            "fn": 9,
+            "n": 19
+          },
+          "iou": 0.4117647058823529,
+          "precision": 0.875
+        },
+        {
+          "block_id": "b-1000:-653",
+          "n_reaches": 16,
+          "confusion_matrix": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 3,
+            "fn": 10,
+            "n": 16
+          },
+          "iou": 0.23076923076923078,
+          "precision": 1.0
+        },
+        {
+          "block_id": "b-1000:-652",
+          "n_reaches": 14,
+          "confusion_matrix": {
+            "tp": 5,
+            "fp": 2,
+            "tn": 2,
+            "fn": 5,
+            "n": 14
+          },
+          "iou": 0.4166666666666667,
+          "precision": 0.7142857142857143
+        },
+        {
+          "block_id": "b-999:-652",
+          "n_reaches": 1,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 0,
+            "fn": 0,
+            "n": 1
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        }
+      ],
+      "source": "mapbiomas",
+      "description": "MapBiomas 2025: agro/silvicultura >= 85% dos pixels de terra do buffer.",
+      "n_excluded": 0,
+      "excluded_ids": []
+    },
+    "mapbiomas_transicao": {
+      "type": "binary",
+      "n": 144,
+      "confusion_matrix": {
+        "tp": 17,
+        "fp": 24,
+        "tn": 59,
+        "fn": 44,
+        "n": 144
+      },
+      "iou": {
+        "estimate": 0.2,
+        "mean": 0.19722955949254586,
+        "ci": [
+          0.09720130522088355,
+          0.3
+        ],
+        "ci_level": 0.95,
+        "draws": 1000,
+        "seed": 42,
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      "precision": {
+        "estimate": 0.4146341463414634,
+        "mean": 0.41307340493931965,
+        "ci": [
+          0.26460997442455253,
+          0.5476382488479263
+        ],
+        "ci_level": 0.95,
+        "draws": 1000,
+        "seed": 42,
+        "n_blocks": 14,
+        "n_units": 144,
+        "tp": 17,
+        "fp": 24,
+        "n_predicted": 41,
+        "n_positive": 61
+      },
+      "by_block": [
+        {
+          "block_id": "b-1002:-659",
+          "n_reaches": 7,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 7,
+            "fn": 0,
+            "n": 7
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-659",
+          "n_reaches": 10,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 1,
+            "tn": 5,
+            "fn": 3,
+            "n": 10
+          },
+          "iou": 0.2,
+          "precision": 0.5
+        },
+        {
+          "block_id": "b-1002:-658",
+          "n_reaches": 11,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 7,
+            "fn": 3,
+            "n": 11
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1002:-657",
+          "n_reaches": 11,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 3,
+            "tn": 6,
+            "fn": 1,
+            "n": 11
+          },
+          "iou": 0.2,
+          "precision": 0.25
+        },
+        {
+          "block_id": "b-1001:-657",
+          "n_reaches": 2,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 1,
+            "fn": 1,
+            "n": 2
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1002:-656",
+          "n_reaches": 3,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 3,
+            "n": 3
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-656",
+          "n_reaches": 15,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 5,
+            "fn": 9,
+            "n": 15
+          },
+          "iou": 0.1,
+          "precision": 1.0
+        },
+        {
+          "block_id": "b-1001:-655",
+          "n_reaches": 17,
+          "confusion_matrix": {
+            "tp": 2,
+            "fp": 3,
+            "tn": 5,
+            "fn": 7,
+            "n": 17
+          },
+          "iou": 0.16666666666666666,
+          "precision": 0.4
+        },
+        {
+          "block_id": "b-1000:-655",
+          "n_reaches": 10,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 5,
+            "fn": 4,
+            "n": 10
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-654",
+          "n_reaches": 8,
+          "confusion_matrix": {
+            "tp": 5,
+            "fp": 3,
+            "tn": 0,
+            "fn": 0,
+            "n": 8
+          },
+          "iou": 0.625,
+          "precision": 0.625
+        },
+        {
+          "block_id": "b-1000:-654",
+          "n_reaches": 19,
+          "confusion_matrix": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 7,
+            "fn": 4,
+            "n": 19
+          },
+          "iou": 0.3333333333333333,
+          "precision": 0.5
+        },
+        {
+          "block_id": "b-1000:-653",
+          "n_reaches": 16,
+          "confusion_matrix": {
+            "tp": 2,
+            "fp": 1,
+            "tn": 8,
+            "fn": 5,
+            "n": 16
+          },
+          "iou": 0.25,
+          "precision": 0.6666666666666666
+        },
+        {
+          "block_id": "b-1000:-652",
+          "n_reaches": 14,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 6,
+            "tn": 3,
+            "fn": 4,
+            "n": 14
+          },
+          "iou": 0.09090909090909091,
+          "precision": 0.14285714285714285
+        },
+        {
+          "block_id": "b-999:-652",
+          "n_reaches": 1,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 0,
+            "fn": 0,
+            "n": 1
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        }
+      ],
+      "source": "mapbiomas",
+      "description": "MapBiomas 2023->2025: floresta -> nao-floresta em >= 2% dos pixels de terra (nucleo 3x3).",
+      "n_excluded": 0,
+      "excluded_ids": []
+    },
+    "alertas_mapbiomas": {
+      "type": "binary",
+      "n": 144,
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 40,
+        "tn": 94,
+        "fn": 9,
+        "n": 144
+      },
+      "iou": {
+        "estimate": 0.02,
+        "mean": 0.021122181032304475,
+        "ci": [
+          0.0,
+          0.07317073170731707
+        ],
+        "ci_level": 0.95,
+        "draws": 1000,
+        "seed": 42,
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      "precision": {
+        "estimate": 0.024390243902439025,
+        "mean": 0.026433933375075366,
+        "ci": [
+          0.0,
+          0.09375
+        ],
+        "ci_level": 0.95,
+        "draws": 1000,
+        "seed": 42,
+        "n_blocks": 14,
+        "n_units": 144,
+        "tp": 1,
+        "fp": 40,
+        "n_predicted": 41,
+        "n_positive": 10
+      },
+      "by_block": [
+        {
+          "block_id": "b-1002:-659",
+          "n_reaches": 7,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 7,
+            "fn": 0,
+            "n": 7
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-659",
+          "n_reaches": 10,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 2,
+            "tn": 8,
+            "fn": 0,
+            "n": 10
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1002:-658",
+          "n_reaches": 11,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 10,
+            "fn": 0,
+            "n": 11
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1002:-657",
+          "n_reaches": 11,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 3,
+            "tn": 7,
+            "fn": 0,
+            "n": 11
+          },
+          "iou": 0.25,
+          "precision": 0.25
+        },
+        {
+          "block_id": "b-1001:-657",
+          "n_reaches": 2,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 2,
+            "n": 2
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1002:-656",
+          "n_reaches": 3,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 3,
+            "n": 3
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-656",
+          "n_reaches": 15,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 10,
+            "fn": 4,
+            "n": 15
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-655",
+          "n_reaches": 17,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 5,
+            "tn": 12,
+            "fn": 0,
+            "n": 17
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1000:-655",
+          "n_reaches": 10,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 9,
+            "fn": 0,
+            "n": 10
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-654",
+          "n_reaches": 8,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 8,
+            "tn": 0,
+            "fn": 0,
+            "n": 8
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1000:-654",
+          "n_reaches": 19,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 8,
+            "tn": 11,
+            "fn": 0,
+            "n": 19
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1000:-653",
+          "n_reaches": 16,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 3,
+            "tn": 13,
+            "fn": 0,
+            "n": 16
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1000:-652",
+          "n_reaches": 14,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 7,
+            "tn": 7,
+            "fn": 0,
+            "n": 14
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-999:-652",
+          "n_reaches": 1,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 0,
+            "fn": 0,
+            "n": 1
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        }
+      ],
+      "source": "mapbiomas_alerta",
+      "description": "MapBiomas Alerta 2023-06..2026-08: ao menos um alerta intersecta o buffer de 200 m.",
+      "n_excluded": 0,
+      "excluded_ids": []
+    },
+    "hansen_perda_bin": {
+      "type": "binary",
+      "n": 144,
+      "confusion_matrix": {
+        "tp": 11,
+        "fp": 30,
+        "tn": 63,
+        "fn": 40,
+        "n": 144
+      },
+      "iou": {
+        "estimate": 0.13580246913580246,
+        "mean": 0.1342657176659045,
+        "ci": [
+          0.04407853566958702,
+          0.2346247563352826
+        ],
+        "ci_level": 0.95,
+        "draws": 1000,
+        "seed": 42,
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      "precision": {
+        "estimate": 0.2682926829268293,
+        "mean": 0.26917373963581315,
+        "ci": [
+          0.1,
+          0.45454545454545453
+        ],
+        "ci_level": 0.95,
+        "draws": 1000,
+        "seed": 42,
+        "n_blocks": 14,
+        "n_units": 144,
+        "tp": 11,
+        "fp": 30,
+        "n_predicted": 41,
+        "n_positive": 51
+      },
+      "by_block": [
+        {
+          "block_id": "b-1002:-659",
+          "n_reaches": 7,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 7,
+            "fn": 0,
+            "n": 7
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-659",
+          "n_reaches": 10,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 2,
+            "tn": 8,
+            "fn": 0,
+            "n": 10
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1002:-658",
+          "n_reaches": 11,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 10,
+            "fn": 0,
+            "n": 11
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1002:-657",
+          "n_reaches": 11,
+          "confusion_matrix": {
+            "tp": 3,
+            "fp": 1,
+            "tn": 3,
+            "fn": 4,
+            "n": 11
+          },
+          "iou": 0.375,
+          "precision": 0.75
+        },
+        {
+          "block_id": "b-1001:-657",
+          "n_reaches": 2,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 2,
+            "n": 2
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1002:-656",
+          "n_reaches": 3,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 1,
+            "fn": 2,
+            "n": 3
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-656",
+          "n_reaches": 15,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 4,
+            "fn": 10,
+            "n": 15
+          },
+          "iou": 0.09090909090909091,
+          "precision": 1.0
+        },
+        {
+          "block_id": "b-1001:-655",
+          "n_reaches": 17,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 4,
+            "tn": 5,
+            "fn": 7,
+            "n": 17
+          },
+          "iou": 0.08333333333333333,
+          "precision": 0.2
+        },
+        {
+          "block_id": "b-1000:-655",
+          "n_reaches": 10,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 5,
+            "fn": 4,
+            "n": 10
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-654",
+          "n_reaches": 8,
+          "confusion_matrix": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 0,
+            "fn": 0,
+            "n": 8
+          },
+          "iou": 0.5,
+          "precision": 0.5
+        },
+        {
+          "block_id": "b-1000:-654",
+          "n_reaches": 19,
+          "confusion_matrix": {
+            "tp": 2,
+            "fp": 6,
+            "tn": 6,
+            "fn": 5,
+            "n": 19
+          },
+          "iou": 0.15384615384615385,
+          "precision": 0.25
+        },
+        {
+          "block_id": "b-1000:-653",
+          "n_reaches": 16,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 3,
+            "tn": 10,
+            "fn": 3,
+            "n": 16
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1000:-652",
+          "n_reaches": 14,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 7,
+            "tn": 4,
+            "fn": 3,
+            "n": 14
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-999:-652",
+          "n_reaches": 1,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 0,
+            "fn": 0,
+            "n": 1
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        }
+      ],
+      "source": "hansen_gfw",
+      "description": "Hansen/GFW GFC-2024-v1.12: perda 2023/2024 em >= 1% do buffer.",
+      "n_excluded": 0,
+      "excluded_ids": []
+    },
+    "mapbiomas_floresta": {
+      "type": "continuous",
+      "n": 144,
+      "direction": -1,
+      "rank": {
+        "n": 144,
+        "spearman": 0.14575450778075133,
+        "kendall_tau": 0.09725197955145105,
+        "top_k": 20,
+        "top_k_overlap": 0.15
+      },
+      "bootstrap": {
+        "spearman": {
+          "estimate": 0.14575450778075133,
+          "mean": 0.1521845440393869,
+          "ci": [
+            -0.08770025048694727,
+            0.37959444289771493
+          ],
+          "ci_level": 0.95,
+          "draws": 1000,
+          "seed": 42,
+          "n_blocks": 14,
+          "n_units": 144
+        },
+        "kendall_tau": {
+          "estimate": 0.09725197955145105,
+          "mean": 0.1052539409860349,
+          "ci": [
+            -0.054168566713917586,
+            0.26404866499757995
+          ],
+          "ci_level": 0.95,
+          "draws": 1000,
+          "seed": 42,
+          "n_blocks": 14,
+          "n_units": 144
+        },
+        "top_k_overlap": {
+          "estimate": 0.15,
+          "mean": 0.17725,
+          "ci": [
+            0.04875000000000114,
+            0.35
+          ],
+          "ci_level": 0.95,
+          "draws": 1000,
+          "seed": 42,
+          "n_blocks": 14,
+          "n_units": 144
+        }
+      },
+      "source": "mapbiomas",
+      "description": "Fracao de floresta MapBiomas 2025 entre pixels de terra; direction=-1 (mais floresta, menor prioridade esperada).",
+      "n_excluded": 0,
+      "excluded_ids": []
+    },
+    "mapbiomas_perda": {
+      "type": "continuous",
+      "n": 144,
+      "direction": 1,
+      "rank": {
+        "n": 144,
+        "spearman": 0.07433113478712364,
+        "kendall_tau": 0.05448368681527663,
+        "top_k": 20,
+        "top_k_overlap": 0.1
+      },
+      "bootstrap": {
+        "spearman": {
+          "estimate": 0.07433113478712364,
+          "mean": 0.07240223661253219,
+          "ci": [
+            -0.14784571790934475,
+            0.2892855062788275
+          ],
+          "ci_level": 0.95,
+          "draws": 1000,
+          "seed": 42,
+          "n_blocks": 14,
+          "n_units": 144
+        },
+        "kendall_tau": {
+          "estimate": 0.05448368681527663,
+          "mean": 0.05495921154559522,
+          "ci": [
+            -0.10274879792599591,
+            0.21516779377543183
+          ],
+          "ci_level": 0.95,
+          "draws": 1000,
+          "seed": 42,
+          "n_blocks": 14,
+          "n_units": 144
+        },
+        "top_k_overlap": {
+          "estimate": 0.1,
+          "mean": 0.08475,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "ci_level": 0.95,
+          "draws": 1000,
+          "seed": 42,
+          "n_blocks": 14,
+          "n_units": 144
+        }
+      },
+      "source": "mapbiomas",
+      "description": "Fracao de pixels de terra com transicao floresta->nao-floresta 2023->2025 (nucleo 3x3).",
+      "n_excluded": 0,
+      "excluded_ids": []
+    },
+    "hansen_perda": {
+      "type": "continuous",
+      "n": 144,
+      "direction": 1,
+      "rank": {
+        "n": 144,
+        "spearman": 0.16528702862140263,
+        "kendall_tau": 0.12776294697263202,
+        "top_k": 20,
+        "top_k_overlap": 0.15
+      },
+      "bootstrap": {
+        "spearman": {
+          "estimate": 0.16528702862140263,
+          "mean": 0.16830467199099297,
+          "ci": [
+            -0.05634643753088055,
+            0.3709998007480875
+          ],
+          "ci_level": 0.95,
+          "draws": 1000,
+          "seed": 42,
+          "n_blocks": 14,
+          "n_units": 144
+        },
+        "kendall_tau": {
+          "estimate": 0.12776294697263202,
+          "mean": 0.13237611663020793,
+          "ci": [
+            -0.03248323106727986,
+            0.2813987097860975
+          ],
+          "ci_level": 0.95,
+          "draws": 1000,
+          "seed": 42,
+          "n_blocks": 14,
+          "n_units": 144
+        },
+        "top_k_overlap": {
+          "estimate": 0.15,
+          "mean": 0.1575,
+          "ci": [
+            0.0,
+            0.35
+          ],
+          "ci_level": 0.95,
+          "draws": 1000,
+          "seed": 42,
+          "n_blocks": 14,
+          "n_units": 144
+        }
+      },
+      "source": "hansen_gfw",
+      "description": "Fracao do buffer com perda Hansen/GFW 2023/2024.",
+      "n_excluded": 0,
+      "excluded_ids": []
+    },
+    "car_cobertura_bloco": {
+      "type": "continuous",
+      "n": 144,
+      "direction": 1,
+      "rank": {
+        "n": 144,
+        "spearman": 0.05615426292194462,
+        "kendall_tau": 0.041842909574804646,
+        "top_k": 20,
+        "top_k_overlap": 0.1
+      },
+      "bootstrap": {
+        "spearman": {
+          "estimate": 0.05615426292194462,
+          "mean": 0.058297280331732426,
+          "ci": [
+            -0.19109675646644317,
+            0.32484617621955725
+          ],
+          "ci_level": 0.95,
+          "draws": 1000,
+          "seed": 42,
+          "n_blocks": 14,
+          "n_units": 144
+        },
+        "kendall_tau": {
+          "estimate": 0.041842909574804646,
+          "mean": 0.04344073308717167,
+          "ci": [
+            -0.1333497262012473,
+            0.23804864785048394
+          ],
+          "ci_level": 0.95,
+          "draws": 1000,
+          "seed": 42,
+          "n_blocks": 14,
+          "n_units": 144
+        },
+        "top_k_overlap": {
+          "estimate": 0.1,
+          "mean": 0.11695000000000001,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "ci_level": 0.95,
+          "draws": 1000,
+          "seed": 42,
+          "n_blocks": 14,
+          "n_units": 144
+        }
+      },
+      "source": "car_sicar",
+      "description": "Cobertura de imoveis CAR no bloco de 5 km (agregado, k>=5); exploratorio, sem hipotese direcional.",
+      "n_excluded": 0,
+      "excluded_ids": []
+    },
+    "car_cobertura_alta": {
+      "type": "binary",
+      "n": 144,
+      "confusion_matrix": {
+        "tp": 20,
+        "fp": 21,
+        "tn": 51,
+        "fn": 52,
+        "n": 144
+      },
+      "iou": {
+        "estimate": 0.21505376344086022,
+        "mean": 0.20313058981031654,
+        "ci": [
+          0.04345513413506015,
+          0.33340336134453774
+        ],
+        "ci_level": 0.95,
+        "draws": 1000,
+        "seed": 42,
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      "precision": {
+        "estimate": 0.4878048780487805,
+        "mean": 0.4754659474712869,
+        "ci": [
+          0.079923076923077,
+          0.8275862068965517
+        ],
+        "ci_level": 0.95,
+        "draws": 1000,
+        "seed": 42,
+        "n_blocks": 14,
+        "n_units": 144,
+        "tp": 20,
+        "fp": 21,
+        "n_predicted": 41,
+        "n_positive": 72
+      },
+      "by_block": [
+        {
+          "block_id": "b-1002:-659",
+          "n_reaches": 7,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 7,
+            "fn": 0,
+            "n": 7
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-659",
+          "n_reaches": 10,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 2,
+            "tn": 8,
+            "fn": 0,
+            "n": 10
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1002:-658",
+          "n_reaches": 11,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 10,
+            "n": 11
+          },
+          "iou": 0.09090909090909091,
+          "precision": 1.0
+        },
+        {
+          "block_id": "b-1002:-657",
+          "n_reaches": 11,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 4,
+            "tn": 7,
+            "fn": 0,
+            "n": 11
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-657",
+          "n_reaches": 2,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 2,
+            "n": 2
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1002:-656",
+          "n_reaches": 3,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 3,
+            "fn": 0,
+            "n": 3
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-656",
+          "n_reaches": 15,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 14,
+            "fn": 0,
+            "n": 15
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1001:-655",
+          "n_reaches": 17,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 5,
+            "tn": 12,
+            "fn": 0,
+            "n": 17
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1000:-655",
+          "n_reaches": 10,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 9,
+            "n": 10
+          },
+          "iou": 0.1,
+          "precision": 1.0
+        },
+        {
+          "block_id": "b-1001:-654",
+          "n_reaches": 8,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 8,
+            "tn": 0,
+            "fn": 0,
+            "n": 8
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        {
+          "block_id": "b-1000:-654",
+          "n_reaches": 19,
+          "confusion_matrix": {
+            "tp": 8,
+            "fp": 0,
+            "tn": 0,
+            "fn": 11,
+            "n": 19
+          },
+          "iou": 0.42105263157894735,
+          "precision": 1.0
+        },
+        {
+          "block_id": "b-1000:-653",
+          "n_reaches": 16,
+          "confusion_matrix": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 0,
+            "fn": 13,
+            "n": 16
+          },
+          "iou": 0.1875,
+          "precision": 1.0
+        },
+        {
+          "block_id": "b-1000:-652",
+          "n_reaches": 14,
+          "confusion_matrix": {
+            "tp": 7,
+            "fp": 0,
+            "tn": 0,
+            "fn": 7,
+            "n": 14
+          },
+          "iou": 0.5,
+          "precision": 1.0
+        },
+        {
+          "block_id": "b-999:-652",
+          "n_reaches": 1,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 0,
+            "fn": 0,
+            "n": 1
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        }
+      ],
+      "source": "car_sicar",
+      "description": "Bloco com cobertura CAR acima da mediana dos blocos com k>=5.",
+      "n_excluded": 0,
+      "excluded_ids": []
+    }
+  },
+  "band_summary": {
+    "Urgente": {
+      "n": 15,
+      "mapbiomas_forest_land_mean": 0.06827716829845748,
+      "mapbiomas_agro_land_mean": 0.8421287563682645,
+      "mapbiomas_transition_mean": 0.018047286774643904,
+      "hansen_loss_2023_24_mean": 0.019334197871411222,
+      "alerts_per_reach_mean": 0.0
+    },
+    "Alta": {
+      "n": 26,
+      "mapbiomas_forest_land_mean": 0.07536708707941152,
+      "mapbiomas_agro_land_mean": 0.8052260373017515,
+      "mapbiomas_transition_mean": 0.033300512740482714,
+      "hansen_loss_2023_24_mean": 0.01101035316396513,
+      "alerts_per_reach_mean": 0.038461538461538464
+    },
+    "Média": {
+      "n": 67,
+      "mapbiomas_forest_land_mean": 0.10056134284031887,
+      "mapbiomas_agro_land_mean": 0.8009118322163583,
+      "mapbiomas_transition_mean": 0.03890133645683448,
+      "hansen_loss_2023_24_mean": 0.016642813220672428,
+      "alerts_per_reach_mean": 0.1044776119402985
+    },
+    "Baixa": {
+      "n": 36,
+      "mapbiomas_forest_land_mean": 0.12392458182550123,
+      "mapbiomas_agro_land_mean": 0.8397650543696608,
+      "mapbiomas_transition_mean": 0.029254974429330276,
+      "hansen_loss_2023_24_mean": 0.008757565836098954,
+      "alerts_per_reach_mean": 0.05555555555555555
+    }
+  },
+  "alert_precision_by_band": {
+    "Urgente": {
+      "tp": 0,
+      "fp": 15,
+      "n_predicted": 15,
+      "n_positive": 0,
+      "precision": 0.0
+    },
+    "Alta": {
+      "tp": 1,
+      "fp": 25,
+      "n_predicted": 26,
+      "n_positive": 1,
+      "precision": 0.038461538461538464
+    },
+    "Urgente+Alta": {
+      "tp": 1,
+      "fp": 40,
+      "n_predicted": 41,
+      "n_positive": 10,
+      "precision": 0.024390243902439025
+    }
+  },
+  "alert_scale_sensitivity": [
+    {
+      "radius_m": 200,
+      "n_positive": 10,
+      "n_predicted": 41,
+      "tp": 1,
+      "fp": 40,
+      "precision": 0.024390243902439025
+    },
+    {
+      "radius_m": 500,
+      "n_positive": 16,
+      "n_predicted": 41,
+      "tp": 1,
+      "fp": 40,
+      "precision": 0.024390243902439025
+    },
+    {
+      "radius_m": 1000,
+      "n_positive": 31,
+      "n_predicted": 41,
+      "tp": 6,
+      "fp": 35,
+      "precision": 0.14634146341463414
+    },
+    {
+      "radius_m": 2000,
+      "n_positive": 78,
+      "n_predicted": 41,
+      "tp": 19,
+      "fp": 22,
+      "precision": 0.4634146341463415
+    }
+  ],
+  "car": {
+    "k_min": 5,
+    "status_counts": {
+      "ok": 14
+    },
+    "suppressed_blocks": [],
+    "by_block": {
+      "b-1002:-659": {
+        "status": "ok",
+        "n_properties": 108,
+        "k_min": 5,
+        "coverage_frac": 0.383210180557644,
+        "car_area_ha": 960.058664710192,
+        "block_area_ha": 2505.3057393024455
+      },
+      "b-1001:-659": {
+        "status": "ok",
+        "n_properties": 155,
+        "k_min": 5,
+        "coverage_frac": 0.43772385407610315,
+        "car_area_ha": 1096.6064088336952,
+        "block_area_ha": 2505.247083571182
+      },
+      "b-1002:-658": {
+        "status": "ok",
+        "n_properties": 178,
+        "k_min": 5,
+        "coverage_frac": 0.4690580132625896,
+        "car_area_ha": 1175.647116325514,
+        "block_area_ha": 2506.40023852947
+      },
+      "b-1002:-657": {
+        "status": "ok",
+        "n_properties": 123,
+        "k_min": 5,
+        "coverage_frac": 0.2731960641898568,
+        "car_area_ha": 685.0372719602339,
+        "block_area_ha": 2507.4931953784267
+      },
+      "b-1001:-657": {
+        "status": "ok",
+        "n_properties": 163,
+        "k_min": 5,
+        "coverage_frac": 0.47524345035697996,
+        "car_area_ha": 1191.6417678352936,
+        "block_area_ha": 2507.434383241242
+      },
+      "b-1002:-656": {
+        "status": "ok",
+        "n_properties": 38,
+        "k_min": 5,
+        "coverage_frac": 0.10222254667483498,
+        "car_area_ha": 256.43390731037886,
+        "block_area_ha": 2508.5846092847096
+      },
+      "b-1001:-656": {
+        "status": "ok",
+        "n_properties": 121,
+        "k_min": 5,
+        "coverage_frac": 0.24612209560225662,
+        "car_area_ha": 617.4036068332291,
+        "block_area_ha": 2508.525719003216
+      },
+      "b-1001:-655": {
+        "status": "ok",
+        "n_properties": 206,
+        "k_min": 5,
+        "coverage_frac": 0.39215878713372077,
+        "car_area_ha": 984.1677750832267,
+        "block_area_ha": 2509.615511299608
+      },
+      "b-1000:-655": {
+        "status": "ok",
+        "n_properties": 326,
+        "k_min": 5,
+        "coverage_frac": 0.7761625539399557,
+        "car_area_ha": 1947.8262560646729,
+        "block_area_ha": 2509.559687177794
+      },
+      "b-1001:-654": {
+        "status": "ok",
+        "n_properties": 217,
+        "k_min": 5,
+        "coverage_frac": 0.4336347216681906,
+        "car_area_ha": 1088.7283259716232,
+        "block_area_ha": 2510.70375956817
+      },
+      "b-1000:-654": {
+        "status": "ok",
+        "n_properties": 362,
+        "k_min": 5,
+        "coverage_frac": 0.7076748223896124,
+        "car_area_ha": 1776.7222795027121,
+        "block_area_ha": 2510.647861546405
+      },
+      "b-1000:-653": {
+        "status": "ok",
+        "n_properties": 336,
+        "k_min": 5,
+        "coverage_frac": 0.7403653679400546,
+        "car_area_ha": 1859.6012308672705,
+        "block_area_ha": 2511.7344913651305
+      },
+      "b-1000:-652": {
+        "status": "ok",
+        "n_properties": 260,
+        "k_min": 5,
+        "coverage_frac": 0.6207347657922194,
+        "car_area_ha": 1559.7944710311772,
+        "block_area_ha": 2512.8195760720328
+      },
+      "b-999:-652": {
+        "status": "ok",
+        "n_properties": 26,
+        "k_min": 5,
+        "coverage_frac": 0.06813675696840187,
+        "car_area_ha": 171.21177306225752,
+        "block_area_ha": 2512.766686880273
+      }
+    }
+  },
+  "per_block": [
+    {
+      "block_id": "b-1002:-659",
+      "ix": -1002,
+      "iy": -659,
+      "n_reaches": 7,
+      "bands": {
+        "Urgente": 0,
+        "Alta": 0,
+        "Média": 0,
+        "Baixa": 7
+      },
+      "centroid": [
+        -51.98739302768614,
+        -29.595176093995274
+      ],
+      "mapbiomas": {
+        "n": 7,
+        "forest_land_mean": 0.019339091596672294,
+        "agro_land_mean": 0.9078262434118674,
+        "water_share_mean": 0.5560182574592908,
+        "transition_mean": 0.0
+      },
+      "alertas": {
+        "n_reaches_with_alert": 0,
+        "n_alerts": 0
+      },
+      "hansen": {
+        "n": 7,
+        "loss_2023_24_mean": 0.0,
+        "treecover2000_mean": 6.288224241913545
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 108,
+        "k_min": 5,
+        "coverage_frac": 0.383210180557644,
+        "car_area_ha": 960.058664710192
+      },
+      "osm": {
+        "n_reaches_with_landuse": 0,
+        "n_landuse": 1,
+        "landuse_types": {
+          "cemetery": 1
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 2,
+            "fn": 5,
+            "n": 7
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 7,
+            "fn": 0,
+            "n": 7
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 7,
+            "fn": 0,
+            "n": 7
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 7,
+            "fn": 0,
+            "n": 7
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 7,
+            "fn": 0,
+            "n": 7
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        }
+      }
+    },
+    {
+      "block_id": "b-1001:-659",
+      "ix": -1001,
+      "iy": -659,
+      "n_reaches": 10,
+      "bands": {
+        "Urgente": 0,
+        "Alta": 2,
+        "Média": 5,
+        "Baixa": 3
+      },
+      "centroid": [
+        -51.9524586823282,
+        -29.610395919997057
+      ],
+      "mapbiomas": {
+        "n": 10,
+        "forest_land_mean": 0.131279992264942,
+        "agro_land_mean": 0.8311494484109344,
+        "water_share_mean": 0.6022934556325603,
+        "transition_mean": 0.01825541957933451
+      },
+      "alertas": {
+        "n_reaches_with_alert": 0,
+        "n_alerts": 0
+      },
+      "hansen": {
+        "n": 10,
+        "loss_2023_24_mean": 0.0005736137667304016,
+        "treecover2000_mean": 10.769472111824959
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 155,
+        "k_min": 5,
+        "coverage_frac": 0.43772385407610315,
+        "car_area_ha": 1096.6064088336952
+      },
+      "osm": {
+        "n_reaches_with_landuse": 0,
+        "n_landuse": 4,
+        "landuse_types": {
+          "cemetery": 3,
+          "quarry": 1
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 1,
+            "tn": 4,
+            "fn": 4,
+            "n": 10
+          },
+          "iou": 0.16666666666666666,
+          "precision": 0.5
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 1,
+            "tn": 5,
+            "fn": 3,
+            "n": 10
+          },
+          "iou": 0.2,
+          "precision": 0.5
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 2,
+            "tn": 8,
+            "fn": 0,
+            "n": 10
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 2,
+            "tn": 8,
+            "fn": 0,
+            "n": 10
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 2,
+            "tn": 8,
+            "fn": 0,
+            "n": 10
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        }
+      }
+    },
+    {
+      "block_id": "b-1002:-658",
+      "ix": -1002,
+      "iy": -658,
+      "n_reaches": 11,
+      "bands": {
+        "Urgente": 0,
+        "Alta": 1,
+        "Média": 7,
+        "Baixa": 3
+      },
+      "centroid": [
+        -51.98778853741974,
+        -29.5647983869363
+      ],
+      "mapbiomas": {
+        "n": 11,
+        "forest_land_mean": 0.013175230566534914,
+        "agro_land_mean": 0.9664453227931489,
+        "water_share_mean": 0.6954829541715116,
+        "transition_mean": 0.006945270834847638
+      },
+      "alertas": {
+        "n_reaches_with_alert": 0,
+        "n_alerts": 0
+      },
+      "hansen": {
+        "n": 11,
+        "loss_2023_24_mean": 0.0,
+        "treecover2000_mean": 4.58940934390988
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 178,
+        "k_min": 5,
+        "coverage_frac": 0.4690580132625896,
+        "car_area_ha": 1175.647116325514
+      },
+      "osm": {
+        "n_reaches_with_landuse": 0,
+        "n_landuse": 0,
+        "landuse_types": {}
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 1,
+            "fn": 9,
+            "n": 11
+          },
+          "iou": 0.1,
+          "precision": 1.0
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 7,
+            "fn": 3,
+            "n": 11
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 10,
+            "fn": 0,
+            "n": 11
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 10,
+            "fn": 0,
+            "n": 11
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 10,
+            "n": 11
+          },
+          "iou": 0.09090909090909091,
+          "precision": 1.0
+        }
+      }
+    },
+    {
+      "block_id": "b-1002:-657",
+      "ix": -1002,
+      "iy": -657,
+      "n_reaches": 11,
+      "bands": {
+        "Urgente": 1,
+        "Alta": 3,
+        "Média": 2,
+        "Baixa": 5
+      },
+      "centroid": [
+        -51.977428510878575,
+        -29.523010294303518
+      ],
+      "mapbiomas": {
+        "n": 11,
+        "forest_land_mean": 0.16131916968111407,
+        "agro_land_mean": 0.6876939701488828,
+        "water_share_mean": 0.6814536399081205,
+        "transition_mean": 0.014421565943814189
+      },
+      "alertas": {
+        "n_reaches_with_alert": 1,
+        "n_alerts": 1
+      },
+      "hansen": {
+        "n": 11,
+        "loss_2023_24_mean": 0.027644202153336628,
+        "treecover2000_mean": 14.486529633842213
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 123,
+        "k_min": 5,
+        "coverage_frac": 0.2731960641898568,
+        "car_area_ha": 685.0372719602339
+      },
+      "osm": {
+        "n_reaches_with_landuse": 0,
+        "n_landuse": 15,
+        "landuse_types": {
+          "farmland": 10,
+          "cemetery": 2,
+          "recreation_ground": 1,
+          "religious": 1,
+          "forest": 1
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 3,
+            "tn": 7,
+            "fn": 0,
+            "n": 11
+          },
+          "iou": 0.25,
+          "precision": 0.25
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 3,
+            "tn": 6,
+            "fn": 1,
+            "n": 11
+          },
+          "iou": 0.2,
+          "precision": 0.25
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 3,
+            "tn": 7,
+            "fn": 0,
+            "n": 11
+          },
+          "iou": 0.25,
+          "precision": 0.25
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 3,
+            "fp": 1,
+            "tn": 3,
+            "fn": 4,
+            "n": 11
+          },
+          "iou": 0.375,
+          "precision": 0.75
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 4,
+            "tn": 7,
+            "fn": 0,
+            "n": 11
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        }
+      }
+    },
+    {
+      "block_id": "b-1001:-657",
+      "ix": -1001,
+      "iy": -657,
+      "n_reaches": 2,
+      "bands": {
+        "Urgente": 0,
+        "Alta": 0,
+        "Média": 2,
+        "Baixa": 0
+      },
+      "centroid": [
+        -51.971459731418435,
+        -29.50127446711589
+      ],
+      "mapbiomas": {
+        "n": 2,
+        "forest_land_mean": 0.0,
+        "agro_land_mean": 0.4930313588850175,
+        "water_share_mean": 0.7356623571152988,
+        "transition_mean": 0.05987654320987654
+      },
+      "alertas": {
+        "n_reaches_with_alert": 2,
+        "n_alerts": 2
+      },
+      "hansen": {
+        "n": 2,
+        "loss_2023_24_mean": 0.023787667763990883,
+        "treecover2000_mean": 9.04434403224445
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 163,
+        "k_min": 5,
+        "coverage_frac": 0.47524345035697996,
+        "car_area_ha": 1191.6417678352936
+      },
+      "osm": {
+        "n_reaches_with_landuse": 2,
+        "n_landuse": 22,
+        "landuse_types": {
+          "greenhouse_horticulture": 5,
+          "forest": 5,
+          "cemetery": 4,
+          "recreation_ground": 3,
+          "residential": 2,
+          "industrial": 1,
+          "greenfield": 1,
+          "grass": 1
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 2,
+            "fn": 0,
+            "n": 2
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 1,
+            "fn": 1,
+            "n": 2
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 2,
+            "n": 2
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 2,
+            "n": 2
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 2,
+            "n": 2
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        }
+      }
+    },
+    {
+      "block_id": "b-1002:-656",
+      "ix": -1002,
+      "iy": -656,
+      "n_reaches": 3,
+      "bands": {
+        "Urgente": 0,
+        "Alta": 0,
+        "Média": 1,
+        "Baixa": 2
+      },
+      "centroid": [
+        -51.97678441056387,
+        -29.48575110382073
+      ],
+      "mapbiomas": {
+        "n": 3,
+        "forest_land_mean": 0.15297477135601276,
+        "agro_land_mean": 0.6464617707826344,
+        "water_share_mean": 0.6574265499715981,
+        "transition_mean": 0.06689143718538858
+      },
+      "alertas": {
+        "n_reaches_with_alert": 3,
+        "n_alerts": 3
+      },
+      "hansen": {
+        "n": 3,
+        "loss_2023_24_mean": 0.016511728378652103,
+        "treecover2000_mean": 13.75527080869747
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 38,
+        "k_min": 5,
+        "coverage_frac": 0.10222254667483498,
+        "car_area_ha": 256.43390731037886
+      },
+      "osm": {
+        "n_reaches_with_landuse": 2,
+        "n_landuse": 77,
+        "landuse_types": {
+          "grass": 35,
+          "industrial": 13,
+          "farmyard": 7,
+          "aquaculture": 7,
+          "cemetery": 4,
+          "farmland": 3,
+          "plant_nursery": 3,
+          "residential": 2
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 3,
+            "fn": 0,
+            "n": 3
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 3,
+            "n": 3
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 3,
+            "n": 3
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 1,
+            "fn": 2,
+            "n": 3
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 3,
+            "fn": 0,
+            "n": 3
+          },
+          "iou": 1.0,
+          "precision": 0.0
+        }
+      }
+    },
+    {
+      "block_id": "b-1001:-656",
+      "ix": -1001,
+      "iy": -656,
+      "n_reaches": 15,
+      "bands": {
+        "Urgente": 0,
+        "Alta": 1,
+        "Média": 12,
+        "Baixa": 2
+      },
+      "centroid": [
+        -51.95606474318239,
+        -29.470763491482334
+      ],
+      "mapbiomas": {
+        "n": 15,
+        "forest_land_mean": 0.10505657368662473,
+        "agro_land_mean": 0.570822979572005,
+        "water_share_mean": 0.6041140860242517,
+        "transition_mean": 0.1036398152069555
+      },
+      "alertas": {
+        "n_reaches_with_alert": 4,
+        "n_alerts": 4
+      },
+      "hansen": {
+        "n": 15,
+        "loss_2023_24_mean": 0.03973299377575156,
+        "treecover2000_mean": 15.727447029866712
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 121,
+        "k_min": 5,
+        "coverage_frac": 0.24612209560225662,
+        "car_area_ha": 617.4036068332291
+      },
+      "osm": {
+        "n_reaches_with_landuse": 10,
+        "n_landuse": 62,
+        "landuse_types": {
+          "grass": 29,
+          "industrial": 6,
+          "residential": 5,
+          "cemetery": 5,
+          "forest": 5,
+          "flowerbed": 5,
+          "commercial": 3,
+          "recreation_ground": 2
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 14,
+            "fn": 0,
+            "n": 15
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 5,
+            "fn": 9,
+            "n": 15
+          },
+          "iou": 0.1,
+          "precision": 1.0
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 10,
+            "fn": 4,
+            "n": 15
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 4,
+            "fn": 10,
+            "n": 15
+          },
+          "iou": 0.09090909090909091,
+          "precision": 1.0
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 14,
+            "fn": 0,
+            "n": 15
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        }
+      }
+    },
+    {
+      "block_id": "b-1001:-655",
+      "ix": -1001,
+      "iy": -655,
+      "n_reaches": 17,
+      "bands": {
+        "Urgente": 1,
+        "Alta": 4,
+        "Média": 11,
+        "Baixa": 1
+      },
+      "centroid": [
+        -51.94073134200244,
+        -29.429814765673576
+      ],
+      "mapbiomas": {
+        "n": 17,
+        "forest_land_mean": 0.14939358947819548,
+        "agro_land_mean": 0.8406654440075654,
+        "water_share_mean": 0.5688729015311971,
+        "transition_mean": 0.049323606165615
+      },
+      "alertas": {
+        "n_reaches_with_alert": 0,
+        "n_alerts": 0
+      },
+      "hansen": {
+        "n": 17,
+        "loss_2023_24_mean": 0.01628815862128215,
+        "treecover2000_mean": 18.272689845358396
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 206,
+        "k_min": 5,
+        "coverage_frac": 0.39215878713372077,
+        "car_area_ha": 984.1677750832267
+      },
+      "osm": {
+        "n_reaches_with_landuse": 3,
+        "n_landuse": 101,
+        "landuse_types": {
+          "farmland": 25,
+          "grass": 20,
+          "recreation_ground": 12,
+          "meadow": 10,
+          "forest": 10,
+          "residential": 8,
+          "industrial": 4,
+          "commercial": 3
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 4,
+            "fp": 1,
+            "tn": 6,
+            "fn": 6,
+            "n": 17
+          },
+          "iou": 0.36363636363636365,
+          "precision": 0.8
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 2,
+            "fp": 3,
+            "tn": 5,
+            "fn": 7,
+            "n": 17
+          },
+          "iou": 0.16666666666666666,
+          "precision": 0.4
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 5,
+            "tn": 12,
+            "fn": 0,
+            "n": 17
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 4,
+            "tn": 5,
+            "fn": 7,
+            "n": 17
+          },
+          "iou": 0.08333333333333333,
+          "precision": 0.2
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 5,
+            "tn": 12,
+            "fn": 0,
+            "n": 17
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        }
+      }
+    },
+    {
+      "block_id": "b-1000:-655",
+      "ix": -1000,
+      "iy": -655,
+      "n_reaches": 10,
+      "bands": {
+        "Urgente": 0,
+        "Alta": 1,
+        "Média": 7,
+        "Baixa": 2
+      },
+      "centroid": [
+        -51.914463844808516,
+        -29.4240633433911
+      ],
+      "mapbiomas": {
+        "n": 10,
+        "forest_land_mean": 0.14457877102329889,
+        "agro_land_mean": 0.8433851971846644,
+        "water_share_mean": 0.5119221398370841,
+        "transition_mean": 0.01814290183447485
+      },
+      "alertas": {
+        "n_reaches_with_alert": 0,
+        "n_alerts": 0
+      },
+      "hansen": {
+        "n": 10,
+        "loss_2023_24_mean": 0.01213084856447116,
+        "treecover2000_mean": 17.646643852161855
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 326,
+        "k_min": 5,
+        "coverage_frac": 0.7761625539399557,
+        "car_area_ha": 1947.8262560646729
+      },
+      "osm": {
+        "n_reaches_with_landuse": 0,
+        "n_landuse": 3,
+        "landuse_types": {
+          "cemetery": 2,
+          "grass": 1
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 4,
+            "fn": 5,
+            "n": 10
+          },
+          "iou": 0.16666666666666666,
+          "precision": 1.0
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 5,
+            "fn": 4,
+            "n": 10
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 9,
+            "fn": 0,
+            "n": 10
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 5,
+            "fn": 4,
+            "n": 10
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 9,
+            "n": 10
+          },
+          "iou": 0.1,
+          "precision": 1.0
+        }
+      }
+    },
+    {
+      "block_id": "b-1001:-654",
+      "ix": -1001,
+      "iy": -654,
+      "n_reaches": 8,
+      "bands": {
+        "Urgente": 3,
+        "Alta": 5,
+        "Média": 0,
+        "Baixa": 0
+      },
+      "centroid": [
+        -51.93378514017929,
+        -29.40216822624725
+      ],
+      "mapbiomas": {
+        "n": 8,
+        "forest_land_mean": 0.0499189718210569,
+        "agro_land_mean": 0.7292056147068461,
+        "water_share_mean": 0.3965947373161178,
+        "transition_mean": 0.03514791523436326
+      },
+      "alertas": {
+        "n_reaches_with_alert": 0,
+        "n_alerts": 0
+      },
+      "hansen": {
+        "n": 8,
+        "loss_2023_24_mean": 0.03257498798340733,
+        "treecover2000_mean": 26.665153677837715
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 217,
+        "k_min": 5,
+        "coverage_frac": 0.4336347216681906,
+        "car_area_ha": 1088.7283259716232
+      },
+      "osm": {
+        "n_reaches_with_landuse": 7,
+        "n_landuse": 38,
+        "landuse_types": {
+          "farmland": 27,
+          "cemetery": 3,
+          "construction": 2,
+          "basin": 2,
+          "industrial": 1,
+          "meadow": 1,
+          "grass": 1,
+          "brownfield": 1
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 7,
+            "tn": 0,
+            "fn": 0,
+            "n": 8
+          },
+          "iou": 0.125,
+          "precision": 0.125
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 5,
+            "fp": 3,
+            "tn": 0,
+            "fn": 0,
+            "n": 8
+          },
+          "iou": 0.625,
+          "precision": 0.625
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 8,
+            "tn": 0,
+            "fn": 0,
+            "n": 8
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 0,
+            "fn": 0,
+            "n": 8
+          },
+          "iou": 0.5,
+          "precision": 0.5
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 8,
+            "tn": 0,
+            "fn": 0,
+            "n": 8
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        }
+      }
+    },
+    {
+      "block_id": "b-1000:-654",
+      "ix": -1000,
+      "iy": -654,
+      "n_reaches": 19,
+      "bands": {
+        "Urgente": 4,
+        "Alta": 4,
+        "Média": 9,
+        "Baixa": 2
+      },
+      "centroid": [
+        -51.89238494200362,
+        -29.390473454223287
+      ],
+      "mapbiomas": {
+        "n": 19,
+        "forest_land_mean": 0.1250764292898919,
+        "agro_land_mean": 0.8650584838218413,
+        "water_share_mean": 0.5163103607262347,
+        "transition_mean": 0.023799730664930335
+      },
+      "alertas": {
+        "n_reaches_with_alert": 0,
+        "n_alerts": 0
+      },
+      "hansen": {
+        "n": 19,
+        "loss_2023_24_mean": 0.009287894700343274,
+        "treecover2000_mean": 18.421665445341883
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 362,
+        "k_min": 5,
+        "coverage_frac": 0.7076748223896124,
+        "car_area_ha": 1776.7222795027121
+      },
+      "osm": {
+        "n_reaches_with_landuse": 0,
+        "n_landuse": 19,
+        "landuse_types": {
+          "farmland": 12,
+          "cemetery": 3,
+          "industrial": 1,
+          "recreation_ground": 1,
+          "religious": 1,
+          "basin": 1
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 7,
+            "fp": 1,
+            "tn": 2,
+            "fn": 9,
+            "n": 19
+          },
+          "iou": 0.4117647058823529,
+          "precision": 0.875
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 7,
+            "fn": 4,
+            "n": 19
+          },
+          "iou": 0.3333333333333333,
+          "precision": 0.5
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 8,
+            "tn": 11,
+            "fn": 0,
+            "n": 19
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 2,
+            "fp": 6,
+            "tn": 6,
+            "fn": 5,
+            "n": 19
+          },
+          "iou": 0.15384615384615385,
+          "precision": 0.25
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 8,
+            "fp": 0,
+            "tn": 0,
+            "fn": 11,
+            "n": 19
+          },
+          "iou": 0.42105263157894735,
+          "precision": 1.0
+        }
+      }
+    },
+    {
+      "block_id": "b-1000:-653",
+      "ix": -1000,
+      "iy": -653,
+      "n_reaches": 16,
+      "bands": {
+        "Urgente": 0,
+        "Alta": 3,
+        "Média": 6,
+        "Baixa": 7
+      },
+      "centroid": [
+        -51.90710142688202,
+        -29.34129183445383
+      ],
+      "mapbiomas": {
+        "n": 16,
+        "forest_land_mean": 0.056950558395555705,
+        "agro_land_mean": 0.9430494416044443,
+        "water_share_mean": 0.5186861322597186,
+        "transition_mean": 0.021333402082201445
+      },
+      "alertas": {
+        "n_reaches_with_alert": 0,
+        "n_alerts": 0
+      },
+      "hansen": {
+        "n": 16,
+        "loss_2023_24_mean": 0.0048420626960361535,
+        "treecover2000_mean": 15.144545514161258
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 336,
+        "k_min": 5,
+        "coverage_frac": 0.7403653679400546,
+        "car_area_ha": 1859.6012308672705
+      },
+      "osm": {
+        "n_reaches_with_landuse": 0,
+        "n_landuse": 3,
+        "landuse_types": {
+          "basin": 2,
+          "cemetery": 1
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 3,
+            "fn": 10,
+            "n": 16
+          },
+          "iou": 0.23076923076923078,
+          "precision": 1.0
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 2,
+            "fp": 1,
+            "tn": 8,
+            "fn": 5,
+            "n": 16
+          },
+          "iou": 0.25,
+          "precision": 0.6666666666666666
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 3,
+            "tn": 13,
+            "fn": 0,
+            "n": 16
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 3,
+            "tn": 10,
+            "fn": 3,
+            "n": 16
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 0,
+            "fn": 13,
+            "n": 16
+          },
+          "iou": 0.1875,
+          "precision": 1.0
+        }
+      }
+    },
+    {
+      "block_id": "b-1000:-652",
+      "ix": -1000,
+      "iy": -652,
+      "n_reaches": 14,
+      "bands": {
+        "Urgente": 6,
+        "Alta": 1,
+        "Média": 5,
+        "Baixa": 2
+      },
+      "centroid": [
+        -51.89189581259876,
+        -29.292016599143494
+      ],
+      "mapbiomas": {
+        "n": 14,
+        "forest_land_mean": 0.06653392936769448,
+        "agro_land_mean": 0.8902792721714142,
+        "water_share_mean": 0.5084547182151329,
+        "transition_mean": 0.02794194347782817
+      },
+      "alertas": {
+        "n_reaches_with_alert": 0,
+        "n_alerts": 0
+      },
+      "hansen": {
+        "n": 14,
+        "loss_2023_24_mean": 0.006496080646270765,
+        "treecover2000_mean": 17.65586223825044
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 260,
+        "k_min": 5,
+        "coverage_frac": 0.6207347657922194,
+        "car_area_ha": 1559.7944710311772
+      },
+      "osm": {
+        "n_reaches_with_landuse": 3,
+        "n_landuse": 9,
+        "landuse_types": {
+          "cemetery": 3,
+          "industrial": 3,
+          "residential": 2,
+          "farmland": 1
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 5,
+            "fp": 2,
+            "tn": 2,
+            "fn": 5,
+            "n": 14
+          },
+          "iou": 0.4166666666666667,
+          "precision": 0.7142857142857143
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 6,
+            "tn": 3,
+            "fn": 4,
+            "n": 14
+          },
+          "iou": 0.09090909090909091,
+          "precision": 0.14285714285714285
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 7,
+            "tn": 7,
+            "fn": 0,
+            "n": 14
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 7,
+            "tn": 4,
+            "fn": 3,
+            "n": 14
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 7,
+            "fp": 0,
+            "tn": 0,
+            "fn": 7,
+            "n": 14
+          },
+          "iou": 0.5,
+          "precision": 1.0
+        }
+      }
+    },
+    {
+      "block_id": "b-999:-652",
+      "ix": -999,
+      "iy": -652,
+      "n_reaches": 1,
+      "bands": {
+        "Urgente": 0,
+        "Alta": 1,
+        "Média": 0,
+        "Baixa": 0
+      },
+      "centroid": [
+        -51.86980208901804,
+        -29.281867719307648
+      ],
+      "mapbiomas": {
+        "n": 1,
+        "forest_land_mean": 0.17624521072796934,
+        "agro_land_mean": 0.5632183908045977,
+        "water_share_mean": 0.4700507614213198,
+        "transition_mean": 0.01764705882352941
+      },
+      "alertas": {
+        "n_reaches_with_alert": 0,
+        "n_alerts": 0
+      },
+      "hansen": {
+        "n": 1,
+        "loss_2023_24_mean": 0.0,
+        "treecover2000_mean": 14.493307839388144
+      },
+      "car": {
+        "status": "ok",
+        "n_properties": 26,
+        "k_min": 5,
+        "coverage_frac": 0.06813675696840187,
+        "car_area_ha": 171.21177306225752
+      },
+      "osm": {
+        "n_reaches_with_landuse": 1,
+        "n_landuse": 1,
+        "landuse_types": {
+          "cemetery": 1
+        }
+      },
+      "metrics": {
+        "mapbiomas_agro_intenso": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 0,
+            "fn": 0,
+            "n": 1
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "mapbiomas_transicao": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 0,
+            "fn": 0,
+            "n": 1
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "alertas_mapbiomas": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 0,
+            "fn": 0,
+            "n": 1
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "hansen_perda_bin": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 0,
+            "fn": 0,
+            "n": 1
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        },
+        "car_cobertura_alta": {
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 0,
+            "fn": 0,
+            "n": 1
+          },
+          "iou": 0.0,
+          "precision": 0.0
+        }
+      }
+    }
+  ],
+  "block_sensitivity": {
+    "mapbiomas_agro_intenso": [
+      {
+        "block_size_m": 2500.0,
+        "estimate": 0.2553191489361702,
+        "ci": [
+          0.15989908256880744,
+          0.3619230769230769
+        ],
+        "n_blocks": 29,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 5000.0,
+        "estimate": 0.2553191489361702,
+        "ci": [
+          0.14924579231502064,
+          0.336734693877551
+        ],
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 10000.0,
+        "estimate": 0.2553191489361702,
+        "ci": [
+          0.14281135531135536,
+          0.32353976801988404
+        ],
+        "n_blocks": 7,
+        "n_units": 144
+      }
+    ],
+    "mapbiomas_transicao": [
+      {
+        "block_size_m": 2500.0,
+        "estimate": 0.2,
+        "ci": [
+          0.0963855421686747,
+          0.3077380952380952
+        ],
+        "n_blocks": 29,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 5000.0,
+        "estimate": 0.2,
+        "ci": [
+          0.09720130522088355,
+          0.3
+        ],
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 10000.0,
+        "estimate": 0.2,
+        "ci": [
+          0.09300536672629697,
+          0.3276202359346642
+        ],
+        "n_blocks": 7,
+        "n_units": 144
+      }
+    ],
+    "alertas_mapbiomas": [
+      {
+        "block_size_m": 2500.0,
+        "estimate": 0.024390243902439025,
+        "ci": [
+          0.0,
+          0.07894736842105263
+        ],
+        "n_blocks": 29,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 5000.0,
+        "estimate": 0.024390243902439025,
+        "ci": [
+          0.0,
+          0.09375
+        ],
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 10000.0,
+        "estimate": 0.024390243902439025,
+        "ci": [
+          0.0,
+          0.08823529411764706
+        ],
+        "n_blocks": 7,
+        "n_units": 144
+      }
+    ],
+    "hansen_perda_bin": [
+      {
+        "block_size_m": 2500.0,
+        "estimate": 0.13580246913580246,
+        "ci": [
+          0.0394243421052632,
+          0.2424315975286849
+        ],
+        "n_blocks": 29,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 5000.0,
+        "estimate": 0.13580246913580246,
+        "ci": [
+          0.04407853566958702,
+          0.2346247563352826
+        ],
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 10000.0,
+        "estimate": 0.13580246913580246,
+        "ci": [
+          0.04757799671592779,
+          0.27409050078598685
+        ],
+        "n_blocks": 7,
+        "n_units": 144
+      }
+    ],
+    "mapbiomas_floresta": [
+      {
+        "block_size_m": 2500.0,
+        "estimate": 0.14575450778075133,
+        "ci": [
+          -0.10359463611089835,
+          0.39241305062012694
+        ],
+        "n_blocks": 29,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 5000.0,
+        "estimate": 0.14575450778075133,
+        "ci": [
+          -0.08770025048694727,
+          0.37959444289771493
+        ],
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 10000.0,
+        "estimate": 0.14575450778075133,
+        "ci": [
+          -0.020736018529305403,
+          0.30402532136194366
+        ],
+        "n_blocks": 7,
+        "n_units": 144
+      }
+    ],
+    "mapbiomas_perda": [
+      {
+        "block_size_m": 2500.0,
+        "estimate": 0.07433113478712364,
+        "ci": [
+          -0.16983144884799084,
+          0.30493096618628224
+        ],
+        "n_blocks": 29,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 5000.0,
+        "estimate": 0.07433113478712364,
+        "ci": [
+          -0.14784571790934475,
+          0.2892855062788275
+        ],
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 10000.0,
+        "estimate": 0.07433113478712364,
+        "ci": [
+          -0.15660535649810073,
+          0.28508131004065385
+        ],
+        "n_blocks": 7,
+        "n_units": 144
+      }
+    ],
+    "hansen_perda": [
+      {
+        "block_size_m": 2500.0,
+        "estimate": 0.16528702862140263,
+        "ci": [
+          -0.0811389971295063,
+          0.38234167152198567
+        ],
+        "n_blocks": 29,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 5000.0,
+        "estimate": 0.16528702862140263,
+        "ci": [
+          -0.05634643753088055,
+          0.3709998007480875
+        ],
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 10000.0,
+        "estimate": 0.16528702862140263,
+        "ci": [
+          -0.09028151634212303,
+          0.3919794526936755
+        ],
+        "n_blocks": 7,
+        "n_units": 144
+      }
+    ],
+    "car_cobertura_bloco": [
+      {
+        "block_size_m": 2500.0,
+        "estimate": 0.05615426292194462,
+        "ci": [
+          -0.20548473881650745,
+          0.32401527630244137
+        ],
+        "n_blocks": 29,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 5000.0,
+        "estimate": 0.05615426292194462,
+        "ci": [
+          -0.19109675646644317,
+          0.32484617621955725
+        ],
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 10000.0,
+        "estimate": 0.05615426292194462,
+        "ci": [
+          -0.2847754197020698,
+          0.3239111028698623
+        ],
+        "n_blocks": 7,
+        "n_units": 144
+      }
+    ],
+    "car_cobertura_alta": [
+      {
+        "block_size_m": 2500.0,
+        "estimate": 0.21505376344086022,
+        "ci": [
+          0.0980338874680307,
+          0.329284008046266
+        ],
+        "n_blocks": 29,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 5000.0,
+        "estimate": 0.21505376344086022,
+        "ci": [
+          0.04345513413506015,
+          0.33340336134453774
+        ],
+        "n_blocks": 14,
+        "n_units": 144
+      },
+      {
+        "block_size_m": 10000.0,
+        "estimate": 0.21505376344086022,
+        "ci": [
+          0.03331967213114755,
+          0.3265491651205937
+        ],
+        "n_blocks": 7,
+        "n_units": 144
+      }
+    ]
+  },
+  "limitations": [
+    "Sem verdade de campo, o resultado é validade convergente, não acurácia; a frase permitida é 'concorda com X em Y'.",
+    "A v4 foi congelada; nenhum score, banda, geometria ou dado v1-v4 foi recalculado ou editado.",
+    "MapBiomas é anual (2025) e a v4 usa janelas 2023/2026; a defasagem temporal é uma limitação do confronto.",
+    "Alertas são positivos enviesados; a precisão de Urgente/Alta é sensível ao raio do buffer (200/500/1000/2000 m).",
+    "Hansen/GFW mede perda de dossel com definição própria; não é degradação nem ganho e não substitui MapBiomas.",
+    "SOS Mata Atlântica não foi usada por falta de autorização; GLAD/RADD não foram acessíveis sem chave do GFW.",
+    "CAR é autodeclarado e a camada pública usada é de imóveis, não de APP; a agregação por bloco com k>=5 evita reidentificação, mas limita a resolução.",
+    "OSM é contexto; completude e posição variam e não são verdade ecológica.",
+    "Blocos de 5 km são a unidade de reamostragem; a sensibilidade a 2,5/10 km é publicada, e blocos com tamanhos diferentes pesam igualmente no bootstrap.",
+    "A grade equiretangular é aproximada e usa reference_lat=-30.0; não é limite administrativo nem projeção cartográfica de precisão."
+  ],
+  "not_accuracy": "Validade convergente nao e acuracia: as referencias sao mapas independentes, nao verdade de campo. A frase permitida e 'concorda com X em Y'; acuracia so depois do protocolo de campo.",
+  "reproduction": {
+    "job": "backend/jobs/convergence_v4.py",
+    "harness": "backend/app/services/convergence.py",
+    "command": "python backend/jobs/convergence_v4.py --reaches backend/data/basins/taquari/v4/reaches.geojson --out v2_validation/convergencia_v4.json --offline"
+  }
+}
