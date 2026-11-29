@@ -155,6 +155,19 @@ async def get_manifest(
     return _ok(_read_json(vdir / "manifest.json"))
 
 
+@router.get("/field")
+async def get_field(
+    basin: str = Query("pardo"),
+    version: Optional[str] = Query(None),
+) -> JSONResponse:
+    """Modo campo (aditivo): acesso, lugar, áreas protegidas e declive.
+
+    404 em versões sem o artefato (v1–v3 continuam servindo o payload antigo).
+    """
+    vdir = _basin_dir(basin, version)
+    return _ok(_read_json(vdir / "field.json"))
+
+
 def _sr_summary(vdir: Path) -> Optional[Dict[str, Any]]:
     p = vdir / "sr_summary.json"
     if not p.is_file():

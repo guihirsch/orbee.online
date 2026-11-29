@@ -4,11 +4,13 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { API_V2_BASE, BAND_COLORS } from "../../lib/apiV2";
 
 /* Mapa cinematográfico da bacia (revisão R2 — identidade orbee).
- * Base satélite por padrão, trechos com halo, seleção em branco duplo,
- * controles de camada em pill flutuante de vidro sobre o mapa.
+ * Base satélite por padrão, com alternância HOT/Topo para o modo campo.
+ * Trechos com halo, seleção em branco duplo e, quando o field.json existe,
+ * uma camada de acesso (ponto + caminhada até a via mais próxima).
  *
  * Props: reaches, selectedId, onSelect(id), srTiles, srVisible, srOpacity,
- *        onSrToggle(bool), onSrOpacity(number), baseLayer, onBaseLayer(name).
+ *        onSrToggle(bool), onSrOpacity(number), baseLayer, onBaseLayer(name),
+ *        field (doc field.json opcional).
  */
 export default function BasinMap({
    reaches,
@@ -21,10 +23,12 @@ export default function BasinMap({
    onSrOpacity,
    baseLayer,
    onBaseLayer,
+   field,
 }) {
    const containerRef = useRef(null);
    const mapRef = useRef(null);
    const [loaded, setLoaded] = useState(false);
+   const [accessOn, setAccessOn] = useState(true);
    const onSelectRef = useRef(onSelect);
    onSelectRef.current = onSelect;
 
@@ -37,15 +41,27 @@ export default function BasinMap({
          style: {
             version: 8,
             sources: {
-               osm: {
+               hot: {
                   type: "raster",
                   tiles: [
-                     "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png",
-                     "https://b.tile.openstreetmap.org/{z}/{x}/{y}.png",
-                     "https://c.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                     "https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+                     "https://b.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+                     "https://c.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
                   ],
                   tileSize: 256,
-                  attribution: "© OpenStreetMap contributors",
+                  attribution:
+                     "© OpenStreetMap contributors · Tiles style: HOT",
+               },
+               topo: {
+                  type: "raster",
+                  tiles: [
+                     "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
+                     "https://b.tile.opentopomap.org/{z}/{x}/{y}.png",
+                     "https://c.tile.opentopomap.org/{z}/{x}/{y}.png",
+                  ],
+                  tileSize: 256,
+                  attribution:
+                     "© OpenStreetMap contributors, SRTM · © OpenTopoMap (CC-BY-SA)",
                },
                sat: {
                   type: "raster",
@@ -58,7 +74,8 @@ export default function BasinMap({
             },
             layers: [
                { id: "sat", type: "raster", source: "sat", layout: { visibility: "visible" } },
-               { id: "osm", type: "raster", source: "osm", layout: { visibility: "none" } },
+               { id: "hot", type: "raster", source: "hot", layout: { visibility: "none" } },
+               { id: "topo", type: "raster", source: "topo", layout: { visibility: "none" } },
             ],
          },
          center: [-52.55, -29.43],
@@ -99,15 +116,20 @@ export default function BasinMap({
       };
    }, []);
 
-   /* Alternância OSM/satélite */
+   /* Alternância satélite/HOT/Topo (satélite é o padrão) */
    useEffect(() => {
       const map = mapRef.current;
       if (!map || !loaded) return;
-      try {
-         map.setLayoutProperty("sat", "visibility", baseLayer === "sat" ? "visible" : "none");
-         map.setLayoutProperty("osm", "visibility", baseLayer === "osm" ? "visible" : "none");
-      } catch {
-         /* antes do load completo */
+      for (const id of ["sat", "hot", "topo"]) {
+         try {
+            map.setLayoutProperty(
+               id,
+               "visibility",
+               baseLayer === id ? "visible" : "none"
+            );
+         } catch {
+            /* antes do load completo */
+         }
       }
    }, [loaded, baseLayer]);
 
@@ -212,6 +234,107 @@ export default function BasinMap({
       map.setFilter("reaches-selected-casing", flt);
    }, [loaded, selectedId, reaches]);
 
+   /* Camada de acesso do modo campo: ponto na via mais próxima + caminhada
+    * reta até o trecho. Só existe quando o field.json da versão foi carregado;
+    * o toggle "Acesso" liga/desliga sem refazer o mapa. */
+   useEffect(() => {
+      const map = mapRef.current;
+      if (!map || !loaded) return;
+      const layerIds = ["field-access-point", "field-access-line"];
+      const features = [];
+      for (const [id, r] of Object.entries(field?.reaches || {})) {
+         const a = r?.access;
+         if (!a) continue;
+         if (Array.isArray(a.walk_geometry) && a.walk_geometry.length === 2) {
+            features.push({
+               type: "Feature",
+               properties: {
+                  id,
+                  kind: "walk",
+                  highway: a.highway,
+                  distance_m: a.distance_m,
+               },
+               geometry: { type: "LineString", coordinates: a.walk_geometry },
+            });
+         }
+         if (Array.isArray(a.point) && a.point.length === 2) {
+            features.push({
+               type: "Feature",
+               properties: {
+                  id,
+                  kind: "access",
+                  highway: a.highway,
+                  distance_m: a.distance_m,
+               },
+               geometry: { type: "Point", coordinates: a.point },
+            });
+         }
+      }
+      const source = map.getSource("field-access");
+      if (!features.length) {
+         for (const id of layerIds) {
+            if (map.getLayer(id)) {
+               try {
+                  map.removeLayer(id);
+               } catch {
+                  /* já removida */
+               }
+            }
+         }
+         if (source) {
+            try {
+               map.removeSource("field-access");
+            } catch {
+               /* já removida */
+            }
+         }
+         return;
+      }
+      const data = { type: "FeatureCollection", features };
+      if (source) {
+         source.setData(data);
+      } else {
+         map.addSource("field-access", { type: "geojson", data });
+         const before = map.getLayer("reaches-halo") ? "reaches-halo" : undefined;
+         map.addLayer(
+            {
+               id: "field-access-line",
+               type: "line",
+               source: "field-access",
+               filter: ["==", ["geometry-type"], "LineString"],
+               paint: {
+                  "line-color": "#F59E0B",
+                  "line-width": 2,
+                  "line-opacity": 0.9,
+                  "line-dasharray": [2, 2],
+               },
+            },
+            before
+         );
+         map.addLayer(
+            {
+               id: "field-access-point",
+               type: "circle",
+               source: "field-access",
+               filter: ["==", ["geometry-type"], "Point"],
+               paint: {
+                  "circle-radius": 4.5,
+                  "circle-color": "#F59E0B",
+                  "circle-opacity": 0.95,
+                  "circle-stroke-color": "#FFFFFF",
+                  "circle-stroke-width": 1.5,
+               },
+            },
+            before
+         );
+      }
+      for (const id of layerIds) {
+         if (map.getLayer(id)) {
+            map.setLayoutProperty(id, "visibility", accessOn ? "visible" : "none");
+         }
+      }
+   }, [loaded, field, accessOn]);
+
    /* Camada raster SR (TileJSON absoluto) */
    useEffect(() => {
       const map = mapRef.current;
@@ -261,13 +384,14 @@ export default function BasinMap({
          <div className="absolute left-3 top-3 z-10 flex items-center gap-1 rounded-full bg-black/55 p-1 shadow-lg backdrop-blur-md">
             {[
                { id: "sat", label: "Satélite" },
-               { id: "osm", label: "Mapa" },
+               { id: "hot", label: "HOT" },
+               { id: "topo", label: "Topo" },
             ].map((b) => (
                <button
                   key={b.id}
                   onClick={() => onBaseLayer(b.id)}
                   aria-pressed={baseLayer === b.id}
-                  className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs font-medium transition-all sm:min-h-0 ${
+                  className={`min-h-[40px] rounded-full px-3.5 py-1.5 text-xs font-medium transition-all sm:min-h-0 sm:px-4 ${
                      baseLayer === b.id
                         ? "bg-white text-[#2f4538] shadow"
                         : "text-white/80 hover:text-white"
@@ -277,20 +401,39 @@ export default function BasinMap({
                </button>
             ))}
          </div>
-         {srTiles && (
-            <div className="absolute left-3 top-16 z-10 flex min-h-[40px] items-center gap-2 rounded-full bg-black/55 py-1.5 pl-3 pr-4 shadow-lg backdrop-blur-md sm:top-14 sm:min-h-0">
-               <label className="flex cursor-pointer items-center gap-2 py-1 text-xs font-medium text-white">
-                  <input
-                     id="sr-toggle"
-                     name="sr-toggle"
-                     type="checkbox"
-                     checked={srVisible}
-                     onChange={(e) => onSrToggle(e.target.checked)}
-                     className="h-4 w-4 rounded accent-[#A3D614]"
-                  />
-                  SR 2,5 m
-               </label>
-               {srVisible && (
+         {(field || srTiles) && (
+            <div className="absolute left-3 top-16 z-10 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-black/55 px-3 py-1.5 shadow-lg backdrop-blur-md sm:top-14 sm:rounded-full">
+               {field && (
+                  <label className="flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-medium text-white sm:min-h-0">
+                     <input
+                        id="access-toggle"
+                        name="access-toggle"
+                        type="checkbox"
+                        checked={accessOn}
+                        onChange={(e) => setAccessOn(e.target.checked)}
+                        className="h-4 w-4 rounded accent-[#F59E0B]"
+                     />
+                     <span
+                        className="inline-block h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: "#F59E0B" }}
+                     />
+                     Acesso
+                  </label>
+               )}
+               {srTiles && (
+                  <label className="flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-medium text-white sm:min-h-0">
+                     <input
+                        id="sr-toggle"
+                        name="sr-toggle"
+                        type="checkbox"
+                        checked={srVisible}
+                        onChange={(e) => onSrToggle(e.target.checked)}
+                        className="h-4 w-4 rounded accent-[#A3D614]"
+                     />
+                     SR 2,5 m
+                  </label>
+               )}
+               {srTiles && srVisible && (
                   <input
                      id="sr-opacity"
                      name="sr-opacity"

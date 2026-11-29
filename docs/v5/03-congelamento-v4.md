@@ -25,6 +25,10 @@ byte):
 | `validation.json` | `fcfd0909f8b7d8a1c957669bd5ddc2b73cecbb2ffd26dbeea9475fb2424d9a69` | 456 checagens V1–V12 |
 | `sr_summary.json` | `5431abbca278ea11c72244793bf1612e903fd7dc3d42b9c3f6478c2f2d5e2879` | Metadados do SR |
 
+O modo campo (ticket #18) acrescenta `field.json` ao diretório, mas **não
+altera nenhum dos arquivos acima**: o artefato é aditivo e indexado por `id`.
+O `test_field_mode.py` recalcula os sete hashes da tabela para garantir isso.
+
 Estado numérico registrado (para auditoria, não para re-gerar):
 
 - **144 trechos**, 144 ids únicos; score 0,2571–0,7749 (média 0,5220).
