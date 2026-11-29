@@ -9,8 +9,8 @@ gera fixture válida) e `VITE_API_V2_URL=http://localhost:8000/api/v2`.
 1. Abra `/bacias` **deslogado** → mapa carrega, trechos coloridos por banda,
    sem tela branca; com API fora → banner de erro legível.
 2. Troque bacia/versão e filtre "Alta ou maior" → só trechos Alta/Urgente.
-   Com `basins.json` da v4, a versão `v4 (preview)` abre os artefatos da v4 e
-   `latest` continua v3 até a promoção.
+   Com `basins.json` da v4, a versão `v4` abre por padrão (`latest: v4`) e o
+   seletor não mostra mais o sufixo `(preview)`.
 3. Clique num trecho → painel com score, badge de confiança (baixa/média/
    alta) com `n_cenas_min`, cobertura válida e `score_ci` [p05, p95], barras
    dos 5 componentes, série baseline/pré/pós/regen 2026, técnica sugerida e

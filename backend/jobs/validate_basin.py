@@ -31,7 +31,8 @@ Uso:
       --out v2_validation/evidencias/taquari_v1_validacao.json \
       --fig v2_validation/evidencias/taquari_sr_25m.png
 
-Saída: JSON com vereditos PASS/WARN/FAIL por gate + veredito global.
+Saída: JSON com vereditos PASS/WARN/FAIL por gate, veredito global e
+`verdicts` separando a consistência (V1–V6 + V8–V12) do crosscheck V7.
 Sem verdade de campo, o veredito máximo é "consistente + plausível + fiel".
 """
 
@@ -903,13 +904,43 @@ def main(argv=None) -> int:
 
     fails = sum(1 for c in checks if c["status"] == "FAIL")
     warns = sum(1 for c in checks if c["status"] == "WARN")
+    gates = ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10",
+             "V11", "V12"]
+
+    def _subset_summary(subset):
+        f = sum(1 for c in subset if c["status"] == "FAIL")
+        w = sum(1 for c in subset if c["status"] == "WARN")
+        return {
+            "n_checks": len(subset), "n_fail": f, "n_warn": w,
+            "verdict": "FAIL" if f else ("PASS_WITH_WARNS" if w else "PASS"),
+        }
+
+    # V7 é a segunda opinião inter-sensores (CBERS), não a consistência do
+    # artefato. Publicar os dois vereditos separados evita ler o FAIL absoluto
+    # do crosscheck como falha da metodologia ou esconder o V7 atrás de um
+    # PASS global.
+    consistency_gates = [g for g in gates if g != "V7"]
     report = {
         "basin": args.basin, "version": args.version,
         "validated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "gates": ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10",
-                  "V11", "V12"],
+        "gates": gates,
         "n_checks": len(checks), "n_fail": fails, "n_warn": warns,
         "verdict": "FAIL" if fails else ("PASS_WITH_WARNS" if warns else "PASS"),
+        "verdicts": {
+            "consistency": {
+                "gates": consistency_gates,
+                **_subset_summary(
+                    [c for c in checks if c["gate"] != "V7"]),
+            },
+            "crosscheck_v7": {
+                "gates": ["V7"],
+                **_subset_summary(
+                    [c for c in checks if c["gate"] == "V7"]),
+            },
+            "overall": {
+                "gates": gates, **_subset_summary(checks),
+            },
+        },
         "checks": checks,
         "limits": ("sem verdade de campo: veredito máximo = consistente + "
                    "fisicamente plausível + SR fiel; escore é prospecção, não diagnóstico."),

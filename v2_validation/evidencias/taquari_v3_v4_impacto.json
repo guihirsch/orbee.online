@@ -1,0 +1,4077 @@
+{
+  "basin": "taquari",
+  "from_version": "v3",
+  "to_version": "v4",
+  "source": {
+    "v3_built_at": "2026-11-27T18:38:10.973392+00:00",
+    "v4_built_at": "2026-11-29T01:23:25.360431+00:00",
+    "validation_validated_at": "2026-11-29T01:47:51.270200+00:00",
+    "methods_version": "f2-2026-11"
+  },
+  "summary": {
+    "n_reaches": 144,
+    "score": {
+      "v3": {
+        "mean": 0.4266,
+        "min": 0.2925,
+        "max": 0.6061
+      },
+      "v4": {
+        "mean": 0.522,
+        "min": 0.2571,
+        "max": 0.7749
+      },
+      "delta_mean": 0.0954,
+      "delta_median": 0.1036,
+      "delta_min": -0.2158,
+      "delta_max": 0.3497,
+      "n_up": 109,
+      "n_down": 35,
+      "n_abs_gt_0.10": 80
+    },
+    "rank": {
+      "spearman_v3_v4": 0.2676,
+      "top20_overlap": 6,
+      "top20_entered": [
+        "reach_0b74ff2e45",
+        "reach_404ad193b3",
+        "reach_673973be9c",
+        "reach_797e17a534",
+        "reach_7ea0d536ea",
+        "reach_803709f74a",
+        "reach_8ab56afa30",
+        "reach_9fe5ab970a",
+        "reach_a5869f03e9",
+        "reach_aa483f428c",
+        "reach_ba0e389a44",
+        "reach_d16b0df888",
+        "reach_dd3bd22a93",
+        "reach_ffa4144255"
+      ],
+      "top20_left": [
+        "reach_23ac72398a",
+        "reach_2f45ccd3c3",
+        "reach_3029ea2c51",
+        "reach_3a3b2bcd2b",
+        "reach_3c5d2c4873",
+        "reach_537bb6c9c4",
+        "reach_57c30532a5",
+        "reach_5a440d984d",
+        "reach_674173c944",
+        "reach_a132218f83",
+        "reach_b56d767a0c",
+        "reach_b68121f35d",
+        "reach_debb591845",
+        "reach_e283ca3c6e"
+      ]
+    },
+    "bands": {
+      "v3": {
+        "Alta": 96,
+        "Média": 48
+      },
+      "v4_point": {
+        "Alta": 36,
+        "Baixa": 36,
+        "Média": 57,
+        "Urgente": 15
+      },
+      "v4_final": {
+        "Alta": 26,
+        "Baixa": 36,
+        "Média": 67,
+        "Urgente": 15
+      },
+      "v3_summary": {
+        "Alta": 96,
+        "Média": 48
+      },
+      "v4_summary": {
+        "Urgente": 15,
+        "Alta": 26,
+        "Média": 67,
+        "Baixa": 36
+      },
+      "method_v3": "absolute",
+      "method_v4": "percentile",
+      "cutoffs_v4": {
+        "Urgente": 0.6794,
+        "Alta": 0.5657,
+        "Média": 0.4516,
+        "Baixa": 0.0
+      },
+      "cutoffs_absolute": {
+        "Urgente": 0.66,
+        "Alta": 0.4,
+        "Média": 0.2,
+        "Baixa": 0.0
+      },
+      "n_downgraded_ci": 10,
+      "migration_v3_to_v4": {
+        "Alta->Alta": 18,
+        "Alta->Baixa": 17,
+        "Alta->Média": 46,
+        "Alta->Urgente": 15,
+        "Média->Alta": 8,
+        "Média->Baixa": 19,
+        "Média->Média": 21
+      }
+    },
+    "components_mean": {
+      "severity": {
+        "v3": 0.1335,
+        "v4": 0.334,
+        "delta": 0.2005
+      },
+      "no_regen": {
+        "v3": 0.4731,
+        "v4": 0.3975,
+        "delta": -0.0756
+      },
+      "connectivity": {
+        "v3": 0.6295,
+        "v4": 0.7142,
+        "delta": 0.0847
+      },
+      "risk": {
+        "v3": 0.6033,
+        "v4": 0.8324,
+        "delta": 0.2291
+      },
+      "cost": {
+        "v3": 0.9042,
+        "v4": 0.7612,
+        "delta": -0.143
+      }
+    },
+    "baseline_counterfactual": {
+      "score_mean_pre_ref": 0.5399,
+      "score_mean_baseline_ref": 0.522,
+      "score_delta_mean": -0.0179,
+      "no_regen_mean_pre_ref": 0.5857,
+      "no_regen_mean_baseline_ref": 0.3975,
+      "risk_mean_pre_ref": 0.9235,
+      "risk_mean_baseline_ref": 0.8324
+    },
+    "footprint_window_effect": {
+      "ndvi_mean": {
+        "v3_regen_2025_quadrado": 0.3708,
+        "v4_regen_2025_buffer": 0.3051,
+        "v4_regen_2026_buffer": 0.2859
+      },
+      "frac_critico": {
+        "v3_regen_2025_quadrado": 0.1335,
+        "v4_regen_2025_buffer": 0.2817,
+        "v4_regen_2026_buffer": 0.334
+      },
+      "frac_moderado": {
+        "v3_regen_2025_quadrado": 0.4399,
+        "v4_regen_2025_buffer": 0.5409,
+        "v4_regen_2026_buffer": 0.4991
+      },
+      "frac_validos": {
+        "v3_regen_2025_quadrado": 0.7787,
+        "v4_regen_2025_buffer": 0.4694,
+        "v4_regen_2026_buffer": 0.4712
+      }
+    },
+    "confidence": {
+      "counts": {
+        "low": 140,
+        "medium": 1,
+        "high": 3
+      },
+      "rule": {
+        "method": "seeded_bootstrap",
+        "draws": 1000,
+        "quantiles": [
+          5.0,
+          95.0
+        ],
+        "seed_derivation": "sha256(build_seed:reach_id)",
+        "score_windows": [
+          "baseline",
+          "pos",
+          "regen"
+        ],
+        "legacy_score_windows": [
+          "pre",
+          "pos",
+          "regen"
+        ],
+        "low": {
+          "n_cenas_min_lt": 3,
+          "valid_fraction_lt": 0.6,
+          "ci_width_gt": 0.1
+        },
+        "medium": {
+          "valid_fraction_lt": 0.75,
+          "ci_width_gt": 0.08
+        },
+        "high": "nenhum gatilho de low e fora da faixa limítrofe",
+        "seed": 42
+      },
+      "triggers": {
+        "n_cenas_min_lt_3": 64,
+        "valid_fraction_lt_0.60": 136,
+        "ci_width_gt_0.10": 1
+      },
+      "trigger_combinations": {
+        "n_cenas_min": 4,
+        "n_cenas_min+valid_fraction": 60,
+        "nenhum": 4,
+        "valid_fraction": 75,
+        "valid_fraction+ci_width": 1
+      },
+      "valid_fraction": {
+        "min": 0.1629,
+        "p10": 0.3209,
+        "p25": 0.3953,
+        "median": 0.4921,
+        "p75": 0.551,
+        "p90": 0.5802,
+        "max": 0.842
+      },
+      "ci_width": {
+        "min": 0.0082,
+        "p10": 0.0259,
+        "p25": 0.0319,
+        "median": 0.0412,
+        "p75": 0.0592,
+        "p90": 0.0739,
+        "max": 0.1001
+      },
+      "n_cenas_min": {
+        "2": 64,
+        "3": 80
+      },
+      "alternative_valid_fraction_cutoffs": {
+        "0.60": {
+          "low": 140,
+          "medium": 1,
+          "high": 3
+        },
+        "0.55": {
+          "low": 133,
+          "medium": 8,
+          "high": 3
+        },
+        "0.50": {
+          "low": 123,
+          "medium": 18,
+          "high": 3
+        },
+        "0.45": {
+          "medium": 27,
+          "low": 114,
+          "high": 3
+        },
+        "0.40": {
+          "medium": 42,
+          "low": 99,
+          "high": 3
+        }
+      },
+      "top20_confidence": {
+        "high": 1,
+        "low": 19
+      }
+    },
+    "v7": {
+      "window": {
+        "regen": [
+          "2026-06-01",
+          "2026-08-31"
+        ]
+      },
+      "window_source": "manifest.windows.regen",
+      "mask_method": "rasterized_buffer_polygon",
+      "n_reaches": 144,
+      "n_pass": 0,
+      "n_warn": 1,
+      "n_fail": 143,
+      "rank_corr_spearman": 0.226,
+      "bias_median_delta": -0.2441,
+      "n_scenes_window": 4,
+      "scene_ids": [
+        "CBERS_4A_WPM_20260824_206_151_L4",
+        "CBERS_4A_WPM_20260719_207_150_L4",
+        "CBERS_4A_WPM_20260714_208_150_L4",
+        "CBERS_4A_WPM_20260618_207_150_L4"
+      ],
+      "cbers_scene_count_distribution": {
+        "2": 14,
+        "1": 130
+      },
+      "delta_ndvi_mean_range": [
+        -0.4022,
+        -0.0468
+      ],
+      "delta_frac_critico_range": [
+        0.1678,
+        0.8772
+      ]
+    },
+    "validation": {
+      "verdict": "FAIL",
+      "verdicts": {
+        "consistency": {
+          "gates": [
+            "V1",
+            "V2",
+            "V3",
+            "V4",
+            "V5",
+            "V6",
+            "V8",
+            "V9",
+            "V10",
+            "V11",
+            "V12"
+          ],
+          "n_checks": 299,
+          "n_fail": 0,
+          "n_warn": 266,
+          "verdict": "PASS_WITH_WARNS"
+        },
+        "crosscheck_v7": {
+          "gates": [
+            "V7"
+          ],
+          "n_checks": 147,
+          "n_fail": 143,
+          "n_warn": 2,
+          "verdict": "FAIL"
+        },
+        "overall": {
+          "gates": [
+            "V1",
+            "V2",
+            "V3",
+            "V4",
+            "V5",
+            "V6",
+            "V7",
+            "V8",
+            "V9",
+            "V10",
+            "V11",
+            "V12"
+          ],
+          "n_checks": 446,
+          "n_fail": 143,
+          "n_warn": 268,
+          "verdict": "FAIL"
+        }
+      },
+      "n_checks": 446,
+      "n_fail": 143,
+      "n_warn": 268,
+      "gates": {
+        "V1": {
+          "n_checks": 4,
+          "n_fail": 0,
+          "n_warn": 0,
+          "n_pass": 4,
+          "verdict": "PASS"
+        },
+        "V2": {
+          "n_checks": 263,
+          "n_fail": 0,
+          "n_warn": 262,
+          "n_pass": 1,
+          "verdict": "PASS_WITH_WARNS"
+        },
+        "V3": {
+          "n_checks": 3,
+          "n_fail": 0,
+          "n_warn": 0,
+          "n_pass": 3,
+          "verdict": "PASS"
+        },
+        "V4": {
+          "n_checks": 1,
+          "n_fail": 0,
+          "n_warn": 1,
+          "n_pass": 0,
+          "verdict": "PASS_WITH_WARNS"
+        },
+        "V5": {
+          "n_checks": 2,
+          "n_fail": 0,
+          "n_warn": 1,
+          "n_pass": 1,
+          "verdict": "PASS_WITH_WARNS"
+        },
+        "V6": {
+          "n_checks": 2,
+          "n_fail": 0,
+          "n_warn": 2,
+          "n_pass": 0,
+          "verdict": "PASS_WITH_WARNS"
+        },
+        "V7": {
+          "n_checks": 147,
+          "n_fail": 143,
+          "n_warn": 2,
+          "n_pass": 2,
+          "verdict": "FAIL"
+        },
+        "V8": {
+          "n_checks": 4,
+          "n_fail": 0,
+          "n_warn": 0,
+          "n_pass": 4,
+          "verdict": "PASS"
+        },
+        "V9": {
+          "n_checks": 4,
+          "n_fail": 0,
+          "n_warn": 0,
+          "n_pass": 4,
+          "verdict": "PASS"
+        },
+        "V10": {
+          "n_checks": 2,
+          "n_fail": 0,
+          "n_warn": 0,
+          "n_pass": 2,
+          "verdict": "PASS"
+        },
+        "V11": {
+          "n_checks": 11,
+          "n_fail": 0,
+          "n_warn": 0,
+          "n_pass": 11,
+          "verdict": "PASS"
+        },
+        "V12": {
+          "n_checks": 3,
+          "n_fail": 0,
+          "n_warn": 0,
+          "n_pass": 3,
+          "verdict": "PASS"
+        }
+      }
+    },
+    "sensitivity": {
+      "top20_overlap_mean": 0.9726,
+      "kendall_tau_mean": 0.9347,
+      "top20_robust": "robust",
+      "n_rank_unstable": 3,
+      "rank_unstable": [
+        {
+          "id": "reach_673973be9c",
+          "baseline_rank": 18,
+          "rank_stability": 0.831,
+          "rank_unstable": true
+        },
+        {
+          "id": "reach_0b74ff2e45",
+          "baseline_rank": 19,
+          "rank_stability": 0.767,
+          "rank_unstable": true
+        },
+        {
+          "id": "reach_8ab56afa30",
+          "baseline_rank": 20,
+          "rank_stability": 0.881,
+          "rank_unstable": true
+        }
+      ],
+      "rank_stability_threshold": 0.9
+    }
+  },
+  "top20": [
+    {
+      "rank_v4": 1,
+      "rank_v3": 25,
+      "rank_delta": 24,
+      "id": "reach_7ea0d536ea",
+      "score_v4": 0.7749,
+      "score_v3": 0.4818,
+      "score_delta": 0.2931,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7619,
+        0.7873
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.6253,
+      "rank_stability": 1.0,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 2,
+      "rank_v3": 31,
+      "rank_delta": 29,
+      "id": "reach_803709f74a",
+      "score_v4": 0.7728,
+      "score_v3": 0.4725,
+      "score_delta": 0.3003,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7599,
+        0.7841
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5194,
+      "rank_stability": 1.0,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 3,
+      "rank_v3": 93,
+      "rank_delta": 90,
+      "id": "reach_aa483f428c",
+      "score_v4": 0.7513,
+      "score_v3": 0.4016,
+      "score_delta": 0.3497,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7352,
+        0.7677
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5666,
+      "rank_stability": 1.0,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 4,
+      "rank_v3": 7,
+      "rank_delta": 3,
+      "id": "reach_6a37f35764",
+      "score_v4": 0.7468,
+      "score_v3": 0.5376,
+      "score_delta": 0.2092,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7304,
+        0.7633
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5451,
+      "rank_stability": 1.0,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 5,
+      "rank_v3": 9,
+      "rank_delta": 4,
+      "id": "reach_8925310867",
+      "score_v4": 0.7367,
+      "score_v3": 0.5303,
+      "score_delta": 0.2064,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7187,
+        0.7531
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5683,
+      "rank_stability": 1.0,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 6,
+      "rank_v3": 20,
+      "rank_delta": 14,
+      "id": "reach_aa5efa600c",
+      "score_v4": 0.7352,
+      "score_v3": 0.4897,
+      "score_delta": 0.2455,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7134,
+        0.7565
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.3182,
+      "rank_stability": 1.0,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 7,
+      "rank_v3": 18,
+      "rank_delta": 11,
+      "id": "reach_344a2809b6",
+      "score_v4": 0.7286,
+      "score_v3": 0.5002,
+      "score_delta": 0.2284,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7085,
+        0.7457
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5232,
+      "rank_stability": 1.0,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 8,
+      "rank_v3": 16,
+      "rank_delta": 8,
+      "id": "reach_5b9fb6787c",
+      "score_v4": 0.7197,
+      "score_v3": 0.5054,
+      "score_delta": 0.2143,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6973,
+        0.7412
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5731,
+      "rank_stability": 1.0,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 9,
+      "rank_v3": 46,
+      "rank_delta": 37,
+      "id": "reach_9fe5ab970a",
+      "score_v4": 0.7114,
+      "score_v3": 0.4521,
+      "score_delta": 0.2593,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6962,
+        0.7272
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5641,
+      "rank_stability": 0.999,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 10,
+      "rank_v3": 77,
+      "rank_delta": 67,
+      "id": "reach_d16b0df888",
+      "score_v4": 0.7078,
+      "score_v3": 0.416,
+      "score_delta": 0.2918,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "high",
+      "score_ci": [
+        0.6967,
+        0.719
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.7958,
+      "rank_stability": 1.0,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 11,
+      "rank_v3": 36,
+      "rank_delta": 25,
+      "id": "reach_ba0e389a44",
+      "score_v4": 0.7075,
+      "score_v3": 0.4663,
+      "score_delta": 0.2412,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6929,
+        0.7231
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5536,
+      "rank_stability": 1.0,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 12,
+      "rank_v3": 48,
+      "rank_delta": 36,
+      "id": "reach_a5869f03e9",
+      "score_v4": 0.7035,
+      "score_v3": 0.4488,
+      "score_delta": 0.2547,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6789,
+        0.7275
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3868,
+      "rank_stability": 1.0,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 13,
+      "rank_v3": 54,
+      "rank_delta": 41,
+      "id": "reach_ffa4144255",
+      "score_v4": 0.6996,
+      "score_v3": 0.4447,
+      "score_delta": 0.2549,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.679,
+        0.7205
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.528,
+      "rank_stability": 1.0,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 14,
+      "rank_v3": 13,
+      "rank_delta": -1,
+      "id": "reach_f3224ab100",
+      "score_v4": 0.6959,
+      "score_v3": 0.5189,
+      "score_delta": 0.177,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6805,
+        0.7124
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.627,
+      "rank_stability": 0.996,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 15,
+      "rank_v3": 53,
+      "rank_delta": 38,
+      "id": "reach_dd3bd22a93",
+      "score_v4": 0.6801,
+      "score_v3": 0.4465,
+      "score_delta": 0.2336,
+      "band_v4": "Urgente",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6645,
+        0.6963
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3783,
+      "rank_stability": 0.997,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 16,
+      "rank_v3": 122,
+      "rank_delta": 106,
+      "id": "reach_404ad193b3",
+      "score_v4": 0.6779,
+      "score_v3": 0.3641,
+      "score_delta": 0.3138,
+      "band_v4": "Alta",
+      "band_v3": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6425,
+        0.7117
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.2668,
+      "rank_stability": 0.984,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 17,
+      "rank_v3": 61,
+      "rank_delta": 44,
+      "id": "reach_797e17a534",
+      "score_v4": 0.6772,
+      "score_v3": 0.4277,
+      "score_delta": 0.2495,
+      "band_v4": "Alta",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.655,
+        0.6967
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.3887,
+      "rank_stability": 0.996,
+      "rank_unstable": false
+    },
+    {
+      "rank_v4": 18,
+      "rank_v3": 42,
+      "rank_delta": 24,
+      "id": "reach_673973be9c",
+      "score_v4": 0.675,
+      "score_v3": 0.4565,
+      "score_delta": 0.2185,
+      "band_v4": "Alta",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6537,
+        0.6953
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.381,
+      "rank_stability": 0.831,
+      "rank_unstable": true
+    },
+    {
+      "rank_v4": 19,
+      "rank_v3": 87,
+      "rank_delta": 68,
+      "id": "reach_0b74ff2e45",
+      "score_v4": 0.6621,
+      "score_v3": 0.4071,
+      "score_delta": 0.255,
+      "band_v4": "Alta",
+      "band_v3": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6451,
+        0.6793
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5509,
+      "rank_stability": 0.767,
+      "rank_unstable": true
+    },
+    {
+      "rank_v4": 20,
+      "rank_v3": 105,
+      "rank_delta": 85,
+      "id": "reach_8ab56afa30",
+      "score_v4": 0.661,
+      "score_v3": 0.3932,
+      "score_delta": 0.2678,
+      "band_v4": "Alta",
+      "band_v3": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6446,
+        0.678
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3899,
+      "rank_stability": 0.881,
+      "rank_unstable": true
+    }
+  ],
+  "reaches": [
+    {
+      "id": "reach_000a816f46",
+      "score_v3": 0.397,
+      "score_v4": 0.5315,
+      "score_delta": 0.1345,
+      "rank_v3": 100,
+      "rank_v4": 70,
+      "rank_delta": 30,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4987,
+        0.5636
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.495,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_0245df56f0",
+      "score_v3": 0.4424,
+      "score_v4": 0.5767,
+      "score_delta": 0.1343,
+      "rank_v3": 55,
+      "rank_v4": 46,
+      "rank_delta": 9,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": "ci_crosses_alta_cutoff",
+      "confidence": "low",
+      "score_ci": [
+        0.5627,
+        0.5912
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.523,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_04cce42693",
+      "score_v3": 0.4098,
+      "score_v4": 0.5532,
+      "score_delta": 0.1434,
+      "rank_v3": 85,
+      "rank_v4": 57,
+      "rank_delta": 28,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5327,
+        0.5722
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.2781,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_0834718841",
+      "score_v3": 0.4221,
+      "score_v4": 0.5483,
+      "score_delta": 0.1262,
+      "rank_v3": 66,
+      "rank_v4": 61,
+      "rank_delta": 5,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5154,
+        0.5769
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5352,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_0b74ff2e45",
+      "score_v3": 0.4071,
+      "score_v4": 0.6621,
+      "score_delta": 0.255,
+      "rank_v3": 87,
+      "rank_v4": 19,
+      "rank_delta": 68,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6451,
+        0.6793
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5509,
+      "rank_stability": 0.767,
+      "rank_unstable": true,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_0da8662155",
+      "score_v3": 0.4007,
+      "score_v4": 0.4251,
+      "score_delta": 0.0244,
+      "rank_v3": 95,
+      "rank_v4": 113,
+      "rank_delta": -18,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3964,
+        0.4579
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4227,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_147f560a39",
+      "score_v3": 0.4033,
+      "score_v4": 0.5271,
+      "score_delta": 0.1238,
+      "rank_v3": 91,
+      "rank_v4": 72,
+      "rank_delta": 19,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5134,
+        0.5419
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5943,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_1523791a4d",
+      "score_v3": 0.4344,
+      "score_v4": 0.2753,
+      "score_delta": -0.1591,
+      "rank_v3": 60,
+      "rank_v4": 143,
+      "rank_delta": -83,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.2639,
+        0.2869
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.508,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_159bd0f90f",
+      "score_v3": 0.3428,
+      "score_v4": 0.3816,
+      "score_delta": 0.0388,
+      "rank_v3": 133,
+      "rank_v4": 124,
+      "rank_delta": 9,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3449,
+        0.4177
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4449,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_1a01fad12c",
+      "score_v3": 0.4123,
+      "score_v4": 0.6391,
+      "score_delta": 0.2268,
+      "rank_v3": 83,
+      "rank_v4": 27,
+      "rank_delta": 56,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6235,
+        0.6545
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5668,
+      "rank_stability": 0.041,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_1dcf823fcf",
+      "score_v3": 0.4599,
+      "score_v4": 0.608,
+      "score_delta": 0.1481,
+      "rank_v3": 40,
+      "rank_v4": 32,
+      "rank_delta": 8,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5894,
+        0.6276
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.4662,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_2103625ca8",
+      "score_v3": 0.3933,
+      "score_v4": 0.5287,
+      "score_delta": 0.1354,
+      "rank_v3": 104,
+      "rank_v4": 71,
+      "rank_delta": 33,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4899,
+        0.5684
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3716,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_21ca990c85",
+      "score_v3": 0.4163,
+      "score_v4": 0.2571,
+      "score_delta": -0.1592,
+      "rank_v3": 76,
+      "rank_v4": 144,
+      "rank_delta": -68,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.2439,
+        0.2698
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.44,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_21e13af9c2",
+      "score_v3": 0.3899,
+      "score_v4": 0.5853,
+      "score_delta": 0.1954,
+      "rank_v3": 107,
+      "rank_v4": 42,
+      "rank_delta": 65,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": "ci_crosses_alta_cutoff",
+      "confidence": "low",
+      "score_ci": [
+        0.5599,
+        0.6092
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5301,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_2222101815",
+      "score_v3": 0.3773,
+      "score_v4": 0.4022,
+      "score_delta": 0.0249,
+      "rank_v3": 116,
+      "rank_v4": 119,
+      "rank_delta": -3,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3547,
+        0.4548
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.2462,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_23ac72398a",
+      "score_v3": 0.5541,
+      "score_v4": 0.5506,
+      "score_delta": -0.0035,
+      "rank_v3": 4,
+      "rank_v4": 59,
+      "rank_delta": -55,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5091,
+        0.5899
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.2825,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_26526c0878",
+      "score_v3": 0.3657,
+      "score_v4": 0.5356,
+      "score_delta": 0.1699,
+      "rank_v3": 121,
+      "rank_v4": 68,
+      "rank_delta": 53,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5089,
+        0.5595
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3509,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_2754c8b25c",
+      "score_v3": 0.3863,
+      "score_v4": 0.5513,
+      "score_delta": 0.165,
+      "rank_v3": 111,
+      "rank_v4": 58,
+      "rank_delta": 53,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5323,
+        0.5687
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4716,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_27bc71c7e3",
+      "score_v3": 0.351,
+      "score_v4": 0.3238,
+      "score_delta": -0.0272,
+      "rank_v3": 128,
+      "rank_v4": 137,
+      "rank_delta": -9,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3112,
+        0.342
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4812,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_2a1fd99551",
+      "score_v3": 0.4718,
+      "score_v4": 0.6058,
+      "score_delta": 0.134,
+      "rank_v3": 32,
+      "rank_v4": 35,
+      "rank_delta": -3,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5907,
+        0.6215
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.4505,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_2a6f304e2c",
+      "score_v3": 0.3951,
+      "score_v4": 0.5192,
+      "score_delta": 0.1241,
+      "rank_v3": 103,
+      "rank_v4": 75,
+      "rank_delta": 28,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4898,
+        0.5505
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5044,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_2b66c9170a",
+      "score_v3": 0.4596,
+      "score_v4": 0.3982,
+      "score_delta": -0.0614,
+      "rank_v3": 41,
+      "rank_v4": 121,
+      "rank_delta": -80,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3863,
+        0.4237
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5864,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_2e24961877",
+      "score_v3": 0.4223,
+      "score_v4": 0.5351,
+      "score_delta": 0.1128,
+      "rank_v3": 65,
+      "rank_v4": 69,
+      "rank_delta": -4,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5138,
+        0.5567
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3996,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_2f45ccd3c3",
+      "score_v3": 0.536,
+      "score_v4": 0.3202,
+      "score_delta": -0.2158,
+      "rank_v3": 8,
+      "rank_v4": 138,
+      "rank_delta": -130,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3083,
+        0.3321
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.6021,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_3029ea2c51",
+      "score_v3": 0.5973,
+      "score_v4": 0.4084,
+      "score_delta": -0.1889,
+      "rank_v3": 2,
+      "rank_v4": 117,
+      "rank_delta": -115,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3774,
+        0.4395
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4926,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_344a2809b6",
+      "score_v3": 0.5002,
+      "score_v4": 0.7286,
+      "score_delta": 0.2284,
+      "rank_v3": 18,
+      "rank_v4": 7,
+      "rank_delta": 11,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7085,
+        0.7457
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5232,
+      "rank_stability": 1.0,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_3608b9ed33",
+      "score_v3": 0.3409,
+      "score_v4": 0.4887,
+      "score_delta": 0.1478,
+      "rank_v3": 135,
+      "rank_v4": 91,
+      "rank_delta": 44,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4526,
+        0.5218
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4025,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_37a64273c7",
+      "score_v3": 0.3209,
+      "score_v4": 0.3568,
+      "score_delta": 0.0359,
+      "rank_v3": 140,
+      "rank_v4": 130,
+      "rank_delta": 10,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3431,
+        0.392
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4388,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_3a140cb0c3",
+      "score_v3": 0.4525,
+      "score_v4": 0.2992,
+      "score_delta": -0.1533,
+      "rank_v3": 45,
+      "rank_v4": 141,
+      "rank_delta": -96,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.2858,
+        0.3119
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5691,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_3a3b2bcd2b",
+      "score_v3": 0.5217,
+      "score_v4": 0.4918,
+      "score_delta": -0.0299,
+      "rank_v3": 12,
+      "rank_v4": 90,
+      "rank_delta": -78,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4533,
+        0.5277
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4734,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_3a4be1d7f5",
+      "score_v3": 0.3577,
+      "score_v4": 0.3563,
+      "score_delta": -0.0014,
+      "rank_v3": 125,
+      "rank_v4": 131,
+      "rank_delta": -6,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3267,
+        0.3854
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.447,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_3afc15807d",
+      "score_v3": 0.3675,
+      "score_v4": 0.5383,
+      "score_delta": 0.1708,
+      "rank_v3": 119,
+      "rank_v4": 67,
+      "rank_delta": 52,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5232,
+        0.5535
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.4879,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_3c5d2c4873",
+      "score_v3": 0.5232,
+      "score_v4": 0.5475,
+      "score_delta": 0.0243,
+      "rank_v3": 11,
+      "rank_v4": 63,
+      "rank_delta": -52,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5246,
+        0.5673
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3191,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_3d3b752a3f",
+      "score_v3": 0.4055,
+      "score_v4": 0.6148,
+      "score_delta": 0.2093,
+      "rank_v3": 89,
+      "rank_v4": 30,
+      "rank_delta": 59,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5986,
+        0.6306
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5896,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_3d9ed468a6",
+      "score_v3": 0.4175,
+      "score_v4": 0.2797,
+      "score_delta": -0.1378,
+      "rank_v3": 73,
+      "rank_v4": 142,
+      "rank_delta": -69,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.2663,
+        0.2933
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5045,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_404ad193b3",
+      "score_v3": 0.3641,
+      "score_v4": 0.6779,
+      "score_delta": 0.3138,
+      "rank_v3": 122,
+      "rank_v4": 16,
+      "rank_delta": 106,
+      "band_v3": "Média",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6425,
+        0.7117
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.2668,
+      "rank_stability": 0.984,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_411f2221fb",
+      "score_v3": 0.4064,
+      "score_v4": 0.5794,
+      "score_delta": 0.173,
+      "rank_v3": 88,
+      "rank_v4": 44,
+      "rank_delta": 44,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5671,
+        0.5931
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5383,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_42e089c6ad",
+      "score_v3": 0.3423,
+      "score_v4": 0.6424,
+      "score_delta": 0.3001,
+      "rank_v3": 134,
+      "rank_v4": 25,
+      "rank_delta": 109,
+      "band_v3": "Média",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6134,
+        0.6731
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.2231,
+      "rank_stability": 0.002,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_4481a356c7",
+      "score_v3": 0.3952,
+      "score_v4": 0.4619,
+      "score_delta": 0.0667,
+      "rank_v3": 102,
+      "rank_v4": 99,
+      "rank_delta": 3,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4348,
+        0.4873
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5653,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_45eb8999a8",
+      "score_v3": 0.4145,
+      "score_v4": 0.5562,
+      "score_delta": 0.1417,
+      "rank_v3": 80,
+      "rank_v4": 55,
+      "rank_delta": 25,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5395,
+        0.5735
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.4824,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_4708abf208",
+      "score_v3": 0.3079,
+      "score_v4": 0.5613,
+      "score_delta": 0.2534,
+      "rank_v3": 143,
+      "rank_v4": 53,
+      "rank_delta": 90,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5232,
+        0.5991
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.1881,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_4cb6659f1e",
+      "score_v3": 0.4757,
+      "score_v4": 0.458,
+      "score_delta": -0.0177,
+      "rank_v3": 29,
+      "rank_v4": 102,
+      "rank_delta": -73,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.431,
+        0.4819
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3841,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_4fb4ba8b33",
+      "score_v3": 0.3876,
+      "score_v4": 0.5783,
+      "score_delta": 0.1907,
+      "rank_v3": 110,
+      "rank_v4": 45,
+      "rank_delta": 65,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": "ci_crosses_alta_cutoff",
+      "confidence": "low",
+      "score_ci": [
+        0.5612,
+        0.5975
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3956,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_537bb6c9c4",
+      "score_v3": 0.544,
+      "score_v4": 0.4658,
+      "score_delta": -0.0782,
+      "rank_v3": 6,
+      "rank_v4": 95,
+      "rank_delta": -89,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4325,
+        0.4986
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5344,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_54ebf03b0d",
+      "score_v3": 0.3835,
+      "score_v4": 0.4199,
+      "score_delta": 0.0364,
+      "rank_v3": 113,
+      "rank_v4": 115,
+      "rank_delta": -2,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.401,
+        0.4344
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5416,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_55fadacff1",
+      "score_v3": 0.3906,
+      "score_v4": 0.4969,
+      "score_delta": 0.1063,
+      "rank_v3": 106,
+      "rank_v4": 87,
+      "rank_delta": 19,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4559,
+        0.5323
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3852,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_56b3354dea",
+      "score_v3": 0.4089,
+      "score_v4": 0.5039,
+      "score_delta": 0.095,
+      "rank_v3": 86,
+      "rank_v4": 84,
+      "rank_delta": 2,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4831,
+        0.5227
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5275,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_57c30532a5",
+      "score_v3": 0.5536,
+      "score_v4": 0.5483,
+      "score_delta": -0.0053,
+      "rank_v3": 5,
+      "rank_v4": 62,
+      "rank_delta": -57,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5312,
+        0.5663
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4155,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_5a440d984d",
+      "score_v3": 0.5246,
+      "score_v4": 0.6464,
+      "score_delta": 0.1218,
+      "rank_v3": 10,
+      "rank_v4": 23,
+      "rank_delta": -13,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6258,
+        0.6668
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5512,
+      "rank_stability": 0.05,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_5b9fb6787c",
+      "score_v3": 0.5054,
+      "score_v4": 0.7197,
+      "score_delta": 0.2143,
+      "rank_v3": 16,
+      "rank_v4": 8,
+      "rank_delta": 8,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6973,
+        0.7412
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5731,
+      "rank_stability": 1.0,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_5e88240e65",
+      "score_v3": 0.4257,
+      "score_v4": 0.4495,
+      "score_delta": 0.0238,
+      "rank_v3": 63,
+      "rank_v4": 109,
+      "rank_delta": -46,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4441,
+        0.4644
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.598,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_5edc89858d",
+      "score_v3": 0.3888,
+      "score_v4": 0.4264,
+      "score_delta": 0.0376,
+      "rank_v3": 109,
+      "rank_v4": 111,
+      "rank_delta": -2,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3812,
+        0.4656
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3132,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_5fae6306b2",
+      "score_v3": 0.4146,
+      "score_v4": 0.6506,
+      "score_delta": 0.236,
+      "rank_v3": 79,
+      "rank_v4": 21,
+      "rank_delta": 58,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "medium",
+      "score_ci": [
+        0.6317,
+        0.6721
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.6512,
+      "rank_stability": 0.13,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_646f666c04",
+      "score_v3": 0.3494,
+      "score_v4": 0.4352,
+      "score_delta": 0.0858,
+      "rank_v3": 131,
+      "rank_v4": 110,
+      "rank_delta": 21,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4096,
+        0.4591
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3582,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_66dc5458ba",
+      "score_v3": 0.4735,
+      "score_v4": 0.4523,
+      "score_delta": -0.0212,
+      "rank_v3": 30,
+      "rank_v4": 108,
+      "rank_delta": -78,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4153,
+        0.4854
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_673973be9c",
+      "score_v3": 0.4565,
+      "score_v4": 0.675,
+      "score_delta": 0.2185,
+      "rank_v3": 42,
+      "rank_v4": 18,
+      "rank_delta": 24,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6537,
+        0.6953
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.381,
+      "rank_stability": 0.831,
+      "rank_unstable": true,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_674173c944",
+      "score_v3": 0.4931,
+      "score_v4": 0.5124,
+      "score_delta": 0.0193,
+      "rank_v3": 19,
+      "rank_v4": 77,
+      "rank_delta": -58,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4984,
+        0.5259
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5824,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_68c933a9cd",
+      "score_v3": 0.4147,
+      "score_v4": 0.4245,
+      "score_delta": 0.0098,
+      "rank_v3": 78,
+      "rank_v4": 114,
+      "rank_delta": -36,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4197,
+        0.4291
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5551,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_6a37f35764",
+      "score_v3": 0.5376,
+      "score_v4": 0.7468,
+      "score_delta": 0.2092,
+      "rank_v3": 7,
+      "rank_v4": 4,
+      "rank_delta": 3,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7304,
+        0.7633
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5451,
+      "rank_stability": 1.0,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_6a888cfc28",
+      "score_v3": 0.3109,
+      "score_v4": 0.5022,
+      "score_delta": 0.1913,
+      "rank_v3": 142,
+      "rank_v4": 86,
+      "rank_delta": 56,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4517,
+        0.5424
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.2621,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_7007419362",
+      "score_v3": 0.4386,
+      "score_v4": 0.5624,
+      "score_delta": 0.1238,
+      "rank_v3": 58,
+      "rank_v4": 52,
+      "rank_delta": 6,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5357,
+        0.5893
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4363,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_708296b249",
+      "score_v3": 0.4711,
+      "score_v4": 0.4061,
+      "score_delta": -0.065,
+      "rank_v3": 33,
+      "rank_v4": 118,
+      "rank_delta": -85,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.362,
+        0.4525
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5206,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_7098e29005",
+      "score_v3": 0.4012,
+      "score_v4": 0.4959,
+      "score_delta": 0.0947,
+      "rank_v3": 94,
+      "rank_v4": 89,
+      "rank_delta": 5,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4768,
+        0.5157
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.4897,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_7236d02ed8",
+      "score_v3": 0.4777,
+      "score_v4": 0.5659,
+      "score_delta": 0.0882,
+      "rank_v3": 27,
+      "rank_v4": 51,
+      "rank_delta": -24,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": "ci_crosses_alta_cutoff",
+      "confidence": "low",
+      "score_ci": [
+        0.5387,
+        0.5937
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4073,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_738aaf8d40",
+      "score_v3": 0.4552,
+      "score_v4": 0.5118,
+      "score_delta": 0.0566,
+      "rank_v3": 44,
+      "rank_v4": 78,
+      "rank_delta": -34,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4726,
+        0.5485
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5245,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_73a3280bde",
+      "score_v3": 0.4615,
+      "score_v4": 0.5537,
+      "score_delta": 0.0922,
+      "rank_v3": 39,
+      "rank_v4": 56,
+      "rank_delta": -17,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5383,
+        0.5689
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5567,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_7667eab8e8",
+      "score_v3": 0.4863,
+      "score_v4": 0.4855,
+      "score_delta": -0.0008,
+      "rank_v3": 22,
+      "rank_v4": 93,
+      "rank_delta": -71,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4608,
+        0.5089
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5017,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_78a5db4203",
+      "score_v3": 0.3491,
+      "score_v4": 0.3545,
+      "score_delta": 0.0054,
+      "rank_v3": 132,
+      "rank_v4": 132,
+      "rank_delta": 0,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3166,
+        0.3876
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4131,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_797e17a534",
+      "score_v3": 0.4277,
+      "score_v4": 0.6772,
+      "score_delta": 0.2495,
+      "rank_v3": 61,
+      "rank_v4": 17,
+      "rank_delta": 44,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.655,
+        0.6967
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.3887,
+      "rank_stability": 0.996,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_7995312810",
+      "score_v3": 0.3507,
+      "score_v4": 0.5268,
+      "score_delta": 0.1761,
+      "rank_v3": 129,
+      "rank_v4": 73,
+      "rank_delta": 56,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5068,
+        0.5438
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5443,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_79adcc6ec6",
+      "score_v3": 0.3959,
+      "score_v4": 0.5237,
+      "score_delta": 0.1278,
+      "rank_v3": 101,
+      "rank_v4": 74,
+      "rank_delta": 27,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5003,
+        0.5487
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3466,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_7a0cc84808",
+      "score_v3": 0.3378,
+      "score_v4": 0.3059,
+      "score_delta": -0.0319,
+      "rank_v3": 136,
+      "rank_v4": 140,
+      "rank_delta": -4,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.2935,
+        0.3178
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4917,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_7bd1f1b0e4",
+      "score_v3": 0.4483,
+      "score_v4": 0.4006,
+      "score_delta": -0.0477,
+      "rank_v3": 49,
+      "rank_v4": 120,
+      "rank_delta": -71,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3962,
+        0.4052
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.4969,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_7dd3628634",
+      "score_v3": 0.4041,
+      "score_v4": 0.5435,
+      "score_delta": 0.1394,
+      "rank_v3": 90,
+      "rank_v4": 66,
+      "rank_delta": 24,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5258,
+        0.5591
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5663,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_7ea0d536ea",
+      "score_v3": 0.4818,
+      "score_v4": 0.7749,
+      "score_delta": 0.2931,
+      "rank_v3": 25,
+      "rank_v4": 1,
+      "rank_delta": 24,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7619,
+        0.7873
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.6253,
+      "rank_stability": 1.0,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_803709f74a",
+      "score_v3": 0.4725,
+      "score_v4": 0.7728,
+      "score_delta": 0.3003,
+      "rank_v3": 31,
+      "rank_v4": 2,
+      "rank_delta": 29,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7599,
+        0.7841
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5194,
+      "rank_stability": 1.0,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_81d4712500",
+      "score_v3": 0.3665,
+      "score_v4": 0.6396,
+      "score_delta": 0.2731,
+      "rank_v3": 120,
+      "rank_v4": 26,
+      "rank_delta": 94,
+      "band_v3": "Média",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6198,
+        0.6587
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3424,
+      "rank_stability": 0.007,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_837a3ec528",
+      "score_v3": 0.4259,
+      "score_v4": 0.5147,
+      "score_delta": 0.0888,
+      "rank_v3": 62,
+      "rank_v4": 76,
+      "rank_delta": -14,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4863,
+        0.5411
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3618,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_86a9f19751",
+      "score_v3": 0.4629,
+      "score_v4": 0.4583,
+      "score_delta": -0.0046,
+      "rank_v3": 38,
+      "rank_v4": 100,
+      "rank_delta": -62,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4425,
+        0.4736
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5663,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_8925310867",
+      "score_v3": 0.5303,
+      "score_v4": 0.7367,
+      "score_delta": 0.2064,
+      "rank_v3": 9,
+      "rank_v4": 5,
+      "rank_delta": 4,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7187,
+        0.7531
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5683,
+      "rank_stability": 1.0,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_8ab56afa30",
+      "score_v3": 0.3932,
+      "score_v4": 0.661,
+      "score_delta": 0.2678,
+      "rank_v3": 105,
+      "rank_v4": 20,
+      "rank_delta": 85,
+      "band_v3": "Média",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6446,
+        0.678
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3899,
+      "rank_stability": 0.881,
+      "rank_unstable": true,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_8e7dbccc17",
+      "score_v3": 0.417,
+      "score_v4": 0.5496,
+      "score_delta": 0.1326,
+      "rank_v3": 75,
+      "rank_v4": 60,
+      "rank_delta": 15,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5278,
+        0.5721
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.4891,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_92fc318495",
+      "score_v3": 0.4781,
+      "score_v4": 0.4167,
+      "score_delta": -0.0614,
+      "rank_v3": 26,
+      "rank_v4": 116,
+      "rank_delta": -90,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3985,
+        0.4418
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5514,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_94c367631d",
+      "score_v3": 0.4212,
+      "score_v4": 0.4648,
+      "score_delta": 0.0436,
+      "rank_v3": 67,
+      "rank_v4": 97,
+      "rank_delta": -30,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4526,
+        0.4877
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.3988,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_9645e89df0",
+      "score_v3": 0.4668,
+      "score_v4": 0.6074,
+      "score_delta": 0.1406,
+      "rank_v3": 34,
+      "rank_v4": 34,
+      "rank_delta": 0,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5758,
+        0.639
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5341,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_96c6a4a75e",
+      "score_v3": 0.354,
+      "score_v4": 0.5468,
+      "score_delta": 0.1928,
+      "rank_v3": 126,
+      "rank_v4": 64,
+      "rank_delta": 62,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5018,
+        0.5883
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3992,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_981bb924c0",
+      "score_v3": 0.3313,
+      "score_v4": 0.5052,
+      "score_delta": 0.1739,
+      "rank_v3": 139,
+      "rank_v4": 83,
+      "rank_delta": 56,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.485,
+        0.5259
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.4741,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_9f5a30283a",
+      "score_v3": 0.4777,
+      "score_v4": 0.608,
+      "score_delta": 0.1303,
+      "rank_v3": 28,
+      "rank_v4": 33,
+      "rank_delta": -5,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5897,
+        0.6254
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4977,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_9fe5ab970a",
+      "score_v3": 0.4521,
+      "score_v4": 0.7114,
+      "score_delta": 0.2593,
+      "rank_v3": 46,
+      "rank_v4": 9,
+      "rank_delta": 37,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6962,
+        0.7272
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5641,
+      "rank_stability": 0.999,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_a0282c3bc4",
+      "score_v3": 0.4361,
+      "score_v4": 0.61,
+      "score_delta": 0.1739,
+      "rank_v3": 59,
+      "rank_v4": 31,
+      "rank_delta": 28,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5775,
+        0.6397
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.3653,
+      "rank_stability": 0.008,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_a132218f83",
+      "score_v3": 0.592,
+      "score_v4": 0.5611,
+      "score_delta": -0.0309,
+      "rank_v3": 3,
+      "rank_v4": 54,
+      "rank_delta": -51,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5292,
+        0.5921
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.2219,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_a5869f03e9",
+      "score_v3": 0.4488,
+      "score_v4": 0.7035,
+      "score_delta": 0.2547,
+      "rank_v3": 48,
+      "rank_v4": 12,
+      "rank_delta": 36,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6789,
+        0.7275
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3868,
+      "rank_stability": 1.0,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_a7c38345eb",
+      "score_v3": 0.4827,
+      "score_v4": 0.5975,
+      "score_delta": 0.1148,
+      "rank_v3": 24,
+      "rank_v4": 39,
+      "rank_delta": -15,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": "ci_crosses_alta_cutoff",
+      "confidence": "low",
+      "score_ci": [
+        0.5634,
+        0.6289
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.2428,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_a9bb0c7794",
+      "score_v3": 0.418,
+      "score_v4": 0.4653,
+      "score_delta": 0.0473,
+      "rank_v3": 71,
+      "rank_v4": 96,
+      "rank_delta": -25,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4481,
+        0.4825
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.559,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_aa483f428c",
+      "score_v3": 0.4016,
+      "score_v4": 0.7513,
+      "score_delta": 0.3497,
+      "rank_v3": 93,
+      "rank_v4": 3,
+      "rank_delta": 90,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7352,
+        0.7677
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5666,
+      "rank_stability": 1.0,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_aa5efa600c",
+      "score_v3": 0.4897,
+      "score_v4": 0.7352,
+      "score_delta": 0.2455,
+      "rank_v3": 20,
+      "rank_v4": 6,
+      "rank_delta": 14,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.7134,
+        0.7565
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.3182,
+      "rank_stability": 1.0,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_aad630c563",
+      "score_v3": 0.4417,
+      "score_v4": 0.5036,
+      "score_delta": 0.0619,
+      "rank_v3": 56,
+      "rank_v4": 85,
+      "rank_delta": -29,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4853,
+        0.5216
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.547,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_aeabd0fb78",
+      "score_v3": 0.4862,
+      "score_v4": 0.4858,
+      "score_delta": -0.0004,
+      "rank_v3": 23,
+      "rank_v4": 92,
+      "rank_delta": -69,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4712,
+        0.5006
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5386,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_b379027f86",
+      "score_v3": 0.3362,
+      "score_v4": 0.3304,
+      "score_delta": -0.0058,
+      "rank_v3": 138,
+      "rank_v4": 135,
+      "rank_delta": 3,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3185,
+        0.3428
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5552,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_b451f9b9c2",
+      "score_v3": 0.4111,
+      "score_v4": 0.4538,
+      "score_delta": 0.0427,
+      "rank_v3": 84,
+      "rank_v4": 105,
+      "rank_delta": -21,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4287,
+        0.4806
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5797,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_b4554713bd",
+      "score_v3": 0.3615,
+      "score_v4": 0.5694,
+      "score_delta": 0.2079,
+      "rank_v3": 124,
+      "rank_v4": 48,
+      "rank_delta": 76,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": "ci_crosses_alta_cutoff",
+      "confidence": "low",
+      "score_ci": [
+        0.5121,
+        0.6057
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.2325,
+      "rank_stability": 0.001,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_b56d767a0c",
+      "score_v3": 0.502,
+      "score_v4": 0.4549,
+      "score_delta": -0.0471,
+      "rank_v3": 17,
+      "rank_v4": 104,
+      "rank_delta": -87,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4144,
+        0.491
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.2234,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_b5f68a9621",
+      "score_v3": 0.3373,
+      "score_v4": 0.3686,
+      "score_delta": 0.0313,
+      "rank_v3": 137,
+      "rank_v4": 126,
+      "rank_delta": 11,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3544,
+        0.3749
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.4362,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_b68121f35d",
+      "score_v3": 0.6061,
+      "score_v4": 0.6503,
+      "score_delta": 0.0442,
+      "rank_v3": 1,
+      "rank_v4": 22,
+      "rank_delta": -21,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6196,
+        0.6797
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3742,
+      "rank_stability": 0.213,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_b7bb7040c3",
+      "score_v3": 0.3502,
+      "score_v4": 0.351,
+      "score_delta": 0.0008,
+      "rank_v3": 130,
+      "rank_v4": 133,
+      "rank_delta": -3,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3388,
+        0.3777
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5083,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_b7e3ebe1ca",
+      "score_v3": 0.4,
+      "score_v4": 0.4583,
+      "score_delta": 0.0583,
+      "rank_v3": 96,
+      "rank_v4": 101,
+      "rank_delta": -5,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4379,
+        0.4787
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3492,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_ba0e389a44",
+      "score_v3": 0.4663,
+      "score_v4": 0.7075,
+      "score_delta": 0.2412,
+      "rank_v3": 36,
+      "rank_v4": 11,
+      "rank_delta": 25,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6929,
+        0.7231
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5536,
+      "rank_stability": 1.0,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_ba47660aed",
+      "score_v3": 0.4489,
+      "score_v4": 0.4529,
+      "score_delta": 0.004,
+      "rank_v3": 47,
+      "rank_v4": 106,
+      "rank_delta": -59,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4266,
+        0.4803
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5991,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_bb6c8c8545",
+      "score_v3": 0.4652,
+      "score_v4": 0.5665,
+      "score_delta": 0.1013,
+      "rank_v3": 37,
+      "rank_v4": 50,
+      "rank_delta": -13,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": "ci_crosses_alta_cutoff",
+      "confidence": "low",
+      "score_ci": [
+        0.548,
+        0.5854
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4813,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_c268c6a85e",
+      "score_v3": 0.4125,
+      "score_v4": 0.5081,
+      "score_delta": 0.0956,
+      "rank_v3": 82,
+      "rank_v4": 80,
+      "rank_delta": 2,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4544,
+        0.5483
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.4636,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_c42cf1d407",
+      "score_v3": 0.4877,
+      "score_v4": 0.6433,
+      "score_delta": 0.1556,
+      "rank_v3": 21,
+      "rank_v4": 24,
+      "rank_delta": -3,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6323,
+        0.6553
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5342,
+      "rank_stability": 0.034,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_c920fff593",
+      "score_v3": 0.4017,
+      "score_v4": 0.4636,
+      "score_delta": 0.0619,
+      "rank_v3": 92,
+      "rank_v4": 98,
+      "rank_delta": -6,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4399,
+        0.4852
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.3943,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_cdb416edf3",
+      "score_v3": 0.4479,
+      "score_v4": 0.5666,
+      "score_delta": 0.1187,
+      "rank_v3": 50,
+      "rank_v4": 49,
+      "rank_delta": 1,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": "ci_crosses_alta_cutoff",
+      "confidence": "low",
+      "score_ci": [
+        0.5431,
+        0.5915
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.6128,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_cf54aaffd5",
+      "score_v3": 0.4468,
+      "score_v4": 0.3954,
+      "score_delta": -0.0514,
+      "rank_v3": 52,
+      "rank_v4": 122,
+      "rank_delta": -70,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.369,
+        0.4216
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4323,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_d02b504996",
+      "score_v3": 0.3705,
+      "score_v4": 0.5437,
+      "score_delta": 0.1732,
+      "rank_v3": 118,
+      "rank_v4": 65,
+      "rank_delta": 53,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5171,
+        0.568
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3974,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_d0e36e653b",
+      "score_v3": 0.3978,
+      "score_v4": 0.5749,
+      "score_delta": 0.1771,
+      "rank_v3": 98,
+      "rank_v4": 47,
+      "rank_delta": 51,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": "ci_crosses_alta_cutoff",
+      "confidence": "low",
+      "score_ci": [
+        0.5418,
+        0.6002
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5537,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_d16b0df888",
+      "score_v3": 0.416,
+      "score_v4": 0.7078,
+      "score_delta": 0.2918,
+      "rank_v3": 77,
+      "rank_v4": 10,
+      "rank_delta": 67,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "high",
+      "score_ci": [
+        0.6967,
+        0.719
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.7958,
+      "rank_stability": 1.0,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_d435b4fe98",
+      "score_v3": 0.3891,
+      "score_v4": 0.3865,
+      "score_delta": -0.0026,
+      "rank_v3": 108,
+      "rank_v4": 123,
+      "rank_delta": -15,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3547,
+        0.4208
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3628,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_d51e2efc02",
+      "score_v3": 0.4133,
+      "score_v4": 0.5061,
+      "score_delta": 0.0928,
+      "rank_v3": 81,
+      "rank_v4": 82,
+      "rank_delta": -1,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4935,
+        0.5192
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5228,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_d701a49d04",
+      "score_v3": 0.4668,
+      "score_v4": 0.5107,
+      "score_delta": 0.0439,
+      "rank_v3": 35,
+      "rank_v4": 79,
+      "rank_delta": -44,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4781,
+        0.5422
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.449,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_dd1b1cc34e",
+      "score_v3": 0.4197,
+      "score_v4": 0.3275,
+      "score_delta": -0.0922,
+      "rank_v3": 69,
+      "rank_v4": 136,
+      "rank_delta": -67,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.2974,
+        0.3571
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4818,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_dd3bd22a93",
+      "score_v3": 0.4465,
+      "score_v4": 0.6801,
+      "score_delta": 0.2336,
+      "rank_v3": 53,
+      "rank_v4": 15,
+      "rank_delta": 38,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6645,
+        0.6963
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3783,
+      "rank_stability": 0.997,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_debb591845",
+      "score_v3": 0.5148,
+      "score_v4": 0.481,
+      "score_delta": -0.0338,
+      "rank_v3": 15,
+      "rank_v4": 94,
+      "rank_delta": -79,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4645,
+        0.4989
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5147,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_ded1d3a7b2",
+      "score_v3": 0.3743,
+      "score_v4": 0.5932,
+      "score_delta": 0.2189,
+      "rank_v3": 117,
+      "rank_v4": 40,
+      "rank_delta": 77,
+      "band_v3": "Média",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5779,
+        0.6096
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5725,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_e216c82955",
+      "score_v3": 0.3838,
+      "score_v4": 0.3353,
+      "score_delta": -0.0485,
+      "rank_v3": 112,
+      "rank_v4": 134,
+      "rank_delta": -22,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3208,
+        0.3683
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3811,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_e283ca3c6e",
+      "score_v3": 0.515,
+      "score_v4": 0.496,
+      "score_delta": -0.019,
+      "rank_v3": 14,
+      "rank_v4": 88,
+      "rank_delta": -74,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4535,
+        0.54
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4377,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_e3b6e0f79b",
+      "score_v3": 0.4565,
+      "score_v4": 0.5066,
+      "score_delta": 0.0501,
+      "rank_v3": 43,
+      "rank_v4": 81,
+      "rank_delta": -38,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4894,
+        0.5259
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.542,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_e7f59001fc",
+      "score_v3": 0.2925,
+      "score_v4": 0.3616,
+      "score_delta": 0.0691,
+      "rank_v3": 144,
+      "rank_v4": 128,
+      "rank_delta": 16,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3489,
+        0.3966
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.358,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_e809f30561",
+      "score_v3": 0.4417,
+      "score_v4": 0.5829,
+      "score_delta": 0.1412,
+      "rank_v3": 57,
+      "rank_v4": 43,
+      "rank_delta": 14,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": "ci_crosses_alta_cutoff",
+      "confidence": "low",
+      "score_ci": [
+        0.5635,
+        0.6024
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4422,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_ea26882f77",
+      "score_v3": 0.3815,
+      "score_v4": 0.3697,
+      "score_delta": -0.0118,
+      "rank_v3": 114,
+      "rank_v4": 125,
+      "rank_delta": -11,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3377,
+        0.4017
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.5447,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_ecc0ad7bbc",
+      "score_v3": 0.419,
+      "score_v4": 0.6382,
+      "score_delta": 0.2192,
+      "rank_v3": 70,
+      "rank_v4": 28,
+      "rank_delta": 42,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "high",
+      "score_ci": [
+        0.6151,
+        0.6592
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.842,
+      "rank_stability": 0.059,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_eebf90fa5e",
+      "score_v3": 0.3978,
+      "score_v4": 0.3655,
+      "score_delta": -0.0323,
+      "rank_v3": 99,
+      "rank_v4": 127,
+      "rank_delta": -28,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3613,
+        0.3695
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.4975,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_f2ba2f5a84",
+      "score_v3": 0.4172,
+      "score_v4": 0.6375,
+      "score_delta": 0.2203,
+      "rank_v3": 74,
+      "rank_v4": 29,
+      "rank_delta": 45,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "high",
+      "score_ci": [
+        0.6238,
+        0.6506
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.8197,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_f2be8a0290",
+      "score_v3": 0.4232,
+      "score_v4": 0.3072,
+      "score_delta": -0.116,
+      "rank_v3": 64,
+      "rank_v4": 139,
+      "rank_delta": -75,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.2891,
+        0.3482
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.1629,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_f3224ab100",
+      "score_v3": 0.5189,
+      "score_v4": 0.6959,
+      "score_delta": 0.177,
+      "rank_v3": 13,
+      "rank_v4": 14,
+      "rank_delta": -1,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.6805,
+        0.7124
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.627,
+      "rank_stability": 0.996,
+      "rank_unstable": false,
+      "top20_v4": true
+    },
+    {
+      "id": "reach_f4cf439b00",
+      "score_v3": 0.398,
+      "score_v4": 0.6001,
+      "score_delta": 0.2021,
+      "rank_v3": 97,
+      "rank_v4": 37,
+      "rank_delta": 60,
+      "band_v3": "Média",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5749,
+        0.6255
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5212,
+      "rank_stability": 0.004,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_f4f74928d9",
+      "score_v3": 0.3784,
+      "score_v4": 0.4256,
+      "score_delta": 0.0472,
+      "rank_v3": 115,
+      "rank_v4": 112,
+      "rank_delta": 3,
+      "band_v3": "Média",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4097,
+        0.442
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5804,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_f556bac258",
+      "score_v3": 0.4178,
+      "score_v4": 0.4529,
+      "score_delta": 0.0351,
+      "rank_v3": 72,
+      "rank_v4": 107,
+      "rank_delta": -35,
+      "band_v3": "Alta",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4385,
+        0.4692
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4111,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_f6290d4143",
+      "score_v3": 0.3517,
+      "score_v4": 0.4577,
+      "score_delta": 0.106,
+      "rank_v3": 127,
+      "rank_v4": 103,
+      "rank_delta": 24,
+      "band_v3": "Média",
+      "band_v4": "Média",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.4349,
+        0.4823
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.557,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_f754dc427f",
+      "score_v3": 0.3628,
+      "score_v4": 0.5994,
+      "score_delta": 0.2366,
+      "rank_v3": 123,
+      "rank_v4": 38,
+      "rank_delta": 85,
+      "band_v3": "Média",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5766,
+        0.6226
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.3251,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_f76e3bb968",
+      "score_v3": 0.421,
+      "score_v4": 0.3607,
+      "score_delta": -0.0603,
+      "rank_v3": 68,
+      "rank_v4": 129,
+      "rank_delta": -61,
+      "band_v3": "Alta",
+      "band_v4": "Baixa",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.3461,
+        0.3748
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5674,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_fc1c926add",
+      "score_v3": 0.3152,
+      "score_v4": 0.5883,
+      "score_delta": 0.2731,
+      "rank_v3": 141,
+      "rank_v4": 41,
+      "rank_delta": 100,
+      "band_v3": "Média",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.572,
+        0.604
+      ],
+      "n_cenas_min": 3,
+      "valid_fraction": 0.4322,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_fd60a15ed1",
+      "score_v3": 0.447,
+      "score_v4": 0.6016,
+      "score_delta": 0.1546,
+      "rank_v3": 51,
+      "rank_v4": 36,
+      "rank_delta": 15,
+      "band_v3": "Alta",
+      "band_v4": "Alta",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.5878,
+        0.6153
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.5421,
+      "rank_stability": 0.0,
+      "rank_unstable": false,
+      "top20_v4": false
+    },
+    {
+      "id": "reach_ffa4144255",
+      "score_v3": 0.4447,
+      "score_v4": 0.6996,
+      "score_delta": 0.2549,
+      "rank_v3": 54,
+      "rank_v4": 13,
+      "rank_delta": 41,
+      "band_v3": "Alta",
+      "band_v4": "Urgente",
+      "band_reason": null,
+      "confidence": "low",
+      "score_ci": [
+        0.679,
+        0.7205
+      ],
+      "n_cenas_min": 2,
+      "valid_fraction": 0.528,
+      "rank_stability": 1.0,
+      "rank_unstable": false,
+      "top20_v4": true
+    }
+  ]
+}
