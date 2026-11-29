@@ -91,8 +91,10 @@ def _union_bbox(reaches: list) -> list | None:
 
 
 def _manifest(basin: str, args: argparse.Namespace, n_reaches: int,
-              reaches: list | None = None) -> dict:
+              reaches: list | None = None,
+              band_cutoffs: dict | None = None) -> dict:
     synthetic = bool(args.synthetic)
+    from app.services.bands import BAND_METHOD
     from app.services.confidence import confidence_rule
 
     confidence = confidence_rule()
@@ -113,6 +115,8 @@ def _manifest(basin: str, args: argparse.Namespace, n_reaches: int,
         "baseline_window": list(WINDOWS_DEFAULT[BASELINE_WINDOW]),
         "windows": {w: list(v) for w, v in WINDOWS_DEFAULT.items()},
         "confidence": confidence,
+        "band_method": BAND_METHOD,
+        "band_cutoffs": dict(band_cutoffs or {}),
         "search_bbox": _union_bbox(reaches or []),
         "reach_length_m": args.reach_length_m,
         "cloud_max": args.cloud_max,
@@ -389,30 +393,42 @@ def main(argv=None) -> int:
     else:
         reaches_raw = run_real(args)
 
+    from app.core.priority_weights import METHODS_TEXT, WEIGHTS
+    from app.services.bands import (
+        ABSOLUTE_CUTOFFS,
+        BAND_METHOD,
+        BAND_METHOD_ABSOLUTE,
+        BAND_SHARES,
+        assign_bands,
+        band_counts,
+        band_metadata,
+    )
+    from app.services.buffer_geometry import buffer_metadata
+    from app.services.confidence import confidence_rule
     from app.services.reaches_service import score_all, to_geojson
 
     scored = score_all(reaches_raw, bootstrap_seed=args.seed)
+    # v4: bandas relativas por percentil (top 10/25/40/25) e rebaixamento
+    # por CI que cruza o corte de Alta (ticket #8).
+    cutoffs = assign_bands(scored)
     fc = to_geojson(scored)
 
-    bands: dict[str, int] = {}
+    bands = band_counts(scored)
     confidence_counts = {"low": 0, "medium": 0, "high": 0}
     for r in scored:
-        bands[r["band"]] = bands.get(r["band"], 0) + 1
         if r.get("confidence") in confidence_counts:
             confidence_counts[r["confidence"]] += 1
     summary = {
         "basin": args.basin,
         "n_reaches": len(scored),
         "bands": bands,
+        "band_counts": bands,
+        "band_method": BAND_METHOD,
         "confidence_counts": confidence_counts,
         "score_mean": round(sum(r["score"] for r in scored) / max(len(scored), 1), 4),
         "frac_critical_reaches": round(
             sum(1 for r in scored if r["band"] in ("Urgente", "Alta")) / max(len(scored), 1), 4),
     }
-
-    from app.core.priority_weights import METHODS_TEXT, WEIGHTS
-    from app.services.buffer_geometry import buffer_metadata
-    from app.services.confidence import confidence_rule
 
     confidence = confidence_rule()
     confidence["seed"] = args.seed
@@ -430,9 +446,16 @@ def main(argv=None) -> int:
             "baseline_window": list(WINDOWS_DEFAULT[BASELINE_WINDOW]),
             "windows": {w: list(v) for w, v in WINDOWS_DEFAULT.items()},
             "confidence": confidence,
+            "band_method": BAND_METHOD,
+            "band_shares": dict(BAND_SHARES),
+            "band_cutoffs": cutoffs,
+            "band_method_absolute": BAND_METHOD_ABSOLUTE,
+            "band_cutoffs_absolute": dict(ABSOLUTE_CUTOFFS),
+            "bands": band_metadata(cutoffs),
         })
         _write_json(tmp / "manifest.json",
-                    _manifest(args.basin, args, len(scored), reaches_raw))
+                    _manifest(args.basin, args, len(scored), reaches_raw,
+                              band_cutoffs=cutoffs))
         if out.exists():
             shutil.rmtree(out)
         shutil.move(str(tmp), str(out))

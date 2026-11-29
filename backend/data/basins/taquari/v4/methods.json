@@ -7,7 +7,7 @@
     "risk": 0.15,
     "cost": 0.05
   },
-  "text": "Índice de prioridade por trecho de APP (v4 F1).\n\nJanelas Sentinel-2 (mesma estação, jun–ago; mediana top-3, nuvens < 20%):\n- baseline: 2023-06-01..2023-08-31 (referência same-season, antes da enchente);\n- regen: 2026-06-01..2026-08-31 (janela atual, usada na severidade);\n- regen_2025: 2025-06-01..2025-08-31 (comparação de um ano de recuperação);\n- pre: 2024-01-01..2024-03-31 e pos: 2024-06-01..2024-08-31\n  (evento de mai/2024 e diff com a v3).\n\nComponentes (todos 0..1, maior = mais prioritário):\n- severity: fração de pixels críticos (NDVI<0,2) na janela atual (regen 2026).\n- no_regen: déficit de NDVI baseline→pos não recuperado em pos→regen\n  (mesma estação; evita confundir sazonalidade com dano).\n- connectivity: 1 - NDVI médio dos trechos vizinhos (fragmento isolado = pior).\n- risk: surgimento de criticidade versus a baseline\n  (frac_critico_pos - frac_critico_baseline), i.e. dano criado pelo evento.\n- cost: heurística F1 (1 - área_a_restaurar_ha/25); será calibrada com\n  tabelas de custo de campo (ex.: programa MUDA) na F2.\n\nLimitações declaradas: sem validação de campo o escore é prospecção, não\ndiagnóstico; trechos com baixa fração válida carregam incerteza (ver campo\n`valid_fraction` por trecho); pesos são ajustáveis e versionados.\n\nConfiança (v4): cada trecho publica `n_cenas_min` (mínimo de cenas entre as\njanelas do escore), `valid_fraction` (fração válida do buffer na janela atual)\ne `score_ci` [p05, p95] de um bootstrap semeado (1000 reamostragens dos pixels\nválidos do buffer; semente derivada da seed do build + id do trecho, então a\nmesma seed reproduz o mesmo intervalo). O rótulo `confidence` é:\n- low se n_cenas_min < 3, valid_fraction < 0,60 ou largura do CI > 0,10;\n- medium se, sem gatilho de low, valid_fraction < 0,75 ou largura > 0,08\n  (faixa limítrofe);\n- high caso contrário.\nO CI mede ruído de amostragem dos pixels, não erro de modelo/sensor; a banda\ncontinua sendo atribuída pelo escore pontual.\n\nMedição no buffer (v4): as estatísticas de NDVI passam a ser calculadas dentro\ndo buffer ripário de 200 m, rasterizado na grade de 10 m do composite. O bbox\nde busca STAC é derivado dos limites do buffer + 30 m de margem. `frac_critico`\ne `frac_moderado` são relativas aos pixels válidos do buffer; `frac_validos` é\nrelativa aos pixels do buffer. As janelas e o método da máscara ficam no\n`manifest.json`/`methods.json` de cada versão.\n",
+  "text": "Índice de prioridade por trecho de APP (v4 F1).\n\nJanelas Sentinel-2 (mesma estação, jun–ago; mediana top-3, nuvens < 20%):\n- baseline: 2023-06-01..2023-08-31 (referência same-season, antes da enchente);\n- regen: 2026-06-01..2026-08-31 (janela atual, usada na severidade);\n- regen_2025: 2025-06-01..2025-08-31 (comparação de um ano de recuperação);\n- pre: 2024-01-01..2024-03-31 e pos: 2024-06-01..2024-08-31\n  (evento de mai/2024 e diff com a v3).\n\nComponentes (todos 0..1, maior = mais prioritário):\n- severity: fração de pixels críticos (NDVI<0,2) na janela atual (regen 2026).\n- no_regen: déficit de NDVI baseline→pos não recuperado em pos→regen\n  (mesma estação; evita confundir sazonalidade com dano).\n- connectivity: 1 - NDVI médio dos trechos vizinhos (fragmento isolado = pior).\n- risk: surgimento de criticidade versus a baseline\n  (frac_critico_pos - frac_critico_baseline), i.e. dano criado pelo evento.\n- cost: heurística F1 (1 - área_a_restaurar_ha/25); será calibrada com\n  tabelas de custo de campo (ex.: programa MUDA) na F2.\n\nLimitações declaradas: sem validação de campo o escore é prospecção, não\ndiagnóstico; trechos com baixa fração válida carregam incerteza (ver campo\n`valid_fraction` por trecho); pesos são ajustáveis e versionados.\n\nConfiança (v4): cada trecho publica `n_cenas_min` (mínimo de cenas entre as\njanelas do escore), `valid_fraction` (fração válida do buffer na janela atual)\ne `score_ci` [p05, p95] de um bootstrap semeado (1000 reamostragens dos pixels\nválidos do buffer; semente derivada da seed do build + id do trecho, então a\nmesma seed reproduz o mesmo intervalo). O rótulo `confidence` é:\n- low se n_cenas_min < 3, valid_fraction < 0,60 ou largura do CI > 0,10;\n- medium se, sem gatilho de low, valid_fraction < 0,75 ou largura > 0,08\n  (faixa limítrofe);\n- high caso contrário.\nO CI mede ruído de amostragem dos pixels, não erro de modelo/sensor; a banda\nrelativa usa o escore pontual, mas um trecho cujo CI cruza o corte de Alta é\nrebaixado para Média (ver bandas).\n\nBandas (v4): relativas à distribuição da própria versão — top 10% Urgente,\npróximos 25% Alta, próximos 40% Média e 25% Baixa. Os cortes são percentis\n(p90/p65/p25) do escore calculados no build e publicados em `band_cutoffs`;\nos cortes absolutos antigos (0,66/0,40/0,20) continuam em\n`band_cutoffs_absolute` para comparação e reversão. Um trecho em Alta/Urgente\ncujo `score_ci` tem o p05 abaixo do corte de Alta é rebaixado para Média com\n`band_reason=ci_crosses_alta_cutoff`; o CI nunca promove um trecho.\n\nMedição no buffer (v4): as estatísticas de NDVI passam a ser calculadas dentro\ndo buffer ripário de 200 m, rasterizado na grade de 10 m do composite. O bbox\nde busca STAC é derivado dos limites do buffer + 30 m de margem. `frac_critico`\ne `frac_moderado` são relativas aos pixels válidos do buffer; `frac_validos` é\nrelativa aos pixels do buffer. As janelas e o método da máscara ficam no\n`manifest.json`/`methods.json` de cada versão.\n",
   "buffer": {
     "buffer_m": 200.0,
     "bbox_margin_m": 30.0,
@@ -71,5 +71,61 @@
     },
     "high": "nenhum gatilho de low e fora da faixa limítrofe",
     "seed": 42
+  },
+  "band_method": "percentile",
+  "band_shares": {
+    "Urgente": 0.1,
+    "Alta": 0.25,
+    "Média": 0.4,
+    "Baixa": 0.25
+  },
+  "band_cutoffs": {
+    "Urgente": 0.6794,
+    "Alta": 0.5657,
+    "Média": 0.4516,
+    "Baixa": 0.0
+  },
+  "band_method_absolute": "absolute",
+  "band_cutoffs_absolute": {
+    "Urgente": 0.66,
+    "Alta": 0.4,
+    "Média": 0.2,
+    "Baixa": 0.0
+  },
+  "bands": {
+    "method": "percentile",
+    "relative": true,
+    "shares": {
+      "Urgente": 0.1,
+      "Alta": 0.25,
+      "Média": 0.4,
+      "Baixa": 0.25
+    },
+    "percentiles": {
+      "Urgente": 90.0,
+      "Alta": 65.0,
+      "Média": 25.0,
+      "Baixa": 0.0
+    },
+    "cutoffs": {
+      "Urgente": 0.6794,
+      "Alta": 0.5657,
+      "Média": 0.4516,
+      "Baixa": 0.0
+    },
+    "absolute": {
+      "method": "absolute",
+      "cutoffs": {
+        "Urgente": 0.66,
+        "Alta": 0.4,
+        "Média": 0.2,
+        "Baixa": 0.0
+      }
+    },
+    "downgrade": {
+      "rule": "banda Alta/Urgente com score_ci[0] abaixo do corte de Alta",
+      "to": "Média",
+      "reason": "ci_crosses_alta_cutoff"
+    }
   }
 }

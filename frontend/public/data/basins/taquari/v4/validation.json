@@ -1,7 +1,7 @@
 {
   "basin": "taquari",
   "version": "v4",
-  "validated_at": "2026-11-28T18:42:53.370716+00:00",
+  "validated_at": "2026-11-29T01:23:32.723349+00:00",
   "gates": [
     "V1",
     "V2",
@@ -12,9 +12,10 @@
     "V7",
     "V8",
     "V9",
-    "V10"
+    "V10",
+    "V11"
   ],
-  "n_checks": 286,
+  "n_checks": 297,
   "n_fail": 0,
   "n_warn": 267,
   "verdict": "PASS_WITH_WARNS",
@@ -32,7 +33,7 @@
     {
       "gate": "V1",
       "status": "PASS",
-      "detail": "summary/manifest reconciliam (144 trechos, {'Urgente': 20, 'Alta': 100, 'Média': 24})"
+      "detail": "summary/manifest reconciliam (144 trechos, {'Urgente': 15, 'Alta': 26, 'Média': 67, 'Baixa': 36})"
     },
     {
       "gate": "V1",
@@ -1428,6 +1429,61 @@
       "gate": "V10",
       "status": "PASS",
       "detail": "summary.confidence_counts reconciliado"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "método publicado: band_method=percentile (bandas relativas à distribuição da versão)"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "fatias 10/25/40/25 publicadas"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "cortes p25/p65/p90 ordenados: Média≥0.4516 < Alta≥0.5657 < Urgente≥0.6794"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "cortes absolutos antigos preservados (0,66/0,40/0,20) para comparação"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "cortes conferem com os percentis da distribuição ({'Urgente': 0.6794, 'Alta': 0.5657, 'Média': 0.4516, 'Baixa': 0.0})"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "bandas conferem com cortes+CI em 144 trechos (10 rebaixados por CI)"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "distribuição pontual segue as fatias {'Alta': 36, 'Urgente': 15, 'Média': 57, 'Baixa': 36}"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "contagens pós-CI reconciliam: {'Alta': 26, 'Urgente': 15, 'Média': 67, 'Baixa': 36}"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "summary.band_counts/band_method reconciliados"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "manifest.band_method/band_cutoffs reconciliados"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "quatro bandas populadas"
     },
     {
       "gate": "V5",

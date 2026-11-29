@@ -378,6 +378,145 @@ def test_artefato_v4_publicado_tem_confianca_e_ci():
     assert "V10" in validation["gates"]
 
 
+def _expected_band(score, score_ci, cutoffs):
+    from app.services.bands import apply_ci_downgrade, band_for_score
+
+    return apply_ci_downgrade(band_for_score(score, cutoffs), score_ci, cutoffs)
+
+
+def test_v4_publica_bandas_relativas_e_metodo(v4_dir):
+    from collections import Counter
+
+    methods = _load(v4_dir, "methods.json")
+    summary = _load(v4_dir, "summary.json")
+    fc = _load(v4_dir, "reaches.geojson")
+
+    assert methods["band_method"] == "percentile"
+    assert methods["band_shares"] == {
+        "Urgente": 0.10, "Alta": 0.25, "Média": 0.40, "Baixa": 0.25}
+    meta = methods["bands"]
+    assert meta["method"] == "percentile" and meta["relative"] is True
+    cutoffs = methods["band_cutoffs"]
+    assert cutoffs == meta["cutoffs"]
+    assert cutoffs["Baixa"] == 0.0
+    assert cutoffs["Média"] < cutoffs["Alta"] < cutoffs["Urgente"]
+    # Cortes absolutos da v1–v3 preservados para comparação/reversão.
+    assert methods["band_method_absolute"] == "absolute"
+    assert methods["band_cutoffs_absolute"] == {
+        "Urgente": 0.66, "Alta": 0.40, "Média": 0.20, "Baixa": 0.0}
+    assert meta["absolute"]["cutoffs"] == methods["band_cutoffs_absolute"]
+
+    assert summary["band_method"] == "percentile"
+    assert summary["band_counts"] == summary["bands"]
+    counts = Counter(f["properties"]["band"] for f in fc["features"])
+    assert summary["band_counts"] == {
+        b: counts.get(b, 0) for b in ("Urgente", "Alta", "Média", "Baixa")}
+
+    downgraded = 0
+    for f in fc["features"]:
+        p = f["properties"]
+        assert p["band_method"] == "percentile"
+        band, reason = _expected_band(p["score"], p["score_ci"], cutoffs)
+        assert p["band"] == band, p["id"]
+        assert p.get("band_reason") == reason, p["id"]
+        if reason:
+            downgraded += 1
+    # A seed 7 do build sintético tem um Urgente cujo CI cruza o corte de Alta.
+    assert downgraded >= 1
+    assert any(f["properties"].get("band_reason") == "ci_crosses_alta_cutoff"
+               for f in fc["features"])
+
+
+def test_gate_v11_valida_distribuicao_e_metodo(v4_dir, tmp_path):
+    report = _validate(v4_dir, tmp_path / "validation.json")
+    v11 = [c for c in report["checks"] if c["gate"] == "V11"]
+    assert v11, "gate V11 ausente"
+    assert not [c for c in v11 if c["status"] == "FAIL"], v11
+    assert any("percentil" in c["detail"].lower() for c in v11)
+    assert "V11" in report["gates"]
+
+    # Método ausente/errado → FAIL.
+    bad = tmp_path / "bad11" / "taquari" / "v4"
+    bad.parent.mkdir(parents=True)
+    bad.mkdir()
+    for name in ("reaches.geojson", "summary.json", "methods.json",
+                 "manifest.json"):
+        (bad / name).write_text((v4_dir / name).read_text())
+    methods = json.loads((bad / "methods.json").read_text())
+    methods["band_method"] = "absolute"
+    (bad / "methods.json").write_text(json.dumps(methods))
+
+    bad_report = _validate(bad, tmp_path / "bad11_validation.json")
+    v11_bad = [c for c in bad_report["checks"] if c["gate"] == "V11"]
+    assert [c for c in v11_bad if c["status"] == "FAIL"], v11_bad
+    assert bad_report["verdict"] == "FAIL"
+
+
+def test_gate_v11_rejeita_cortes_que_nao_seguem_a_distribuicao(
+    v4_dir, tmp_path
+):
+    bad = tmp_path / "bad11b" / "taquari" / "v4"
+    bad.parent.mkdir(parents=True)
+    bad.mkdir()
+    for name in ("reaches.geojson", "summary.json", "methods.json",
+                 "manifest.json"):
+        (bad / name).write_text((v4_dir / name).read_text())
+    methods = json.loads((bad / "methods.json").read_text())
+    methods["band_cutoffs"]["Alta"] = 0.01
+    methods["bands"]["cutoffs"]["Alta"] = 0.01
+    (bad / "methods.json").write_text(json.dumps(methods))
+
+    report = _validate(bad, tmp_path / "bad11b_validation.json")
+    v11 = [c for c in report["checks"] if c["gate"] == "V11"]
+    assert [c for c in v11 if c["status"] == "FAIL"], v11
+
+
+def test_gate_v11_rejeita_band_reason_divergente(v4_dir, tmp_path):
+    bad = tmp_path / "bad11c" / "taquari" / "v4"
+    bad.parent.mkdir(parents=True)
+    bad.mkdir()
+    for name in ("reaches.geojson", "summary.json", "methods.json",
+                 "manifest.json"):
+        (bad / name).write_text((v4_dir / name).read_text())
+    fc = json.loads((bad / "reaches.geojson").read_text())
+    p = fc["features"][0]["properties"]
+    p["band_reason"] = "ci_crosses_alta_cutoff"
+    (bad / "reaches.geojson").write_text(json.dumps(fc))
+
+    report = _validate(bad, tmp_path / "bad11c_validation.json")
+    v11 = [c for c in report["checks"] if c["gate"] == "V11"]
+    assert [c for c in v11 if c["status"] == "FAIL"], v11
+
+
+def test_artefato_v4_publicado_tem_bandas_relativas():
+    from collections import Counter
+
+    vdir = BACKEND / "data" / "basins" / "taquari" / "v4"
+    methods = _load(vdir, "methods.json")
+    summary = _load(vdir, "summary.json")
+    fc = _load(vdir, "reaches.geojson")
+    assert len(fc["features"]) == 144
+    assert methods["band_method"] == "percentile"
+    cutoffs = methods["band_cutoffs"]
+    counts = Counter()
+    for f in fc["features"]:
+        p = f["properties"]
+        band, reason = _expected_band(p["score"], p["score_ci"], cutoffs)
+        assert p["band"] == band
+        assert p.get("band_reason") == reason
+        counts[p["band"]] += 1
+    # As quatro bandas ficam populadas no payload real.
+    assert all(counts[b] > 0 for b in ("Urgente", "Alta", "Média", "Baixa"))
+    assert summary["band_counts"] == {
+        b: counts[b] for b in ("Urgente", "Alta", "Média", "Baixa")}
+
+    validation = _load(vdir, "validation.json")
+    assert validation["n_fail"] == 0
+    v11 = [c for c in validation["checks"] if c["gate"] == "V11"]
+    assert v11 and all(c["status"] != "FAIL" for c in v11)
+    assert "V11" in validation["gates"]
+
+
 def test_reaches_from_reusa_geometrias_da_v3_sem_osm():
     from jobs.build_basin import load_reaches_geojson
 
