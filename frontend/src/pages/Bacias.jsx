@@ -452,6 +452,15 @@ export default function Bacias() {
                            (jun–ago/2023); a v3 usava o pré de verão/2024.
                         </li>
                         <li>
+                           Confiança: cada trecho publica o mínimo de cenas
+                           entre as janelas do escore, a cobertura válida do
+                           buffer e o intervalo do escore [p05, p95] por
+                           bootstrap semeado (1000×). É <em>baixa</em> com
+                           menos de 3 cenas, cobertura &lt;60% ou intervalo
+                           &gt;0,10; <em>média</em> na faixa limítrofe;{" "}
+                           <em>alta</em> caso contrário.
+                        </li>
+                        <li>
                            Rios do OpenStreetMap, trechos de ~500 m
                            {manifest?.buffer_m != null &&
                               ` (faixa ${manifest.buffer_m} m)`}

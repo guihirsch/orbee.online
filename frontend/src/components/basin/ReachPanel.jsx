@@ -34,6 +34,38 @@ const ROTULOS = {
    cost: "Custo (inverso)",
 };
 
+/* Rótulos da confiança (ticket #7). A regra publicada em methods.json é:
+ * low se n_cenas_min < 3, valid_fraction < 0,60 ou largura do CI > 0,10;
+ * medium na faixa limítrofe (valid_fraction < 0,75 ou largura > 0,08);
+ * high caso contrário. */
+const CONFIDENCE_STYLES = {
+   low: {
+      rotulo: "Confiança baixa",
+      bg: "#FEF3C7",
+      border: "#FCD34D",
+      color: "#92400E",
+      dot: "#D97706",
+   },
+   medium: {
+      rotulo: "Confiança média",
+      bg: "#FEFCE8",
+      border: "#FDE68A",
+      color: "#854D0E",
+      dot: "#CA8A04",
+   },
+   high: {
+      rotulo: "Confiança alta",
+      bg: "#F0FDF4",
+      border: "#BBF7D0",
+      color: "#166534",
+      dot: "#16A34A",
+   },
+};
+
+const fmt3 = (v) => (typeof v === "number" ? v.toFixed(3) : "—");
+const pct = (v) =>
+   typeof v === "number" ? `${Math.round(v * 100)}%` : "—";
+
 /* Painel editorial do trecho (revisão R3 — identidade orbee).
  * Props: detail (Feature do /v2/reaches/{id}, com bloco `sr` opcional),
  *        onAdopt(feature), onDownload(feature).
@@ -67,8 +99,33 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
       n_cenas: p[j.chave]?.n_cenas ?? null,
    }));
    const color = BAND_COLORS[p.band] || BAND_COLORS.Baixa;
+   const confidenceStyle = CONFIDENCE_STYLES[p.confidence] || null;
+   const ci =
+      Array.isArray(p.score_ci) && p.score_ci.length === 2 ? p.score_ci : null;
+   const ciWidth = ci ? Math.max(0, ci[1] - ci[0]) : null;
+   const hasConfidence = Boolean(confidenceStyle && ci);
+   const confidenceNotes = [];
+   if (hasConfidence) {
+      if (typeof p.n_cenas_min === "number") {
+         confidenceNotes.push(
+            `mínimo ${p.n_cenas_min} cena${p.n_cenas_min === 1 ? "" : "s"} nas janelas do escore (mínimo 3)`
+         );
+      }
+      if (typeof p.valid_fraction === "number") {
+         confidenceNotes.push(
+            `cobertura válida ${pct(p.valid_fraction)} (mínimo 60%)`
+         );
+      }
+      if (ciWidth != null) {
+         confidenceNotes.push(
+            `intervalo ${fmt3(ci[0])}–${fmt3(ci[1])} (largura ${fmt3(ciWidth)}; limite 0,10)`
+         );
+      }
+   }
    const lowValid =
-      typeof p.valid_fraction === "number" && p.valid_fraction < 0.5;
+      !hasConfidence &&
+      typeof p.valid_fraction === "number" &&
+      p.valid_fraction < 0.5;
 
    return (
       <div className="flex h-full flex-col gap-5 overflow-y-auto p-6">
@@ -100,6 +157,40 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
                </span>
             </div>
          </div>
+
+         {hasConfidence && (
+            <div
+               className="rounded-xl border p-3 text-xs leading-relaxed"
+               style={{
+                  backgroundColor: confidenceStyle.bg,
+                  borderColor: confidenceStyle.border,
+                  color: confidenceStyle.color,
+               }}
+            >
+               <div className="flex flex-wrap items-center gap-2">
+                  <span
+                     className="inline-flex items-center gap-1.5 rounded-full border bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide"
+                     style={{ borderColor: confidenceStyle.border }}
+                  >
+                     <span
+                        className="inline-block h-2 w-2 rounded-full"
+                        style={{ backgroundColor: confidenceStyle.dot }}
+                     />
+                     {confidenceStyle.rotulo}
+                  </span>
+                  <span className="font-medium">
+                     Escore provável {fmt3(ci[0])}–{fmt3(ci[1])}
+                  </span>
+               </div>
+               <p className="mt-1.5">{confidenceNotes.join(" · ")}.</p>
+               <p className="mt-1 opacity-80">
+                  Baixa se &lt;3 cenas, cobertura &lt;60% ou intervalo
+                  &gt;0,10; média na faixa limítrofe; alta caso contrário. O
+                  intervalo é um bootstrap semeado (1000×) dos pixels do
+                  buffer — mede ruído de amostragem, não erro de modelo.
+               </p>
+            </div>
+         )}
 
          {lowValid && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">

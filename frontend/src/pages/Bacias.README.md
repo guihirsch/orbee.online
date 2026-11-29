@@ -11,8 +11,10 @@ gera fixture válida) e `VITE_API_V2_URL=http://localhost:8000/api/v2`.
 2. Troque bacia/versão e filtre "Alta ou maior" → só trechos Alta/Urgente.
    Com `basins.json` da v4, a versão `v4 (preview)` abre os artefatos da v4 e
    `latest` continua v3 até a promoção.
-3. Clique num trecho → painel com score, barras dos 5 componentes, série
-   baseline/pré/pós/regen 2026, técnica sugerida e versão da metodologia.
+3. Clique num trecho → painel com score, badge de confiança (baixa/média/
+   alta) com `n_cenas_min`, cobertura válida e `score_ci` [p05, p95], barras
+   dos 5 componentes, série baseline/pré/pós/regen 2026, técnica sugerida e
+   versão da metodologia.
 4. Com build SR: toggle "SR 2,5 m" habilita após selecionar trecho com SR;
    opacidade ajusta o overlay; sem SR → toggle desabilitado com tooltip.
 5. "Baixar GeoJSON do trecho" → arquivo `<reach_id>.geojson` válido.

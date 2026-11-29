@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validação da qualidade dos dados de uma bacia/versão v2 (só LEITURA).
 
-Bateria V1..V9 sobre os artefatos publicados por build_basin.py/build_sr.py:
+Bateria V1..V10 sobre os artefatos publicados por build_basin.py/build_sr.py:
   V1 consistência interna (score/banda/summary/manifest/methods);
   V2 cobertura das janelas S2 (n_cenas, fração válida, intervalos);
   V3 plausibilidade física (direção pre→pos→regen, componentes);
@@ -12,7 +12,9 @@ Bateria V1..V9 sobre os artefatos publicados por build_basin.py/build_sr.py:
   V8 máscara do buffer (v4): buffer_m, método, bbox derivado, cobertura e
      rejeição de máscara vazia;
   V9 baseline same-season (v4): janela jun–ago/2023 presente no
-     manifest/methods e stats_baseline em todos os trechos.
+     manifest/methods e stats_baseline em todos os trechos;
+  V10 confiança e intervalo do escore (v4): n_cenas_min/valid_fraction/
+     score_ci/confidence presentes e coerentes com a regra publicada.
 
 Uso:
     /tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
@@ -78,6 +80,11 @@ def _same_dry_season(window) -> bool:
 
 def main(argv=None) -> int:
     from app.core.priority_weights import WEIGHTS, band_for
+    from app.services.confidence import (
+        confidence_label,
+        n_cenas_min as min_cenas,
+        valid_fraction_from_stats,
+    )
     from app.services.reaches_service import score_all, stable_reach_id
 
     args = parse_args(argv)
@@ -121,6 +128,7 @@ def main(argv=None) -> int:
             "stats_pos": f["properties"].get("stats_pos") or {},
             "stats_regen_2025": f["properties"].get("stats_regen_2025") or {},
             "stats_regen": f["properties"].get("stats_regen") or {},
+            "score_ci": f["properties"].get("score_ci"),
             "area_ha": f["properties"].get("area_ha", 5.0)} for f in feats]
     rescored = {r["id"]: r for r in score_all(raw)}
     nok = 0
@@ -135,7 +143,13 @@ def main(argv=None) -> int:
               and s["components"] == p.get("components")
               and s["valid_fraction"] == p.get("valid_fraction")
               and s["delta_regen"] == p.get("delta_regen")
-              and band_for(p["score"]) == p["band"])
+              and band_for(p["score"]) == p["band"]
+              and (p.get("confidence") is None
+                   or s["confidence"] == p["confidence"])
+              and (p.get("score_ci") is None
+                   or s["score_ci"] == p["score_ci"])
+              and (p.get("n_cenas_min") is None
+                   or s["n_cenas_min"] == p["n_cenas_min"]))
         if not ok:
             nok += 1
             check("FAIL", f"{p.get('id')}: score/banda divergente "
@@ -448,6 +462,73 @@ def main(argv=None) -> int:
             check("PASS", f"baseline presente em {n_ok_base}/{len(feats)} trechos",
                   checks, "V9")
 
+    # ---- V10: confiança e intervalo do escore (v4) ----
+    if not is_buffer_version:
+        check("WARN", "versão sem confiança/CI (pré-v4): V10 não se aplica",
+              checks, "V10")
+    else:
+        counts = {"low": 0, "medium": 0, "high": 0}
+        n_ok_conf = 0
+        for f in feats:
+            p = f["properties"]
+            rid = p.get("id")
+            missing = [k for k in ("confidence", "score_ci", "n_cenas_min",
+                                   "valid_fraction") if k not in p]
+            if missing:
+                check("FAIL", f"{rid}: campos de confiança ausentes: {missing}",
+                      checks, "V10")
+                continue
+            stats_windows = {
+                w: p.get(f"stats_{w}") or {}
+                for w in ("baseline", "pre", "pos", "regen")
+            }
+            exp_n = min_cenas(stats_windows)
+            exp_valid = valid_fraction_from_stats(stats_windows)
+            ci = p.get("score_ci")
+            if (not isinstance(ci, (list, tuple)) or len(ci) != 2
+                    or not all(isinstance(v, (int, float)) for v in ci)
+                    or not (0.0 <= float(ci[0]) <= float(ci[1]) <= 1.0)):
+                check("FAIL", f"{rid}: score_ci inválido: {ci}", checks, "V10")
+                continue
+            try:
+                pub_n = int(p.get("n_cenas_min"))
+                pub_valid = float(p.get("valid_fraction"))
+            except (TypeError, ValueError):
+                check("FAIL", f"{rid}: n_cenas_min/valid_fraction não numéricos: "
+                      f"{p.get('n_cenas_min')!r}/{p.get('valid_fraction')!r}",
+                      checks, "V10")
+                continue
+            exp_conf = confidence_label(exp_n, exp_valid, ci)
+            errors = []
+            if pub_n != exp_n:
+                errors.append(f"n_cenas_min {pub_n} vs {exp_n}")
+            if abs(pub_valid - exp_valid) > 1e-3:
+                errors.append(f"valid_fraction {pub_valid} vs {exp_valid}")
+            if p.get("confidence") != exp_conf:
+                errors.append(f"confidence {p.get('confidence')} vs {exp_conf}")
+            if errors:
+                check("FAIL", f"{rid}: " + "; ".join(errors), checks, "V10")
+                continue
+            if p.get("confidence") in counts:
+                counts[p["confidence"]] += 1
+            n_ok_conf += 1
+            if not (float(ci[0]) - 1e-6 <= float(p.get("score", 0)) <= float(ci[1]) + 1e-6):
+                check("WARN", f"{rid}: escore pontual {p.get('score')} fora do "
+                      f"CI {ci} (bootstrap não cobre o valor publicado)",
+                      checks, "V10")
+        if feats and n_ok_conf == len(feats):
+            check("PASS", f"confiança/CI coerentes em {n_ok_conf}/{len(feats)} "
+                  f"trechos (low {counts['low']}, medium {counts['medium']}, "
+                  f"high {counts['high']})", checks, "V10")
+        summary_counts = summary.get("confidence_counts")
+        if summary_counts is None:
+            check("FAIL", "summary sem confidence_counts", checks, "V10")
+        elif summary_counts != counts:
+            check("FAIL", f"summary.confidence_counts {summary_counts} != "
+                  f"features {counts}", checks, "V10")
+        else:
+            check("PASS", "summary.confidence_counts reconciliado", checks, "V10")
+
     # ---- V5: terreno conhecido ----
     rivers = {f["properties"].get("river") for f in feats}
     if rivers == {"rio_taquari"}:
@@ -488,7 +569,7 @@ def main(argv=None) -> int:
     report = {
         "basin": args.basin, "version": args.version,
         "validated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "gates": ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9"],
+        "gates": ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10"],
         "n_checks": len(checks), "n_fail": fails, "n_warn": warns,
         "verdict": "FAIL" if fails else ("PASS_WITH_WARNS" if warns else "PASS"),
         "checks": checks,
