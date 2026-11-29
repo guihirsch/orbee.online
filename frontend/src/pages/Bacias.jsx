@@ -139,6 +139,7 @@ export default function Bacias() {
    const [showAuth, setShowAuth] = useState(false);
    const [notice, setNotice] = useState("");
    const pendingAdopt = useRef(null);
+   const panelRef = useRef(null);
 
    useEffect(() => {
       listBasins()
@@ -192,6 +193,21 @@ export default function Bacias() {
       },
       [basin, version]
    );
+
+   /* No mobile o painel fica abaixo do mapa: quando o detalhe chega,
+    * rola até o painel (desktop mantém a coluna ao lado, sem rolagem). */
+   useEffect(() => {
+      if (!detail) return;
+      if (
+         typeof window !== "undefined" &&
+         window.matchMedia("(max-width: 1023px)").matches
+      ) {
+         panelRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+         });
+      }
+   }, [detail]);
 
    const doAdopt = useCallback(
       async (feature) => {
@@ -299,19 +315,19 @@ export default function Bacias() {
 
    return (
       <div className="bg-gradient-to-b from-white via-[#f4f7f2] to-white">
-         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-6 py-10">
+         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:gap-5 sm:px-6 sm:py-10">
             {/* Cabeçalho editorial */}
             <div className="max-w-3xl">
-                <span className="inline-block rounded-full bg-[#2f4538]/10 px-4 py-1 text-xs font-medium uppercase tracking-widest text-[#2f4538]">
+                <span className="inline-block rounded-full bg-[#2f4538]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-[#2f4538] sm:px-4 sm:text-xs">
                    Portal comunitário · {basin === "taquari" ? "Vale do Taquari" : `Bacia do ${basin}`}
                 </span>
                <h1
-                  className="mt-3 text-4xl leading-tight text-[#2f4538] lg:text-5xl"
+                  className="mt-3 text-3xl leading-tight text-[#2f4538] sm:text-4xl lg:text-5xl"
                   style={{ fontFamily: '"Fraunces", serif' }}
                >
                   Onde cada real de restauração rende mais
                </h1>
-               <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-gray-600">
+               <p className="mt-2 max-w-xl text-sm leading-relaxed text-gray-600 sm:mt-3 sm:text-[15px]">
                   Trechos de mata ciliar diagnosticados por satélite e ordenados
                   por prioridade, com metodologia aberta. Recursos são finitos —
                   o mapa mostra onde agir primeiro.
@@ -329,16 +345,16 @@ export default function Bacias() {
                </div>
             )}
 
-            {/* Barra de controles */}
-            <div className="flex flex-wrap items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-3 py-2 shadow-sm backdrop-blur">
-               <label className="flex items-center gap-2 text-sm text-gray-600">
+            {/* Barra de controles — 2 colunas no mobile, pill no desktop */}
+            <div className="grid grid-cols-2 gap-2 rounded-2xl border border-gray-200 bg-white/80 p-3 shadow-sm backdrop-blur sm:flex sm:flex-wrap sm:items-center sm:rounded-full sm:px-3 sm:py-2">
+               <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-gray-500 sm:flex-row sm:items-center sm:gap-2 sm:text-sm sm:font-normal sm:text-gray-600">
                   Bacia
                   <select
                      id="bacia-select"
                      name="bacia"
                      value={basin}
                      onChange={(e) => setBasin(e.target.value)}
-                     className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-800 focus:border-[#2f4538] focus:outline-none"
+                     className="h-11 w-full min-w-0 rounded-full border border-gray-200 bg-white px-3 text-sm text-gray-800 focus:border-[#2f4538] focus:outline-none sm:h-auto sm:w-auto sm:py-1.5"
                   >
                      {basins.map((b) => (
                         <option key={b.basin} value={b.basin}>
@@ -347,14 +363,14 @@ export default function Bacias() {
                      ))}
                   </select>
                </label>
-               <label className="flex items-center gap-2 text-sm text-gray-600">
+               <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-gray-500 sm:flex-row sm:items-center sm:gap-2 sm:text-sm sm:font-normal sm:text-gray-600">
                   Versão
                   <select
                      id="versao-select"
                      name="versao"
                      value={version}
                      onChange={(e) => setVersion(e.target.value)}
-                     className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-800 focus:border-[#2f4538] focus:outline-none"
+                     className="h-11 w-full min-w-0 rounded-full border border-gray-200 bg-white px-3 text-sm text-gray-800 focus:border-[#2f4538] focus:outline-none sm:h-auto sm:w-auto sm:py-1.5"
                   >
                      {versions.map((v) => (
                         <option key={v} value={v}>
@@ -364,7 +380,7 @@ export default function Bacias() {
                   </select>
                </label>
                <div
-                  className="flex items-center gap-1 rounded-full bg-gray-100 p-1"
+                  className="col-span-2 flex items-center gap-1 rounded-full bg-gray-100 p-1 sm:col-span-1 sm:w-auto"
                   role="group"
                   aria-label="Filtro de prioridade"
                >
@@ -373,7 +389,7 @@ export default function Bacias() {
                         key={s.label}
                         onClick={() => setBandFilter(s.value)}
                         aria-pressed={bandFilter === s.value}
-                        className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
+                        className={`min-h-[44px] flex-1 rounded-full px-2 py-1.5 text-xs font-medium transition-all sm:min-h-0 sm:flex-none sm:px-4 ${
                            bandFilter === s.value
                               ? "bg-[#2f4538] text-white shadow"
                               : "text-gray-600 hover:text-[#2f4538]"
@@ -385,15 +401,15 @@ export default function Bacias() {
                </div>
                <button
                   onClick={openMethods}
-                  className="ml-auto rounded-full border border-[#2f4538]/30 px-4 py-1.5 text-xs font-medium text-[#2f4538] transition-colors hover:bg-[#2f4538]/10"
+                  className="col-span-2 min-h-[44px] w-full rounded-full border border-[#2f4538]/30 px-4 text-xs font-medium text-[#2f4538] transition-colors hover:bg-[#2f4538]/10 sm:col-span-1 sm:ml-auto sm:min-h-0 sm:w-auto sm:py-1.5"
                >
                   Metodologia aberta
                </button>
             </div>
 
             {/* Mapa + painel */}
-            <div className="flex min-h-[68vh] flex-col gap-4 lg:flex-row">
-               <div className="relative min-h-[52vh] flex-1 overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/10">
+            <div className="flex flex-col gap-4 lg:min-h-[68vh] lg:flex-row">
+               <div className="relative h-[50vh] min-h-[340px] max-h-[560px] w-full overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/10 lg:h-auto lg:min-h-[52vh] lg:max-h-none lg:flex-1">
                   {loading && !reaches ? (
                      <div className="flex h-full items-center justify-center bg-[#1a241d] p-6 text-sm text-white/70">
                         Carregando trechos…
@@ -413,12 +429,12 @@ export default function Bacias() {
                      />
                   )}
                   {/* Legenda flutuante (inferior-esquerda: o attribution do
-                      mapa ocupa a direita; antes um cobria o outro) */}
-                  <div className="absolute bottom-3 left-3 z-10 flex flex-col gap-1 rounded-2xl bg-black/55 px-3 py-2 shadow-lg backdrop-blur-md sm:px-4">
-                     <span className="text-[9px] font-semibold uppercase tracking-widest text-white/60">
+                      mapa ocupa a direita; max-w evita cobri-lo no mobile) */}
+                  <div className="pointer-events-none absolute bottom-2 left-2 z-10 flex max-w-[calc(100%-3.5rem)] flex-col gap-1 rounded-2xl bg-black/55 px-2.5 py-1.5 shadow-lg backdrop-blur-md sm:bottom-3 sm:left-3 sm:max-w-none sm:px-4 sm:py-2">
+                     <span className="hidden text-[9px] font-semibold uppercase tracking-widest text-white/60 min-[360px]:block">
                         {relativeBands ? "Bandas relativas" : "Bandas"}
                      </span>
-                     <div className="flex items-center gap-2 sm:gap-3">
+                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-x-3">
                         {["Urgente", "Alta", "Média", "Baixa"].map((b) => (
                            <span key={b} className="flex items-center gap-1.5 text-[10px] font-medium text-white sm:text-[11px]">
                               <span
@@ -434,16 +450,24 @@ export default function Bacias() {
                      </div>
                   </div>
                </div>
-               <div className="w-full overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl lg:w-[390px]">
+               <div
+                  ref={panelRef}
+                  className="max-h-[65vh] w-full scroll-mt-3 overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-gray-200 bg-white shadow-xl lg:max-h-none lg:w-[390px]"
+               >
                   <ReachPanel detail={detail} onAdopt={adopt} onDownload={downloadReach} />
                </div>
             </div>
 
             {showMethods && (
-               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-                  <div className="max-h-[80vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-8 shadow-2xl">
+               <div
+                  className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 sm:p-4"
+                  onClick={(e) => {
+                     if (e.target === e.currentTarget) setShowMethods(false);
+                  }}
+               >
+                  <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl bg-white p-4 shadow-2xl sm:p-8">
                      <h2
-                        className="text-2xl text-[#2f4538]"
+                        className="text-xl text-[#2f4538] sm:text-2xl"
                         style={{ fontFamily: '"Fraunces", serif' }}
                      >
                         Metodologia aberta
@@ -677,7 +701,7 @@ export default function Bacias() {
                      </p>
                      <button
                         onClick={() => setShowMethods(false)}
-                        className="mt-5 rounded-full bg-[#2f4538] px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2f4538]/80"
+                        className="mt-5 min-h-[44px] rounded-full bg-[#2f4538] px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2f4538]/80 sm:min-h-0"
                      >
                         Fechar
                      </button>

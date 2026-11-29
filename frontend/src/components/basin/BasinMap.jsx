@@ -65,8 +65,35 @@ export default function BasinMap({
          zoom: 10,
       });
       mapRef.current = map;
-      map.on("load", () => setLoaded(true));
+      map.on("load", () => {
+         /* O card do mapa tem altura própria no mobile (50vh) e o canvas
+          * pode ter sido montado antes do layout estabilizar; um resize
+          * explícito evita o card branco sem tiles. */
+         map.resize();
+         /* O attribution compacto nasce expandido no MapLibre 4 e, em
+          * telas estreitas, disputa espaço com a legenda. Recolhe para o
+          * botão (i): continua visível e abre no toque. */
+         const attribution = map
+            .getContainer()
+            .querySelector(".maplibregl-ctrl-attrib");
+         attribution?.classList.remove("maplibregl-compact-show");
+         setLoaded(true);
+      });
+
+      /* O container muda de altura no mobile (barra de endereço, rotação,
+       * teclado) sem disparar window.resize — o observer mantém o canvas
+       * do tamanho real do card. */
+      const observer =
+         typeof ResizeObserver !== "undefined"
+            ? new ResizeObserver(() => {
+                 if (mapRef.current === map) map.resize();
+              })
+            : null;
+      observer?.observe(containerRef.current);
+      map.resize();
+
       return () => {
+         observer?.disconnect();
          map.remove();
          mapRef.current = null;
       };
@@ -169,6 +196,7 @@ export default function BasinMap({
                ],
                { padding: 40 }
             );
+            map.resize();
          }
       } catch {
          /* mantém vista padrão */
@@ -228,7 +256,7 @@ export default function BasinMap({
    }, [loaded, srTiles, srVisible, srOpacity]);
 
    return (
-      <div ref={containerRef} className="relative h-full w-full">
+      <div ref={containerRef} className="absolute inset-0 h-full w-full">
          {/* Controles flutuantes de camada */}
          <div className="absolute left-3 top-3 z-10 flex items-center gap-1 rounded-full bg-black/55 p-1 shadow-lg backdrop-blur-md">
             {[
@@ -238,7 +266,8 @@ export default function BasinMap({
                <button
                   key={b.id}
                   onClick={() => onBaseLayer(b.id)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
+                  aria-pressed={baseLayer === b.id}
+                  className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs font-medium transition-all sm:min-h-0 ${
                      baseLayer === b.id
                         ? "bg-white text-[#2f4538] shadow"
                         : "text-white/80 hover:text-white"
@@ -249,8 +278,8 @@ export default function BasinMap({
             ))}
          </div>
          {srTiles && (
-            <div className="absolute left-3 top-14 z-10 flex items-center gap-2 rounded-full bg-black/55 py-1.5 pl-3 pr-4 shadow-lg backdrop-blur-md">
-               <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-white">
+            <div className="absolute left-3 top-16 z-10 flex min-h-[40px] items-center gap-2 rounded-full bg-black/55 py-1.5 pl-3 pr-4 shadow-lg backdrop-blur-md sm:top-14 sm:min-h-0">
+               <label className="flex cursor-pointer items-center gap-2 py-1 text-xs font-medium text-white">
                   <input
                      id="sr-toggle"
                      name="sr-toggle"
