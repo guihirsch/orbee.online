@@ -61,6 +61,16 @@ continuam em `band_cutoffs_absolute`. O texto consolidado fica no
 - Comandos e regras dos jobs:
   [`backend/jobs/README.md`](backend/jobs/README.md).
 
+## Metodologia v5 (em construção)
+
+A Fase 0 do programa v5 está documentada em [`docs/v5/`](docs/v5/README.md):
+inventário de dados e licenças, harness de convergência com blocos espaciais,
+protocolo de campo pré-registrado, template de kit e nota de congelamento da
+v4. A v4 permanece publicada como `latest` e não é recalculada; a v5 nasce em
+pasta nova. O harness fica em `backend/app/services/convergence.py` e
+`backend/jobs/convergence_harness.py`, com testes em
+`backend/tests/test_convergence.py`.
+
 ## Backend
 
 Requer Python 3.12 (o pin de `pydantic-core` não compila em 3.14).
