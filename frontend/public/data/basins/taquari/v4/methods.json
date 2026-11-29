@@ -7,7 +7,7 @@
     "risk": 0.15,
     "cost": 0.05
   },
-  "text": "Índice de prioridade por trecho de APP (v4 F1).\n\nJanelas Sentinel-2 (mesma estação, jun–ago; mediana top-3, nuvens < 20%):\n- baseline: 2023-06-01..2023-08-31 (referência same-season, antes da enchente);\n- regen: 2026-06-01..2026-08-31 (janela atual, usada na severidade);\n- regen_2025: 2025-06-01..2025-08-31 (comparação de um ano de recuperação);\n- pre: 2024-01-01..2024-03-31 e pos: 2024-06-01..2024-08-31\n  (evento de mai/2024 e diff com a v3).\n\nComponentes (todos 0..1, maior = mais prioritário):\n- severity: fração de pixels críticos (NDVI<0,2) na janela atual (regen 2026).\n- no_regen: déficit de NDVI baseline→pos não recuperado em pos→regen\n  (mesma estação; evita confundir sazonalidade com dano).\n- connectivity: 1 - NDVI médio dos trechos vizinhos (fragmento isolado = pior).\n- risk: surgimento de criticidade versus a baseline\n  (frac_critico_pos - frac_critico_baseline), i.e. dano criado pelo evento.\n- cost: heurística F1 (1 - área_a_restaurar_ha/25); será calibrada com\n  tabelas de custo de campo (ex.: programa MUDA) na F2.\n\nLimitações declaradas: sem validação de campo o escore é prospecção, não\ndiagnóstico; trechos com baixa fração válida carregam incerteza (ver campo\n`valid_fraction` por trecho); pesos são ajustáveis e versionados.\n\nConfiança (v4): cada trecho publica `n_cenas_min` (mínimo de cenas entre as\njanelas do escore), `valid_fraction` (fração válida do buffer na janela atual)\ne `score_ci` [p05, p95] de um bootstrap semeado (1000 reamostragens dos pixels\nválidos do buffer; semente derivada da seed do build + id do trecho, então a\nmesma seed reproduz o mesmo intervalo). O rótulo `confidence` é:\n- low se n_cenas_min < 3, valid_fraction < 0,60 ou largura do CI > 0,10;\n- medium se, sem gatilho de low, valid_fraction < 0,75 ou largura > 0,08\n  (faixa limítrofe);\n- high caso contrário.\nO CI mede ruído de amostragem dos pixels, não erro de modelo/sensor; a banda\nrelativa usa o escore pontual, mas um trecho cujo CI cruza o corte de Alta é\nrebaixado para Média (ver bandas).\n\nBandas (v4): relativas à distribuição da própria versão — top 10% Urgente,\npróximos 25% Alta, próximos 40% Média e 25% Baixa. Os cortes são percentis\n(p90/p65/p25) do escore calculados no build e publicados em `band_cutoffs`;\nos cortes absolutos antigos (0,66/0,40/0,20) continuam em\n`band_cutoffs_absolute` para comparação e reversão. Um trecho em Alta/Urgente\ncujo `score_ci` tem o p05 abaixo do corte de Alta é rebaixado para Média com\n`band_reason=ci_crosses_alta_cutoff`; o CI nunca promove um trecho.\n\nMedição no buffer (v4): as estatísticas de NDVI passam a ser calculadas dentro\ndo buffer ripário de 200 m, rasterizado na grade de 10 m do composite. O bbox\nde busca STAC é derivado dos limites do buffer + 30 m de margem. `frac_critico`\ne `frac_moderado` são relativas aos pixels válidos do buffer; `frac_validos` é\nrelativa aos pixels do buffer. As janelas e o método da máscara ficam no\n`manifest.json`/`methods.json` de cada versão.\n",
+  "text": "Índice de prioridade por trecho de APP (v4 F1).\n\nJanelas Sentinel-2 (mesma estação, jun–ago; mediana top-3, nuvens < 20%):\n- baseline: 2023-06-01..2023-08-31 (referência same-season, antes da enchente);\n- regen: 2026-06-01..2026-08-31 (janela atual, usada na severidade);\n- regen_2025: 2025-06-01..2025-08-31 (comparação de um ano de recuperação);\n- pre: 2024-01-01..2024-03-31 e pos: 2024-06-01..2024-08-31\n  (evento de mai/2024 e diff com a v3).\n\nComponentes (todos 0..1, maior = mais prioritário):\n- severity: fração de pixels críticos (NDVI<0,2) na janela atual (regen 2026).\n- no_regen: déficit de NDVI baseline→pos não recuperado em pos→regen\n  (mesma estação; evita confundir sazonalidade com dano).\n- connectivity: 1 - NDVI médio dos trechos vizinhos (fragmento isolado = pior).\n- risk: surgimento de criticidade versus a baseline\n  (frac_critico_pos - frac_critico_baseline), i.e. dano criado pelo evento.\n- cost: heurística F1 (1 - área_a_restaurar_ha/25); será calibrada com\n  tabelas de custo de campo (ex.: programa MUDA) na F2.\n\nLimitações declaradas: sem validação de campo o escore é prospecção, não\ndiagnóstico; trechos com baixa fração válida carregam incerteza (ver campo\n`valid_fraction` por trecho); pesos são ajustáveis e versionados.\n\nConfiança (v4): cada trecho publica `n_cenas_min` (mínimo de cenas entre as\njanelas do escore), `valid_fraction` (fração válida do buffer na janela atual)\ne `score_ci` [p05, p95] de um bootstrap semeado (1000 reamostragens dos pixels\nválidos do buffer; semente derivada da seed do build + id do trecho, então a\nmesma seed reproduz o mesmo intervalo). O rótulo `confidence` é:\n- low se n_cenas_min < 3, valid_fraction < 0,60 ou largura do CI > 0,10;\n- medium se, sem gatilho de low, valid_fraction < 0,75 ou largura > 0,08\n  (faixa limítrofe);\n- high caso contrário.\nO CI mede ruído de amostragem dos pixels, não erro de modelo/sensor; a banda\nrelativa usa o escore pontual, mas um trecho cujo CI cruza o corte de Alta é\nrebaixado para Média (ver bandas).\n\nBandas (v4): relativas à distribuição da própria versão — top 10% Urgente,\npróximos 25% Alta, próximos 40% Média e 25% Baixa. Os cortes são percentis\n(p90/p65/p25) do escore calculados no build e publicados em `band_cutoffs`;\nos cortes absolutos antigos (0,66/0,40/0,20) continuam em\n`band_cutoffs_absolute` para comparação e reversão. Um trecho em Alta/Urgente\ncujo `score_ci` tem o p05 abaixo do corte de Alta é rebaixado para Média com\n`band_reason=ci_crosses_alta_cutoff`; o CI nunca promove um trecho.\n\nSensibilidade dos pesos (v4): 1000 sorteios de uma Dirichlet com média nos\npesos aprovados (alpha_i = 50 * w_i), semeados com a seed do build. Para cada\nsorteio os escores são recalculados a partir dos componentes já publicados\n(sem STAC) e comparados ao ranking publicado: `top20_overlap_mean` (fração do\ntop-20 que permanece) e `kendall_tau_mean` (tau-b de Kendall do ranking\ncompleto). Cada trecho publica `rank_stability` — a fração dos sorteios em que\npermanece no top-20 — e os trechos do top-20 com estabilidade < 0,90 são\nsinalizados como instáveis. O top-20 é `robust` se overlap e tau médios forem\nambos >= 0,90, `moderate` se ambos >= 0,75 e `fragile` caso contrário. O\nrelatório completo fica no `validation.json` da versão.\n\nMedição no buffer (v4): as estatísticas de NDVI passam a ser calculadas dentro\ndo buffer ripário de 200 m, rasterizado na grade de 10 m do composite. O bbox\nde busca STAC é derivado dos limites do buffer + 30 m de margem. `frac_critico`\ne `frac_moderado` são relativas aos pixels válidos do buffer; `frac_validos` é\nrelativa aos pixels do buffer. As janelas e o método da máscara ficam no\n`manifest.json`/`methods.json` de cada versão.\n",
   "buffer": {
     "buffer_m": 200.0,
     "bbox_margin_m": 30.0,
@@ -126,6 +126,46 @@
       "rule": "banda Alta/Urgente com score_ci[0] abaixo do corte de Alta",
       "to": "Média",
       "reason": "ci_crosses_alta_cutoff"
+    }
+  },
+  "sensitivity": {
+    "method": "dirichlet_weights",
+    "draws": 1000,
+    "concentration": 50.0,
+    "seed": 42,
+    "top_n": 20,
+    "weights": {
+      "severity": 0.35,
+      "no_regen": 0.25,
+      "connectivity": 0.2,
+      "risk": 0.15,
+      "cost": 0.05
+    },
+    "component_order": [
+      "severity",
+      "no_regen",
+      "connectivity",
+      "risk",
+      "cost"
+    ],
+    "rank_stability_definition": "fração dos sorteios em que o trecho permanece no top-20",
+    "rank_stability_threshold": 0.9,
+    "robust_thresholds": {
+      "top20_overlap_mean": 0.9,
+      "kendall_tau_mean": 0.9,
+      "moderate_overlap_mean": 0.75,
+      "moderate_kendall_tau_mean": 0.75
+    },
+    "summary": {
+      "top20_overlap_mean": 0.9726,
+      "kendall_tau_mean": 0.9347,
+      "top20_robust": "robust",
+      "n_rank_unstable": 3,
+      "rank_unstable_ids": [
+        "reach_673973be9c",
+        "reach_0b74ff2e45",
+        "reach_8ab56afa30"
+      ]
     }
   }
 }

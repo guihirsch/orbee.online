@@ -137,6 +137,37 @@ O gate V11 confere método/fatias/cortes, preservação dos cortes absolutos,
 distribuição percentílica, `band_reason` por trecho e reconciliação de
 `summary`/`manifest`; banda vazia vira WARN.
 
+### v4 — sensibilidade dos pesos
+
+O ticket #9 mede o quanto o ranking depende dos pesos aprovados: 1000
+sorteios Dirichlet com média nos pesos (`alpha_i = 50 * w_i`), semeados
+com a seed do build. Para cada sorteio os escores são recalculados a partir
+dos componentes já publicados — não refaz STAC nem composite.
+
+- `top20_overlap_mean`: fração média do top-20 publicado que permanece no
+  top-20 de cada cenário;
+- `kendall_tau_mean`: tau-b de Kendall entre o ranking completo publicado e o
+  de cada cenário;
+- `rank_stability` por trecho: fração dos sorteios em que ele permanece no
+  top-20; os trechos do top-20 com estabilidade < 0,90 são sinalizados em
+  `rank_unstable`;
+- veredito `top20_robust`: `robust` se overlap e tau médios >= 0,90,
+  `moderate` se ambos >= 0,75, `fragile` caso contrário.
+
+O `methods.json` publica o método e o resumo; o `validation.json` publica o
+relatório completo (`sensitivity`) e o gate V12 reconcilia os dois. Para
+atualizar só a sensibilidade de uma versão já publicada:
+
+```bash
+python backend/jobs/refresh_sensitivity.py --basin taquari --version v4
+python backend/jobs/validate_basin.py --basin taquari --version v4 \
+  --out backend/data/basins/taquari/v4/validation.json
+```
+
+O gate V12 exige o bloco `sensitivity` com 1000 sorteios/top-20, recomputa o
+ranking a partir dos componentes publicados e falha se o resumo do
+`methods.json` ou o `rank_stability` divergirem.
+
 ## build_sr.py
 
 SR 2,5 m (SEN2SRLite `NonReference_RGBN_x4`) nos top-N trechos por score:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validação da qualidade dos dados de uma bacia/versão v2 (só LEITURA).
 
-Bateria V1..V10 sobre os artefatos publicados por build_basin.py/build_sr.py:
+Bateria V1..V12 sobre os artefatos publicados por build_basin.py/build_sr.py:
   V1 consistência interna (score/banda/summary/manifest/methods);
   V2 cobertura das janelas S2 (n_cenas, fração válida, intervalos);
   V3 plausibilidade física (direção pre→pos→regen, componentes);
@@ -17,7 +17,11 @@ Bateria V1..V10 sobre os artefatos publicados por build_basin.py/build_sr.py:
      score_ci/confidence presentes e coerentes com a regra publicada;
   V11 bandas relativas (v4): método/cortes publicados, cortes absolutos
      preservados, distribuição percentílica e rebaixamento por CI
-     (`band_reason`) coerentes com o escore e o intervalo.
+     (`band_reason`) coerentes com o escore e o intervalo;
+  V12 sensibilidade dos pesos (v4): 1000 sorteios Dirichlet semeados sobre os
+     componentes publicados, resumo (overlap do top-20 / Kendall tau)
+     reconciliado com o methods.json e `rank_stability` por trecho, com os
+     trechos instáveis do top-20 sinalizados.
 
 Uso:
     /tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
@@ -701,6 +705,125 @@ def main(argv=None) -> int:
         else:
             check("PASS", "quatro bandas populadas", checks, "V11")
 
+    # ---- V12: sensibilidade dos pesos (v4) ----
+    sensitivity = None
+    if not is_buffer_version:
+        check("WARN", "versão sem sensibilidade dos pesos (pré-v4): V12 não "
+              "se aplica", checks, "V12")
+    else:
+        from app.services.sensitivity import (
+            DIRICHLET_CONCENTRATION,
+            DIRICHLET_DRAWS,
+            DIRICHLET_SEED,
+            RANK_STABILITY_THRESHOLD,
+            TOP_N as SENSITIVITY_TOP_N,
+            sensitivity_report,
+            sensitivity_summary,
+        )
+
+        meta = methods.get("sensitivity") or {}
+        try:
+            published_draws = int(meta.get("draws"))
+            published_concentration = float(meta.get("concentration"))
+            published_seed = int(meta.get("seed"))
+            published_top_n = int(meta.get("top_n"))
+        except (TypeError, ValueError):
+            published_draws = published_concentration = None
+            published_seed = published_top_n = None
+
+        config_ok = (
+            meta.get("method") == "dirichlet_weights"
+            and published_draws == DIRICHLET_DRAWS
+            and published_concentration is not None
+            and published_concentration > 0
+            and published_seed is not None
+            and published_top_n == SENSITIVITY_TOP_N
+        )
+        if config_ok:
+            check("PASS", f"método publicado: {DIRICHLET_DRAWS} sorteios "
+                  f"Dirichlet (concentração {published_concentration}, seed "
+                  f"{published_seed}, top-{SENSITIVITY_TOP_N})", checks, "V12")
+        else:
+            check("FAIL", "bloco sensitivity ausente/fora do contrato: "
+                  f"method={meta.get('method')!r}, draws={meta.get('draws')!r}, "
+                  f"concentration={meta.get('concentration')!r}, "
+                  f"seed={meta.get('seed')!r}, top_n={meta.get('top_n')!r}",
+                  checks, "V12")
+
+        sens_reaches = [
+            {"id": f["properties"].get("id"),
+             "components": f["properties"].get("components")}
+            for f in feats
+        ]
+        try:
+            sensitivity = sensitivity_report(
+                sens_reaches,
+                draws=published_draws or DIRICHLET_DRAWS,
+                concentration=(published_concentration
+                               or DIRICHLET_CONCENTRATION),
+                seed=(published_seed
+                      if published_seed is not None else DIRICHLET_SEED),
+                top_n=published_top_n or SENSITIVITY_TOP_N,
+                stability_threshold=float(
+                    meta.get("rank_stability_threshold")
+                    or RANK_STABILITY_THRESHOLD),
+            )
+        except (TypeError, ValueError) as exc:
+            check("FAIL", f"sensibilidade não recomputável: {exc}",
+                  checks, "V12")
+
+        if sensitivity is not None:
+            computed = sensitivity_summary(sensitivity)
+            published = meta.get("summary") or {}
+            diffs = []
+            for key in ("top20_overlap_mean", "kendall_tau_mean"):
+                try:
+                    if abs(float(published.get(key)) - float(computed[key])) > 1e-9:
+                        diffs.append(f"{key} pub {published.get(key)} vs "
+                                     f"calc {computed[key]}")
+                except (TypeError, ValueError):
+                    diffs.append(f"{key} ausente/inválido: "
+                                 f"{published.get(key)!r}")
+            for key in ("top20_robust", "n_rank_unstable",
+                        "rank_unstable_ids"):
+                if published.get(key) != computed[key]:
+                    diffs.append(f"{key} pub {published.get(key)!r} vs "
+                                 f"calc {computed[key]!r}")
+            if diffs:
+                check("FAIL", "resumo de sensibilidade divergente: "
+                      + "; ".join(diffs), checks, "V12")
+            else:
+                check("PASS", f"resumo reconciliado: overlap "
+                      f"{computed['top20_overlap_mean']}, tau "
+                      f"{computed['kendall_tau_mean']}, "
+                      f"{computed['n_rank_unstable']} instáveis no top-20",
+                      checks, "V12")
+
+            bad = []
+            for item in sensitivity["reaches"]:
+                stab = item.get("rank_stability")
+                if (not isinstance(stab, (int, float))
+                        or not 0.0 <= float(stab) <= 1.0):
+                    bad.append(f"{item.get('id')}: rank_stability={stab!r}")
+            if len(sensitivity["reaches"]) != len(feats):
+                bad.append(f"{len(sensitivity['reaches'])} trechos vs "
+                           f"{len(feats)} features")
+            if bad:
+                check("FAIL", "rank_stability inválida: "
+                      + "; ".join(bad[:5]), checks, "V12")
+            else:
+                check("PASS", f"rank_stability publicado para "
+                      f"{len(feats)} trechos; "
+                      f"{sensitivity['n_rank_unstable']} do top-20 "
+                      "sinalizados", checks, "V12")
+
+            if not 0.0 <= sensitivity["top20_overlap_mean"] <= 1.0:
+                check("FAIL", "top20_overlap_mean fora de [0,1]: "
+                      f"{sensitivity['top20_overlap_mean']}", checks, "V12")
+            if not -1.0 <= sensitivity["kendall_tau_mean"] <= 1.0:
+                check("FAIL", "kendall_tau_mean fora de [-1,1]: "
+                      f"{sensitivity['kendall_tau_mean']}", checks, "V12")
+
     # ---- V5: terreno conhecido ----
     rivers = {f["properties"].get("river") for f in feats}
     if rivers == {"rio_taquari"}:
@@ -742,13 +865,15 @@ def main(argv=None) -> int:
         "basin": args.basin, "version": args.version,
         "validated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "gates": ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10",
-                  "V11"],
+                  "V11", "V12"],
         "n_checks": len(checks), "n_fail": fails, "n_warn": warns,
         "verdict": "FAIL" if fails else ("PASS_WITH_WARNS" if warns else "PASS"),
         "checks": checks,
         "limits": ("sem verdade de campo: veredito máximo = consistente + "
                    "fisicamente plausível + SR fiel; escore é prospecção, não diagnóstico."),
     }
+    if sensitivity is not None:
+        report["sensitivity"] = sensitivity
     Path(args.out).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(f"{report['verdict']}: {len(checks)} checagens, {fails} FAIL, {warns} WARN → {args.out}")
     return 1 if fails else 0
