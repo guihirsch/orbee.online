@@ -14,7 +14,10 @@ Bateria V1..V10 sobre os artefatos publicados por build_basin.py/build_sr.py:
   V9 baseline same-season (v4): janela jun–ago/2023 presente no
      manifest/methods e stats_baseline em todos os trechos;
   V10 confiança e intervalo do escore (v4): n_cenas_min/valid_fraction/
-     score_ci/confidence presentes e coerentes com a regra publicada.
+     score_ci/confidence presentes e coerentes com a regra publicada;
+  V11 bandas relativas (v4): método/cortes publicados, cortes absolutos
+     preservados, distribuição percentílica e rebaixamento por CI
+     (`band_reason`) coerentes com o escore e o intervalo.
 
 Uso:
     /tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
@@ -32,6 +35,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -80,6 +84,11 @@ def _same_dry_season(window) -> bool:
 
 def main(argv=None) -> int:
     from app.core.priority_weights import WEIGHTS, band_for
+    from app.services.bands import (
+        BAND_ORDER,
+        apply_ci_downgrade,
+        band_for_score,
+    )
     from app.services.confidence import (
         confidence_label,
         n_cenas_min as min_cenas,
@@ -112,6 +121,18 @@ def main(argv=None) -> int:
     }
     stats_windows = [f"stats_{w}" for w in windows]
 
+    # Bandas: v4 publica o método percentílico no methods.json; versões
+    # antigas (ou payloads sem o campo) seguem o corte absoluto legado.
+    band_method = methods.get("band_method", "absolute")
+    band_cutoffs = (methods.get("band_cutoffs")
+                    or (methods.get("bands") or {}).get("cutoffs") or {})
+
+    def published_band(score, score_ci):
+        if band_method == "percentile":
+            b = band_for_score(score, band_cutoffs)
+            return apply_ci_downgrade(b, score_ci, band_cutoffs)
+        return band_for(score), None
+
     # ---- V1: consistência interna ----
     if abs(sum(methods.get("weights", {}).values()) - 1.0) < 1e-9:
         check("PASS", "pesos somam 1", checks, "V1")
@@ -139,11 +160,11 @@ def main(argv=None) -> int:
             check("FAIL", f"{p.get('id')}: não reexecutado", checks, "V1")
             continue
         ok = (abs(s["score"] - p.get("score", -9)) <= SCORE_TOL
-              and s["band"] == p.get("band")
               and s["components"] == p.get("components")
               and s["valid_fraction"] == p.get("valid_fraction")
               and s["delta_regen"] == p.get("delta_regen")
-              and band_for(p["score"]) == p["band"]
+              and published_band(p.get("score"), p.get("score_ci"))
+              == (p.get("band"), p.get("band_reason") or None)
               and (p.get("confidence") is None
                    or s["confidence"] == p["confidence"])
               and (p.get("score_ci") is None
@@ -153,12 +174,15 @@ def main(argv=None) -> int:
         if not ok:
             nok += 1
             check("FAIL", f"{p.get('id')}: score/banda divergente "
-                  f"(pub {p.get('score')}/{p.get('band')} vs calc {s['score']}/{s['band']})",
+                  f"(pub {p.get('score')}/{p.get('band')} vs calc {s['score']}/"
+                  f"{published_band(p.get('score'), p.get('score_ci'))})",
                   checks, "V1")
     if nok == 0:
         check("PASS", f"score/banda/componentes reexecutados em {len(feats)} trechos", checks, "V1")
 
-    bands: dict[str, int] = {}
+    bands: dict[str, int] = (
+        {label: 0 for label in BAND_ORDER} if band_method == "percentile" else {}
+    )
     for f in feats:
         bands[f["properties"]["band"]] = bands.get(f["properties"]["band"], 0) + 1
     if (summary.get("n_reaches") == len(feats) and summary.get("bands") == bands
@@ -529,6 +553,154 @@ def main(argv=None) -> int:
         else:
             check("PASS", "summary.confidence_counts reconciliado", checks, "V10")
 
+    # ---- V11: bandas relativas por percentil (v4) ----
+    if band_method != "percentile":
+        status = "FAIL" if (args.version == "v4" or is_buffer_version) else "WARN"
+        check(status, "versão sem bandas relativas: V11 exige "
+              "band_method=percentile na v4" if status == "FAIL"
+              else "versão sem bandas relativas (pré-v4): V11 não se aplica",
+              checks, "V11")
+    else:
+        from collections import Counter
+
+        from app.services.bands import ABSOLUTE_CUTOFFS, BAND_SHARES, percentile_cutoffs
+
+        meta = methods.get("bands") or {}
+        shares = methods.get("band_shares") or meta.get("shares") or {}
+        abs_cut = (methods.get("band_cutoffs_absolute")
+                   or (meta.get("absolute") or {}).get("cutoffs") or {})
+
+        if meta.get("method") == "percentile" and meta.get("relative") is True:
+            check("PASS", "método publicado: band_method=percentile "
+                  "(bandas relativas à distribuição da versão)", checks, "V11")
+        else:
+            check("FAIL", f"bloco bands ausente/errado: {meta.get('method')!r} "
+                  f"relative={meta.get('relative')!r}", checks, "V11")
+
+        if shares == BAND_SHARES:
+            check("PASS", "fatias 10/25/40/25 publicadas", checks, "V11")
+        else:
+            check("FAIL", f"fatias divergentes: {shares} != {BAND_SHARES}",
+                  checks, "V11")
+
+        try:
+            media = float(band_cutoffs["Média"])
+            alta = float(band_cutoffs["Alta"])
+            urgente = float(band_cutoffs["Urgente"])
+            ordered = 0.0 <= media < alta < urgente <= 1.0
+        except (KeyError, TypeError, ValueError):
+            media = alta = urgente = None
+            ordered = False
+        if ordered:
+            check("PASS", f"cortes p25/p65/p90 ordenados: "
+                  f"Média≥{media} < Alta≥{alta} < Urgente≥{urgente}",
+                  checks, "V11")
+        else:
+            check("FAIL", f"cortes ausentes/desordenados: {band_cutoffs}",
+                  checks, "V11")
+
+        if (methods.get("band_method_absolute") == "absolute"
+                and abs_cut == ABSOLUTE_CUTOFFS):
+            check("PASS", "cortes absolutos antigos preservados "
+                  "(0,66/0,40/0,20) para comparação", checks, "V11")
+        else:
+            check("FAIL", f"cortes absolutos não preservados: {abs_cut}",
+                  checks, "V11")
+
+        # Os cortes publicados precisam reproduzir a distribuição dos escores.
+        scores = [p.get("score") for p in
+                  (f["properties"] for f in feats) if p is not None]
+        try:
+            exp_cut = percentile_cutoffs(scores)
+            diffs = {k: abs(float(band_cutoffs.get(k, -9)) - exp_cut[k])
+                     for k in ("Urgente", "Alta", "Média")}
+            max_diff = max(diffs.values())
+        except (TypeError, ValueError):
+            exp_cut, diffs, max_diff = {}, {}, float("inf")
+        if max_diff <= 5e-4:
+            check("PASS", "cortes conferem com os percentis da distribuição "
+                  f"({exp_cut})", checks, "V11")
+        else:
+            check("FAIL", f"cortes não seguem a distribuição: pub "
+                  f"{band_cutoffs} vs calc {exp_cut}", checks, "V11")
+
+        n_bad = 0
+        n_down = 0
+        for f in feats:
+            p = f["properties"]
+            if p.get("band_method") != "percentile":
+                n_bad += 1
+                check("FAIL", f"{p.get('id')}: band_method "
+                      f"{p.get('band_method')!r} != 'percentile'", checks, "V11")
+                continue
+            expected = published_band(p.get("score"), p.get("score_ci"))
+            if expected != (p.get("band"), p.get("band_reason") or None):
+                n_bad += 1
+                check("FAIL", f"{p.get('id')}: banda publicada "
+                      f"{p.get('band')}/{p.get('band_reason')} != "
+                      f"calculada {expected}", checks, "V11")
+            if expected[1]:
+                n_down += 1
+        if n_bad == 0:
+            check("PASS", f"bandas conferem com cortes+CI em {len(feats)} "
+                  f"trechos ({n_down} rebaixados por CI)", checks, "V11")
+
+        # Distribuição pontual (antes do rebaixamento) deve seguir as fatias.
+        point_counts = Counter(band_for_score(p.get("score"), band_cutoffs)
+                               for p in (f["properties"] for f in feats))
+        expected_counts = {label: round(share * len(feats))
+                           for label, share in BAND_SHARES.items()}
+        tol = max(1, math.ceil(0.01 * max(len(feats), 1)))
+        off = {label: (point_counts.get(label, 0), expected)
+               for label, expected in expected_counts.items()
+               if abs(point_counts.get(label, 0) - expected) > tol}
+        if off:
+            check("WARN", f"distribuição pontual fora da fatia (n pequeno/empates): "
+                  f"{off} (tolerância {tol})", checks, "V11")
+        else:
+            check("PASS", f"distribuição pontual segue as fatias "
+                  f"{dict(point_counts)}", checks, "V11")
+
+        # Contagens publicadas = bandas pontuais após o rebaixamento por CI.
+        expected_pub = Counter(
+            published_band(p.get("score"), p.get("score_ci"))[0]
+            for p in (f["properties"] for f in feats))
+        actual = Counter(p["band"] for p in
+                         (f["properties"] for f in feats))
+        if actual == expected_pub:
+            check("PASS", f"contagens pós-CI reconciliam: {dict(actual)}",
+                  checks, "V11")
+        else:
+            check("FAIL", f"contagens pós-CI divergem: pub {dict(actual)} vs "
+                  f"calc {dict(expected_pub)}", checks, "V11")
+
+        full_counts = {label: actual.get(label, 0) for label in BAND_ORDER}
+        if (summary.get("band_method") == "percentile"
+                and summary.get("band_counts") == full_counts):
+            check("PASS", "summary.band_counts/band_method reconciliados",
+                  checks, "V11")
+        else:
+            check("FAIL", f"summary band_counts/method divergem: "
+                  f"{summary.get('band_counts')}/{summary.get('band_method')} "
+                  f"vs {full_counts}", checks, "V11")
+
+        if (manifest.get("band_method") == "percentile"
+                and manifest.get("band_cutoffs") == band_cutoffs):
+            check("PASS", "manifest.band_method/band_cutoffs reconciliados",
+                  checks, "V11")
+        else:
+            check("FAIL", f"manifest band_method/cutoffs divergem: "
+                  f"{manifest.get('band_method')}/{manifest.get('band_cutoffs')}",
+                  checks, "V11")
+
+        empty = [label for label in BAND_ORDER if actual.get(label, 0) == 0]
+        if empty:
+            check("WARN", f"banda(s) vazia(s): {empty} — distribuição "
+                  "publicada, mas o relatório precisa de outra rodada/corte",
+                  checks, "V11")
+        else:
+            check("PASS", "quatro bandas populadas", checks, "V11")
+
     # ---- V5: terreno conhecido ----
     rivers = {f["properties"].get("river") for f in feats}
     if rivers == {"rio_taquari"}:
@@ -569,7 +741,8 @@ def main(argv=None) -> int:
     report = {
         "basin": args.basin, "version": args.version,
         "validated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "gates": ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10"],
+        "gates": ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10",
+                  "V11"],
         "n_checks": len(checks), "n_fail": fails, "n_warn": warns,
         "verdict": "FAIL" if fails else ("PASS_WITH_WARNS" if warns else "PASS"),
         "checks": checks,

@@ -37,6 +37,10 @@ function windowLabel([ini, fim]) {
    return `${month(ini)}–${month(fim)}/${year(fim)}`;
 }
 
+function formatCutoff(value) {
+   return typeof value === "number" ? value.toFixed(3) : "—";
+}
+
 /* Janelas do manifest na ordem metodológica (fallback: v4 documentada). */
 function formatWindows(windows) {
    const fallback = {
@@ -393,19 +397,24 @@ export default function Bacias() {
                   )}
                   {/* Legenda flutuante (inferior-esquerda: o attribution do
                       mapa ocupa a direita; antes um cobria o outro) */}
-                  <div className="absolute bottom-3 left-3 z-10 flex items-center gap-2 rounded-full bg-black/55 px-3 py-2 shadow-lg backdrop-blur-md sm:gap-3 sm:px-4">
-                     {["Urgente", "Alta", "Média", "Baixa"].map((b) => (
-                        <span key={b} className="flex items-center gap-1.5 text-[10px] font-medium text-white sm:text-[11px]">
-                           <span
-                              className="inline-block h-2.5 w-2.5 rounded-full"
-                              style={{
-                                 backgroundColor: BAND_COLORS[b],
-                                 boxShadow: `0 0 8px ${BAND_COLORS[b]}`,
-                              }}
-                           />
-                           {b}
-                        </span>
-                     ))}
+                  <div className="absolute bottom-3 left-3 z-10 flex flex-col gap-1 rounded-2xl bg-black/55 px-3 py-2 shadow-lg backdrop-blur-md sm:px-4">
+                     <span className="text-[9px] font-semibold uppercase tracking-widest text-white/60">
+                        Bandas relativas
+                     </span>
+                     <div className="flex items-center gap-2 sm:gap-3">
+                        {["Urgente", "Alta", "Média", "Baixa"].map((b) => (
+                           <span key={b} className="flex items-center gap-1.5 text-[10px] font-medium text-white sm:text-[11px]">
+                              <span
+                                 className="inline-block h-2.5 w-2.5 rounded-full"
+                                 style={{
+                                    backgroundColor: BAND_COLORS[b],
+                                    boxShadow: `0 0 8px ${BAND_COLORS[b]}`,
+                                 }}
+                              />
+                              {b}
+                           </span>
+                        ))}
+                     </div>
                   </div>
                </div>
                <div className="w-full overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl lg:w-[390px]">
@@ -432,6 +441,40 @@ export default function Bacias() {
                               .map(([k, v]) => `${k} ${Math.round(v * 100)}%`)
                               .join(" · ")}
                         </p>
+                     )}
+                     {methods && methods.band_method === "percentile" && (
+                        <div className="mt-4 rounded-2xl border border-[#2f4538]/15 bg-[#2f4538]/5 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Bandas relativas (top 10% / 25% / 40% / 25%)
+                           </p>
+                           <p className="mt-1">
+                              Nesta versão as quatro bandas são relativas à
+                              distribuição do escore: top 10% Urgente,
+                              próximos 25% Alta, próximos 40% Média e 25%
+                              Baixa.
+                              {methods.band_cutoffs && (
+                                 <>
+                                    {" "}
+                                    Cortes desta versão: Urgente ≥{" "}
+                                    {formatCutoff(methods.band_cutoffs.Urgente)}
+                                    {" · "}Alta ≥{" "}
+                                    {formatCutoff(methods.band_cutoffs.Alta)}
+                                    {" · "}Média ≥{" "}
+                                    {formatCutoff(methods.band_cutoffs.Média)}.
+                                 </>
+                              )}
+                           </p>
+                           <p className="mt-1 text-xs text-gray-600">
+                              Os cortes absolutos antigos (0,66 / 0,40 / 0,20)
+                              ficam publicados em{" "}
+                              <code>band_cutoffs_absolute</code> para
+                              comparação e reversão. Um trecho em Alta/Urgente
+                              cujo intervalo de confiança cruza o corte de
+                              Alta é rebaixado para Média com{" "}
+                              <code>band_reason</code>; o intervalo nunca
+                              promove um trecho.
+                           </p>
+                        </div>
                      )}
                      <h3
                         className="mt-6 text-lg text-[#2f4538]"

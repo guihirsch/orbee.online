@@ -103,6 +103,40 @@ O gate V10 confere presença, faixa e coerência de `n_cenas_min`,
 `valid_fraction`, `score_ci` e `confidence` com a regra publicada, além do
 `confidence_counts` do `summary.json`.
 
+### v4 — bandas relativas por percentil
+
+A v4 substitui os cortes absolutos 0,66/0,40/0,20 por bandas relativas à
+distribuição da própria versão (ticket #8):
+
+- top 10% Urgente, próximos 25% Alta, próximos 40% Média e 25% Baixa;
+- os cortes são os percentis p90/p65/p25 do escore, publicados em
+  `methods.json` (`band_method`, `band_shares`, `band_cutoffs` e o bloco
+  `bands`); os cortes absolutos antigos ficam em `band_cutoffs_absolute` /
+  `bands.absolute` para comparação e reversão;
+- cada trecho publica `band_method: "percentile"`; a legenda e o painel do
+  portal rotulam a banda como **relativa**;
+- um trecho em Alta/Urgente cujo `score_ci` tem o p05 abaixo do corte de
+  Alta é rebaixado para Média com
+  `band_reason="ci_crosses_alta_cutoff"` (o intervalo nunca promove);
+- `summary.json` ganha `band_counts`/`band_method`; o `manifest.json` ganha
+  `band_method`/`band_cutoffs`.
+
+```bash
+python backend/jobs/build_basin.py --basin taquari \
+  --region "Lajeado, Rio Grande do Sul, Brasil" \
+  --pilot-bbox -52.15 -29.62 -51.75 -29.28 \
+  --river taquari \
+  --reaches-from backend/data/basins/taquari/v3/reaches.geojson \
+  --out backend/data/basins/taquari/v4
+
+python backend/jobs/validate_basin.py --basin taquari --version v4 \
+  --out v2_validation/evidencias/taquari_v4_validacao.json
+```
+
+O gate V11 confere método/fatias/cortes, preservação dos cortes absolutos,
+distribuição percentílica, `band_reason` por trecho e reconciliação de
+`summary`/`manifest`; banda vazia vira WARN.
+
 ## build_sr.py
 
 SR 2,5 m (SEN2SRLite `NonReference_RGBN_x4`) nos top-N trechos por score:

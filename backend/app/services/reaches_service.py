@@ -185,6 +185,7 @@ def to_geojson(reaches: List[Dict[str, Any]]) -> Dict[str, Any]:
             "order": r.get("order"),
             "score": r.get("score"),
             "band": r.get("band"),
+            "band_method": r.get("band_method", "absolute"),
             "components": r.get("components"),
             "delta_regen": r.get("delta_regen"),
             "valid_fraction": r.get("valid_fraction"),
@@ -202,6 +203,8 @@ def to_geojson(reaches: List[Dict[str, Any]]) -> Dict[str, Any]:
             "stats_regen": r.get("stats_regen"),
             "methods_version": r.get("methods_version", METHODS_VERSION),
         }
+        if r.get("band_reason"):
+            props["band_reason"] = r["band_reason"]
         features.append({"type": "Feature", "properties": props, "geometry": geom})
     return {"type": "FeatureCollection", "features": features}
 

@@ -126,6 +126,9 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
       !hasConfidence &&
       typeof p.valid_fraction === "number" &&
       p.valid_fraction < 0.5;
+   const isRelative = p.band_method === "percentile";
+   const bandDowngraded =
+      isRelative && p.band_reason === "ci_crosses_alta_cutoff";
 
    return (
       <div className="flex h-full flex-col gap-5 overflow-y-auto p-6">
@@ -156,6 +159,12 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
                   {p.band || "—"}
                </span>
             </div>
+            {isRelative && (
+               <p className="mt-2 text-xs leading-relaxed text-gray-500">
+                  Banda <strong>relativa</strong> ao ranking desta versão:
+                  top 10% Urgente · 25% Alta · 40% Média · 25% Baixa.
+               </p>
+            )}
          </div>
 
          {hasConfidence && (
@@ -189,6 +198,17 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
                   intervalo é um bootstrap semeado (1000×) dos pixels do
                   buffer — mede ruído de amostragem, não erro de modelo.
                </p>
+            </div>
+         )}
+
+         {bandDowngraded && (
+            <div className="rounded-xl border border-sky-200 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900">
+               <strong>Banda relativa rebaixada por confiança.</strong>{" "}
+               {ci
+                  ? `O intervalo [${fmt3(ci[0])}–${fmt3(ci[1])}] cruza o corte de Alta desta versão.`
+                  : "O intervalo de confiança cruza o corte de Alta desta versão."}{" "}
+               Por isso o trecho não é promovido a Alta e fica em Média
+               (<code>band_reason</code>); o escore pontual continua publicado.
             </div>
          )}
 
@@ -327,6 +347,7 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
             </button>
             <div className="text-center text-xs text-gray-400">
                Metodologia {p.methods_version || "—"} · {p.area_ha ?? "—"} ha
+               {isRelative ? " · banda relativa" : ""}
             </div>
          </div>
       </div>

@@ -23,7 +23,9 @@ WEIGHTS = {
 
 assert abs(sum(WEIGHTS.values()) - 1.0) < 1e-9, "pesos devem somar 1"
 
-# Faixas de prioridade (mesmos rótulos do plan.py v1)
+# Faixas de prioridade absolutas (v1–v3; legado). A v4 usa as bandas
+# relativas de `app.services.bands` (percentis 10/25/40/25), mas estes cortes
+# continuam publicados no methods.json para comparação e reversão.
 BANDS = [
     (0.66, "Urgente"),
     (0.40, "Alta"),
@@ -72,7 +74,16 @@ mesma seed reproduz o mesmo intervalo). O rótulo `confidence` é:
   (faixa limítrofe);
 - high caso contrário.
 O CI mede ruído de amostragem dos pixels, não erro de modelo/sensor; a banda
-continua sendo atribuída pelo escore pontual.
+relativa usa o escore pontual, mas um trecho cujo CI cruza o corte de Alta é
+rebaixado para Média (ver bandas).
+
+Bandas (v4): relativas à distribuição da própria versão — top 10% Urgente,
+próximos 25% Alta, próximos 40% Média e 25% Baixa. Os cortes são percentis
+(p90/p65/p25) do escore calculados no build e publicados em `band_cutoffs`;
+os cortes absolutos antigos (0,66/0,40/0,20) continuam em
+`band_cutoffs_absolute` para comparação e reversão. Um trecho em Alta/Urgente
+cujo `score_ci` tem o p05 abaixo do corte de Alta é rebaixado para Média com
+`band_reason=ci_crosses_alta_cutoff`; o CI nunca promove um trecho.
 
 Medição no buffer (v4): as estatísticas de NDVI passam a ser calculadas dentro
 do buffer ripário de 200 m, rasterizado na grade de 10 m do composite. O bbox
