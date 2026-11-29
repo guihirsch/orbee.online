@@ -18,6 +18,8 @@ v1–v4.
 | [`03-congelamento-v4.md`](03-congelamento-v4.md) | Nota de congelamento da v4 com hashes, contagens, validação e regras de mudança |
 | [`04-harness-convergencia.md`](04-harness-convergencia.md) | Métricas, blocos espaciais, seed, entrada/saída e uso do harness |
 | [`05-geometria-riparia.md`](05-geometria-riparia.md) | Fase 2 (prefactor): faixa marginal do Código Florestal, buffer variável por largura, recorte de linha, HAND e máscaras |
+| [`05-modo-campo.md`](05-modo-campo.md) | Modo campo (ticket #18): bases HOT/Topo, acesso, `place`, áreas protegidas, declive, export GPX/GeoJSON e kit |
+
 
 ## Código e testes
 
@@ -48,12 +50,15 @@ python -m pytest tests -q
 - **#17:** rodar a convergência da v4 contra MapBiomas, alertas, Hansen/SOS,
   CAR/APP e OSM, publicar `convergencia_v4.json` + relatório + figura + nota na
   UI. O harness já aceita as referências; a agregação espacial real é do #17.
-- **#18:** modo campo (bases HOT/Topo, acesso, export GPX/GeoJSON, kit no
-  portal).
+- **#18 (feito):** modo campo com bases HOT/Topo, acesso/distância, `place`,
+  áreas protegidas, declive, export GPX/GeoJSON e kit imprimível no portal.
+  O artefato aditivo é `field.json`; a v4 e o score não mudaram. Ver
+  [`05-modo-campo.md`](05-modo-campo.md).
 - **#20:** integra o prefactor do #19 (buffer variável/HAND/máscaras) ao build
   da v5: ANA/BHO + OSM, DEM 30 m/FABDEM, máscaras de não-restaurável, bacia
   inteira + afluentes e relatório de cobertura.
 - **Fases 3–4:** sinal, índice/portfólio/incerteza e congelamento da v5.
+
 
 ## Decisões pendentes
 

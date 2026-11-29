@@ -259,6 +259,44 @@ A v4 publicada tem SR top-5 na janela 2026 (5/5 PASS), com os COGs/tiles apenas
 no payload estático (`frontend/public/data/basins/taquari/v4/sr/`) para não
 duplicar ~73 MB no backend; o `sr_summary.json` fica nos dois lados.
 
+## build_field.py
+
+Modo campo (ticket #18): lê o `reaches.geojson` publicado, consulta OSM
+(Overpass) para acesso/localidades/áreas protegidas, amostra um DEM ~30 m
+(Mapzen Terrarium/SRTM) para o declive e grava `field.json` **ao lado** do
+GeoJSON. O artefato é aditivo e indexado por `id`; **não recalcula score,
+banda, componentes, stats ou geometria** da v4. A v4 continua com os hashes
+congelados em `docs/v5/03-congelamento-v4.md`.
+
+```bash
+# v4 publicada: consulta OSM+DEM, grava backend/data e espelha no frontend
+/tmp/orbee-jobs/bin/python backend/jobs/build_field.py \
+  --basin taquari --version v4 --publish
+
+# sem DEM: entrega distância e deixa o declive pendente para o #24
+python backend/jobs/build_field.py --basin taquari --version v4 --no-dem
+
+# offline, com fixture OSM (sem rede)
+python backend/jobs/build_field.py --basin taquari --version v4 \
+  --osm-fixture /tmp/osm.json --no-dem --out /tmp/field.json
+```
+
+- **Acesso**: menor distância do trecho a `highway=track/unclassified/service/
+  residential`, com ponto na via, ponto no trecho e caminhada reta; margem de
+  busca de 3 km e limite de 20 km.
+- **Lugar**: nó `place` nomeado mais próximo e município de referência.
+- **Áreas protegidas**: `boundary=protected_area`/`leisure=nature_reserve` a
+  até 2 km ou contendo o trecho.
+- **Declive**: DEM z13 (~30 m), amostras a cada 25 m; mediana de |Δz|/Δd
+  (classes plano &lt;3%, suave 3–8%, íngreme ≥8%). Sem DEM,
+  `slope.status=unavailable` e `pending_ticket=24`.
+- **Cache** (fora do repo): `/tmp/orbee-jobs/field/osm_<bacia>_<versão>.json`
+  e `/tmp/orbee-jobs/field/dem/`; `--refresh` refaz o OSM.
+
+O contrato e o método completo estão em `docs/v5/05-modo-campo.md`; os testes
+ficam em `backend/tests/test_field_mode.py` e cobrem acesso, lugar, áreas
+protegidas, declive, GPX/GeoJSON, o artefato publicado e os hashes da v4.
+
 ## convergence_harness.py
 
 Harness da Fase 0 da v5 (ticket #16): métricas de convergência puras, sem

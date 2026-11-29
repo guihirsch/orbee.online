@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import BasinMap from "../components/basin/BasinMap";
 import ReachPanel from "../components/basin/ReachPanel";
+import FieldKit from "../components/basin/FieldKit";
 import AuthModal from "../components/AuthModal";
 import useAuth from "../hooks/useAuth";
 import {
    BAND_COLORS,
    V2_STATIC,
+   getField,
    getManifest,
    getMethods,
    getReach,
@@ -133,6 +135,8 @@ export default function Bacias() {
    const [manifest, setManifest] = useState(null);
    const [srInfo, setSrInfo] = useState(null);
    const [validation, setValidation] = useState(null);
+   const [field, setField] = useState(null);
+   const [kitFeature, setKitFeature] = useState(null);
    const [showMethods, setShowMethods] = useState(false);
    const [error, setError] = useState("");
    const [loading, setLoading] = useState(true);
@@ -174,6 +178,25 @@ export default function Bacias() {
          .catch((e) => setError(e.message))
          .finally(() => setLoading(false));
    }, [basin, version, bandFilter]);
+
+   /* Modo campo (ticket #18): artefato aditivo por versão. v1–v3 não têm
+    * field.json e continuam renderizando só o payload antigo. */
+   useEffect(() => {
+      if (!basin || !version) return undefined;
+      let alive = true;
+      setField(null);
+      setKitFeature(null);
+      getField({ basin, version })
+         .then((doc) => {
+            if (alive) setField(doc);
+         })
+         .catch(() => {
+            if (alive) setField(null);
+         });
+      return () => {
+         alive = false;
+      };
+   }, [basin, version]);
 
    const selectReach = useCallback(
       (id) => {
@@ -300,6 +323,9 @@ export default function Bacias() {
 
    const validationSplit = splitValidationVerdicts(validation);
    const sensitivity = validation?.sensitivity || null;
+   const selectedField = selectedId
+      ? field?.reaches?.[selectedId] || null
+      : null;
    const relativeBands = Boolean(
       reaches?.features?.some(
          (f) => f.properties?.band_method === "percentile"
@@ -408,8 +434,8 @@ export default function Bacias() {
             </div>
 
             {/* Mapa + painel */}
-            <div className="flex flex-col gap-4 lg:min-h-[68vh] lg:flex-row">
-               <div className="relative h-[50vh] min-h-[340px] max-h-[560px] w-full overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/10 lg:h-auto lg:min-h-[52vh] lg:max-h-none lg:flex-1">
+            <div className="flex flex-col gap-4 lg:min-h-[68vh] lg:flex-row lg:items-start">
+               <div className="relative h-[50vh] min-h-[340px] max-h-[560px] w-full overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/10 lg:sticky lg:top-4 lg:h-[calc(100vh-7rem)] lg:min-h-0 lg:max-h-[calc(100vh-7rem)] lg:flex-1">
                   {loading && !reaches ? (
                      <div className="flex h-full items-center justify-center bg-[#1a241d] p-6 text-sm text-white/70">
                         Carregando trechos…
@@ -426,6 +452,7 @@ export default function Bacias() {
                         onSrOpacity={setSrOpacity}
                         baseLayer={baseLayer}
                         onBaseLayer={setBaseLayer}
+                        field={field}
                      />
                   )}
                   {/* Legenda flutuante (inferior-esquerda: o attribution do
@@ -452,9 +479,16 @@ export default function Bacias() {
                </div>
                <div
                   ref={panelRef}
-                  className="max-h-[65vh] w-full scroll-mt-3 overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-gray-200 bg-white shadow-xl lg:max-h-none lg:w-[390px]"
+                  className="max-h-[65vh] w-full scroll-mt-3 overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-gray-200 bg-white shadow-xl lg:h-[calc(100vh-7rem)] lg:max-h-[calc(100vh-7rem)] lg:overflow-hidden lg:w-[390px]"
                >
-                  <ReachPanel detail={detail} onAdopt={adopt} onDownload={downloadReach} />
+                  <ReachPanel
+                     detail={detail}
+                     field={selectedField}
+                     fieldMeta={field}
+                     onAdopt={adopt}
+                     onDownload={downloadReach}
+                     onOpenKit={setKitFeature}
+                  />
                </div>
             </div>
 
@@ -707,6 +741,15 @@ export default function Bacias() {
                      </button>
                   </div>
                </div>
+            )}
+
+            {kitFeature && (
+               <FieldKit
+                  feature={kitFeature}
+                  field={field?.reaches?.[kitFeature.properties?.id] || null}
+                  fieldMeta={field}
+                  onClose={() => setKitFeature(null)}
+               />
             )}
 
             <AuthModal

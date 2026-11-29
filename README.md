@@ -99,6 +99,16 @@ Detalhes, casos de borda e limitações:
 python -m pytest backend/tests/test_riparian_geometry.py -q
 ```
 
+### Modo campo (ticket #18)
+
+O modo campo (ticket #18) é aditivo: `field.json` guarda acesso, `place`,
+áreas protegidas e declive por trecho, e o portal ganhou as bases HOT/Topo,
+export GPX/GeoJSON e kit imprimível. O build fica em
+`backend/jobs/build_field.py`, o contrato em
+[`docs/v5/05-modo-campo.md`](docs/v5/05-modo-campo.md) e os hashes congelados
+da v4 não mudam.
+
+
 ## Backend
 
 Requer Python 3.12 (o pin de `pydantic-core` não compila em 3.14).
