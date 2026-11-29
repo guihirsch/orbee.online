@@ -19,6 +19,7 @@ from app.services.confidence import (
     BOOTSTRAP_SEED,
     confidence_fields,
     seed_for_reach,
+    usable_baseline_stats,
 )
 
 REACH_LENGTH_M = 500.0
@@ -68,12 +69,11 @@ def score_reach(
 
     severity = _clamp01(g(stats_regen, "frac_critico"))
 
-    # Baseline só é referência se tiver cenas/pixels; S2NoScenes publica zeros.
-    usable_baseline = bool(stats_baseline) and (
-        g(stats_baseline, "n_cenas", 1.0) > 0
-        and g(stats_baseline, "n_pixels_buffer", 1.0) > 0
-    )
-    reference = stats_baseline if usable_baseline else stats_pre
+    # Mesmo predicado da confiança: baseline só é referência se declarar
+    # cenas/pixels utilizáveis; sem baseline, mantém o comportamento legado.
+    reference = (stats_baseline
+                 if usable_baseline_stats(stats_baseline or {})
+                 else stats_pre)
 
     # no_regen só conta se houve déficit a recuperar (evita punir mata estável):
     # fração do déficit (baseline→pos) NÃO recuperada em pos→regen.
@@ -192,6 +192,9 @@ def to_geojson(reaches: List[Dict[str, Any]]) -> Dict[str, Any]:
             "n_cenas_min": r.get("n_cenas_min"),
             "score_ci": r.get("score_ci"),
             "confidence": r.get("confidence"),
+            "rank_stability": r.get("rank_stability"),
+            "rank_unstable": r.get("rank_unstable"),
+            "baseline_rank": r.get("baseline_rank"),
             "area_ha": r.get("area_ha"),
             "length_m": r.get("length_m"),
             "search_bbox": r.get("search_bbox"),

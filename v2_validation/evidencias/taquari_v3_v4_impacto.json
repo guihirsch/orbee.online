@@ -5,7 +5,7 @@
   "source": {
     "v3_built_at": "2026-11-27T18:38:10.973392+00:00",
     "v4_built_at": "2026-11-29T01:23:25.360431+00:00",
-    "validation_validated_at": "2026-11-29T01:47:51.270200+00:00",
+    "validation_validated_at": "2026-11-29T02:15:11.160722+00:00",
     "methods_version": "f2-2026-11"
   },
   "summary": {
@@ -209,7 +209,8 @@
           "ci_width_gt": 0.08
         },
         "high": "nenhum gatilho de low e fora da faixa limítrofe",
-        "seed": 42
+        "seed": 42,
+        "valid_fraction_window": "regen"
       },
       "triggers": {
         "n_cenas_min_lt_3": 64,
@@ -273,8 +274,8 @@
         }
       },
       "top20_confidence": {
-        "high": 1,
-        "low": 19
+        "low": 19,
+        "high": 1
       }
     },
     "v7": {
@@ -329,9 +330,9 @@
             "V11",
             "V12"
           ],
-          "n_checks": 299,
+          "n_checks": 309,
           "n_fail": 0,
-          "n_warn": 266,
+          "n_warn": 264,
           "verdict": "PASS_WITH_WARNS"
         },
         "crosscheck_v7": {
@@ -358,15 +359,15 @@
             "V11",
             "V12"
           ],
-          "n_checks": 446,
+          "n_checks": 456,
           "n_fail": 143,
-          "n_warn": 268,
+          "n_warn": 266,
           "verdict": "FAIL"
         }
       },
-      "n_checks": 446,
+      "n_checks": 456,
       "n_fail": 143,
-      "n_warn": 268,
+      "n_warn": 266,
       "gates": {
         "V1": {
           "n_checks": 4,
@@ -390,11 +391,11 @@
           "verdict": "PASS"
         },
         "V4": {
-          "n_checks": 1,
+          "n_checks": 11,
           "n_fail": 0,
-          "n_warn": 1,
-          "n_pass": 0,
-          "verdict": "PASS_WITH_WARNS"
+          "n_warn": 0,
+          "n_pass": 11,
+          "verdict": "PASS"
         },
         "V5": {
           "n_checks": 2,
@@ -406,8 +407,8 @@
         "V6": {
           "n_checks": 2,
           "n_fail": 0,
-          "n_warn": 2,
-          "n_pass": 0,
+          "n_warn": 1,
+          "n_pass": 1,
           "verdict": "PASS_WITH_WARNS"
         },
         "V7": {

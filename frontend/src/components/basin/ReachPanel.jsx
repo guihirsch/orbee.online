@@ -16,15 +16,24 @@ const TECNICA_POR_BANDA = {
    Baixa: "Monitoramento periódico; manter a cobertura atual.",
 };
 
-/* Janelas Sentinel-2 do build v4 (espelha WINDOWS_DEFAULT do job; as datas
- * exatas por trecho variam conforme as cenas disponíveis — ver n_cenas).
- * `stats_regen_2025` fica fora do gráfico e aparece como comparação. */
-const JANELAS = [
-   { chave: "stats_baseline", rotulo: "baseline 06–08/23" },
-   { chave: "stats_pre", rotulo: "pré 01–03/24" },
-   { chave: "stats_pos", rotulo: "pós 06–08/24" },
-   { chave: "stats_regen", rotulo: "regen 06–08/26" },
-];
+/* Janelas exibidas derivam dos campos que o payload realmente publica.
+ * v1–v3 têm stats_pre/pos/regen (regen 2025) e não têm baseline; a v4
+ * acrescenta stats_baseline e stats_regen_2025 (regen 2026). Sem fallback
+ * hard-coded de 2023/2026 para versões antigas. */
+function windowSeries(properties) {
+   const legacy = !properties.stats_regen_2025;
+   return [
+      ...(properties.stats_baseline
+         ? [{ chave: "stats_baseline", rotulo: "baseline 06–08/23" }]
+         : []),
+      { chave: "stats_pre", rotulo: "pré 01–03/24" },
+      { chave: "stats_pos", rotulo: "pós 06–08/24" },
+      {
+         chave: "stats_regen",
+         rotulo: legacy ? "regen 06–08/25" : "regen 06–08/26",
+      },
+   ];
+}
 
 const ROTULOS = {
    severity: "Severidade atual",
@@ -93,7 +102,7 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
       nome: ROTULOS[k] || k,
       valor: v,
    }));
-   const serie = JANELAS.map((j) => ({
+   const serie = windowSeries(p).map((j) => ({
       janela: j.rotulo,
       ndvi: p[j.chave]?.ndvi_mean ?? null,
       n_cenas: p[j.chave]?.n_cenas ?? null,
@@ -333,7 +342,7 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
                </p>
             )}
             <p className="mt-1 text-xs text-gray-400">
-               Cenas por janela (baseline/pré/pós/regen):{" "}
+               Cenas por janela (na ordem exibida):{" "}
                {serie.map((s) => s.n_cenas ?? "—").join(" / ")} · pós ’24 é
                pós-enchente: queda pode ser soterramento, não só desmate.
             </p>

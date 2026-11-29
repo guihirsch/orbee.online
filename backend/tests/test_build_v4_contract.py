@@ -370,6 +370,7 @@ def test_v4_publica_confianca_e_intervalo_do_escore(v4_dir):
     methods = _load(v4_dir, "methods.json")
     rule = methods["confidence"]
     assert rule["method"] == "seeded_bootstrap"
+    assert rule["valid_fraction_window"] == "regen"
     assert rule["draws"] == 1000
     assert rule["quantiles"] == [5.0, 95.0]
     assert rule["low"]["valid_fraction_lt"] == 0.60
@@ -480,10 +481,10 @@ def test_v4_publica_bandas_relativas_e_metodo(v4_dir):
         assert p.get("band_reason") == reason, p["id"]
         if reason:
             downgraded += 1
-    # A seed 7 do build sintético tem um Urgente cujo CI cruza o corte de Alta.
-    assert downgraded >= 1
-    assert any(f["properties"].get("band_reason") == "ci_crosses_alta_cutoff"
-               for f in fc["features"])
+    # O build sintético não tem pixels de buffer: o CI é pontual e não há
+    # rebaixamento. O caso de rebaixamento por CI é coberto em test_bands.py.
+    assert downgraded == sum(
+        1 for f in fc["features"] if f["properties"].get("band_reason"))
 
 
 def test_gate_v11_valida_distribuicao_e_metodo(v4_dir, tmp_path):
@@ -702,3 +703,87 @@ def test_artefato_v4_publicado_tem_sensibilidade():
     assert {r["id"] for r in sensitivity["rank_unstable"]} == set(
         meta["summary"]["rank_unstable_ids"])
     assert sensitivity["reaches"] == report["reaches"]
+
+
+def test_no_scenes_nao_publica_zeros_silenciosos(v4_dir, tmp_path):
+    from jobs.build_basin import no_scenes_stats
+
+    stats = no_scenes_stats([-52.0, -29.5, -51.9, -29.4])
+    assert stats["no_scenes"] is True
+    assert stats["status"] == "no_scenes"
+    assert stats["n_cenas"] == 0
+    for key in ("ndvi_mean", "frac_critico", "frac_moderado", "frac_validos"):
+        assert key not in stats, key
+
+    bad = tmp_path / "bad_noscenes" / "taquari" / "v4"
+    bad.parent.mkdir(parents=True)
+    bad.mkdir()
+    for name in ("reaches.geojson", "summary.json", "methods.json",
+                 "manifest.json"):
+        (bad / name).write_text((v4_dir / name).read_text())
+    fc = json.loads((bad / "reaches.geojson").read_text())
+    fc["features"][0]["properties"]["stats_regen"] = stats
+    (bad / "reaches.geojson").write_text(json.dumps(fc))
+
+    report = _validate(bad, tmp_path / "bad_noscenes_validation.json")
+    v2 = [c for c in report["checks"] if c["gate"] == "V2"]
+    assert [c for c in v2 if c["status"] == "FAIL"
+            and "no_scenes" in c["detail"]], v2
+    assert report["verdict"] == "FAIL"
+
+
+def test_artefato_v4_publica_rank_stability_por_trecho(v4_dir, tmp_path):
+    fc = _load(v4_dir, "reaches.geojson")
+    for f in fc["features"]:
+        p = f["properties"]
+        for key in ("rank_stability", "rank_unstable", "baseline_rank"):
+            assert key in p, f"{p['id']}: {key}"
+        assert 0.0 <= p["rank_stability"] <= 1.0
+
+    report = _validate(v4_dir, tmp_path / "validation.json")
+    v12 = [c for c in report["checks"] if c["gate"] == "V12"]
+    assert v12 and all(c["status"] != "FAIL" for c in v12), v12
+    assert any("reconciliado por trecho" in c["detail"] for c in v12)
+
+
+def test_gate_v12_rejeita_rank_stability_divergente(v4_dir, tmp_path):
+    bad = tmp_path / "bad12_rank" / "taquari" / "v4"
+    bad.parent.mkdir(parents=True)
+    bad.mkdir()
+    for name in ("reaches.geojson", "summary.json", "methods.json",
+                 "manifest.json"):
+        (bad / name).write_text((v4_dir / name).read_text())
+    fc = json.loads((bad / "reaches.geojson").read_text())
+    p = fc["features"][0]["properties"]
+    p["rank_stability"] = round(1.0 - float(p["rank_stability"]), 4)
+    (bad / "reaches.geojson").write_text(json.dumps(fc))
+
+    report = _validate(bad, tmp_path / "bad12_rank_validation.json")
+    v12 = [c for c in report["checks"] if c["gate"] == "V12"]
+    assert [c for c in v12 if c["status"] == "FAIL"
+            and "rank_stability" in c["detail"]], v12
+    assert report["verdict"] == "FAIL"
+
+
+def test_build_sr_usa_a_janela_regen_do_manifest(tmp_path):
+    from jobs.build_sr import LEGACY_WINDOW, resolve_window
+
+    v4 = tmp_path / "v4"
+    v4.mkdir()
+    (v4 / "manifest.json").write_text(json.dumps({
+        "mask_method": "rasterized_buffer_polygon",
+        "windows": {"regen": ["2026-06-01", "2026-08-31"]},
+    }))
+    assert resolve_window(v4, None, None, "v4") == (
+        "2026-06-01", "2026-08-31", "manifest.windows.regen")
+    assert resolve_window(v4, "2025-01-01", "2025-02-01", "v4")[2] == "cli"
+
+    v3 = tmp_path / "v3"
+    v3.mkdir()
+    assert resolve_window(v3, None, None, "v3") == (
+        LEGACY_WINDOW[0], LEGACY_WINDOW[1], "fallback_2025_legacy")
+
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    with pytest.raises(SystemExit, match="fallback 2025"):
+        resolve_window(empty, None, None, "v4")

@@ -269,6 +269,25 @@ def sensitivity_report(
     }
 
 
+def annotate_rank_stability(
+    reaches: Sequence[Dict[str, Any]], report: Mapping[str, Any]
+) -> None:
+    """Anexa `rank_stability`/`rank_unstable`/`baseline_rank` por trecho.
+
+    Usado pelo build e pelo `refresh_sensitivity.py` para que o V12 possa
+    reconciliar o relatório completo (`validation.json`) com o GeoJSON
+    publicado, não só com o resumo do `methods.json`.
+    """
+    by_id = {str(item["id"]): item for item in report.get("reaches", [])}
+    for reach in reaches:
+        item = by_id.get(str(reach.get("id")))
+        if item is None:
+            continue
+        reach["rank_stability"] = item["rank_stability"]
+        reach["rank_unstable"] = item["rank_unstable"]
+        reach["baseline_rank"] = item["baseline_rank"]
+
+
 def sensitivity_summary(report: Mapping[str, Any]) -> Dict[str, Any]:
     """Resumo publicado no `methods.json` (o relatório completo vai no validation)."""
     return {

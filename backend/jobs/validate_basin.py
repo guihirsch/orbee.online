@@ -243,6 +243,14 @@ def main(argv=None) -> int:
         p = f["properties"]
         for w in stats_windows:
             s = p.get(w) or {}
+            if s.get("no_scenes") or s.get("status") == "no_scenes":
+                check("FAIL", f"{p['id']}/{w}: sem cenas (no_scenes) — janela "
+                      "não pode publicar zeros silenciosos", checks, "V2")
+                continue
+            if s.get("n_cenas") == 0:
+                check("FAIL", f"{p['id']}/{w}: n_cenas=0 sem status "
+                      "`no_scenes` (zero silencioso)", checks, "V2")
+                continue
             if s.get("n_cenas", 0) < TOP_N:
                 check("WARN", f"{p['id']}/{w}: n_cenas={s.get('n_cenas')} < top_n={TOP_N} "
                       "(janela apertada; déficit de cobertura)", checks, "V2")
@@ -843,20 +851,44 @@ def main(argv=None) -> int:
                       checks, "V12")
 
             bad = []
+            published_by_id = {
+                p.get("id"): p for p in
+                (f["properties"] for f in feats)
+            }
             for item in sensitivity["reaches"]:
                 stab = item.get("rank_stability")
                 if (not isinstance(stab, (int, float))
                         or not 0.0 <= float(stab) <= 1.0):
                     bad.append(f"{item.get('id')}: rank_stability={stab!r}")
+                    continue
+                pub = published_by_id.get(item["id"])
+                if pub is None:
+                    bad.append(f"{item['id']}: ausente do GeoJSON")
+                    continue
+                if pub.get("rank_stability") != item["rank_stability"]:
+                    bad.append(
+                        f"{item['id']}: rank_stability pub "
+                        f"{pub.get('rank_stability')!r} vs "
+                        f"{item['rank_stability']!r}")
+                if pub.get("rank_unstable") != item["rank_unstable"]:
+                    bad.append(
+                        f"{item['id']}: rank_unstable pub "
+                        f"{pub.get('rank_unstable')!r} vs "
+                        f"{item['rank_unstable']!r}")
+                if pub.get("baseline_rank") != item["baseline_rank"]:
+                    bad.append(
+                        f"{item['id']}: baseline_rank pub "
+                        f"{pub.get('baseline_rank')!r} vs "
+                        f"{item['baseline_rank']!r}")
             if len(sensitivity["reaches"]) != len(feats):
                 bad.append(f"{len(sensitivity['reaches'])} trechos vs "
                            f"{len(feats)} features")
             if bad:
-                check("FAIL", "rank_stability inválida: "
+                check("FAIL", "rank_stability por trecho divergente/ausente: "
                       + "; ".join(bad[:5]), checks, "V12")
             else:
-                check("PASS", f"rank_stability publicado para "
-                      f"{len(feats)} trechos; "
+                check("PASS", f"rank_stability reconciliado por trecho em "
+                      f"{len(feats)} features; "
                       f"{sensitivity['n_rank_unstable']} do top-20 "
                       "sinalizados", checks, "V12")
 

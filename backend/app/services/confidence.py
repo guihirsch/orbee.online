@@ -10,15 +10,15 @@ Regra publicada no `methods.json`/`manifest.json`:
 
 `n_cenas_min` é o mínimo de cenas entre as janelas que entram no escore
 (baseline/pos/regen; pré/pos/regen quando a baseline não é utilizável).
-`valid_fraction` é a fração válida do buffer na janela atual (`regen`).
+`valid_fraction` é a fração válida do buffer na janela atual (`regen`), sem
+fallback para `pos`/`pre`: a regra publicada mede a janela do escore.
 
 O `score_ci` `[p05, p95]` vem de um bootstrap semeado dos pixels válidos do
 buffer: 1000 reamostragens com reposição, refazendo o escore em cada uma. A
 semente é derivada da seed do build + id do trecho, então a mesma seed
-reproduz o mesmo intervalo. Quando só as estatísticas publicadas estão
-disponíveis (reexecução de artefato antigo), os pixels são reconstruídos de
-forma determinística a partir de `ndvi_mean`/`frac_critico`/`ndvi_min`/`ndvi_max`
-para o bootstrap continuar possível e reprodutível.
+reproduz o mesmo intervalo. Na reexecução de um artefato sem os pixels, a
+janela sem amostra usa o valor pontual das estatísticas (sem incerteza de
+pixel); os pixels não são fabricados a partir do resumo.
 """
 
 from __future__ import annotations
@@ -50,6 +50,7 @@ def confidence_rule() -> Dict[str, Any]:
         "draws": BOOTSTRAP_DRAWS,
         "quantiles": list(CI_QUANTILES),
         "seed_derivation": "sha256(build_seed:reach_id)",
+        "valid_fraction_window": "regen",
         "score_windows": list(SCORE_WINDOWS),
         "legacy_score_windows": list(LEGACY_SCORE_WINDOWS),
         "low": {
@@ -77,11 +78,25 @@ def _clamp(value: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, value))
 
 
-def usable_baseline(stats_by_window: Mapping[str, Any]) -> bool:
-    """Mesma regra do `score_reach`: baseline com cenas e pixels é referência."""
-    baseline = stats_by_window.get("baseline") or {}
+def usable_baseline_stats(baseline: Mapping[str, Any]) -> bool:
+    """Predicado único de baseline utilizável (score e confiança).
+
+    Artefatos v4 declaram `n_cenas`/`n_pixels_buffer`; os dois precisam ser
+    positivos. Fixtures antigas sem metadados de disponibilidade continuam
+    válidas (compatibilidade dos testes/reexecuções legadas), mas um dict
+    vazio ou com `n_cenas=0` nunca é referência.
+    """
+    if not baseline:
+        return False
+    if "n_cenas" not in baseline and "n_pixels_buffer" not in baseline:
+        return True
     return (_num(baseline.get("n_cenas"), 0.0) > 0
             and _num(baseline.get("n_pixels_buffer"), 0.0) > 0)
+
+
+def usable_baseline(stats_by_window: Mapping[str, Any]) -> bool:
+    """Baseline utilizável a partir das stats por janela."""
+    return usable_baseline_stats(stats_by_window.get("baseline") or {})
 
 
 def score_windows(stats_by_window: Mapping[str, Any]) -> Tuple[str, ...]:
@@ -98,12 +113,9 @@ def n_cenas_min(stats_by_window: Mapping[str, Any]) -> int:
 
 
 def valid_fraction_from_stats(stats_by_window: Mapping[str, Any]) -> float:
-    """Fração válida do buffer na janela atual (regen; pós como fallback)."""
-    for window in ("regen", "pos", "pre"):
-        stats = stats_by_window.get(window) or {}
-        if "frac_validos" in stats:
-            return round(_clamp(_num(stats.get("frac_validos")), 0.0, 1.0), 4)
-    return 0.0
+    """Fração válida do buffer na janela atual (`regen`), sem fallback."""
+    stats = stats_by_window.get("regen") or {}
+    return round(_clamp(_num(stats.get("frac_validos")), 0.0, 1.0), 4)
 
 
 def ci_width(score_ci: Optional[Sequence[float]]) -> float:
@@ -134,68 +146,6 @@ def seed_for_reach(seed: int, reach_id: str) -> int:
     """Semente estável por trecho (mesma seed do build + id)."""
     digest = hashlib.sha256(f"{seed}:{reach_id}".encode()).digest()
     return int.from_bytes(digest[:8], "big")
-
-
-def _pseudo_pixels(n: int, mean: float, frac: float, lo: float, hi: float) -> np.ndarray:
-    """Reconstrói pixels determinísticos a partir das estatísticas publicadas.
-
-    Usado só quando o artefato não traz os pixels do buffer (reexecução). A
-    distribuição preserva aproximadamente média, fração crítica e extremos;
-    o bootstrap continua sendo uma reamostragem dos pixels reconstruídos.
-    """
-    n = max(int(n), 1)
-    mean = _clamp(_num(mean, 0.5), -1.0, 1.0)
-    frac = _clamp(_num(frac, 0.0), 0.0, 1.0)
-    lo = _clamp(_num(lo, mean - 0.2), -1.0, 0.1999)
-    hi = _clamp(_num(hi, mean + 0.2), 0.2, 1.0)
-
-    n_crit = min(n, max(0, int(round(frac * n))))
-    n_non = n - n_crit
-    parts: List[np.ndarray] = []
-    crit = None
-    non = None
-    if n_crit:
-        crit = np.linspace(min(lo, 0.1999), 0.1999, n_crit)
-        parts.append(crit)
-    if n_non:
-        non = np.linspace(max(0.2, lo), max(hi, 0.2), n_non)
-        parts.append(non)
-
-    if not parts:
-        return np.full(n, mean)
-
-    vals = np.concatenate(parts)
-    if n_non:
-        # Ajusta o grupo não-crítico para bater a média publicada, sem mexer
-        # na fração crítica (que fica toda abaixo de 0,2).
-        crit_sum = float(crit.sum()) if crit is not None else 0.0
-        target = (mean * n - crit_sum) / n_non
-        target = _clamp(target, 0.2, 1.0)
-        non = non + (target - float(non.mean()))
-        np.clip(non, 0.2, 1.0, out=non)
-        vals = np.concatenate([crit, non]) if crit is not None else non
-    return np.asarray(vals, dtype=np.float64)
-
-
-def reconstructed_samples(
-    stats_by_window: Mapping[str, Any],
-    windows: Optional[Sequence[str]] = None,
-) -> Dict[str, np.ndarray]:
-    """Pixels determinísticos para janelas sem amostras (fallback)."""
-    out: Dict[str, np.ndarray] = {}
-    for window in windows or score_windows(stats_by_window):
-        stats = stats_by_window.get(window) or {}
-        n = int(_num(stats.get("n_pixels_validos"), 0.0))
-        if n <= 0:
-            continue
-        out[window] = _pseudo_pixels(
-            n,
-            _num(stats.get("ndvi_mean"), 0.5),
-            _num(stats.get("frac_critico"), 0.0),
-            _num(stats.get("ndvi_min"), -0.5),
-            _num(stats.get("ndvi_max"), 0.8),
-        )
-    return out
 
 
 def bootstrap_score_ci(
@@ -281,8 +231,8 @@ def confidence_fields(
     """Campos publicados por trecho: n_cenas_min, valid_fraction, CI, confidence.
 
     Um `score_ci` já publicado é preservado (reprocessar o artefato não muda o
-    intervalo). Sem ele, usa os pixels do build quando disponíveis; senão
-    reconstrói pixels determinísticos a partir das estatísticas.
+    intervalo). Sem ele, usa os pixels do build quando disponíveis; janelas
+    sem amostra usam o valor pontual das estatísticas no bootstrap.
     """
     n_min = n_cenas_min(stats_by_window)
     valid_fraction = valid_fraction_from_stats(stats_by_window)
@@ -294,10 +244,11 @@ def confidence_fields(
         score_ci = [lo, hi]
     else:
         windows = score_windows(stats_by_window)
-        use_samples = reconstructed_samples(stats_by_window, windows)
-        for window, values in (samples or {}).items():
-            if window in windows and values is not None and len(values) > 0:
-                use_samples[window] = values
+        use_samples = {
+            window: values
+            for window, values in (samples or {}).items()
+            if window in windows and values is not None and len(values) > 0
+        }
         score_ci = bootstrap_score_ci(
             use_samples,
             stats_by_window,

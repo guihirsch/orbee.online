@@ -266,6 +266,21 @@ def _buffer_ndvi_values(result):
     return arr[ok].astype("float64", copy=False)
 
 
+def no_scenes_stats(bbox) -> dict:
+    """Stats explícitas de janela sem cena — nunca zeros silenciosos.
+
+    Não publica `ndvi_mean`/frações fabricadas: a ausência fica declarada em
+    `no_scenes`/`status`, e o gate V2 do `validate_basin.py` falha.
+    """
+    return {
+        "n_cenas": 0,
+        "no_scenes": True,
+        "status": "no_scenes",
+        "bbox": list(bbox),
+        "mask_method": "rasterized_buffer_polygon",
+    }
+
+
 def run_real(args: argparse.Namespace) -> list:
     """Pipeline real: OSM → segmentos → S2 por trecho (lento; job offline).
 
@@ -341,16 +356,7 @@ def run_real(args: argparse.Namespace) -> list:
                     break
                 except S2NoScenes as e:
                     print(f"  reach {r['id']}: {w} sem cenas ({e})", flush=True)
-                    stats[w] = {
-                        "n_cenas": 0,
-                        "frac_critico": 0.0,
-                        "ndvi_mean": 0.0,
-                        "frac_validos": 0.0,
-                        "n_pixels_buffer": 0,
-                        "n_pixels_validos": 0,
-                        "bbox": list(bb),
-                        "mask_method": "rasterized_buffer_polygon",
-                    }
+                    stats[w] = no_scenes_stats(bb)
                     samples[w] = []
                     break
                 except S2BufferOutside:
@@ -407,6 +413,7 @@ def main(argv=None) -> int:
     from app.services.confidence import confidence_rule
     from app.services.reaches_service import score_all, to_geojson
     from app.services.sensitivity import (
+        annotate_rank_stability,
         sensitivity_metadata,
         sensitivity_report,
     )
@@ -416,8 +423,10 @@ def main(argv=None) -> int:
     # por CI que cruza o corte de Alta (ticket #8).
     cutoffs = assign_bands(scored)
     # v4: sensibilidade dos pesos (ticket #9) sobre os componentes publicados.
-    # A mesma seed do build reproduz os 1000 sorteios Dirichlet.
+    # A mesma seed do build reproduz os 1000 sorteios Dirichlet. O
+    # rank_stability por trecho é publicado no GeoJSON para o V12 reconciliar.
     sensitivity = sensitivity_report(scored, seed=args.seed)
+    annotate_rank_stability(scored, sensitivity)
     fc = to_geojson(scored)
 
     bands = band_counts(scored)

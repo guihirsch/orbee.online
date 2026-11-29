@@ -62,7 +62,8 @@
       "ci_width_gt": 0.08
     },
     "high": "nenhum gatilho de low e fora da faixa limítrofe",
-    "seed": 42
+    "seed": 42,
+    "valid_fraction_window": "regen"
   },
   "band_method": "percentile",
   "band_cutoffs": {

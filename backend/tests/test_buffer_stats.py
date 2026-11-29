@@ -37,10 +37,15 @@ def test_mascara_toda_verdadeira_preserva_estatisticas_do_bbox():
     assert s["frac_validos"] == pytest.approx(1.0)
     assert s["frac_critico"] == pytest.approx(2.0 / 9)    # 0.10 e 0.05
     assert s["frac_moderado"] == pytest.approx(3.0 / 9)  # 0.30, 0.20 e 0.45
+    # Contrato: seis estatísticas + as contagens usadas pelo serviço
+    # (evita recomputar máscara/validos fora da função pura).
     assert set(s) == {
         "ndvi_mean", "ndvi_min", "ndvi_max",
         "frac_validos", "frac_critico", "frac_moderado",
+        "n_pixels_buffer", "n_pixels_validos",
     }
+    assert s["n_pixels_buffer"] == 9
+    assert s["n_pixels_validos"] == 9
 
 
 def test_buffer_recorta_pixels_e_invalidos_saem_do_denominador():
@@ -60,6 +65,8 @@ def test_buffer_recorta_pixels_e_invalidos_saem_do_denominador():
     s = buffer_stats(ndvi, valid, mask)
 
     # 8 pixels válidos no buffer; fora do buffer e inválido não entram.
+    assert s["n_pixels_buffer"] == 9
+    assert s["n_pixels_validos"] == 8
     assert s["frac_validos"] == pytest.approx(8.0 / 9.0)
     assert s["frac_critico"] == pytest.approx(1.0 / 8.0)
     assert s["frac_moderado"] == pytest.approx(3.0 / 8.0)
@@ -93,6 +100,8 @@ def test_mascara_vazia_nao_publica_zero_enganoso():
 
     s = buffer_stats(ndvi, valid, mask)
 
+    assert s["n_pixels_buffer"] == 0
+    assert s["n_pixels_validos"] == 0
     assert math.isnan(s["ndvi_mean"])
     assert math.isnan(s["ndvi_min"])
     assert math.isnan(s["ndvi_max"])
@@ -108,6 +117,8 @@ def test_buffer_todo_invalido_nao_divide_por_zero():
 
     s = buffer_stats(ndvi, valid, mask)
 
+    assert s["n_pixels_buffer"] == 4
+    assert s["n_pixels_validos"] == 0
     assert math.isnan(s["ndvi_mean"])
     assert math.isnan(s["ndvi_min"])
     assert math.isnan(s["ndvi_max"])

@@ -28,6 +28,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "backend"))
 
 REGEN_DEFAULT = ("2025-06-01", "2025-08-31")
+LEGACY_WINDOW = REGEN_DEFAULT
 ZOOMS = (13, 14, 15, 16, 17)
 TILE_SIZE = 256
 
@@ -37,12 +38,39 @@ def parse_args(argv=None):
     p.add_argument("--basin", default="pardo")
     p.add_argument("--version", default="v1")
     p.add_argument("--top-n", type=int, default=12)
-    p.add_argument("--regen-start", default=REGEN_DEFAULT[0])
-    p.add_argument("--regen-end", default=REGEN_DEFAULT[1])
+    p.add_argument("--regen-start", default=None,
+                   help="Início da janela (padrão: manifest.windows.regen; "
+                        "v1–v3 sem manifest usam 2025-06-01)")
+    p.add_argument("--regen-end", default=None,
+                   help="Fim da janela (padrão: manifest.windows.regen)")
     p.add_argument("--cloud-max", type=int, default=20)
     p.add_argument("--data-root", default=None,
                    help="Raiz de bacias (default: JOBS_DATA_DIR)")
     return p.parse_args(argv)
+
+
+def resolve_window(vdir: Path, start: str | None, end: str | None,
+                   version: str) -> tuple[str, str, str]:
+    """Janela do SR: CLI > manifest.windows.regen > 2025 legado.
+
+    A v4 (e qualquer versão com máscara de buffer) não pode usar 2025 em
+    silêncio: a janela precisa ser a mesma do score.
+    """
+    if start or end:
+        if not (start and end):
+            raise SystemExit("--regen-start e --regen-end devem ser usados juntos")
+        return start, end, "cli"
+    manifest_path = vdir / "manifest.json"
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.is_file() else {}
+    regen = (manifest.get("windows") or {}).get("regen")
+    if isinstance(regen, (list, tuple)) and len(regen) == 2:
+        return str(regen[0]), str(regen[1]), "manifest.windows.regen"
+    if version == "v4" or "buffer" in str(manifest.get("mask_method", "")).lower():
+        raise SystemExit(
+            f"{version}: manifest sem windows.regen; recusando fallback 2025 "
+            "(a janela do SR deve ser a mesma do score)"
+        )
+    return LEGACY_WINDOW[0], LEGACY_WINDOW[1], "fallback_2025_legacy"
 
 
 def _data_root(args) -> Path:
@@ -196,11 +224,14 @@ def _write_cog(path: Path, arr, bbox, y0: int, x0: int, epsg: int,
 def main(argv=None) -> int:
     args = parse_args(argv)
     vdir = _data_root(args) / args.basin / args.version
+    args.regen_start, args.regen_end, window_source = resolve_window(
+        vdir, args.regen_start, args.regen_end, args.version)
     fc = json.loads((vdir / "reaches.geojson").read_text())
     feats = sorted(fc["features"],
                    key=lambda f: f["properties"].get("score", 0), reverse=True)
     top = feats[: args.top_n]
     print(f"trechos SR: {len(top)} (top-{args.top_n} de {len(feats)})")
+    print(f"janela SR: {args.regen_start}..{args.regen_end} ({window_source})")
 
     from app.services import sr_service as sr
 
@@ -220,6 +251,10 @@ def main(argv=None) -> int:
             "basin": args.basin,
             "version": args.version,
             "built_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "window": {
+                "regen": [args.regen_start, args.regen_end],
+                "source": window_source,
+            },
             "model": {"variant": sr.VARIANT_RGBN_X4,
                       "weights_sha256": sr.weights_sha()},
             "n_reaches": len(records),

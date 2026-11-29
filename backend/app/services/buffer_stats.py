@@ -35,8 +35,13 @@ def buffer_stats(
     # Só pixels do buffer, válidos pela máscara e com NDVI finito contam.
     ok = mask & valid & np.isfinite(ndvi)
     n_valid = int(ok.sum())
+    base = {
+        "n_pixels_buffer": n_buffer,
+        "n_pixels_validos": n_valid,
+    }
     if n_buffer == 0 or n_valid == 0:
         return {
+            **base,
             "ndvi_mean": float("nan"),
             "ndvi_min": float("nan"),
             "ndvi_max": float("nan"),
@@ -47,6 +52,7 @@ def buffer_stats(
 
     vals = ndvi[ok]
     return {
+        **base,
         "ndvi_mean": float(vals.mean()),
         "ndvi_min": float(vals.min()),
         "ndvi_max": float(vals.max()),

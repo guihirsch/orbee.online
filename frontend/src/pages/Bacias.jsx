@@ -50,37 +50,35 @@ const ROBUST_LABELS = {
 const pct = (value) =>
    typeof value === "number" ? `${Math.round(value * 100)}%` : "—";
 
-/* Janelas do manifest na ordem metodológica (fallback: v4 documentada). */
+/* Janelas do manifest na ordem metodológica. Payloads v1–v3 não declaram
+ * janelas; nesse caso não há o que renderizar (sem fallback hard-coded). */
 function formatWindows(windows) {
-   const fallback = {
-      baseline: ["2023-06-01", "2023-08-31"],
-      pre: ["2024-01-01", "2024-03-31"],
-      pos: ["2024-06-01", "2024-08-31"],
-      regen_2025: ["2025-06-01", "2025-08-31"],
-      regen: ["2026-06-01", "2026-08-31"],
-   };
-   const doc = windows && Object.keys(windows).length ? windows : fallback;
+   if (!windows || !Object.keys(windows).length) return "";
    const order = ["baseline", "pre", "pos", "regen_2025", "regen"];
    return order
-      .filter((k) => Array.isArray(doc[k]) && doc[k].length === 2)
-      .map((k) => `${WINDOW_LABELS[k]} ${windowLabel(doc[k])}`)
+      .filter((k) => Array.isArray(windows[k]) && windows[k].length === 2)
+      .map((k) => `${WINDOW_LABELS[k]} ${windowLabel(windows[k])}`)
       .join(" · ");
 }
 
-/* Separa o veredito V1–V6 do V7 (crosscheck CBERS) quando o payload traz
- * `validation.checks`. Sem checks (payload antigo), o modal mantém o texto
- * único de antes. */
-function splitValidation(validation) {
+/* Separa a consistência (V1–V6 + V8–V12) do V7 (crosscheck CBERS) quando o
+ * payload traz `validation.checks`. Sem checks (payload antigo), o modal
+ * mantém o texto único de antes. */
+function splitValidationVerdicts(validation) {
    const checks = Array.isArray(validation?.checks) ? validation.checks : null;
    if (!checks) return null;
    const count = (list, status) =>
       list.filter((c) => c.status === status).length;
 
-   const v16 = checks.filter((c) => c.gate !== "V7");
-   const v16Fail = count(v16, "FAIL");
-   const v16Warn = count(v16, "WARN");
-   const v16Verdict =
-      v16Fail > 0 ? "FAIL" : v16Warn > 0 ? "PASS_WITH_WARNS" : "PASS";
+   const consistency = checks.filter((c) => c.gate !== "V7");
+   const consistencyFail = count(consistency, "FAIL");
+   const consistencyWarn = count(consistency, "WARN");
+   const consistencyVerdict =
+      consistencyFail > 0
+         ? "FAIL"
+         : consistencyWarn > 0
+           ? "PASS_WITH_WARNS"
+           : "PASS";
 
    const v7 = checks.filter((c) => c.gate === "V7");
    const v7Reach = v7.filter((c) =>
@@ -97,11 +95,11 @@ function splitValidation(validation) {
       : null;
 
    return {
-      v16: {
-         n: v16.length,
-         fail: v16Fail,
-         warn: v16Warn,
-         verdict: v16Verdict,
+      consistency: {
+         n: consistency.length,
+         fail: consistencyFail,
+         warn: consistencyWarn,
+         verdict: consistencyVerdict,
       },
       v7: {
          n: v7.length,
@@ -123,7 +121,6 @@ export default function Bacias() {
    const [basin, setBasin] = useState("pardo");
    const [version, setVersion] = useState("");
    const [versions, setVersions] = useState([]);
-   const [preview, setPreview] = useState("");
    const [bandFilter, setBandFilter] = useState("");
    const [reaches, setReaches] = useState(null);
    const [selectedId, setSelectedId] = useState(null);
@@ -151,7 +148,6 @@ export default function Bacias() {
             if (b) {
                setBasin(b.basin);
                setVersions(b.versions || []);
-               setPreview(b.preview || "");
                setVersion(b.latest || "");
             }
             setLoading(false);
@@ -286,8 +282,20 @@ export default function Bacias() {
       setShowMethods(true);
    }, [methods, manifest, srInfo, validation, basin, version]);
 
-   const validationSplit = splitValidation(validation);
+   const validationSplit = splitValidationVerdicts(validation);
    const sensitivity = validation?.sensitivity || null;
+   const relativeBands = Boolean(
+      reaches?.features?.some(
+         (f) => f.properties?.band_method === "percentile"
+      )
+   );
+   const windowsText = formatWindows(manifest?.windows || methods?.windows);
+   const hasBaseline = Boolean(
+      manifest?.baseline_window || methods?.baseline_window
+   );
+   const hasConfidence = Boolean(
+      manifest?.confidence || methods?.confidence
+   );
 
    return (
       <div className="bg-gradient-to-b from-white via-[#f4f7f2] to-white">
@@ -351,7 +359,6 @@ export default function Bacias() {
                      {versions.map((v) => (
                         <option key={v} value={v}>
                            {v}
-                           {v === preview ? " (preview)" : ""}
                         </option>
                      ))}
                   </select>
@@ -409,7 +416,7 @@ export default function Bacias() {
                       mapa ocupa a direita; antes um cobria o outro) */}
                   <div className="absolute bottom-3 left-3 z-10 flex flex-col gap-1 rounded-2xl bg-black/55 px-3 py-2 shadow-lg backdrop-blur-md sm:px-4">
                      <span className="text-[9px] font-semibold uppercase tracking-widest text-white/60">
-                        Bandas relativas
+                        {relativeBands ? "Bandas relativas" : "Bandas"}
                      </span>
                      <div className="flex items-center gap-2 sm:gap-3">
                         {["Urgente", "Alta", "Média", "Baixa"].map((b) => (
@@ -559,26 +566,33 @@ export default function Bacias() {
                         Dados e proveniência
                      </h3>
                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-700">
-                        <li>
-                           Vegetação: NDVI de Sentinel-2 L2A (10 m, bandas
-                           B04/B08, máscara SCL) via Planetary Computer, janelas{" "}
-                           {formatWindows(manifest?.windows)} (mediana top-3,
-                           nuvens &lt; 20%).
-                        </li>
-                        <li>
-                           Risco e déficit do “sem regeneração” comparam a
-                           janela pós-enchente com a baseline de mesma estação
-                           (jun–ago/2023); a v3 usava o pré de verão/2024.
-                        </li>
-                        <li>
-                           Confiança: cada trecho publica o mínimo de cenas
-                           entre as janelas do escore, a cobertura válida do
-                           buffer e o intervalo do escore [p05, p95] por
-                           bootstrap semeado (1000×). É <em>baixa</em> com
-                           menos de 3 cenas, cobertura &lt;60% ou intervalo
-                           &gt;0,10; <em>média</em> na faixa limítrofe;{" "}
-                           <em>alta</em> caso contrário.
-                        </li>
+                        {windowsText && (
+                           <li>
+                              Vegetação: NDVI de Sentinel-2 L2A (10 m, bandas
+                              B04/B08, máscara SCL) via Planetary Computer,
+                              janelas {windowsText} (mediana top-3, nuvens
+                              &lt; 20%).
+                           </li>
+                        )}
+                        {hasBaseline && (
+                           <li>
+                              Risco e déficit do “sem regeneração” comparam a
+                              janela pós-enchente com a baseline de mesma
+                              estação (jun–ago/2023); a v3 usava o pré de
+                              verão/2024.
+                           </li>
+                        )}
+                        {hasConfidence && (
+                           <li>
+                              Confiança: cada trecho publica o mínimo de cenas
+                              entre as janelas do escore, a cobertura válida
+                              do buffer e o intervalo do escore [p05, p95] por
+                              bootstrap semeado (1000×). É <em>baixa</em> com
+                              menos de 3 cenas, cobertura &lt;60% ou intervalo
+                              &gt;0,10; <em>média</em> na faixa limítrofe;{" "}
+                              <em>alta</em> caso contrário.
+                           </li>
+                        )}
                         <li>
                            Rios do OpenStreetMap, trechos de ~500 m
                            {manifest?.buffer_m != null &&
@@ -598,10 +612,10 @@ export default function Bacias() {
                               <>
                                  <li>
                                     Validação independente V1–V6 + V8–V12:{" "}
-                                    {validationSplit.v16.verdict} (
-                                    {validationSplit.v16.n} checagens,{" "}
-                                    {validationSplit.v16.fail} FAIL,{" "}
-                                    {validationSplit.v16.warn} WARN).{" "}
+                                    {validationSplit.consistency.verdict} (
+                                    {validationSplit.consistency.n} checagens,{" "}
+                                    {validationSplit.consistency.fail} FAIL,{" "}
+                                    {validationSplit.consistency.warn} WARN).{" "}
                                     {validation.limits}
                                  </li>
                                  {validationSplit.v7.reach > 0 && (

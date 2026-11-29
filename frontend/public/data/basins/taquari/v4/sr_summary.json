@@ -1,0 +1,165 @@
+{
+  "basin": "taquari",
+  "version": "v4",
+  "built_at": "2026-11-29T02:14:53.222103+00:00",
+  "window": {
+    "regen": [
+      "2026-06-01",
+      "2026-08-31"
+    ],
+    "source": "manifest.windows.regen"
+  },
+  "model": {
+    "variant": "NonReference_RGBN_x4",
+    "weights_sha256": "c895c7da8a8d48882b73a2a1955e4260714b97540eea290229a284d73f129985"
+  },
+  "n_reaches": 5,
+  "n_pass": 5,
+  "reaches": [
+    {
+      "id": "reach_7ea0d536ea",
+      "sr_status": "PASS",
+      "reason": null,
+      "g1": {
+        "status": "PASS",
+        "ergas": 0.379,
+        "sam": 0.151,
+        "psnr_nir": 54.9
+      },
+      "g2": {
+        "status": "PASS",
+        "vies_solo": 0.0122,
+        "n_solo": 3455
+      },
+      "ndvi_sr": {
+        "n_validos": 738432,
+        "frac_fora_11": 0.0001,
+        "ndvi_min": -0.3585,
+        "ndvi_max": 1.5956,
+        "ndvi_mean": 0.4603
+      },
+      "n_tiles": 189,
+      "files": [
+        "sr_rgbn.tif",
+        "ndvi_sr.tif",
+        "tiles/ndvi_sr/{z}/{x}/{y}.png"
+      ]
+    },
+    {
+      "id": "reach_803709f74a",
+      "sr_status": "PASS",
+      "reason": null,
+      "g1": {
+        "status": "PASS",
+        "ergas": 0.434,
+        "sam": 0.205,
+        "psnr_nir": 53.95
+      },
+      "g2": {
+        "status": "PASS",
+        "vies_solo": 0.0076,
+        "n_solo": 8749
+      },
+      "ndvi_sr": {
+        "n_validos": 732736,
+        "frac_fora_11": 0.0001,
+        "ndvi_min": -0.3805,
+        "ndvi_max": 1.6446,
+        "ndvi_mean": 0.3859
+      },
+      "n_tiles": 188,
+      "files": [
+        "sr_rgbn.tif",
+        "ndvi_sr.tif",
+        "tiles/ndvi_sr/{z}/{x}/{y}.png"
+      ]
+    },
+    {
+      "id": "reach_aa483f428c",
+      "sr_status": "PASS",
+      "reason": null,
+      "g1": {
+        "status": "PASS",
+        "ergas": 0.443,
+        "sam": 0.219,
+        "psnr_nir": 54.67
+      },
+      "g2": {
+        "status": "PASS",
+        "vies_solo": 0.0122,
+        "n_solo": 8742
+      },
+      "ndvi_sr": {
+        "n_validos": 724256,
+        "frac_fora_11": 0.0002,
+        "ndvi_min": -0.3428,
+        "ndvi_max": 1.3824,
+        "ndvi_mean": 0.3596
+      },
+      "n_tiles": 188,
+      "files": [
+        "sr_rgbn.tif",
+        "ndvi_sr.tif",
+        "tiles/ndvi_sr/{z}/{x}/{y}.png"
+      ]
+    },
+    {
+      "id": "reach_6a37f35764",
+      "sr_status": "PASS",
+      "reason": null,
+      "g1": {
+        "status": "PASS",
+        "ergas": 0.438,
+        "sam": 0.227,
+        "psnr_nir": 54.05
+      },
+      "g2": {
+        "status": "PASS",
+        "vies_solo": 0.0069,
+        "n_solo": 9936
+      },
+      "ndvi_sr": {
+        "n_validos": 732512,
+        "frac_fora_11": 0.0001,
+        "ndvi_min": -0.3753,
+        "ndvi_max": 1.6446,
+        "ndvi_mean": 0.3522
+      },
+      "n_tiles": 189,
+      "files": [
+        "sr_rgbn.tif",
+        "ndvi_sr.tif",
+        "tiles/ndvi_sr/{z}/{x}/{y}.png"
+      ]
+    },
+    {
+      "id": "reach_8925310867",
+      "sr_status": "PASS",
+      "reason": null,
+      "g1": {
+        "status": "PASS",
+        "ergas": 0.451,
+        "sam": 0.226,
+        "psnr_nir": 53.97
+      },
+      "g2": {
+        "status": "PASS",
+        "vies_solo": 0.0073,
+        "n_solo": 10070
+      },
+      "ndvi_sr": {
+        "n_validos": 718912,
+        "frac_fora_11": 0.0001,
+        "ndvi_min": -0.3777,
+        "ndvi_max": 1.6446,
+        "ndvi_mean": 0.3587
+      },
+      "n_tiles": 189,
+      "files": [
+        "sr_rgbn.tif",
+        "ndvi_sr.tif",
+        "tiles/ndvi_sr/{z}/{x}/{y}.png"
+      ]
+    }
+  ]
+}
