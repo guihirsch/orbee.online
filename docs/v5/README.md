@@ -17,6 +17,7 @@ v1–v4.
 | [`02-kit-campo.md`](02-kit-campo.md) | Template do kit por trecho: coordenadas, acesso, o que medir, ficha, fotos e QA |
 | [`03-congelamento-v4.md`](03-congelamento-v4.md) | Nota de congelamento da v4 com hashes, contagens, validação e regras de mudança |
 | [`04-harness-convergencia.md`](04-harness-convergencia.md) | Métricas, blocos espaciais, seed, entrada/saída e uso do harness |
+| [`05-geometria-riparia.md`](05-geometria-riparia.md) | Fase 2 (prefactor): faixa marginal do Código Florestal, buffer variável por largura, recorte de linha, HAND e máscaras |
 
 ## Código e testes
 
@@ -27,9 +28,18 @@ v1–v4.
 - `backend/tests/fixtures/convergence/synthetic_v4.json` — fixture de 12
   trechos em 3 blocos, com valores conferíveis à mão.
 
+Fase 2 (prefactor de geometria, ticket #19):
+
+- `backend/app/services/riparian_geometry.py` — faixa marginal do Código
+  Florestal, buffer variável por largura, recorte de linha, HAND e máscaras.
+- `backend/tests/test_riparian_geometry.py` — DEM 3×3 e grade UTM sintéticos,
+  incluindo máscara vazia, buffer fora do raster, DEM com NaN e rio sem
+  largura.
+
 ```bash
 cd backend
 python -m pytest tests/test_convergence.py -q
+python -m pytest tests/test_riparian_geometry.py -q
 python -m pytest tests -q
 ```
 
@@ -40,8 +50,10 @@ python -m pytest tests -q
   UI. O harness já aceita as referências; a agregação espacial real é do #17.
 - **#18:** modo campo (bases HOT/Topo, acesso, export GPX/GeoJSON, kit no
   portal).
-- **Fases 2–4:** geometria, sinal, índice/portfólio/incerteza e congelamento
-  da v5.
+- **#20:** integra o prefactor do #19 (buffer variável/HAND/máscaras) ao build
+  da v5: ANA/BHO + OSM, DEM 30 m/FABDEM, máscaras de não-restaurável, bacia
+  inteira + afluentes e relatório de cobertura.
+- **Fases 3–4:** sinal, índice/portfólio/incerteza e congelamento da v5.
 
 ## Decisões pendentes
 

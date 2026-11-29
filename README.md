@@ -71,6 +71,34 @@ pasta nova. O harness fica em `backend/app/services/convergence.py` e
 `backend/jobs/convergence_harness.py`, com testes em
 `backend/tests/test_convergence.py`.
 
+### Geometria ripária (prefactor #19)
+
+O prefactor da Fase 2 fica em `backend/app/services/riparian_geometry.py`
+(funções puras, sem rede/I/O), com testes em
+`backend/tests/test_riparian_geometry.py`. As fórmulas e limiares publicados:
+
+- **Faixa marginal** (Lei 12.651/2012, art. 4º, I), medida da margem do leito
+  regular: leito `< 10 m` → 30 m; `10 a < 50 m` → 50 m; `50 a < 200 m` →
+  100 m; `200 a < 600 m` → 200 m; `>= 600 m` → 500 m. Nos limites em que o
+  texto legal se sobrepõe (50/200/600 m) prevalece a faixa maior.
+- **Buffer aplicado à linha central** do rio (convenção OSM
+  `waterway=river`): `largura/2 + faixa`. Sem largura declarada/legível, cai
+  no **fallback fixo de 200 m** da linha (baseline da v4) — fallback de
+  método, não faixa legal.
+- **HAND**: `HAND(p) = z(p) - z(drenagem mais próxima)`, por distância
+  euclidiana na grade (sem roteamento de fluxo). A máscara usa
+  `HAND <= limiar`, com limiar obrigatório e declarado pelo método. DEM não
+  finito vira NaN; sem drenagem válida, máscara vazia.
+- **Máscaras**: buffer/máscara exigem grade em CRS projetado (metros); linha
+  fora da grade contribui zero e linha parcial é recortada antes do buffer.
+
+Detalhes, casos de borda e limitações:
+[`docs/v5/05-geometria-riparia.md`](docs/v5/05-geometria-riparia.md). Teste:
+
+```bash
+python -m pytest backend/tests/test_riparian_geometry.py -q
+```
+
 ## Backend
 
 Requer Python 3.12 (o pin de `pydantic-core` não compila em 3.14).
