@@ -50,7 +50,8 @@ def test_reaches_schema_and_filters(client):
     assert len(feats) == 6
     props = feats[0]["properties"]
     for k in ("id", "score", "band", "components", "stats_pre",
-              "stats_pos", "stats_regen", "methods_version"):
+              "stats_pos", "stats_regen", "methods_version",
+              "confidence", "score_ci", "n_cenas_min", "valid_fraction"):
         assert k in props, k
     assert set(feats[0]["properties"]["components"]) == {
         "severity", "no_regen", "connectivity", "risk", "cost"}

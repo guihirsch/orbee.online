@@ -33,12 +33,14 @@ class Manifest(BaseModel):
     search_bbox: Optional[List[float]] = None
     baseline_window: Optional[List[str]] = None
     windows: Dict[str, List[str]] = Field(default_factory=dict)
+    confidence: Dict[str, Any] = Field(default_factory=dict)
 
 
 class Summary(BaseModel):
     basin: str
     n_reaches: int
     bands: Dict[str, int] = Field(default_factory=dict)
+    confidence_counts: Dict[str, int] = Field(default_factory=dict)
     score_mean: float = 0.0
     frac_critical_reaches: float = 0.0
 
@@ -50,6 +52,7 @@ class Methods(BaseModel):
     buffer: Dict[str, Any] = Field(default_factory=dict)
     baseline_window: Optional[List[str]] = None
     windows: Dict[str, List[str]] = Field(default_factory=dict)
+    confidence: Dict[str, Any] = Field(default_factory=dict)
 
 
 class ErrorDetail(BaseModel):

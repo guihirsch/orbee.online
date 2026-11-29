@@ -279,6 +279,105 @@ def test_basins_json_lista_v4_como_preview_e_mantem_latest_v3():
     assert taquari["preview"] == "v4"
 
 
+def test_v4_publica_confianca_e_intervalo_do_escore(v4_dir):
+    from collections import Counter
+
+    from app.services.confidence import confidence_label
+
+    fc = _load(v4_dir, "reaches.geojson")
+    counts = Counter()
+    for f in fc["features"]:
+        p = f["properties"]
+        for k in ("confidence", "score_ci", "n_cenas_min", "valid_fraction"):
+            assert k in p, f"{p['id']}: {k}"
+        n_min = min(p["stats_baseline"]["n_cenas"],
+                    p["stats_pos"]["n_cenas"],
+                    p["stats_regen"]["n_cenas"])
+        assert p["n_cenas_min"] == n_min
+        assert p["valid_fraction"] == pytest.approx(
+            p["stats_regen"]["frac_validos"], abs=1e-4)
+        ci = p["score_ci"]
+        assert len(ci) == 2
+        assert 0.0 <= ci[0] <= ci[1] <= 1.0
+        assert p["confidence"] in ("low", "medium", "high")
+        assert p["confidence"] == confidence_label(
+            p["n_cenas_min"], p["valid_fraction"], ci)
+        counts[p["confidence"]] += 1
+
+    summary = _load(v4_dir, "summary.json")
+    assert summary["confidence_counts"] == {
+        "low": counts["low"], "medium": counts["medium"], "high": counts["high"]}
+
+    methods = _load(v4_dir, "methods.json")
+    rule = methods["confidence"]
+    assert rule["method"] == "seeded_bootstrap"
+    assert rule["draws"] == 1000
+    assert rule["quantiles"] == [5.0, 95.0]
+    assert rule["low"]["valid_fraction_lt"] == 0.60
+    assert "confidence" in methods["text"].lower()
+    manifest = _load(v4_dir, "manifest.json")
+    assert manifest["confidence"]["seed"] == 7
+
+
+def test_bootstrap_do_build_e_reprodutivel_com_a_mesma_seed(tmp_path):
+    out_a = tmp_path / "a" / "taquari" / "v4"
+    out_b = tmp_path / "b" / "taquari" / "v4"
+    for out in (out_a, out_b):
+        r = _run_build(out)
+        assert r.returncode == 0, r.stderr
+
+    def fingerprint(out):
+        fc = _load(out, "reaches.geojson")
+        return [(f["properties"]["id"], f["properties"]["score_ci"],
+                 f["properties"]["confidence"],
+                 f["properties"]["n_cenas_min"]) for f in fc["features"]]
+
+    assert fingerprint(out_a) == fingerprint(out_b)
+
+
+def test_gate_v10_passa_e_rejeita_confianca_incoerente(v4_dir, tmp_path):
+    report = _validate(v4_dir, tmp_path / "validation.json")
+    v10 = [c for c in report["checks"] if c["gate"] == "V10"]
+    assert v10, "gate V10 ausente"
+    assert not [c for c in v10 if c["status"] == "FAIL"], v10
+    assert any("coerentes" in c["detail"] for c in v10)
+
+    bad = tmp_path / "bad10" / "taquari" / "v4"
+    bad.parent.mkdir(parents=True)
+    bad.mkdir()
+    for name in ("reaches.geojson", "summary.json", "methods.json",
+                 "manifest.json"):
+        (bad / name).write_text((v4_dir / name).read_text())
+    fc = json.loads((bad / "reaches.geojson").read_text())
+    p = fc["features"][0]["properties"]
+    p["confidence"] = "low" if p["confidence"] != "low" else "high"
+    p["n_cenas_min"] = 99
+    (bad / "reaches.geojson").write_text(json.dumps(fc))
+
+    bad_report = _validate(bad, tmp_path / "bad10_validation.json")
+    v10_bad = [c for c in bad_report["checks"] if c["gate"] == "V10"]
+    assert [c for c in v10_bad if c["status"] == "FAIL"], v10_bad
+    assert bad_report["verdict"] == "FAIL"
+
+
+def test_artefato_v4_publicado_tem_confianca_e_ci():
+    vdir = BACKEND / "data" / "basins" / "taquari" / "v4"
+    fc = _load(vdir, "reaches.geojson")
+    assert len(fc["features"]) == 144
+    for f in fc["features"]:
+        p = f["properties"]
+        assert p["confidence"] in ("low", "medium", "high")
+        assert len(p["score_ci"]) == 2
+        assert p["n_cenas_min"] == min(
+            p["stats_baseline"]["n_cenas"], p["stats_pos"]["n_cenas"],
+            p["stats_regen"]["n_cenas"])
+    validation = _load(vdir, "validation.json")
+    assert validation["n_fail"] == 0
+    v10 = [c for c in validation["checks"] if c["gate"] == "V10"]
+    assert v10 and all(c["status"] != "FAIL" for c in v10)
+    assert "V10" in validation["gates"]
+
+
 def test_reaches_from_reusa_geometrias_da_v3_sem_osm():
     from jobs.build_basin import load_reaches_geojson
 

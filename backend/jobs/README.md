@@ -76,6 +76,33 @@ O gate V8 do `validate_basin.py` verifica buffer/máscara/bbox e rejeita
 `n_pixels_buffer=0`. O gate V9 exige a baseline jun–ago/2023 declarada no
 manifest/methods e `stats_baseline` em todos os trechos (mesma estação).
 
+### v4 — confiança e intervalo do escore
+
+Cada trecho publica `n_cenas_min`, `valid_fraction`, `score_ci` e
+`confidence` (ticket #7):
+
+- `n_cenas_min`: mínimo de cenas entre as janelas do escore
+  (baseline/pos/regen; pré/pos/regen sem baseline utilizável);
+- `valid_fraction`: fração válida do buffer na janela atual (`regen`);
+- `score_ci` `[p05, p95]`: bootstrap semeado (1000 reamostragens dos pixels
+  válidos do buffer, semente derivada da seed do build + id do trecho);
+- `confidence`: `low` se `n_cenas_min < 3`, `valid_fraction < 0,60` ou
+  largura do CI > 0,10; `medium` na faixa limítrofe (`valid_fraction < 0,75`
+  ou largura > 0,08); `high` caso contrário. A regra fica em
+  `methods.json`/`manifest.json` (`confidence`) e é conferida pelo V10.
+
+O bootstrap acrescenta ~1 min ao build (não refaz STAC). A mesma seed
+reproduz o mesmo CI; um `score_ci` já publicado é preservado na reexecução.
+
+```bash
+python backend/jobs/validate_basin.py --basin taquari --version v4 \
+  --out v2_validation/evidencias/taquari_v4_validacao.json
+```
+
+O gate V10 confere presença, faixa e coerência de `n_cenas_min`,
+`valid_fraction`, `score_ci` e `confidence` com a regra publicada, além do
+`confidence_counts` do `summary.json`.
+
 ## build_sr.py
 
 SR 2,5 m (SEN2SRLite `NonReference_RGBN_x4`) nos top-N trechos por score:

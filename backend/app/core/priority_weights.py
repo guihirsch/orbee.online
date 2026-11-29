@@ -62,6 +62,18 @@ Limitações declaradas: sem validação de campo o escore é prospecção, não
 diagnóstico; trechos com baixa fração válida carregam incerteza (ver campo
 `valid_fraction` por trecho); pesos são ajustáveis e versionados.
 
+Confiança (v4): cada trecho publica `n_cenas_min` (mínimo de cenas entre as
+janelas do escore), `valid_fraction` (fração válida do buffer na janela atual)
+e `score_ci` [p05, p95] de um bootstrap semeado (1000 reamostragens dos pixels
+válidos do buffer; semente derivada da seed do build + id do trecho, então a
+mesma seed reproduz o mesmo intervalo). O rótulo `confidence` é:
+- low se n_cenas_min < 3, valid_fraction < 0,60 ou largura do CI > 0,10;
+- medium se, sem gatilho de low, valid_fraction < 0,75 ou largura > 0,08
+  (faixa limítrofe);
+- high caso contrário.
+O CI mede ruído de amostragem dos pixels, não erro de modelo/sensor; a banda
+continua sendo atribuída pelo escore pontual.
+
 Medição no buffer (v4): as estatísticas de NDVI passam a ser calculadas dentro
 do buffer ripário de 200 m, rasterizado na grade de 10 m do composite. O bbox
 de busca STAC é derivado dos limites do buffer + 30 m de margem. `frac_critico`

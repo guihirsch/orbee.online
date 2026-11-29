@@ -72,7 +72,8 @@ def parse_args(argv=None):
                         "uniformemente por latitude (rio N→S) em vez dos N primeiros")
     p.add_argument("--synthetic", type=int, default=0, metavar="N",
                    help="Gera N trechos sintéticos (sem rede/deps geo)")
-    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--seed", type=int, default=42,
+                   help="Seed do build (sintético e bootstrap da confiança)")
     p.add_argument("--out", required=True, help="Diretório de saída versionado")
     return p.parse_args(argv)
 
@@ -92,6 +93,10 @@ def _union_bbox(reaches: list) -> list | None:
 def _manifest(basin: str, args: argparse.Namespace, n_reaches: int,
               reaches: list | None = None) -> dict:
     synthetic = bool(args.synthetic)
+    from app.services.confidence import confidence_rule
+
+    confidence = confidence_rule()
+    confidence["seed"] = args.seed
     return {
         "basin": basin,
         "built_at": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -107,6 +112,7 @@ def _manifest(basin: str, args: argparse.Namespace, n_reaches: int,
         "stats_relative_to": "buffer_pixels",
         "baseline_window": list(WINDOWS_DEFAULT[BASELINE_WINDOW]),
         "windows": {w: list(v) for w, v in WINDOWS_DEFAULT.items()},
+        "confidence": confidence,
         "search_bbox": _union_bbox(reaches or []),
         "reach_length_m": args.reach_length_m,
         "cloud_max": args.cloud_max,
@@ -243,6 +249,19 @@ def load_reaches_geojson(path: Path) -> list:
     return reaches
 
 
+def _buffer_ndvi_values(result):
+    """NDVI dos pixels válidos dentro do buffer, para o bootstrap da confiança."""
+    import numpy as np
+
+    arr = np.asarray(result.ndvi, dtype="float64")
+    mask = getattr(result, "mask", None)
+    if mask is None:
+        ok = np.isfinite(arr)
+    else:
+        ok = np.asarray(mask, dtype=bool) & np.isfinite(arr)
+    return arr[ok].astype("float64", copy=False)
+
+
 def run_real(args: argparse.Namespace) -> list:
     """Pipeline real: OSM → segmentos → S2 por trecho (lento; job offline).
 
@@ -302,6 +321,7 @@ def run_real(args: argparse.Namespace) -> list:
         )
         r["search_bbox"] = list(bb)
         stats = {}
+        samples = {}
         for w, (ini, fim) in windows.items():
             attempt = 0
             while True:
@@ -313,6 +333,7 @@ def run_real(args: argparse.Namespace) -> list:
                         buffer_margin_m=args.buffer_margin_m,
                     )
                     stats[w] = res.stats
+                    samples[w] = _buffer_ndvi_values(res)
                     break
                 except S2NoScenes as e:
                     print(f"  reach {r['id']}: {w} sem cenas ({e})", flush=True)
@@ -326,6 +347,7 @@ def run_real(args: argparse.Namespace) -> list:
                         "bbox": list(bb),
                         "mask_method": "rasterized_buffer_polygon",
                     }
+                    samples[w] = []
                     break
                 except S2BufferOutside:
                     # Falha rápido: nunca publicar máscara vazia/buffer fora.
@@ -345,6 +367,10 @@ def run_real(args: argparse.Namespace) -> list:
         r["stats_regen_2025"] = stats["regen_2025"]
         r["stats_regen"] = stats["regen"]
         r["mask_method"] = "rasterized_buffer_polygon"
+        # Amostras só em memória: o score_ci é publicado, não os pixels.
+        r["_bootstrap"] = {
+            w: vals for w, vals in samples.items() if len(vals)
+        }
         if (i + 1) % 5 == 0 or i + 1 == len(reaches):
             elapsed = time.time() - t0
             eta = elapsed / (i + 1) * (len(reaches) - i - 1)
@@ -365,16 +391,20 @@ def main(argv=None) -> int:
 
     from app.services.reaches_service import score_all, to_geojson
 
-    scored = score_all(reaches_raw)
+    scored = score_all(reaches_raw, bootstrap_seed=args.seed)
     fc = to_geojson(scored)
 
     bands: dict[str, int] = {}
+    confidence_counts = {"low": 0, "medium": 0, "high": 0}
     for r in scored:
         bands[r["band"]] = bands.get(r["band"], 0) + 1
+        if r.get("confidence") in confidence_counts:
+            confidence_counts[r["confidence"]] += 1
     summary = {
         "basin": args.basin,
         "n_reaches": len(scored),
         "bands": bands,
+        "confidence_counts": confidence_counts,
         "score_mean": round(sum(r["score"] for r in scored) / max(len(scored), 1), 4),
         "frac_critical_reaches": round(
             sum(1 for r in scored if r["band"] in ("Urgente", "Alta")) / max(len(scored), 1), 4),
@@ -382,6 +412,10 @@ def main(argv=None) -> int:
 
     from app.core.priority_weights import METHODS_TEXT, WEIGHTS
     from app.services.buffer_geometry import buffer_metadata
+    from app.services.confidence import confidence_rule
+
+    confidence = confidence_rule()
+    confidence["seed"] = args.seed
 
     tmp = Path(tempfile.mkdtemp(prefix="build_basin_"))
     try:
@@ -395,6 +429,7 @@ def main(argv=None) -> int:
             "buffer": buffer_metadata(args.buffer_m, args.buffer_margin_m),
             "baseline_window": list(WINDOWS_DEFAULT[BASELINE_WINDOW]),
             "windows": {w: list(v) for w, v in WINDOWS_DEFAULT.items()},
+            "confidence": confidence,
         })
         _write_json(tmp / "manifest.json",
                     _manifest(args.basin, args, len(scored), reaches_raw))

@@ -6,6 +6,11 @@
     "Alta": 100,
     "Média": 24
   },
+  "confidence_counts": {
+    "low": 140,
+    "medium": 1,
+    "high": 3
+  },
   "score_mean": 0.522,
   "frac_critical_reaches": 0.8333
 }

@@ -15,6 +15,11 @@ import hashlib
 from typing import Any, Dict, List, Optional
 
 from app.core.priority_weights import METHODS_VERSION, WEIGHTS, band_for
+from app.services.confidence import (
+    BOOTSTRAP_SEED,
+    confidence_fields,
+    seed_for_reach,
+)
 
 REACH_LENGTH_M = 500.0
 RESTORE_REF_HA = 25.0  # heurística de custo F1 (ver priority_weights)
@@ -105,11 +110,18 @@ def score_reach(
     }
 
 
-def score_all(reaches: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def score_all(
+    reaches: List[Dict[str, Any]],
+    *,
+    bootstrap_seed: int = BOOTSTRAP_SEED,
+) -> List[Dict[str, Any]]:
     """Aplica score com conectividade entre vizinhos do mesmo rio.
 
     Cada reach: {"river_key", "order", "stats_pre/pos/regen", "area_ha", ...}.
     Vizinhos = ordens adjacentes do mesmo river_key (usa ndvi_mean regen).
+    Quando o build anexa `_bootstrap` (pixels válidos do buffer por janela),
+    o `score_ci` é o bootstrap semeado desses pixels; um `score_ci` já
+    publicado é preservado para a reexecução não mudar o intervalo.
     """
     by_river: Dict[str, List[Dict[str, Any]]] = {}
     for r in reaches:
@@ -137,7 +149,26 @@ def score_all(reaches: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
                 reach_area_ha=float(r.get("area_ha", 5.0)),
                 stats_baseline=r.get("stats_baseline"),
             )
-            out.append({**r, **scored, "methods_version": METHODS_VERSION})
+            stats_by_window = {
+                "baseline": r.get("stats_baseline") or {},
+                "pre": r.get("stats_pre") or {},
+                "pos": r.get("stats_pos") or {},
+                "regen_2025": r.get("stats_regen_2025") or {},
+                "regen": r.get("stats_regen") or {},
+            }
+            samples = r.pop("_bootstrap", None)
+            confidence = confidence_fields(
+                stats_by_window,
+                samples=samples,
+                published_ci=r.get("score_ci"),
+                neighbor_regen_mean=nmean,
+                reach_area_ha=float(r.get("area_ha", 5.0)),
+                seed=seed_for_reach(
+                    bootstrap_seed, str(r.get("id") or "reach")
+                ),
+            )
+            out.append({**r, **scored, **confidence,
+                        "methods_version": METHODS_VERSION})
     return out
 
 
@@ -157,6 +188,9 @@ def to_geojson(reaches: List[Dict[str, Any]]) -> Dict[str, Any]:
             "components": r.get("components"),
             "delta_regen": r.get("delta_regen"),
             "valid_fraction": r.get("valid_fraction"),
+            "n_cenas_min": r.get("n_cenas_min"),
+            "score_ci": r.get("score_ci"),
+            "confidence": r.get("confidence"),
             "area_ha": r.get("area_ha"),
             "length_m": r.get("length_m"),
             "search_bbox": r.get("search_bbox"),
