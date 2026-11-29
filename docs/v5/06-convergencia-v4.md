@@ -22,7 +22,7 @@ Este documento confronta o ranking **congelado** da v4 com mapas independentes. 
 |---|---|
 | Unidade primária | trecho da v4 (144) |
 | Buffer | 200 m (o mesmo do build v4) |
-| Blocos espaciais | 14 blocos de 5 km |
+| Blocos espaciais | 14 blocos de 5 km com `reference_lat=-30.0` fixo; a doc do #16 registra 15 com a mediana da entrada |
 | Sensibilidade de bloco | 2,5 km / 5 km / 10 km |
 | Seed / draws | 42 / 1000 |
 | IC | 95% percentílico |
