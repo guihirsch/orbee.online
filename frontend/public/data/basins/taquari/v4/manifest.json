@@ -1,6 +1,6 @@
 {
   "basin": "taquari",
-  "built_at": "2026-11-28T17:49:00.116134+00:00",
+  "built_at": "2026-11-28T18:41:11.211753+00:00",
   "methods_version": "f2-2026-11",
   "region": "Lajeado, Rio Grande do Sul, Brasil",
   "buffer_m": 200.0,
@@ -33,6 +33,36 @@
       "2026-06-01",
       "2026-08-31"
     ]
+  },
+  "confidence": {
+    "method": "seeded_bootstrap",
+    "draws": 1000,
+    "quantiles": [
+      5.0,
+      95.0
+    ],
+    "seed_derivation": "sha256(build_seed:reach_id)",
+    "score_windows": [
+      "baseline",
+      "pos",
+      "regen"
+    ],
+    "legacy_score_windows": [
+      "pre",
+      "pos",
+      "regen"
+    ],
+    "low": {
+      "n_cenas_min_lt": 3,
+      "valid_fraction_lt": 0.6,
+      "ci_width_gt": 0.1
+    },
+    "medium": {
+      "valid_fraction_lt": 0.75,
+      "ci_width_gt": 0.08
+    },
+    "high": "nenhum gatilho de low e fora da faixa limítrofe",
+    "seed": 42
   },
   "search_bbox": [
     -52.002533,

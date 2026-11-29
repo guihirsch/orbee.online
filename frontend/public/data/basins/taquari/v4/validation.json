@@ -1,7 +1,7 @@
 {
   "basin": "taquari",
   "version": "v4",
-  "validated_at": "2026-11-28T17:49:11.318120+00:00",
+  "validated_at": "2026-11-28T18:42:53.370716+00:00",
   "gates": [
     "V1",
     "V2",
@@ -11,9 +11,10 @@
     "V6",
     "V7",
     "V8",
-    "V9"
+    "V9",
+    "V10"
   ],
-  "n_checks": 284,
+  "n_checks": 286,
   "n_fail": 0,
   "n_warn": 267,
   "verdict": "PASS_WITH_WARNS",
@@ -1417,6 +1418,16 @@
       "gate": "V9",
       "status": "PASS",
       "detail": "baseline presente em 144/144 trechos"
+    },
+    {
+      "gate": "V10",
+      "status": "PASS",
+      "detail": "confiança/CI coerentes em 144/144 trechos (low 140, medium 1, high 3)"
+    },
+    {
+      "gate": "V10",
+      "status": "PASS",
+      "detail": "summary.confidence_counts reconciliado"
     },
     {
       "gate": "V5",
