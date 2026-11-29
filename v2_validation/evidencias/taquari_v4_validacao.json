@@ -1,0 +1,3277 @@
+{
+  "basin": "taquari",
+  "version": "v4",
+  "validated_at": "2026-11-29T02:15:11.160722+00:00",
+  "gates": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12"
+  ],
+  "n_checks": 456,
+  "n_fail": 143,
+  "n_warn": 266,
+  "verdict": "FAIL",
+  "verdicts": {
+    "consistency": {
+      "gates": [
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12"
+      ],
+      "n_checks": 309,
+      "n_fail": 0,
+      "n_warn": 264,
+      "verdict": "PASS_WITH_WARNS"
+    },
+    "crosscheck_v7": {
+      "gates": [
+        "V7"
+      ],
+      "n_checks": 147,
+      "n_fail": 143,
+      "n_warn": 2,
+      "verdict": "FAIL"
+    },
+    "overall": {
+      "gates": [
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12"
+      ],
+      "n_checks": 456,
+      "n_fail": 143,
+      "n_warn": 266,
+      "verdict": "FAIL"
+    }
+  },
+  "checks": [
+    {
+      "gate": "V1",
+      "status": "PASS",
+      "detail": "pesos somam 1"
+    },
+    {
+      "gate": "V1",
+      "status": "PASS",
+      "detail": "score/banda/componentes reexecutados em 144 trechos"
+    },
+    {
+      "gate": "V1",
+      "status": "PASS",
+      "detail": "summary/manifest reconciliam (144 trechos, {'Urgente': 15, 'Alta': 26, 'Média': 67, 'Baixa': 36})"
+    },
+    {
+      "gate": "V1",
+      "status": "PASS",
+      "detail": "144 geometrias válidas (~500 m, centroides no piloto)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_0b74ff2e45: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7ea0d536ea/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_673973be9c/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_673973be9c: frac_validos pos baixo (0.3462484624846248)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_673973be9c: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7007419362: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2222101815: frac_validos pos baixo (0.23357888275015345)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2222101815: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_d0e36e653b/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_d0e36e653b: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f4cf439b00/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f4cf439b00: frac_validos pos baixo (0.39551321450522436)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f4cf439b00: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_21e13af9c2: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f754dc427f: frac_validos pos baixo (0.31900521952717226)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f754dc427f: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_a0282c3bc4/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_a0282c3bc4: frac_validos pos baixo (0.3022162525184688)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_a0282c3bc4: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2a6f304e2c/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2a6f304e2c: frac_validos pos baixo (0.3340669014084507)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2a6f304e2c: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_94c367631d/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_94c367631d: frac_validos pos baixo (0.3356944872189714)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_94c367631d: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f6290d4143: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_aeabd0fb78/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_aeabd0fb78: frac_validos pos baixo (0.36098310291858676)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_aeabd0fb78: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_738aaf8d40: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_bb6c8c8545: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_e7f59001fc: frac_validos pos baixo (0.3490304709141274)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_e7f59001fc: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2754c8b25c: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_55fadacff1: frac_validos pos baixo (0.37165693206271133)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_55fadacff1: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3608b9ed33: frac_validos pos baixo (0.3757687576875769)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3608b9ed33: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_537bb6c9c4: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_ea26882f77: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3a3b2bcd2b: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7236d02ed8: frac_validos pos baixo (0.3715437788018433)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7236d02ed8: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_37a64273c7: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_23ac72398a: frac_validos pos baixo (0.2861973562865048)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_23ac72398a: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_26526c0878: frac_validos pos baixo (0.34848019649984646)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_26526c0878: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_78a5db4203: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_e283ca3c6e: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_ba0e389a44/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_ba0e389a44: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_1dcf823fcf/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_1dcf823fcf: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_a5869f03e9: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b4554713bd: frac_validos pos baixo (0.20331695331695332)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b4554713bd: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_0834718841/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_0834718841: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_ffa4144255/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_ffa4144255: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_66dc5458ba: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_4fb4ba8b33: frac_validos pos baixo (0.37776412776412777)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_4fb4ba8b33: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7098e29005/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7098e29005: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_27bc71c7e3: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_ded1d3a7b2: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7667eab8e8/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7667eab8e8: frac_validos pos baixo (0.3781874039938556)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7667eab8e8: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_9645e89df0: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_000a816f46: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_96c6a4a75e: frac_validos pos baixo (0.3842429577464789)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_96c6a4a75e: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_837a3ec528: frac_validos pos baixo (0.35382723639717184)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_837a3ec528: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2e24961877: frac_validos pos baixo (0.3695050722410083)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2e24961877: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_708296b249: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_a7c38345eb: frac_validos pos baixo (0.23733455043359197)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_a7c38345eb: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_0da8662155: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_d02b504996: frac_validos pos baixo (0.3897223108841366)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_d02b504996: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_aa483f428c: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_0245df56f0/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_0245df56f0: frac_validos pos baixo (0.3515673017824216)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_0245df56f0: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_674173c944/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_674173c944: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_4708abf208: frac_validos pos baixo (0.15826674861708667)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_4708abf208: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_fc1c926add: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_1a01fad12c: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_57c30532a5: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_dd3bd22a93: frac_validos pos baixo (0.367240319606638)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_dd3bd22a93: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_c268c6a85e/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_c268c6a85e: frac_validos pos baixo (0.34035759897828866)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_c268c6a85e: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_4481a356c7: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_5b9fb6787c/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_5b9fb6787c: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_e809f30561: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b56d767a0c: frac_validos pos baixo (0.22164770768700448)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b56d767a0c: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_d435b4fe98: frac_validos pos baixo (0.3726574500768049)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_d435b4fe98: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3afc15807d/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3afc15807d: frac_validos pos baixo (0.3857977251767599)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3afc15807d: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_73a3280bde/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_73a3280bde: frac_validos pos baixo (0.3883256528417819)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_73a3280bde: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_6a888cfc28: frac_validos pos baixo (0.23840245775729646)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_6a888cfc28: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_81d4712500: frac_validos pos baixo (0.3424279583077866)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_81d4712500: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_9f5a30283a: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_8ab56afa30: frac_validos pos baixo (0.3794903285231808)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_8ab56afa30: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_e216c82955: frac_validos pos baixo (0.38629379225568533)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_e216c82955: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_981bb924c0/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_981bb924c0: frac_validos pos baixo (0.33599263577784594)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_981bb924c0: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3d3b752a3f/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3d3b752a3f: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_42e089c6ad: frac_validos pos baixo (0.20651505838967424)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_42e089c6ad: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2103625ca8: frac_validos pos baixo (0.3741140215716487)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2103625ca8: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_411f2221fb: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_404ad193b3: frac_validos pos baixo (0.2554038680318544)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_404ad193b3: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_5a440d984d/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_5a440d984d: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_5edc89858d: frac_validos pos baixo (0.3156923076923077)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_5edc89858d: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_54ebf03b0d/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_54ebf03b0d: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f4f74928d9/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f4f74928d9: frac_validos pos baixo (0.3104294478527607)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f4f74928d9: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_04cce42693: frac_validos pos baixo (0.2842234499693063)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_04cce42693: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_79adcc6ec6: frac_validos pos baixo (0.3515505066011667)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_79adcc6ec6: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_d51e2efc02/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_d51e2efc02: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_6a37f35764/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_6a37f35764: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f2be8a0290: frac_validos pos baixo (0.15314215985356924)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f2be8a0290: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f76e3bb968/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f76e3bb968: frac_validos pos baixo (0.31643625192012287)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f76e3bb968: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_eebf90fa5e/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_eebf90fa5e: frac_validos pos baixo (0.25751995089011664)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_eebf90fa5e: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f556bac258: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_646f666c04: frac_validos pos baixo (0.3603437691835482)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_646f666c04: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_a9bb0c7794/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_a9bb0c7794: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_8925310867/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_8925310867: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_5e88240e65/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_5e88240e65: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_8e7dbccc17/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_8e7dbccc17: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b7e3ebe1ca: frac_validos pos baixo (0.36575636698373737)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b7e3ebe1ca: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7995312810/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7995312810: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_803709f74a/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_803709f74a: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_68c933a9cd/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_68c933a9cd: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_9fe5ab970a/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_9fe5ab970a: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_4cb6659f1e: frac_validos pos baixo (0.38992938286766965)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_4cb6659f1e: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_45eb8999a8/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_45eb8999a8: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_c42cf1d407/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_c42cf1d407: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7bd1f1b0e4/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7bd1f1b0e4: frac_validos pos baixo (0.3838352796558082)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7bd1f1b0e4: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_f3224ab100/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_cf54aaffd5: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2b66c9170a/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2b66c9170a: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_e3b6e0f79b/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_e3b6e0f79b: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_344a2809b6/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_344a2809b6: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3a4be1d7f5: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_92fc318495/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_92fc318495: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_cdb416edf3/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_aa5efa600c/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_aa5efa600c: frac_validos pos baixo (0.3046153846153846)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_aa5efa600c: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7a0cc84808: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7dd3628634/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_7dd3628634: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2a1fd99551/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2a1fd99551: frac_validos pos baixo (0.3769987699876999)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2a1fd99551: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b379027f86: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b7bb7040c3/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b7bb7040c3: frac_validos pos baixo (0.322679778733866)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b7bb7040c3: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_fd60a15ed1/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_fd60a15ed1: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_159bd0f90f: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b5f68a9621/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b5f68a9621: frac_validos pos baixo (0.2885266071977853)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b5f68a9621: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_aad630c563/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_aad630c563: frac_validos pos baixo (0.3880688806888069)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_aad630c563: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_21ca990c85: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_c920fff593/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_c920fff593: frac_validos pos baixo (0.32211735740664754)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_c920fff593: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_56b3354dea/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_56b3354dea: frac_validos pos baixo (0.3631336405529954)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_56b3354dea: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_1523791a4d: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_ba47660aed/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_ba47660aed: frac_validos pos baixo (0.37841992007377806)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_ba47660aed: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3d9ed468a6: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b451f9b9c2/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b451f9b9c2: frac_validos pos baixo (0.30703101013202333)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b451f9b9c2: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_dd1b1cc34e: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_147f560a39/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_147f560a39: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3029ea2c51: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_86a9f19751/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_86a9f19751: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b68121f35d: frac_validos pos baixo (0.37915129151291516)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_b68121f35d: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_debb591845/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_debb591845: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_a132218f83: frac_validos pos baixo (0.21641561635413464)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_a132218f83: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_2f45ccd3c3/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3c5d2c4873: frac_validos pos baixo (0.3193768257059396)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3c5d2c4873: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3a140cb0c3/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_3a140cb0c3: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_d701a49d04/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_d701a49d04: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_797e17a534/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_797e17a534: frac_validos pos baixo (0.337151584574265)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_797e17a534: frac_validos regen baixo"
+    },
+    {
+      "gate": "V2",
+      "status": "PASS",
+      "detail": "intervalos S2 íntegros; déficits só como WARN"
+    },
+    {
+      "gate": "V3",
+      "status": "PASS",
+      "detail": "queda pre→pos em 144/144 (dano do evento)"
+    },
+    {
+      "gate": "V3",
+      "status": "PASS",
+      "detail": "recuperação pos→regen em 143/144"
+    },
+    {
+      "gate": "V3",
+      "status": "PASS",
+      "detail": "risk = surgimento de criticidade em todos"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_7ea0d536ea: pixels SR fora de [-1,1] = 0.0001 (média 0.460, n=738432)"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_7ea0d536ea: 189 tiles íntegros em disco"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_803709f74a: pixels SR fora de [-1,1] = 0.0001 (média 0.386, n=732736)"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_803709f74a: 188 tiles íntegros em disco"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_aa483f428c: pixels SR fora de [-1,1] = 0.0002 (média 0.360, n=724256)"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_aa483f428c: 188 tiles íntegros em disco"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_6a37f35764: pixels SR fora de [-1,1] = 0.0001 (média 0.352, n=732512)"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_6a37f35764: 189 tiles íntegros em disco"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_8925310867: pixels SR fora de [-1,1] = 0.0001 (média 0.359, n=718912)"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_8925310867: 189 tiles íntegros em disco"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "figura 10m×SR em v2_validation/evidencias/taquari_v4_sr_25m.png"
+    },
+    {
+      "gate": "V7",
+      "status": "PASS",
+      "detail": "crosscheck na janela regen 2026-06-01..2026-08-31 (a mesma do score)"
+    },
+    {
+      "gate": "V7",
+      "status": "PASS",
+      "detail": "crosscheck cobre 144/144 trechos"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_0b74ff2e45: S2×CBERS Δmean=-0.208 Δcrit=0.5739 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_7ea0d536ea: S2×CBERS Δmean=-0.0527 Δcrit=0.2566 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_673973be9c: S2×CBERS Δmean=-0.1476 Δcrit=0.3705 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_7007419362: S2×CBERS Δmean=-0.1966 Δcrit=0.42 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_2222101815: S2×CBERS Δmean=-0.2762 Δcrit=0.6297 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_d0e36e653b: S2×CBERS Δmean=-0.2852 Δcrit=0.7215 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_f4cf439b00: S2×CBERS Δmean=-0.2425 Δcrit=0.7526 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_21e13af9c2: S2×CBERS Δmean=-0.1621 Δcrit=0.3896 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_f754dc427f: S2×CBERS Δmean=-0.2193 Δcrit=0.6117 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_a0282c3bc4: S2×CBERS Δmean=-0.1911 Δcrit=0.5055 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_2a6f304e2c: S2×CBERS Δmean=-0.249 Δcrit=0.7692 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_94c367631d: S2×CBERS Δmean=-0.2038 Δcrit=0.3819 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_f6290d4143: S2×CBERS Δmean=-0.2557 Δcrit=0.6014 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_f2ba2f5a84: S2×CBERS Δmean=-0.1435 Δcrit=0.5629 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_ecc0ad7bbc: S2×CBERS Δmean=-0.1489 Δcrit=0.6329 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_aeabd0fb78: S2×CBERS Δmean=-0.2603 Δcrit=0.6006 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_738aaf8d40: S2×CBERS Δmean=-0.3014 Δcrit=0.6502 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_bb6c8c8545: S2×CBERS Δmean=-0.1908 Δcrit=0.4389 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_e7f59001fc: S2×CBERS Δmean=-0.3251 Δcrit=0.816 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_2754c8b25c: S2×CBERS Δmean=-0.2284 Δcrit=0.6823 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_55fadacff1: S2×CBERS Δmean=-0.268 Δcrit=0.6409 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_3608b9ed33: S2×CBERS Δmean=-0.2581 Δcrit=0.6463 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_537bb6c9c4: S2×CBERS Δmean=-0.2408 Δcrit=0.7056 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_ea26882f77: S2×CBERS Δmean=-0.2752 Δcrit=0.7699 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_3a3b2bcd2b: S2×CBERS Δmean=-0.2811 Δcrit=0.6731 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_7236d02ed8: S2×CBERS Δmean=-0.2898 Δcrit=0.6959 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_37a64273c7: S2×CBERS Δmean=-0.2821 Δcrit=0.747 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_23ac72398a: S2×CBERS Δmean=-0.1914 Δcrit=0.5234 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_26526c0878: S2×CBERS Δmean=-0.2542 Δcrit=0.615 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_78a5db4203: S2×CBERS Δmean=-0.3849 Δcrit=0.7993 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_e283ca3c6e: S2×CBERS Δmean=-0.2928 Δcrit=0.7114 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_d16b0df888: S2×CBERS Δmean=-0.1141 Δcrit=0.5077 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_ba0e389a44: S2×CBERS Δmean=-0.1134 Δcrit=0.2987 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_1dcf823fcf: S2×CBERS Δmean=-0.1947 Δcrit=0.5649 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_a5869f03e9: S2×CBERS Δmean=-0.1303 Δcrit=0.2705 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_b4554713bd: S2×CBERS Δmean=-0.2672 Δcrit=0.6182 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_0834718841: S2×CBERS Δmean=-0.3285 Δcrit=0.7625 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_ffa4144255: S2×CBERS Δmean=-0.1489 Δcrit=0.4738 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_66dc5458ba: S2×CBERS Δmean=-0.2171 Δcrit=0.3984 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_4fb4ba8b33: S2×CBERS Δmean=-0.2471 Δcrit=0.6925 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_7098e29005: S2×CBERS Δmean=-0.1804 Δcrit=0.5475 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_27bc71c7e3: S2×CBERS Δmean=-0.287 Δcrit=0.5446 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_ded1d3a7b2: S2×CBERS Δmean=-0.1672 Δcrit=0.5518 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_7667eab8e8: S2×CBERS Δmean=-0.2605 Δcrit=0.6963 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_9645e89df0: S2×CBERS Δmean=-0.243 Δcrit=0.5495 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_000a816f46: S2×CBERS Δmean=-0.2163 Δcrit=0.528 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_96c6a4a75e: S2×CBERS Δmean=-0.1976 Δcrit=0.591 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_837a3ec528: S2×CBERS Δmean=-0.216 Δcrit=0.6007 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_2e24961877: S2×CBERS Δmean=-0.2894 Δcrit=0.6754 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_708296b249: S2×CBERS Δmean=-0.2612 Δcrit=0.7582 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_a7c38345eb: S2×CBERS Δmean=-0.2073 Δcrit=0.5545 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_0da8662155: S2×CBERS Δmean=-0.3028 Δcrit=0.7567 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_d02b504996: S2×CBERS Δmean=-0.3326 Δcrit=0.7277 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_aa483f428c: S2×CBERS Δmean=-0.1092 Δcrit=0.3669 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_0245df56f0: S2×CBERS Δmean=-0.1785 Δcrit=0.3881 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_674173c944: S2×CBERS Δmean=-0.2313 Δcrit=0.6212 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_4708abf208: S2×CBERS Δmean=-0.2592 Δcrit=0.6503 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_fc1c926add: S2×CBERS Δmean=-0.3241 Δcrit=0.7408 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_1a01fad12c: S2×CBERS Δmean=-0.1442 Δcrit=0.4475 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_57c30532a5: S2×CBERS Δmean=-0.2611 Δcrit=0.4438 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_dd3bd22a93: S2×CBERS Δmean=-0.234 Δcrit=0.4858 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_c268c6a85e: S2×CBERS Δmean=-0.2395 Δcrit=0.736 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_4481a356c7: S2×CBERS Δmean=-0.2247 Δcrit=0.6687 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_5b9fb6787c: S2×CBERS Δmean=-0.1277 Δcrit=0.4664 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_e809f30561: S2×CBERS Δmean=-0.2038 Δcrit=0.6207 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_b56d767a0c: S2×CBERS Δmean=-0.301 Δcrit=0.7778 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_d435b4fe98: S2×CBERS Δmean=-0.3237 Δcrit=0.8002 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_3afc15807d: S2×CBERS Δmean=-0.2004 Δcrit=0.5672 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_73a3280bde: S2×CBERS Δmean=-0.191 Δcrit=0.543 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_6a888cfc28: S2×CBERS Δmean=-0.2624 Δcrit=0.6647 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_81d4712500: S2×CBERS Δmean=-0.2516 Δcrit=0.6159 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_5fae6306b2: S2×CBERS Δmean=-0.1504 Δcrit=0.5568 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_9f5a30283a: S2×CBERS Δmean=-0.2039 Δcrit=0.3857 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_8ab56afa30: S2×CBERS Δmean=-0.2326 Δcrit=0.4969 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_e216c82955: S2×CBERS Δmean=-0.3534 Δcrit=0.8274 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_981bb924c0: S2×CBERS Δmean=-0.2471 Δcrit=0.689 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_3d3b752a3f: S2×CBERS Δmean=-0.1576 Δcrit=0.5084 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_42e089c6ad: S2×CBERS Δmean=-0.2235 Δcrit=0.5909 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_2103625ca8: S2×CBERS Δmean=-0.3023 Δcrit=0.7272 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_411f2221fb: S2×CBERS Δmean=-0.193 Δcrit=0.4461 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_404ad193b3: S2×CBERS Δmean=-0.1823 Δcrit=0.4414 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_5a440d984d: S2×CBERS Δmean=-0.1977 Δcrit=0.5404 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_5edc89858d: S2×CBERS Δmean=-0.3341 Δcrit=0.722 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_54ebf03b0d: S2×CBERS Δmean=-0.2846 Δcrit=0.6938 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_f4f74928d9: S2×CBERS Δmean=-0.2523 Δcrit=0.5225 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_04cce42693: S2×CBERS Δmean=-0.2747 Δcrit=0.6766 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_79adcc6ec6: S2×CBERS Δmean=-0.3195 Δcrit=0.7653 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_d51e2efc02: S2×CBERS Δmean=-0.2341 Δcrit=0.4761 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_6a37f35764: S2×CBERS Δmean=-0.1023 Δcrit=0.317 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_f2be8a0290: S2×CBERS Δmean=-0.2997 Δcrit=0.6891 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_f76e3bb968: S2×CBERS Δmean=-0.2952 Δcrit=0.681 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_eebf90fa5e: S2×CBERS Δmean=-0.3269 Δcrit=0.7226 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_f556bac258: S2×CBERS Δmean=-0.3235 Δcrit=0.8121 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_646f666c04: S2×CBERS Δmean=-0.3794 Δcrit=0.7961 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_a9bb0c7794: S2×CBERS Δmean=-0.2833 Δcrit=0.4899 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_8925310867: S2×CBERS Δmean=-0.0825 Δcrit=0.3155 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_5e88240e65: S2×CBERS Δmean=-0.2453 Δcrit=0.6403 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_8e7dbccc17: S2×CBERS Δmean=-0.1687 Δcrit=0.5076 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_b7e3ebe1ca: S2×CBERS Δmean=-0.2952 Δcrit=0.8269 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_7995312810: S2×CBERS Δmean=-0.2495 Δcrit=0.5328 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "WARN",
+      "detail": "reach_803709f74a: S2×CBERS Δmean=-0.0468 Δcrit=0.1678 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_68c933a9cd: S2×CBERS Δmean=-0.3072 Δcrit=0.7029 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_9fe5ab970a: S2×CBERS Δmean=-0.0872 Δcrit=0.2892 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_4cb6659f1e: S2×CBERS Δmean=-0.3049 Δcrit=0.781 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_45eb8999a8: S2×CBERS Δmean=-0.2293 Δcrit=0.6527 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_c42cf1d407: S2×CBERS Δmean=-0.125 Δcrit=0.3473 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_7bd1f1b0e4: S2×CBERS Δmean=-0.3288 Δcrit=0.7996 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_f3224ab100: S2×CBERS Δmean=-0.1227 Δcrit=0.4057 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_cf54aaffd5: S2×CBERS Δmean=-0.3607 Δcrit=0.844 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_2b66c9170a: S2×CBERS Δmean=-0.2796 Δcrit=0.6575 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_e3b6e0f79b: S2×CBERS Δmean=-0.242 Δcrit=0.732 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_344a2809b6: S2×CBERS Δmean=-0.0912 Δcrit=0.3445 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_3a4be1d7f5: S2×CBERS Δmean=-0.3483 Δcrit=0.8297 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_92fc318495: S2×CBERS Δmean=-0.2751 Δcrit=0.7121 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_cdb416edf3: S2×CBERS Δmean=-0.1978 Δcrit=0.6335 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_aa5efa600c: S2×CBERS Δmean=-0.1132 Δcrit=0.3276 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_7a0cc84808: S2×CBERS Δmean=-0.4022 Δcrit=0.8403 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_7dd3628634: S2×CBERS Δmean=-0.2081 Δcrit=0.7055 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_2a1fd99551: S2×CBERS Δmean=-0.1878 Δcrit=0.4911 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_b379027f86: S2×CBERS Δmean=-0.3238 Δcrit=0.7729 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_b7bb7040c3: S2×CBERS Δmean=-0.3092 Δcrit=0.8253 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_fd60a15ed1: S2×CBERS Δmean=-0.1507 Δcrit=0.3264 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_159bd0f90f: S2×CBERS Δmean=-0.2923 Δcrit=0.7196 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_b5f68a9621: S2×CBERS Δmean=-0.3615 Δcrit=0.8729 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_aad630c563: S2×CBERS Δmean=-0.2271 Δcrit=0.651 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_21ca990c85: S2×CBERS Δmean=-0.3575 Δcrit=0.8772 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_c920fff593: S2×CBERS Δmean=-0.2767 Δcrit=0.6947 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_56b3354dea: S2×CBERS Δmean=-0.2429 Δcrit=0.6738 (cenas: 2)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_1523791a4d: S2×CBERS Δmean=-0.366 Δcrit=0.8711 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_ba47660aed: S2×CBERS Δmean=-0.1993 Δcrit=0.4716 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_3d9ed468a6: S2×CBERS Δmean=-0.3334 Δcrit=0.7738 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_b451f9b9c2: S2×CBERS Δmean=-0.2034 Δcrit=0.4415 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_dd1b1cc34e: S2×CBERS Δmean=-0.3542 Δcrit=0.8225 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_147f560a39: S2×CBERS Δmean=-0.1814 Δcrit=0.432 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_3029ea2c51: S2×CBERS Δmean=-0.3377 Δcrit=0.7609 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_86a9f19751: S2×CBERS Δmean=-0.2358 Δcrit=0.4859 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_b68121f35d: S2×CBERS Δmean=-0.2615 Δcrit=0.5333 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_debb591845: S2×CBERS Δmean=-0.2474 Δcrit=0.5636 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_a132218f83: S2×CBERS Δmean=-0.2783 Δcrit=0.6634 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_2f45ccd3c3: S2×CBERS Δmean=-0.2707 Δcrit=0.5816 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_3c5d2c4873: S2×CBERS Δmean=-0.2726 Δcrit=0.6775 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_3a140cb0c3: S2×CBERS Δmean=-0.2401 Δcrit=0.5535 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_d701a49d04: S2×CBERS Δmean=-0.2233 Δcrit=0.5742 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "FAIL",
+      "detail": "reach_797e17a534: S2×CBERS Δmean=-0.1417 Δcrit=0.3878 (cenas: 1)"
+    },
+    {
+      "gate": "V7",
+      "status": "WARN",
+      "detail": "ordenação S2×CBERS inconclusiva (Spearman 0.226, n=144; viés absoluto DN-vs-SR domina; campo decide)"
+    },
+    {
+      "gate": "V8",
+      "status": "PASS",
+      "detail": "buffer_m=200.0 m, máscara=rasterized_buffer_polygon"
+    },
+    {
+      "gate": "V8",
+      "status": "PASS",
+      "detail": "bbox derivado do buffer + margem (30.0 m)"
+    },
+    {
+      "gate": "V8",
+      "status": "PASS",
+      "detail": "search_bbox do build dentro do WGS84: [-52.002533, -29.623761, -51.865877, -29.277972]"
+    },
+    {
+      "gate": "V8",
+      "status": "PASS",
+      "detail": "máscara do buffer cobriu 720/720 trechos×janelas com contagem de pixels compatível"
+    },
+    {
+      "gate": "V9",
+      "status": "PASS",
+      "detail": "baseline=['2023-06-01', '2023-08-31'] declarada no manifest"
+    },
+    {
+      "gate": "V9",
+      "status": "PASS",
+      "detail": "baseline_window reconciliado entre manifest/methods"
+    },
+    {
+      "gate": "V9",
+      "status": "PASS",
+      "detail": "baseline/pos/regen na mesma estação (jun–ago)"
+    },
+    {
+      "gate": "V9",
+      "status": "PASS",
+      "detail": "baseline presente em 144/144 trechos"
+    },
+    {
+      "gate": "V10",
+      "status": "PASS",
+      "detail": "confiança/CI coerentes em 144/144 trechos (low 140, medium 1, high 3)"
+    },
+    {
+      "gate": "V10",
+      "status": "PASS",
+      "detail": "summary.confidence_counts reconciliado"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "método publicado: band_method=percentile (bandas relativas à distribuição da versão)"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "fatias 10/25/40/25 publicadas"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "cortes p25/p65/p90 ordenados: Média≥0.4516 < Alta≥0.5657 < Urgente≥0.6794"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "cortes absolutos antigos preservados (0,66/0,40/0,20) para comparação"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "cortes conferem com os percentis da distribuição ({'Urgente': 0.6794, 'Alta': 0.5657, 'Média': 0.4516, 'Baixa': 0.0})"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "bandas conferem com cortes+CI em 144 trechos (10 rebaixados por CI)"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "distribuição pontual segue as fatias {'Alta': 36, 'Urgente': 15, 'Média': 57, 'Baixa': 36}"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "contagens pós-CI reconciliam: {'Alta': 26, 'Urgente': 15, 'Média': 67, 'Baixa': 36}"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "summary.band_counts/band_method reconciliados"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "manifest.band_method/band_cutoffs reconciliados"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "quatro bandas populadas"
+    },
+    {
+      "gate": "V12",
+      "status": "PASS",
+      "detail": "método publicado: 1000 sorteios Dirichlet (concentração 50.0, seed 42, top-20)"
+    },
+    {
+      "gate": "V12",
+      "status": "PASS",
+      "detail": "resumo reconciliado: overlap 0.9726, tau 0.9347, 3 instáveis no top-20"
+    },
+    {
+      "gate": "V12",
+      "status": "PASS",
+      "detail": "rank_stability reconciliado por trecho em 144 features; 3 do top-20 sinalizados"
+    },
+    {
+      "gate": "V5",
+      "status": "PASS",
+      "detail": "todos os trechos no rio_taquari (Lajeado/RS)"
+    },
+    {
+      "gate": "V5",
+      "status": "WARN",
+      "detail": "ordens não-sequenciais (várias linhas OSM): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 23, 24]"
+    },
+    {
+      "gate": "V6",
+      "status": "PASS",
+      "detail": "SHA dos pesos confere (c895c7da8a8d…)"
+    },
+    {
+      "gate": "V6",
+      "status": "WARN",
+      "detail": "gap de proveniência: IDs das cenas STAC por trecho/janela (só n_cenas registrado) (registrar no próximo build)"
+    }
+  ],
+  "limits": "sem verdade de campo: veredito máximo = consistente + fisicamente plausível + SR fiel; escore é prospecção, não diagnóstico.",
+  "sensitivity": {
+    "method": "dirichlet_weights",
+    "draws": 1000,
+    "concentration": 50.0,
+    "seed": 42,
+    "top_n": 20,
+    "effective_top_n": 20,
+    "n_reaches": 144,
+    "weights": {
+      "severity": 0.35,
+      "no_regen": 0.25,
+      "connectivity": 0.2,
+      "risk": 0.15,
+      "cost": 0.05
+    },
+    "component_order": [
+      "severity",
+      "no_regen",
+      "connectivity",
+      "risk",
+      "cost"
+    ],
+    "rank_stability_definition": "fração dos sorteios em que o trecho permanece no top-20",
+    "rank_stability_threshold": 0.9,
+    "robust_thresholds": {
+      "top20_overlap_mean": 0.9,
+      "kendall_tau_mean": 0.9,
+      "moderate_overlap_mean": 0.75,
+      "moderate_kendall_tau_mean": 0.75
+    },
+    "top20_overlap_mean": 0.9726,
+    "kendall_tau_mean": 0.9347,
+    "top20_robust": "robust",
+    "n_rank_unstable": 3,
+    "rank_unstable": [
+      {
+        "id": "reach_673973be9c",
+        "baseline_rank": 18,
+        "rank_stability": 0.831,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_0b74ff2e45",
+        "baseline_rank": 19,
+        "rank_stability": 0.767,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_8ab56afa30",
+        "baseline_rank": 20,
+        "rank_stability": 0.881,
+        "rank_unstable": true
+      }
+    ],
+    "reaches": [
+      {
+        "id": "reach_7ea0d536ea",
+        "baseline_rank": 1,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_803709f74a",
+        "baseline_rank": 2,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_aa483f428c",
+        "baseline_rank": 3,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_6a37f35764",
+        "baseline_rank": 4,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_8925310867",
+        "baseline_rank": 5,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_aa5efa600c",
+        "baseline_rank": 6,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_344a2809b6",
+        "baseline_rank": 7,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_5b9fb6787c",
+        "baseline_rank": 8,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_9fe5ab970a",
+        "baseline_rank": 9,
+        "rank_stability": 0.999,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d16b0df888",
+        "baseline_rank": 10,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ba0e389a44",
+        "baseline_rank": 11,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_a5869f03e9",
+        "baseline_rank": 12,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ffa4144255",
+        "baseline_rank": 13,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f3224ab100",
+        "baseline_rank": 14,
+        "rank_stability": 0.996,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_dd3bd22a93",
+        "baseline_rank": 15,
+        "rank_stability": 0.997,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_404ad193b3",
+        "baseline_rank": 16,
+        "rank_stability": 0.984,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_797e17a534",
+        "baseline_rank": 17,
+        "rank_stability": 0.996,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_673973be9c",
+        "baseline_rank": 18,
+        "rank_stability": 0.831,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_0b74ff2e45",
+        "baseline_rank": 19,
+        "rank_stability": 0.767,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_8ab56afa30",
+        "baseline_rank": 20,
+        "rank_stability": 0.881,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_5fae6306b2",
+        "baseline_rank": 21,
+        "rank_stability": 0.13,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b68121f35d",
+        "baseline_rank": 22,
+        "rank_stability": 0.213,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_5a440d984d",
+        "baseline_rank": 23,
+        "rank_stability": 0.05,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_c42cf1d407",
+        "baseline_rank": 24,
+        "rank_stability": 0.034,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_42e089c6ad",
+        "baseline_rank": 25,
+        "rank_stability": 0.002,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_81d4712500",
+        "baseline_rank": 26,
+        "rank_stability": 0.007,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_1a01fad12c",
+        "baseline_rank": 27,
+        "rank_stability": 0.041,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ecc0ad7bbc",
+        "baseline_rank": 28,
+        "rank_stability": 0.059,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f2ba2f5a84",
+        "baseline_rank": 29,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3d3b752a3f",
+        "baseline_rank": 30,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_a0282c3bc4",
+        "baseline_rank": 31,
+        "rank_stability": 0.008,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_1dcf823fcf",
+        "baseline_rank": 32,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_9f5a30283a",
+        "baseline_rank": 33,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_9645e89df0",
+        "baseline_rank": 34,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2a1fd99551",
+        "baseline_rank": 35,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_fd60a15ed1",
+        "baseline_rank": 36,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f4cf439b00",
+        "baseline_rank": 37,
+        "rank_stability": 0.004,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f754dc427f",
+        "baseline_rank": 38,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_a7c38345eb",
+        "baseline_rank": 39,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ded1d3a7b2",
+        "baseline_rank": 40,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_fc1c926add",
+        "baseline_rank": 41,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_21e13af9c2",
+        "baseline_rank": 42,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_e809f30561",
+        "baseline_rank": 43,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_411f2221fb",
+        "baseline_rank": 44,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_4fb4ba8b33",
+        "baseline_rank": 45,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_0245df56f0",
+        "baseline_rank": 46,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d0e36e653b",
+        "baseline_rank": 47,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b4554713bd",
+        "baseline_rank": 48,
+        "rank_stability": 0.001,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_cdb416edf3",
+        "baseline_rank": 49,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_bb6c8c8545",
+        "baseline_rank": 50,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7236d02ed8",
+        "baseline_rank": 51,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7007419362",
+        "baseline_rank": 52,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_4708abf208",
+        "baseline_rank": 53,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_a132218f83",
+        "baseline_rank": 54,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_45eb8999a8",
+        "baseline_rank": 55,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_73a3280bde",
+        "baseline_rank": 56,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_04cce42693",
+        "baseline_rank": 57,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2754c8b25c",
+        "baseline_rank": 58,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_23ac72398a",
+        "baseline_rank": 59,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_8e7dbccc17",
+        "baseline_rank": 60,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_0834718841",
+        "baseline_rank": 61,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_57c30532a5",
+        "baseline_rank": 62,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3c5d2c4873",
+        "baseline_rank": 63,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_96c6a4a75e",
+        "baseline_rank": 64,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d02b504996",
+        "baseline_rank": 65,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7dd3628634",
+        "baseline_rank": 66,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3afc15807d",
+        "baseline_rank": 67,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_26526c0878",
+        "baseline_rank": 68,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2e24961877",
+        "baseline_rank": 69,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_000a816f46",
+        "baseline_rank": 70,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2103625ca8",
+        "baseline_rank": 71,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_147f560a39",
+        "baseline_rank": 72,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7995312810",
+        "baseline_rank": 73,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_79adcc6ec6",
+        "baseline_rank": 74,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2a6f304e2c",
+        "baseline_rank": 75,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_837a3ec528",
+        "baseline_rank": 76,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_674173c944",
+        "baseline_rank": 77,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_738aaf8d40",
+        "baseline_rank": 78,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d701a49d04",
+        "baseline_rank": 79,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_c268c6a85e",
+        "baseline_rank": 80,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_e3b6e0f79b",
+        "baseline_rank": 81,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d51e2efc02",
+        "baseline_rank": 82,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_981bb924c0",
+        "baseline_rank": 83,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_56b3354dea",
+        "baseline_rank": 84,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_aad630c563",
+        "baseline_rank": 85,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_6a888cfc28",
+        "baseline_rank": 86,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_55fadacff1",
+        "baseline_rank": 87,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_e283ca3c6e",
+        "baseline_rank": 88,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7098e29005",
+        "baseline_rank": 89,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3a3b2bcd2b",
+        "baseline_rank": 90,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3608b9ed33",
+        "baseline_rank": 91,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_aeabd0fb78",
+        "baseline_rank": 92,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7667eab8e8",
+        "baseline_rank": 93,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_debb591845",
+        "baseline_rank": 94,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_537bb6c9c4",
+        "baseline_rank": 95,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_a9bb0c7794",
+        "baseline_rank": 96,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_94c367631d",
+        "baseline_rank": 97,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_c920fff593",
+        "baseline_rank": 98,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_4481a356c7",
+        "baseline_rank": 99,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b7e3ebe1ca",
+        "baseline_rank": 100,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_86a9f19751",
+        "baseline_rank": 101,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_4cb6659f1e",
+        "baseline_rank": 102,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f6290d4143",
+        "baseline_rank": 103,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b56d767a0c",
+        "baseline_rank": 104,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b451f9b9c2",
+        "baseline_rank": 105,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f556bac258",
+        "baseline_rank": 106,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ba47660aed",
+        "baseline_rank": 107,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_66dc5458ba",
+        "baseline_rank": 108,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_5e88240e65",
+        "baseline_rank": 109,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_646f666c04",
+        "baseline_rank": 110,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_5edc89858d",
+        "baseline_rank": 111,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f4f74928d9",
+        "baseline_rank": 112,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_0da8662155",
+        "baseline_rank": 113,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_68c933a9cd",
+        "baseline_rank": 114,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_54ebf03b0d",
+        "baseline_rank": 115,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_92fc318495",
+        "baseline_rank": 116,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3029ea2c51",
+        "baseline_rank": 117,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_708296b249",
+        "baseline_rank": 118,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2222101815",
+        "baseline_rank": 119,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7bd1f1b0e4",
+        "baseline_rank": 120,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2b66c9170a",
+        "baseline_rank": 121,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_cf54aaffd5",
+        "baseline_rank": 122,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d435b4fe98",
+        "baseline_rank": 123,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_159bd0f90f",
+        "baseline_rank": 124,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ea26882f77",
+        "baseline_rank": 125,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b5f68a9621",
+        "baseline_rank": 126,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_eebf90fa5e",
+        "baseline_rank": 127,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_e7f59001fc",
+        "baseline_rank": 128,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f76e3bb968",
+        "baseline_rank": 129,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_37a64273c7",
+        "baseline_rank": 130,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3a4be1d7f5",
+        "baseline_rank": 131,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_78a5db4203",
+        "baseline_rank": 132,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b7bb7040c3",
+        "baseline_rank": 133,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_e216c82955",
+        "baseline_rank": 134,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b379027f86",
+        "baseline_rank": 135,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_dd1b1cc34e",
+        "baseline_rank": 136,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_27bc71c7e3",
+        "baseline_rank": 137,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2f45ccd3c3",
+        "baseline_rank": 138,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f2be8a0290",
+        "baseline_rank": 139,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7a0cc84808",
+        "baseline_rank": 140,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3a140cb0c3",
+        "baseline_rank": 141,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3d9ed468a6",
+        "baseline_rank": 142,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_1523791a4d",
+        "baseline_rank": 143,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_21ca990c85",
+        "baseline_rank": 144,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      }
+    ]
+  }
+}

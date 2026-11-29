@@ -50,7 +50,8 @@ def test_reaches_schema_and_filters(client):
     assert len(feats) == 6
     props = feats[0]["properties"]
     for k in ("id", "score", "band", "components", "stats_pre",
-              "stats_pos", "stats_regen", "methods_version"):
+              "stats_pos", "stats_regen", "methods_version",
+              "confidence", "score_ci", "n_cenas_min", "valid_fraction"):
         assert k in props, k
     assert set(feats[0]["properties"]["components"]) == {
         "severity", "no_regen", "connectivity", "risk", "cost"}
@@ -75,7 +76,7 @@ def test_reach_detail_and_404(client):
 
 def test_methods_summary_manifest(client):
     m = client.get("/api/v2/methods").json()
-    assert m["methods_version"] == "f1-2026-09"
+    assert m["methods_version"] == "f2-2026-11"
     assert abs(sum(m["weights"].values()) - 1.0) < 1e-9
     assert "limita" in m["text"] or "Limita" in m["text"]
     s = client.get("/api/v2/summary").json()

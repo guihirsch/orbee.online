@@ -23,20 +23,62 @@ const SEGMENTOS = [
    { value: "Urgente", label: "Urgente" },
 ];
 
-/* Separa o veredito V1–V6 do V7 (crosscheck CBERS) quando o payload traz
- * `validation.checks`. Sem checks (payload antigo), o modal mantém o texto
- * único de antes. */
-function splitValidation(validation) {
+const WINDOW_LABELS = {
+   baseline: "baseline",
+   pre: "pré",
+   pos: "pós",
+   regen_2025: "regen 2025",
+   regen: "regen",
+};
+
+function windowLabel([ini, fim]) {
+   const month = (d) => String(d || "").slice(5, 7);
+   const year = (d) => String(d || "").slice(2, 4);
+   return `${month(ini)}–${month(fim)}/${year(fim)}`;
+}
+
+function formatCutoff(value) {
+   return typeof value === "number" ? value.toFixed(3) : "—";
+}
+
+const ROBUST_LABELS = {
+   robust: "robusto",
+   moderate: "moderado",
+   fragile: "frágil",
+};
+
+const pct = (value) =>
+   typeof value === "number" ? `${Math.round(value * 100)}%` : "—";
+
+/* Janelas do manifest na ordem metodológica. Payloads v1–v3 não declaram
+ * janelas; nesse caso não há o que renderizar (sem fallback hard-coded). */
+function formatWindows(windows) {
+   if (!windows || !Object.keys(windows).length) return "";
+   const order = ["baseline", "pre", "pos", "regen_2025", "regen"];
+   return order
+      .filter((k) => Array.isArray(windows[k]) && windows[k].length === 2)
+      .map((k) => `${WINDOW_LABELS[k]} ${windowLabel(windows[k])}`)
+      .join(" · ");
+}
+
+/* Separa a consistência (V1–V6 + V8–V12) do V7 (crosscheck CBERS) quando o
+ * payload traz `validation.checks`. Sem checks (payload antigo), o modal
+ * mantém o texto único de antes. */
+function splitValidationVerdicts(validation) {
    const checks = Array.isArray(validation?.checks) ? validation.checks : null;
    if (!checks) return null;
    const count = (list, status) =>
       list.filter((c) => c.status === status).length;
 
-   const v16 = checks.filter((c) => c.gate !== "V7");
-   const v16Fail = count(v16, "FAIL");
-   const v16Warn = count(v16, "WARN");
-   const v16Verdict =
-      v16Fail > 0 ? "FAIL" : v16Warn > 0 ? "PASS_WITH_WARNS" : "PASS";
+   const consistency = checks.filter((c) => c.gate !== "V7");
+   const consistencyFail = count(consistency, "FAIL");
+   const consistencyWarn = count(consistency, "WARN");
+   const consistencyVerdict =
+      consistencyFail > 0
+         ? "FAIL"
+         : consistencyWarn > 0
+           ? "PASS_WITH_WARNS"
+           : "PASS";
 
    const v7 = checks.filter((c) => c.gate === "V7");
    const v7Reach = v7.filter((c) =>
@@ -53,11 +95,11 @@ function splitValidation(validation) {
       : null;
 
    return {
-      v16: {
-         n: v16.length,
-         fail: v16Fail,
-         warn: v16Warn,
-         verdict: v16Verdict,
+      consistency: {
+         n: consistency.length,
+         fail: consistencyFail,
+         warn: consistencyWarn,
+         verdict: consistencyVerdict,
       },
       v7: {
          n: v7.length,
@@ -240,7 +282,20 @@ export default function Bacias() {
       setShowMethods(true);
    }, [methods, manifest, srInfo, validation, basin, version]);
 
-   const validationSplit = splitValidation(validation);
+   const validationSplit = splitValidationVerdicts(validation);
+   const sensitivity = validation?.sensitivity || null;
+   const relativeBands = Boolean(
+      reaches?.features?.some(
+         (f) => f.properties?.band_method === "percentile"
+      )
+   );
+   const windowsText = formatWindows(manifest?.windows || methods?.windows);
+   const hasBaseline = Boolean(
+      manifest?.baseline_window || methods?.baseline_window
+   );
+   const hasConfidence = Boolean(
+      manifest?.confidence || methods?.confidence
+   );
 
    return (
       <div className="bg-gradient-to-b from-white via-[#f4f7f2] to-white">
@@ -359,19 +414,24 @@ export default function Bacias() {
                   )}
                   {/* Legenda flutuante (inferior-esquerda: o attribution do
                       mapa ocupa a direita; antes um cobria o outro) */}
-                  <div className="absolute bottom-3 left-3 z-10 flex items-center gap-2 rounded-full bg-black/55 px-3 py-2 shadow-lg backdrop-blur-md sm:gap-3 sm:px-4">
-                     {["Urgente", "Alta", "Média", "Baixa"].map((b) => (
-                        <span key={b} className="flex items-center gap-1.5 text-[10px] font-medium text-white sm:text-[11px]">
-                           <span
-                              className="inline-block h-2.5 w-2.5 rounded-full"
-                              style={{
-                                 backgroundColor: BAND_COLORS[b],
-                                 boxShadow: `0 0 8px ${BAND_COLORS[b]}`,
-                              }}
-                           />
-                           {b}
-                        </span>
-                     ))}
+                  <div className="absolute bottom-3 left-3 z-10 flex flex-col gap-1 rounded-2xl bg-black/55 px-3 py-2 shadow-lg backdrop-blur-md sm:px-4">
+                     <span className="text-[9px] font-semibold uppercase tracking-widest text-white/60">
+                        {relativeBands ? "Bandas relativas" : "Bandas"}
+                     </span>
+                     <div className="flex items-center gap-2 sm:gap-3">
+                        {["Urgente", "Alta", "Média", "Baixa"].map((b) => (
+                           <span key={b} className="flex items-center gap-1.5 text-[10px] font-medium text-white sm:text-[11px]">
+                              <span
+                                 className="inline-block h-2.5 w-2.5 rounded-full"
+                                 style={{
+                                    backgroundColor: BAND_COLORS[b],
+                                    boxShadow: `0 0 8px ${BAND_COLORS[b]}`,
+                                 }}
+                              />
+                              {b}
+                           </span>
+                        ))}
+                     </div>
                   </div>
                </div>
                <div className="w-full overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl lg:w-[390px]">
@@ -399,6 +459,106 @@ export default function Bacias() {
                               .join(" · ")}
                         </p>
                      )}
+                     {methods && methods.band_method === "percentile" && (
+                        <div className="mt-4 rounded-2xl border border-[#2f4538]/15 bg-[#2f4538]/5 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Bandas relativas (top 10% / 25% / 40% / 25%)
+                           </p>
+                           <p className="mt-1">
+                              Nesta versão as quatro bandas são relativas à
+                              distribuição do escore: top 10% Urgente,
+                              próximos 25% Alta, próximos 40% Média e 25%
+                              Baixa.
+                              {methods.band_cutoffs && (
+                                 <>
+                                    {" "}
+                                    Cortes desta versão: Urgente ≥{" "}
+                                    {formatCutoff(methods.band_cutoffs.Urgente)}
+                                    {" · "}Alta ≥{" "}
+                                    {formatCutoff(methods.band_cutoffs.Alta)}
+                                    {" · "}Média ≥{" "}
+                                    {formatCutoff(methods.band_cutoffs.Média)}.
+                                 </>
+                              )}
+                           </p>
+                           <p className="mt-1 text-xs text-gray-600">
+                              Os cortes absolutos antigos (0,66 / 0,40 / 0,20)
+                              ficam publicados em{" "}
+                              <code>band_cutoffs_absolute</code> para
+                              comparação e reversão. Um trecho em Alta/Urgente
+                              cujo intervalo de confiança cruza o corte de
+                              Alta é rebaixado para Média com{" "}
+                              <code>band_reason</code>; o intervalo nunca
+                              promove um trecho.
+                           </p>
+                        </div>
+                     )}
+                     {sensitivity && (
+                        <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Sensibilidade dos pesos (top-20)
+                           </p>
+                           <p className="mt-1">
+                              Em{" "}
+                              {(sensitivity.draws || 1000).toLocaleString(
+                                 "pt-BR"
+                              )}{" "}
+                              sorteios Dirichlet em torno dos pesos aprovados
+                              (seed {sensitivity.seed}), o top-20 manteve em
+                              média{" "}
+                              <strong>
+                                 {pct(sensitivity.top20_overlap_mean)}
+                              </strong>{" "}
+                              dos trechos e a ordenação completa teve Kendall
+                              tau médio{" "}
+                              <strong>
+                                 {formatCutoff(sensitivity.kendall_tau_mean)}
+                              </strong>
+                              . Leitura:{" "}
+                              <strong>
+                                 {ROBUST_LABELS[sensitivity.top20_robust] ||
+                                    sensitivity.top20_robust ||
+                                    "—"}
+                              </strong>
+                              .
+                           </p>
+                           {sensitivity.n_rank_unstable > 0 ? (
+                              <p className="mt-1 text-xs text-gray-600">
+                                 {sensitivity.n_rank_unstable} trecho(s) do
+                                 top-20 com rank instável (permanecem no top-20
+                                 em menos de{" "}
+                                 {pct(
+                                    sensitivity.rank_stability_threshold
+                                 )}{" "}
+                                 dos cenários):{" "}
+                                 {(sensitivity.rank_unstable || [])
+                                    .map(
+                                       (r) =>
+                                          `${r.id.slice(0, 18)} (${pct(
+                                             r.rank_stability
+                                          )})`
+                                    )
+                                    .join(" · ")}
+                                 .
+                              </p>
+                           ) : (
+                              <p className="mt-1 text-xs text-gray-600">
+                                 Nenhum trecho do top-20 ficou abaixo do limite
+                                 de{" "}
+                                 {pct(
+                                    sensitivity.rank_stability_threshold
+                                 )}{" "}
+                                 de permanência.
+                              </p>
+                           )}
+                           <p className="mt-1 text-xs text-gray-600">
+                              <code>rank_stability</code> por trecho = fração
+                              dos sorteios em que ele permanece no top-20. O
+                              relatório completo fica no{" "}
+                              <code>validation.json</code> da versão.
+                           </p>
+                        </div>
+                     )}
                      <h3
                         className="mt-6 text-lg text-[#2f4538]"
                         style={{ fontFamily: '"Fraunces", serif' }}
@@ -406,12 +566,33 @@ export default function Bacias() {
                         Dados e proveniência
                      </h3>
                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-700">
-                        <li>
-                           Vegetação: NDVI de Sentinel-2 L2A (10 m, bandas
-                           B04/B08, máscara SCL) via Planetary Computer, janelas
-                           pré 01–03/24 · pós 06–08/24 · regen 06–08/25
-                           (mediana top-3, nuvens &lt; 20%).
-                        </li>
+                        {windowsText && (
+                           <li>
+                              Vegetação: NDVI de Sentinel-2 L2A (10 m, bandas
+                              B04/B08, máscara SCL) via Planetary Computer,
+                              janelas {windowsText} (mediana top-3, nuvens
+                              &lt; 20%).
+                           </li>
+                        )}
+                        {hasBaseline && (
+                           <li>
+                              Risco e déficit do “sem regeneração” comparam a
+                              janela pós-enchente com a baseline de mesma
+                              estação (jun–ago/2023); a v3 usava o pré de
+                              verão/2024.
+                           </li>
+                        )}
+                        {hasConfidence && (
+                           <li>
+                              Confiança: cada trecho publica o mínimo de cenas
+                              entre as janelas do escore, a cobertura válida
+                              do buffer e o intervalo do escore [p05, p95] por
+                              bootstrap semeado (1000×). É <em>baixa</em> com
+                              menos de 3 cenas, cobertura &lt;60% ou intervalo
+                              &gt;0,10; <em>média</em> na faixa limítrofe;{" "}
+                              <em>alta</em> caso contrário.
+                           </li>
+                        )}
                         <li>
                            Rios do OpenStreetMap, trechos de ~500 m
                            {manifest?.buffer_m != null &&
@@ -430,11 +611,11 @@ export default function Bacias() {
                            (validationSplit ? (
                               <>
                                  <li>
-                                    Validação independente V1–V6:{" "}
-                                    {validationSplit.v16.verdict} (
-                                    {validationSplit.v16.n} checagens,{" "}
-                                    {validationSplit.v16.fail} FAIL,{" "}
-                                    {validationSplit.v16.warn} WARN).{" "}
+                                    Validação independente V1–V6 + V8–V12:{" "}
+                                    {validationSplit.consistency.verdict} (
+                                    {validationSplit.consistency.n} checagens,{" "}
+                                    {validationSplit.consistency.fail} FAIL,{" "}
+                                    {validationSplit.consistency.warn} WARN).{" "}
                                     {validation.limits}
                                  </li>
                                  {validationSplit.v7.reach > 0 && (
@@ -452,7 +633,8 @@ export default function Bacias() {
                                              }
                                           )}`}{" "}
                                        — divergência absoluta DN vs reflectância
-                                       é esperada e não invalida V1–V6.
+                                       é esperada e não invalida a consistência
+                                       (V1–V6 + V8–V12).
                                     </li>
                                  )}
                               </>
@@ -481,7 +663,17 @@ export default function Bacias() {
                         >
                            v2_validation/evidencias no GitHub
                         </a>{" "}
-                        (notebook Fase 0, relatórios V1–V7, figuras, jobs de build).
+                        (notebook Fase 0, relatórios V1–V12, figuras, jobs de
+                        build). Impacto v3→v4:{" "}
+                        <a
+                           className="font-medium text-[#2f4538] underline"
+                           href="https://github.com/guihirsch/orbee.online/blob/main/v2_validation/relatorio_v3_v4.md"
+                           target="_blank"
+                           rel="noreferrer"
+                        >
+                           relatório v3→v4
+                        </a>
+                        .
                      </p>
                      <button
                         onClick={() => setShowMethods(false)}

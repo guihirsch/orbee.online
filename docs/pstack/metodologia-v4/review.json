@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "head": "9457fe665f7a85cd9579cd3e5394f22898433d65",
+  "intent": "Corrigir os achados de Standards e Spec do review da metodologia v4 sem alterar os dados v1-v3, sem push e sem merge.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "OpenCode worker t12 (DeepSeek V4.1 Flash)"
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "MAJOR",
+      "criterion": "C2",
+      "title": "valid_fraction usava fallback pos/pre contra o contrato publicado",
+      "evidence": "confidence.valid_fraction_from_stats iterava regen, pos e pre; o README e o methods.json prometem apenas a fracao valida da janela regen. Agora le so regen, publica valid_fraction_window=regen e tem teste de ausencia de frac_validos em regen.",
+      "decision": "act on",
+      "status": "fixed"
+    },
+    {
+      "id": "R2",
+      "severity": "MAJOR",
+      "criterion": "C3",
+      "title": "V12 nao reconciliava o rank_stability por trecho",
+      "evidence": "O gate checava apenas faixa e contagem, embora o README prometesse falhar em divergencia. O build e o refresh_sensitivity publicam rank_stability, rank_unstable e baseline_rank no reaches.geojson; o V12 compara os tres por id e o resumo do methods.json; testes cobrem adulteracao.",
+      "decision": "act on",
+      "status": "fixed"
+    },
+    {
+      "id": "R3",
+      "severity": "MAJOR",
+      "criterion": "C4",
+      "title": "UI de v1-v3 renderizava baseline, janelas 2023/2026 e confianca da v4",
+      "evidence": "formatWindows usava fallback hard-coded e o painel renderizava baseline/confianca sem checar o payload. As janelas agora vem de manifest/methods, baseline/confianca/bandas relativas so aparecem quando declaradas e a serie do painel deriva dos stats presentes; o branch morto de preview foi removido.",
+      "decision": "act on",
+      "status": "fixed"
+    },
+    {
+      "id": "R4",
+      "severity": "MAJOR",
+      "criterion": "C5",
+      "title": "S2NoScenes publicava zeros silenciosos e o build continuava",
+      "evidence": "build_basin gravava ndvi_mean=0, fracoes 0 e n_pixels_buffer=0 em janela sem cena. Agora publica no_scenes=true e status=no_scenes sem valores fabricados; o gate V2 falha ao encontrar o marcador ou n_cenas=0 sem status; teste de contrato cobre o artefato marcado.",
+      "decision": "act on",
+      "status": "fixed"
+    },
+    {
+      "id": "R5",
+      "severity": "MAJOR",
+      "criterion": "C1",
+      "title": "v4 publicada como latest sem SR, enquanto a v3 tinha sr/ e sr_summary",
+      "evidence": "build_sr.py usava o default 2025 e nao era executado para a v4. Agora resolve manifest.windows.regen, recusa fallback 2025 na v4, o top-5 rodou na janela 2026 com 5/5 PASS, o payload estatico tem sr/ e sr_summary.json, o V4 fechou 11/11 PASS e o V6 confere o SHA dos pesos.",
+      "decision": "act on",
+      "status": "fixed"
+    },
+    {
+      "id": "R6",
+      "severity": "MAJOR",
+      "criterion": "C8",
+      "title": "Diff tocava risk_paths sem diretorio docs/pstack",
+      "evidence": "backend/jobs/build_basin.py e frontend/src/pages/Bacias.jsx estao em risk_paths e o diff nao tinha docs/pstack. Este diretorio adiciona 05-review.md, 05-blast-radius.md, 06-prova.md, decisions.tsv e review.json; o checker advisory roda contra origin/main com a politica da base.",
+      "decision": "act on",
+      "status": "fixed"
+    },
+    {
+      "id": "R7",
+      "severity": "MINOR",
+      "title": "Smells de duplicacao e nomes enganosos",
+      "evidence": "Predicado de baseline unico em usable_baseline_stats; contagens de pixels e bbox calculados uma vez; BAND_PERCENTILES derivado de BAND_SHARES com cutoff ausente falhando; _retry usa isinstance; splitValidation/v16 renomeados; _pseudo_pixels removido; apply_ci_downgrade documentado e testado.",
+      "decision": "act on",
+      "status": "fixed"
+    },
+    {
+      "id": "R8",
+      "severity": "MINOR",
+      "title": "Gerador do diff v3-v4 nao versionado",
+      "evidence": "O script vivia em .agents-local/relatorio_v3_v4.py e o relatorio o citava como one-off nao versionado. Foi movido para v2_validation/relatorio_v3_v4.py, executado de novo e referenciado na secao de reproducao do relatorio.",
+      "decision": "act on",
+      "status": "fixed"
+    },
+    {
+      "id": "R9",
+      "severity": "NIT",
+      "title": "Ambiguidade do story 11 sobre o alvo do rebaixamento",
+      "evidence": "O ticket 8 diz rebaixado para Media; o story 11 diz not promoted to Alta. O comportamento foi mantido em Media, com comentario no codigo e teste que cobre Urgente para Media.",
+      "decision": "noted"
+    }
+  ]
+}

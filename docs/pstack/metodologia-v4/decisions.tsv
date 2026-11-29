@@ -1,0 +1,7 @@
+timestamp	decision	evidence	owner
+2026-11-29T02:20:00Z	valid_fraction usa somente regen	backend/app/services/confidence.py valid_fraction_from_stats e teste test_valid_fraction_usa_so_a_janela_regen_sem_fallback	worker t12
+2026-11-29T02:21:00Z	V12 reconcilia rank_stability por trecho	backend/jobs/validate_basin.py compara reaches.geojson com sensitivity recomputado e methods.json; teste test_gate_v12_rejeita_rank_stability_divergente	worker t12
+2026-11-29T02:22:00Z	SR v4 usa a janela 2026 do manifest	backend/jobs/build_sr.py resolve_window; summary registra window.source=manifest.windows.regen; 5 de 5 PASS	worker t12
+2026-11-29T02:23:00Z	Janela sem cena falha em vez de publicar zeros	backend/jobs/build_basin.py no_scenes_stats e gate V2; teste test_no_scenes_nao_publica_zeros_silenciosos	worker t12
+2026-11-29T02:24:00Z	UI antiga nao renderiza campos v4	formatWindows sem fallback e condicionais de baseline/confianca em Bacias.jsx e ReachPanel.jsx; build VITE_V2_STATIC=1 verde	worker t12
+2026-11-29T02:25:00Z	apply_ci_downgrade mantem o alvo Media	backend/app/services/bands.py comentario e teste que cobre Urgente para Media; comportamento nao mudou	worker t12

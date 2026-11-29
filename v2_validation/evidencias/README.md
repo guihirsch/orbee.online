@@ -52,6 +52,43 @@ Pendente (não resgatado): nada — resgate completo em 2026-09-06.
   absolutos não comparáveis (DN sem correção atmosférica).
 - `taquari_v2_sr_25m.png` (SR 5/5 PASS G1/G2) e `taquari_v2_cbers_x_s2.png`.
 
+## v4 — crosscheck CBERS-4A na janela 2026 (2026-11-28)
+
+- `taquari_v4_cbers_x_s2.png` — barras S2×CBERS por trecho (144) + dispersão
+  (y=x), janela 2026-06..2026-08, ambos recortados pelo buffer de 200 m. O
+  offset DN-vs-reflectância é visível e sistemático.
+- `crosscheck.json` da v4 (backend e payload estático) — **144/144 trechos**,
+  janela `regen` 2026-06-01..2026-08-31 lida do manifest (a mesma do score),
+  máscara `rasterized_buffer_polygon` (buffer 200 m), com os IDs WPM por
+  trecho. **0 PASS / 1 WARN / 143 FAIL absolutos**; Spearman 0,226 (ordenação
+  fraca, inconclusiva); viés mediano S2−CBERS −0,2441.
+- Disponibilidade 2026: 4 cenas CBERS-4A/WPM na bacia; 130 trechos com 1 cena
+  e 14 com 2 (composição mediana do que existe na janela). **Não houve
+  fallback para 2025**; o job falharia com WARN explícito se não houvesse cena
+  2026.
+- `taquari_v4_validacao.json` — bateria final **V1–V12 publicada**
+  (`backend/jobs/validate_basin.py`, só leitura): **446 checagens, 143 FAIL
+  (todos no V7 por trecho), 268 WARN; veredito global FAIL**. O documento
+  separa `verdicts.consistency` (V1–V6 + V8–V12: **299 checagens, 0 FAIL,
+  266 WARN → PASS_WITH_WARNS**) de `verdicts.crosscheck_v7` (**147 checagens,
+  143 FAIL, 2 WARN → FAIL**). V1/V3/V8/V9/V10/V11/V12 sem FAIL; V2 tem 262
+  WARN de `n_cenas`/`frac_validos` baixos; V4 WARN por ausência de SR na v4;
+  V5 WARN de ordens não-sequenciais; V6 WARN de proveniência. O V7 registra
+  PASS na janela 2026 e na cobertura 144/144, WARN na ordenação (Spearman
+  0.226 < 0.5) e os 143 FAIL absolutos — DN sem correção atmosférica domina
+  o absoluto; o crosscheck não é prova de acurácia.
+- `taquari_v3_v4_impacto.json` — diff machine-readable dos 144 trechos
+  (score/rank/banda/confiança/estabilidade), com resumo de migração de
+  bandas, contadores de confiança e o V7. A média do escore vai de 0.4266
+  (v3) para 0.5220 (v4); Spearman entre versões 0.2676 e apenas 6/20 trechos
+  do top-20 em comum.
+- `../relatorio_v3_v4.md` — relatório narrativo v3→v4 com o top-20, a
+  distribuição **140 low / 1 medium / 3 high** (e por que o corte de
+  `valid_fraction` 0.60 precisa de recalibração) e o **V7 2026 com 0 PASS /
+  1 WARN / 143 FAIL absolutos e Spearman 0.226**, sem maquiar.
+- Checkpoint/resume em `.agents-local/crosscheck_taquari_v4_2026.jsonl`
+  (23,4 min, sem 429 persistente); retomada recusa janela diferente.
+
 ## Sessão completa do Colab (canônica)
 
 - `fase0_sessao_colab.ipynb` — notebook executado, 28 células (14 de código,

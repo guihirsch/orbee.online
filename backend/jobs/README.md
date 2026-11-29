@@ -27,6 +27,211 @@ Build atômico: escreve em diretório temporário e renomeia no fim; nunca
 publica artefato parcial. Reprocessar = nova pasta de versão (`v2/`, …).
 Janelas padrão (`pre/pos/regen`) espelham a Fase 0 (`v2_validation/`).
 
+### v4 — medição no buffer de 200 m
+
+A partir da pasta `v4`, o job mede o NDVI **dentro do buffer ripário**, não no
+quadrado de ~1 km ao redor do centroide:
+
+- o bbox de busca STAC é derivado dos limites do buffer + `--buffer-margin-m`
+  (padrão 30 m), em vez de `centroide ± 0.005°`;
+- o buffer é rasterizado na grade do NDVI (10 m) e as estatísticas usam
+  `app/services/buffer_stats.py` (`frac_critico` relativa aos pixels válidos do
+  buffer; `frac_validos` relativa aos pixels do buffer);
+- o build falha rápido (`S2BufferOutside`) se a máscara vier vazia ou se o
+  buffer cair fora/truncado no raster; janela sem cena é marcada com
+  `no_scenes`/`status` explícito (sem `ndvi_mean`/frações zeradas) e o V2
+  falha, para nunca publicar zero silencioso;
+- `manifest.json`/`methods.json` registram `buffer_m`, margem, método da
+  máscara, bbox derivado e as janelas; cada trecho publica `search_bbox`,
+  `n_pixels_buffer`/`n_pixels_validos` e as stats por janela.
+
+### v4 — baseline jun–ago/2023 e janela 2026
+
+A v4 compara a estação certa (ticket #6):
+
+- `baseline`: 2023-06-01..2023-08-31 (referência same-season, antes da enchente);
+- `regen`: 2026-06-01..2026-08-31 (janela atual, usada na severidade);
+- `regen_2025`: 2025-06-01..2025-08-31 (comparação de um ano);
+- `pre`/`pos` (2024) continuam para o evento e o diff com a v3.
+
+`risk` compara `frac_critico_pos` com `frac_critico_baseline`; o déficit do
+`no_regen` é `ndvi_mean_baseline - ndvi_mean_pos`. As cinco janelas elevam o
+tempo de STAC/composite em ~2/3 sobre a v3. O manifest/methods publicam
+`baseline_window` e `windows`; o payload por trecho ganha `stats_baseline` e
+`stats_regen_2025`.
+
+```bash
+python backend/jobs/build_basin.py --basin taquari \
+  --region "Lajeado, Rio Grande do Sul, Brasil" \
+  --pilot-bbox -52.15 -29.62 -51.75 -29.28 \
+  --river taquari --out backend/data/basins/taquari/v4
+
+python backend/jobs/validate_basin.py --basin taquari --version v4 \
+  --out v2_validation/evidencias/taquari_v4_validacao.json
+```
+
+Para refazer só o composite (sem OSM), reuse os trechos de uma versão
+anterior com `--reaches-from backend/data/basins/taquari/v3/reaches.geojson`.
+As geometrias/ids são preservados e o build recalcula bbox do buffer e stats.
+
+O gate V8 do `validate_basin.py` verifica buffer/máscara/bbox e rejeita
+`n_pixels_buffer=0`. O gate V9 exige a baseline jun–ago/2023 declarada no
+manifest/methods e `stats_baseline` em todos os trechos (mesma estação).
+
+### v4 — confiança e intervalo do escore
+
+Cada trecho publica `n_cenas_min`, `valid_fraction`, `score_ci` e
+`confidence` (ticket #7):
+
+- `n_cenas_min`: mínimo de cenas entre as janelas do escore
+  (baseline/pos/regen; pré/pos/regen sem baseline utilizável);
+- `valid_fraction`: fração válida do buffer na janela atual (`regen`);
+- `score_ci` `[p05, p95]`: bootstrap semeado (1000 reamostragens dos pixels
+  válidos do buffer, semente derivada da seed do build + id do trecho);
+- `confidence`: `low` se `n_cenas_min < 3`, `valid_fraction < 0,60` ou
+  largura do CI > 0,10; `medium` na faixa limítrofe (`valid_fraction < 0,75`
+  ou largura > 0,08); `high` caso contrário. A regra fica em
+  `methods.json`/`manifest.json` (`confidence`) e é conferida pelo V10.
+
+O bootstrap acrescenta ~1 min ao build (não refaz STAC). A mesma seed
+reproduz o mesmo CI; um `score_ci` já publicado é preservado na reexecução.
+
+```bash
+python backend/jobs/validate_basin.py --basin taquari --version v4 \
+  --out v2_validation/evidencias/taquari_v4_validacao.json
+```
+
+O gate V10 confere presença, faixa e coerência de `n_cenas_min`,
+`valid_fraction`, `score_ci` e `confidence` com a regra publicada, além do
+`confidence_counts` do `summary.json`.
+
+### v4 — bandas relativas por percentil
+
+A v4 substitui os cortes absolutos 0,66/0,40/0,20 por bandas relativas à
+distribuição da própria versão (ticket #8):
+
+- top 10% Urgente, próximos 25% Alta, próximos 40% Média e 25% Baixa;
+- os cortes são os percentis p90/p65/p25 do escore, publicados em
+  `methods.json` (`band_method`, `band_shares`, `band_cutoffs` e o bloco
+  `bands`); os cortes absolutos antigos ficam em `band_cutoffs_absolute` /
+  `bands.absolute` para comparação e reversão;
+- cada trecho publica `band_method: "percentile"`; a legenda e o painel do
+  portal rotulam a banda como **relativa**;
+- um trecho em Alta/Urgente cujo `score_ci` tem o p05 abaixo do corte de
+  Alta é rebaixado para Média com
+  `band_reason="ci_crosses_alta_cutoff"` (o intervalo nunca promove);
+- `summary.json` ganha `band_counts`/`band_method`; o `manifest.json` ganha
+  `band_method`/`band_cutoffs`.
+
+```bash
+python backend/jobs/build_basin.py --basin taquari \
+  --region "Lajeado, Rio Grande do Sul, Brasil" \
+  --pilot-bbox -52.15 -29.62 -51.75 -29.28 \
+  --river taquari \
+  --reaches-from backend/data/basins/taquari/v3/reaches.geojson \
+  --out backend/data/basins/taquari/v4
+
+python backend/jobs/validate_basin.py --basin taquari --version v4 \
+  --out v2_validation/evidencias/taquari_v4_validacao.json
+```
+
+O gate V11 confere método/fatias/cortes, preservação dos cortes absolutos,
+distribuição percentílica, `band_reason` por trecho e reconciliação de
+`summary`/`manifest`; banda vazia vira WARN.
+
+### v4 — sensibilidade dos pesos
+
+O ticket #9 mede o quanto o ranking depende dos pesos aprovados: 1000
+sorteios Dirichlet com média nos pesos (`alpha_i = 50 * w_i`), semeados
+com a seed do build. Para cada sorteio os escores são recalculados a partir
+dos componentes já publicados — não refaz STAC nem composite.
+
+- `top20_overlap_mean`: fração média do top-20 publicado que permanece no
+  top-20 de cada cenário;
+- `kendall_tau_mean`: tau-b de Kendall entre o ranking completo publicado e o
+  de cada cenário;
+- `rank_stability` por trecho: fração dos sorteios em que ele permanece no
+  top-20; os trechos do top-20 com estabilidade < 0,90 são sinalizados em
+  `rank_unstable`;
+- veredito `top20_robust`: `robust` se overlap e tau médios >= 0,90,
+  `moderate` se ambos >= 0,75, `fragile` caso contrário.
+
+O `methods.json` publica o método e o resumo; o `validation.json` publica o
+relatório completo (`sensitivity`) e o `reaches.geojson` publica
+`rank_stability`/`rank_unstable`/`baseline_rank` por trecho. O gate V12
+reconcilia os três e falha se o resumo ou qualquer `rank_stability` divergir.
+Para atualizar só a sensibilidade de uma versão já publicada:
+
+```bash
+python backend/jobs/refresh_sensitivity.py --basin taquari --version v4
+python backend/jobs/validate_basin.py --basin taquari --version v4 \
+  --out backend/data/basins/taquari/v4/validation.json
+```
+
+O gate V12 exige o bloco `sensitivity` com 1000 sorteios/top-20, recomputa o
+ranking a partir dos componentes publicados e falha se o resumo do
+`methods.json` ou o `rank_stability`/`rank_unstable`/`baseline_rank` de
+qualquer trecho divergirem (o refresh regrava o GeoJSON junto).
+
+### v4 — publicação como `latest` e relatório de impacto
+
+O ticket #11 fecha a v4: `frontend/public/data/basins/basins.json` passa a
+`latest: v4` (sem `preview`), a validação final com o crosscheck 2026 é
+publicada em `backend/data/basins/taquari/v4/validation.json` e no payload
+estático, e o relatório v3→v4 fica em
+`v2_validation/relatorio_v3_v4.md` (diff por trecho em
+`v2_validation/evidencias/taquari_v3_v4_impacto.json`).
+
+O `validation.json` separa `verdicts.consistency` (V1–V6 + V8–V12) de
+`verdicts.crosscheck_v7`. No build v4 publicado o V7 tem 0 PASS / 1 WARN /
+143 FAIL absolutos e Spearman 0.226; por isso o veredito global é FAIL, mas
+a consistência fecha 0 FAIL. O relatório documenta ainda a distribuição de
+confiança 140 low / 1 medium / 3 high e a necessidade de recalibrar o corte
+de `valid_fraction` 0.60 (a pegada do buffer reduz a fração válida).
+
+```bash
+/tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
+  --basin taquari --version v4 \
+  --out backend/data/basins/taquari/v4/validation.json
+cp backend/data/basins/taquari/v4/validation.json \
+  frontend/public/data/basins/taquari/v4/validation.json
+```
+
+## build_crosscheck.py
+
+Segunda opinião independente: compõe o NDVI CBERS-4A/WPM 8 m (INPE STAC) e
+compara com as stats S2 publicadas, trecho a trecho. O gate V7 do
+`validate_basin.py` lê esse `crosscheck.json`.
+
+```bash
+# taquari v4: janela regen 2026 (a mesma do score), com resume
+/tmp/orbee-jobs/bin/python backend/jobs/build_crosscheck.py \
+  --basin taquari --version v4 --sleep 3 --retries 6 \
+  --fig v2_validation/evidencias/taquari_v4_cbers_x_s2.png --publish
+```
+
+- **Janela do score**: a partir da v4, a janela vem de
+  `manifest.windows.regen` (2026-06-01..2026-08-31); a v4 falha cedo se o
+  manifest não a declarar. v1–v3 mantêm a janela legada 2025 (artefatos já
+  publicados), mas o gate V7 avisa se o crosscheck não cobre a regen da versão.
+- **Mesma pegada**: na v4 o CBERS é recortado pela máscara rasterizada do
+  buffer de 200 m (antes era o quadrado do centroide); `cbers_n_pixels_buffer` e
+  `cbers_mask_method` ficam no registro.
+- **Checkpoint/resume**: cada trecho concluído é anexado a
+  `.agents-local/crosscheck_<basin>_<version>_<ano>.jsonl` (`--checkpoint`
+  muda o caminho, `--refresh` recomeça). O cabeçalho assina versão/janela/máscara:
+  retomar com outra janela é recusado — 2025 nunca é misturado com 2026.
+- **429/erros**: cada trecho tem backoff (até `--retries`, 15–120 s) e o job
+  não morre no primeiro 429; uma falha persistente vira WARN rastreável no
+  registro, não interrompe os 144.
+- **Fallback WARN**: se não houver cenas CBERS na janela, o documento sai com
+  `status: "WARN"`, `availability.available: false` e nota explícita; o V7
+  publica WARN e **não** reutiliza 2025 em silêncio.
+- **Resultado honesto**: PASS/WARN/FAIL absolutos por trecho (DN vs
+  reflectância desloca o absoluto; o Spearman só mede a ordenação). O JSON final
+  é escrito atomicamente; `--publish` copia para
+  `frontend/public/data/basins/<basin>/<version>/crosscheck.json`.
+
 ## build_sr.py
 
 SR 2,5 m (SEN2SRLite `NonReference_RGBN_x4`) nos top-N trechos por score:
@@ -36,6 +241,9 @@ pip install -r backend/jobs/requirements.txt
 pip install torch sen2sr mlstac cubo   # extras SR (CPU basta)
 
 python backend/jobs/build_sr.py --basin pardo --version v1 --top-n 12
+
+# v4: a janela vem de manifest.windows.regen (2026); a v4 recusa 2025 silencioso
+python backend/jobs/build_sr.py --basin taquari --version v4 --top-n 5
 ```
 
 Pesos: baixados via `mlstac` de
@@ -43,4 +251,10 @@ Pesos: baixados via `mlstac` de
 `<JOBS_DATA_DIR>/models/` — **fora do repo**; SHA-256 registrado no
 `sr_summary.json`. Saídas por trecho: `sr_rgbn.tif` + `ndvi_sr.tif` (COGs) e
 `tiles/ndvi_sr/{z}/{x}/{y}.png` (zooms 13–17, paleta YlGn). Gates G1/G2
-revalidados por trecho (`sr_status` PASS/FAILED + motivo).
+revalidados por trecho (`sr_status` PASS/FAILED + motivo). O
+`sr_summary.json` registra a janela usada e sua origem (`manifest.windows.regen`,
+`cli` ou `fallback_2025_legacy`).
+
+A v4 publicada tem SR top-5 na janela 2026 (5/5 PASS), com os COGs/tiles apenas
+no payload estático (`frontend/public/data/basins/taquari/v4/sr/`) para não
+duplicar ~73 MB no backend; o `sr_summary.json` fica nos dois lados.

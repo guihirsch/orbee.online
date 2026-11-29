@@ -1,0 +1,99 @@
+{
+  "basin": "taquari",
+  "built_at": "2026-11-29T01:23:25.360431+00:00",
+  "methods_version": "f2-2026-11",
+  "region": "Lajeado, Rio Grande do Sul, Brasil",
+  "buffer_m": 200.0,
+  "buffer_margin_m": 30.0,
+  "bbox_method": "buffer_bounds_plus_margin",
+  "mask_method": "rasterized_buffer_polygon",
+  "stats_relative_to": "buffer_pixels",
+  "baseline_window": [
+    "2023-06-01",
+    "2023-08-31"
+  ],
+  "windows": {
+    "baseline": [
+      "2023-06-01",
+      "2023-08-31"
+    ],
+    "pre": [
+      "2024-01-01",
+      "2024-03-31"
+    ],
+    "pos": [
+      "2024-06-01",
+      "2024-08-31"
+    ],
+    "regen_2025": [
+      "2025-06-01",
+      "2025-08-31"
+    ],
+    "regen": [
+      "2026-06-01",
+      "2026-08-31"
+    ]
+  },
+  "confidence": {
+    "method": "seeded_bootstrap",
+    "draws": 1000,
+    "quantiles": [
+      5.0,
+      95.0
+    ],
+    "seed_derivation": "sha256(build_seed:reach_id)",
+    "score_windows": [
+      "baseline",
+      "pos",
+      "regen"
+    ],
+    "legacy_score_windows": [
+      "pre",
+      "pos",
+      "regen"
+    ],
+    "low": {
+      "n_cenas_min_lt": 3,
+      "valid_fraction_lt": 0.6,
+      "ci_width_gt": 0.1
+    },
+    "medium": {
+      "valid_fraction_lt": 0.75,
+      "ci_width_gt": 0.08
+    },
+    "high": "nenhum gatilho de low e fora da faixa limítrofe",
+    "seed": 42,
+    "valid_fraction_window": "regen"
+  },
+  "band_method": "percentile",
+  "band_cutoffs": {
+    "Urgente": 0.6794,
+    "Alta": 0.5657,
+    "Média": 0.4516,
+    "Baixa": 0.0
+  },
+  "search_bbox": [
+    -52.002533,
+    -29.623761,
+    -51.865877,
+    -29.277972
+  ],
+  "reach_length_m": 500.0,
+  "cloud_max": 20,
+  "top_n": 3,
+  "pilot_bbox": [
+    -52.15,
+    -29.62,
+    -51.75,
+    -29.28
+  ],
+  "river": "taquari",
+  "sample": 0,
+  "n_reaches": 144,
+  "synthetic": false,
+  "files": [
+    "reaches.geojson",
+    "summary.json",
+    "methods.json"
+  ]
+}

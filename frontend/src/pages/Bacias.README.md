@@ -9,12 +9,19 @@ gera fixture válida) e `VITE_API_V2_URL=http://localhost:8000/api/v2`.
 1. Abra `/bacias` **deslogado** → mapa carrega, trechos coloridos por banda,
    sem tela branca; com API fora → banner de erro legível.
 2. Troque bacia/versão e filtre "Alta ou maior" → só trechos Alta/Urgente.
-3. Clique num trecho → painel com score, barras dos 5 componentes, série
-   pré/pós/regen, técnica sugerida e versão da metodologia.
+   Com `basins.json` da v4, a versão `v4` abre por padrão (`latest: v4`) e o
+   seletor não mostra mais o sufixo `(preview)`. Em v1–v3, a legenda não diz
+   "relativas" e o painel não mostra baseline/confiança v4.
+3. Clique num trecho → painel com score, badge de confiança (baixa/média/
+   alta) com `n_cenas_min`, cobertura válida e `score_ci` [p05, p95], barras
+   dos 5 componentes, série baseline/pré/pós/regen 2026, técnica sugerida e
+   versão da metodologia.
 4. Com build SR: toggle "SR 2,5 m" habilita após selecionar trecho com SR;
    opacidade ajusta o overlay; sem SR → toggle desabilitado com tooltip.
 5. "Baixar GeoJSON do trecho" → arquivo `<reach_id>.geojson` válido.
 6. "Adotar este trecho" deslogado → abre login; após login, registra
    observation e mostra aviso verde.
-7. "Metodologia" → modal com texto e pesos somando 100%.
+7. "Metodologia" → modal com texto e pesos somando 100%; baseline, janelas e
+   confiança só aparecem quando a versão os declara (v1–v3 mantêm o texto
+   antigo, sem janelas hard-coded 2023/2026).
 8. `npm run build` verde (chunk >500 kB é aviso pré-existente do bundle).

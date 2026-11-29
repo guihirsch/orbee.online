@@ -1,13 +1,29 @@
 #!/usr/bin/env python3
 """Validação da qualidade dos dados de uma bacia/versão v2 (só LEITURA).
 
-Bateria V1..V6 sobre os artefatos publicados por build_basin.py/build_sr.py:
+Bateria V1..V12 sobre os artefatos publicados por build_basin.py/build_sr.py:
   V1 consistência interna (score/banda/summary/manifest/methods);
   V2 cobertura das janelas S2 (n_cenas, fração válida, intervalos);
   V3 plausibilidade física (direção pre→pos→regen, componentes);
   V4 SR além dos gates (COGs locais: NaN, intervalo, n_tiles, figura 10m×SR);
   V5 aderência ao terreno conhecido (nomes, bbox, ordem);
-  V6 proveniência (gaps + SHA dos pesos recomputado).
+  V6 proveniência (gaps + SHA dos pesos recomputado);
+  V7 crosscheck inter-sensores (S2 × CBERS-4A) na janela `regen` do score
+     (v4: 2026); WARN explícito se o crosscheck não cobrir essa janela ou se
+     o CBERS estiver indisponível (nunca aceita 2025 em silêncio);
+  V8 máscara do buffer (v4): buffer_m, método, bbox derivado, cobertura e
+     rejeição de máscara vazia;
+  V9 baseline same-season (v4): janela jun–ago/2023 presente no
+     manifest/methods e stats_baseline em todos os trechos;
+  V10 confiança e intervalo do escore (v4): n_cenas_min/valid_fraction/
+     score_ci/confidence presentes e coerentes com a regra publicada;
+  V11 bandas relativas (v4): método/cortes publicados, cortes absolutos
+     preservados, distribuição percentílica e rebaixamento por CI
+     (`band_reason`) coerentes com o escore e o intervalo;
+  V12 sensibilidade dos pesos (v4): 1000 sorteios Dirichlet semeados sobre os
+     componentes publicados, resumo (overlap do top-20 / Kendall tau)
+     reconciliado com o methods.json e `rank_stability` por trecho, com os
+     trechos instáveis do top-20 sinalizados.
 
 Uso:
     /tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
@@ -15,7 +31,8 @@ Uso:
       --out v2_validation/evidencias/taquari_v1_validacao.json \
       --fig v2_validation/evidencias/taquari_sr_25m.png
 
-Saída: JSON com vereditos PASS/WARN/FAIL por gate + veredito global.
+Saída: JSON com vereditos PASS/WARN/FAIL por gate, veredito global e
+`verdicts` separando a consistência (V1–V6 + V8–V12) do crosscheck V7.
 Sem verdade de campo, o veredito máximo é "consistente + plausível + fiel".
 """
 
@@ -25,6 +42,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -39,6 +57,8 @@ LEN_TOL = 0.20      # comprimento geodésico vs length_m
 AREA_TOL = 0.05     # area_ha vs comprimento×faixa
 SCORE_TOL = 1e-6
 OUT_OF_RANGE_WARN = 0.01  # fração de pixels SR fora de [-1,1] que vira FAIL
+BASELINE_WINDOW = ["2023-06-01", "2023-08-31"]
+SEASON_MONTHS = (6, 7, 8)  # inverno (jun–ago): baseline, pós e regen
 
 
 def parse_args(argv=None):
@@ -57,8 +77,30 @@ def check(status, detail, checks, gate):
     return status
 
 
+def _same_dry_season(window) -> bool:
+    """True se a janela é jun–ago de um único ano (mesma estação)."""
+    try:
+        ini, fim = (dt.date.fromisoformat(str(x)) for x in window)
+    except (TypeError, ValueError):
+        return False
+    return (ini.year == fim.year
+            and ini.month == SEASON_MONTHS[0]
+            and fim.month == SEASON_MONTHS[-1]
+            and ini < fim)
+
+
 def main(argv=None) -> int:
     from app.core.priority_weights import WEIGHTS, band_for
+    from app.services.bands import (
+        BAND_ORDER,
+        apply_ci_downgrade,
+        band_for_score,
+    )
+    from app.services.confidence import (
+        confidence_label,
+        n_cenas_min as min_cenas,
+        valid_fraction_from_stats,
+    )
     from app.services.reaches_service import score_all, stable_reach_id
 
     args = parse_args(argv)
@@ -77,6 +119,27 @@ def main(argv=None) -> int:
     fc = J("reaches.geojson")
     feats = fc.get("features", [])
 
+    # Janelas declaradas no manifest (v4: baseline/pre/pos/regen_2025/regen;
+    # v1–v3: pre/pos/regen). As stats por trecho são `stats_<janela>`.
+    windows = manifest.get("windows") or methods.get("windows") or {
+        "pre": ["2024-01-01", "2024-03-31"],
+        "pos": ["2024-06-01", "2024-08-31"],
+        "regen": ["2025-06-01", "2025-08-31"],
+    }
+    stats_windows = [f"stats_{w}" for w in windows]
+
+    # Bandas: v4 publica o método percentílico no methods.json; versões
+    # antigas (ou payloads sem o campo) seguem o corte absoluto legado.
+    band_method = methods.get("band_method", "absolute")
+    band_cutoffs = (methods.get("band_cutoffs")
+                    or (methods.get("bands") or {}).get("cutoffs") or {})
+
+    def published_band(score, score_ci):
+        if band_method == "percentile":
+            b = band_for_score(score, band_cutoffs)
+            return apply_ci_downgrade(b, score_ci, band_cutoffs)
+        return band_for(score), None
+
     # ---- V1: consistência interna ----
     if abs(sum(methods.get("weights", {}).values()) - 1.0) < 1e-9:
         check("PASS", "pesos somam 1", checks, "V1")
@@ -88,9 +151,12 @@ def main(argv=None) -> int:
     # casa por id (nunca por (rio, ordem)).
     raw = [{"id": f["properties"].get("id"),
             "river_key": f["properties"].get("river"), "order": f["properties"].get("order"),
+            "stats_baseline": f["properties"].get("stats_baseline") or {},
             "stats_pre": f["properties"].get("stats_pre") or {},
             "stats_pos": f["properties"].get("stats_pos") or {},
+            "stats_regen_2025": f["properties"].get("stats_regen_2025") or {},
             "stats_regen": f["properties"].get("stats_regen") or {},
+            "score_ci": f["properties"].get("score_ci"),
             "area_ha": f["properties"].get("area_ha", 5.0)} for f in feats]
     rescored = {r["id"]: r for r in score_all(raw)}
     nok = 0
@@ -101,20 +167,29 @@ def main(argv=None) -> int:
             check("FAIL", f"{p.get('id')}: não reexecutado", checks, "V1")
             continue
         ok = (abs(s["score"] - p.get("score", -9)) <= SCORE_TOL
-              and s["band"] == p.get("band")
               and s["components"] == p.get("components")
               and s["valid_fraction"] == p.get("valid_fraction")
               and s["delta_regen"] == p.get("delta_regen")
-              and band_for(p["score"]) == p["band"])
+              and published_band(p.get("score"), p.get("score_ci"))
+              == (p.get("band"), p.get("band_reason") or None)
+              and (p.get("confidence") is None
+                   or s["confidence"] == p["confidence"])
+              and (p.get("score_ci") is None
+                   or s["score_ci"] == p["score_ci"])
+              and (p.get("n_cenas_min") is None
+                   or s["n_cenas_min"] == p["n_cenas_min"]))
         if not ok:
             nok += 1
             check("FAIL", f"{p.get('id')}: score/banda divergente "
-                  f"(pub {p.get('score')}/{p.get('band')} vs calc {s['score']}/{s['band']})",
+                  f"(pub {p.get('score')}/{p.get('band')} vs calc {s['score']}/"
+                  f"{published_band(p.get('score'), p.get('score_ci'))})",
                   checks, "V1")
     if nok == 0:
         check("PASS", f"score/banda/componentes reexecutados em {len(feats)} trechos", checks, "V1")
 
-    bands: dict[str, int] = {}
+    bands: dict[str, int] = (
+        {label: 0 for label in BAND_ORDER} if band_method == "percentile" else {}
+    )
     for f in feats:
         bands[f["properties"]["band"]] = bands.get(f["properties"]["band"], 0) + 1
     if (summary.get("n_reaches") == len(feats) and summary.get("bands") == bands
@@ -166,8 +241,16 @@ def main(argv=None) -> int:
     # ---- V2: cobertura S2 ----
     for f in feats:
         p = f["properties"]
-        for w in ("stats_pre", "stats_pos", "stats_regen"):
+        for w in stats_windows:
             s = p.get(w) or {}
+            if s.get("no_scenes") or s.get("status") == "no_scenes":
+                check("FAIL", f"{p['id']}/{w}: sem cenas (no_scenes) — janela "
+                      "não pode publicar zeros silenciosos", checks, "V2")
+                continue
+            if s.get("n_cenas") == 0:
+                check("FAIL", f"{p['id']}/{w}: n_cenas=0 sem status "
+                      "`no_scenes` (zero silencioso)", checks, "V2")
+                continue
             if s.get("n_cenas", 0) < TOP_N:
                 check("WARN", f"{p['id']}/{w}: n_cenas={s.get('n_cenas')} < top_n={TOP_N} "
                       "(janela apertada; déficit de cobertura)", checks, "V2")
@@ -198,8 +281,10 @@ def main(argv=None) -> int:
         check("WARN", f"recuperação pos→regen só em {rc}/{len(feats)}", checks, "V3")
     for f in feats:
         p = f["properties"]
+        # v4: risco contra a baseline same-season; v1–v3: contra o pré (legado).
+        reference = p.get("stats_baseline") or p.get("stats_pre") or {}
         exp_risk = max(0.0, min(1.0, ((p.get("stats_pos") or {}).get("frac_critico", 0)
-                                       - (p.get("stats_pre") or {}).get("frac_critico", 0)) * 3.0))
+                                       - reference.get("frac_critico", 0)) * 3.0))
         if abs(exp_risk - p["components"]["risk"]) > 1e-3:
             check("FAIL", f"{p['id']}: risk inconsistente", checks, "V3")
     check("PASS", "risk = surgimento de criticidade em todos", checks, "V3")
@@ -266,19 +351,553 @@ def main(argv=None) -> int:
     cc = vdir / "crosscheck.json"
     if cc.is_file():
         doc = json.loads(cc.read_text())
-        for r in doc.get("reaches", []):
-            st = r.get("status", "FAIL")
-            check(st, f"{r.get('id')}: S2×CBERS Δmean={r.get('delta_ndvi_mean')} "
-                  f"Δcrit={r.get('delta_frac_critico')} "
-                  f"(cenas: {len(r.get('scene_ids', []))})", checks, "V7")
-        rho = doc.get("rank_corr_spearman")
-        if rho is not None and rho < 0.5:
-            check("WARN", f"ordenação S2×CBERS inconclusiva (Spearman {rho}, n=6; "
-                  "viés absoluto DN-vs-SR domina; campo decide)", checks, "V7")
+        expected_regen = (windows.get("regen")
+                          if isinstance(windows, dict) else None)
+        got_window = doc.get("window") if isinstance(doc.get("window"), dict) else {}
+        got_regen = got_window.get("regen")
+        if got_regen is None:
+            check("WARN", "crosscheck.json sem janela declarada: impossível "
+                  "provar que cobre a regen do score", checks, "V7")
+        elif expected_regen and list(got_regen) == list(expected_regen):
+            check("PASS", f"crosscheck na janela regen {expected_regen[0]}.."
+                  f"{expected_regen[1]} (a mesma do score)", checks, "V7")
         else:
-            check("PASS", f"ordenação S2×CBERS preservada (Spearman {rho})", checks, "V7")
+            check("WARN", f"crosscheck em {got_regen} ≠ regen {expected_regen}: "
+                  "não cobre a janela do score; 2025 não é reutilizado em "
+                  "silêncio", checks, "V7")
+
+        n_expected = manifest.get("n_reaches") or len(feats)
+        n_doc = len(doc.get("reaches", []))
+        if n_expected and n_doc < n_expected:
+            check("WARN", f"crosscheck cobre {n_doc}/{n_expected} trechos: "
+                  "justificar os ausentes no relatório", checks, "V7")
+        else:
+            check("PASS", f"crosscheck cobre {n_doc}/{n_expected} trechos",
+                  checks, "V7")
+
+        avail = doc.get("availability") or {}
+        if avail.get("available") is False or doc.get("status") == "WARN":
+            check("WARN", "CBERS indisponível na janela: "
+                  f"{avail.get('note') or doc.get('note') or 'sem nota'}",
+                  checks, "V7")
+        else:
+            for r in doc.get("reaches", []):
+                st = r.get("status", "FAIL")
+                if r.get("reason"):
+                    check(st, f"{r.get('id')}: {r.get('reason')}", checks, "V7")
+                    continue
+                check(st, f"{r.get('id')}: S2×CBERS "
+                      f"Δmean={r.get('delta_ndvi_mean')} "
+                      f"Δcrit={r.get('delta_frac_critico')} "
+                      f"(cenas: {len(r.get('scene_ids', []))})", checks, "V7")
+        rho = doc.get("rank_corr_spearman")
+        n_pairs = sum(1 for r in doc.get("reaches", [])
+                      if isinstance(r.get("s2_ndvi_mean"), (int, float))
+                      and isinstance(r.get("cbers_ndvi_mean"), (int, float)))
+        if rho is not None and rho < 0.5:
+            check("WARN", f"ordenação S2×CBERS inconclusiva (Spearman {rho}, "
+                  f"n={n_pairs}; viés absoluto DN-vs-SR domina; campo decide)",
+                  checks, "V7")
+        elif rho is not None:
+            check("PASS", f"ordenação S2×CBERS preservada (Spearman {rho}, "
+                  f"n={n_pairs})", checks, "V7")
     else:
-        check("WARN", "sem crosscheck.json (Fase A não rodada p/ esta versão)", checks, "V7")
+        check("WARN", "sem crosscheck.json (Fase A não rodada p/ esta versão; "
+              "v4 exige a janela regen 2026)", checks, "V7")
+
+    # ---- V8: máscara do buffer (v4) ----
+    mask_method = str(manifest.get("mask_method") or "")
+    buffer_m = manifest.get("buffer_m")
+    is_buffer_version = ("buffer" in mask_method.lower()
+                         or args.version == "v4")
+    if not is_buffer_version:
+        check("WARN", "versão sem medição no buffer (pré-v4): V8 não se aplica",
+              checks, "V8")
+    else:
+        if buffer_m and buffer_m > 0 and "buffer" in mask_method.lower():
+            check("PASS", f"buffer_m={buffer_m} m, máscara={mask_method}",
+                  checks, "V8")
+        else:
+            check("FAIL", f"manifest sem buffer/máscara: buffer_m={buffer_m}, "
+                  f"mask_method={mask_method!r}", checks, "V8")
+
+        if manifest.get("bbox_method") == "buffer_bounds_plus_margin":
+            check("PASS", "bbox derivado do buffer + margem "
+                  f"({manifest.get('buffer_margin_m')} m)", checks, "V8")
+        else:
+            check("FAIL", "bbox_method ausente/incorreto: "
+                  f"{manifest.get('bbox_method')!r}", checks, "V8")
+
+        sb = manifest.get("search_bbox")
+        if (isinstance(sb, list) and len(sb) == 4
+                and -180 <= sb[0] < sb[2] <= 180
+                and -90 <= sb[1] < sb[3] <= 90):
+            check("PASS", f"search_bbox do build dentro do WGS84: {sb}",
+                  checks, "V8")
+        else:
+            check("FAIL", f"search_bbox inválido: {sb}", checks, "V8")
+
+        n_ok = 0
+        for f in feats:
+            p = f["properties"]
+            rb = p.get("search_bbox")
+            c = shape(f["geometry"]).centroid if f.get("geometry") else None
+            if (not (isinstance(rb, list) and len(rb) == 4)
+                    or c is None
+                    or not (rb[0] <= c.x <= rb[2] and rb[1] <= c.y <= rb[3])):
+                check("FAIL", f"{p.get('id')}: search_bbox ausente ou não contém "
+                      "o centroide", checks, "V8")
+                continue
+            for w in stats_windows:
+                s = p.get(w) or {}
+                n = s.get("n_pixels_buffer")
+                if n is None:
+                    check("FAIL", f"{p.get('id')}/{w}: n_pixels_buffer ausente "
+                          "(máscara não rastreada)", checks, "V8")
+                    continue
+                if n <= 0:
+                    check("FAIL", f"{p.get('id')}/{w}: máscara vazia "
+                          f"(n_pixels_buffer={n})", checks, "V8")
+                    continue
+                nv = s.get("n_pixels_validos")
+                fv = s.get("frac_validos")
+                if (nv is None or not isinstance(nv, (int, float))
+                        or not 0 <= nv <= n or fv is None
+                        or abs(float(fv) - float(nv) / n) > 0.01):
+                    check("FAIL", f"{p.get('id')}/{w}: "
+                          f"n_pixels_validos={nv} incompatível com "
+                          f"n_pixels_buffer={n}/frac_validos={fv}",
+                          checks, "V8")
+                    continue
+                if "buffer" not in str(s.get("mask_method", "")).lower():
+                    check("FAIL", f"{p.get('id')}/{w}: mask_method pub "
+                          f"{s.get('mask_method')!r} não é buffer", checks, "V8")
+                    continue
+                expected = ((2 * float(buffer_m) * float(p.get("length_m") or 500)
+                             + 3.141592653589793 * float(buffer_m) ** 2) / 100.0)
+                ratio = float(n) / max(expected, 1.0)
+                if not (0.5 <= ratio <= 2.0):
+                    check("FAIL", f"{p.get('id')}/{w}: cobertura do buffer "
+                          f"atípica ({n} px vs ~{expected:.0f} esperados)",
+                          checks, "V8")
+                    continue
+                n_ok += 1
+        if feats and n_ok == len(feats) * len(stats_windows):
+            check("PASS", f"máscara do buffer cobriu {n_ok}/{len(feats) * len(stats_windows)} "
+                  "trechos×janelas com contagem de pixels compatível",
+                  checks, "V8")
+
+    # ---- V9: baseline same-season (v4) ----
+    if not is_buffer_version:
+        check("WARN", "versão sem baseline same-season (pré-v4): V9 não se aplica",
+              checks, "V9")
+    else:
+        baseline = windows.get("baseline")
+        declared = manifest.get("baseline_window")
+        declared_meth = methods.get("baseline_window")
+        if not baseline:
+            check("FAIL", "manifest sem janela baseline (v4 exige jun–ago/2023)",
+                  checks, "V9")
+        else:
+            if list(baseline) == BASELINE_WINDOW:
+                check("PASS", f"baseline={baseline} declarada no manifest",
+                      checks, "V9")
+            else:
+                check("FAIL", f"baseline inesperada: {baseline} "
+                      f"(esperado {BASELINE_WINDOW})", checks, "V9")
+            if (declared and declared_meth
+                    and list(declared) == list(baseline) == list(declared_meth)):
+                check("PASS", "baseline_window reconciliado entre manifest/methods",
+                      checks, "V9")
+            else:
+                check("FAIL", f"baseline_window ausente/divergente: "
+                      f"manifest={declared}, methods={declared_meth}",
+                      checks, "V9")
+
+        same_season = True
+        for w in ("baseline", "pos", "regen"):
+            win = windows.get(w)
+            if win is None:
+                continue
+            if not _same_dry_season(win):
+                same_season = False
+                check("FAIL", f"{w}={win} fora da mesma estação jun–ago",
+                      checks, "V9")
+        if same_season:
+            check("PASS", "baseline/pos/regen na mesma estação (jun–ago)",
+                  checks, "V9")
+
+        n_ok_base = 0
+        for f in feats:
+            p = f["properties"]
+            s = p.get("stats_baseline") or {}
+            if (not s or s.get("n_pixels_buffer", 0) <= 0
+                    or "ndvi_mean" not in s or "frac_critico" not in s):
+                check("FAIL", f"{p.get('id')}: stats_baseline ausente/vazia",
+                      checks, "V9")
+                continue
+            n_ok_base += 1
+        if feats and n_ok_base == len(feats):
+            check("PASS", f"baseline presente em {n_ok_base}/{len(feats)} trechos",
+                  checks, "V9")
+
+    # ---- V10: confiança e intervalo do escore (v4) ----
+    if not is_buffer_version:
+        check("WARN", "versão sem confiança/CI (pré-v4): V10 não se aplica",
+              checks, "V10")
+    else:
+        counts = {"low": 0, "medium": 0, "high": 0}
+        n_ok_conf = 0
+        for f in feats:
+            p = f["properties"]
+            rid = p.get("id")
+            missing = [k for k in ("confidence", "score_ci", "n_cenas_min",
+                                   "valid_fraction") if k not in p]
+            if missing:
+                check("FAIL", f"{rid}: campos de confiança ausentes: {missing}",
+                      checks, "V10")
+                continue
+            stats_windows = {
+                w: p.get(f"stats_{w}") or {}
+                for w in ("baseline", "pre", "pos", "regen")
+            }
+            exp_n = min_cenas(stats_windows)
+            exp_valid = valid_fraction_from_stats(stats_windows)
+            ci = p.get("score_ci")
+            if (not isinstance(ci, (list, tuple)) or len(ci) != 2
+                    or not all(isinstance(v, (int, float)) for v in ci)
+                    or not (0.0 <= float(ci[0]) <= float(ci[1]) <= 1.0)):
+                check("FAIL", f"{rid}: score_ci inválido: {ci}", checks, "V10")
+                continue
+            try:
+                pub_n = int(p.get("n_cenas_min"))
+                pub_valid = float(p.get("valid_fraction"))
+            except (TypeError, ValueError):
+                check("FAIL", f"{rid}: n_cenas_min/valid_fraction não numéricos: "
+                      f"{p.get('n_cenas_min')!r}/{p.get('valid_fraction')!r}",
+                      checks, "V10")
+                continue
+            exp_conf = confidence_label(exp_n, exp_valid, ci)
+            errors = []
+            if pub_n != exp_n:
+                errors.append(f"n_cenas_min {pub_n} vs {exp_n}")
+            if abs(pub_valid - exp_valid) > 1e-3:
+                errors.append(f"valid_fraction {pub_valid} vs {exp_valid}")
+            if p.get("confidence") != exp_conf:
+                errors.append(f"confidence {p.get('confidence')} vs {exp_conf}")
+            if errors:
+                check("FAIL", f"{rid}: " + "; ".join(errors), checks, "V10")
+                continue
+            if p.get("confidence") in counts:
+                counts[p["confidence"]] += 1
+            n_ok_conf += 1
+            if not (float(ci[0]) - 1e-6 <= float(p.get("score", 0)) <= float(ci[1]) + 1e-6):
+                check("WARN", f"{rid}: escore pontual {p.get('score')} fora do "
+                      f"CI {ci} (bootstrap não cobre o valor publicado)",
+                      checks, "V10")
+        if feats and n_ok_conf == len(feats):
+            check("PASS", f"confiança/CI coerentes em {n_ok_conf}/{len(feats)} "
+                  f"trechos (low {counts['low']}, medium {counts['medium']}, "
+                  f"high {counts['high']})", checks, "V10")
+        summary_counts = summary.get("confidence_counts")
+        if summary_counts is None:
+            check("FAIL", "summary sem confidence_counts", checks, "V10")
+        elif summary_counts != counts:
+            check("FAIL", f"summary.confidence_counts {summary_counts} != "
+                  f"features {counts}", checks, "V10")
+        else:
+            check("PASS", "summary.confidence_counts reconciliado", checks, "V10")
+
+    # ---- V11: bandas relativas por percentil (v4) ----
+    if band_method != "percentile":
+        status = "FAIL" if (args.version == "v4" or is_buffer_version) else "WARN"
+        check(status, "versão sem bandas relativas: V11 exige "
+              "band_method=percentile na v4" if status == "FAIL"
+              else "versão sem bandas relativas (pré-v4): V11 não se aplica",
+              checks, "V11")
+    else:
+        from collections import Counter
+
+        from app.services.bands import ABSOLUTE_CUTOFFS, BAND_SHARES, percentile_cutoffs
+
+        meta = methods.get("bands") or {}
+        shares = methods.get("band_shares") or meta.get("shares") or {}
+        abs_cut = (methods.get("band_cutoffs_absolute")
+                   or (meta.get("absolute") or {}).get("cutoffs") or {})
+
+        if meta.get("method") == "percentile" and meta.get("relative") is True:
+            check("PASS", "método publicado: band_method=percentile "
+                  "(bandas relativas à distribuição da versão)", checks, "V11")
+        else:
+            check("FAIL", f"bloco bands ausente/errado: {meta.get('method')!r} "
+                  f"relative={meta.get('relative')!r}", checks, "V11")
+
+        if shares == BAND_SHARES:
+            check("PASS", "fatias 10/25/40/25 publicadas", checks, "V11")
+        else:
+            check("FAIL", f"fatias divergentes: {shares} != {BAND_SHARES}",
+                  checks, "V11")
+
+        try:
+            media = float(band_cutoffs["Média"])
+            alta = float(band_cutoffs["Alta"])
+            urgente = float(band_cutoffs["Urgente"])
+            ordered = 0.0 <= media < alta < urgente <= 1.0
+        except (KeyError, TypeError, ValueError):
+            media = alta = urgente = None
+            ordered = False
+        if ordered:
+            check("PASS", f"cortes p25/p65/p90 ordenados: "
+                  f"Média≥{media} < Alta≥{alta} < Urgente≥{urgente}",
+                  checks, "V11")
+        else:
+            check("FAIL", f"cortes ausentes/desordenados: {band_cutoffs}",
+                  checks, "V11")
+
+        if (methods.get("band_method_absolute") == "absolute"
+                and abs_cut == ABSOLUTE_CUTOFFS):
+            check("PASS", "cortes absolutos antigos preservados "
+                  "(0,66/0,40/0,20) para comparação", checks, "V11")
+        else:
+            check("FAIL", f"cortes absolutos não preservados: {abs_cut}",
+                  checks, "V11")
+
+        # Os cortes publicados precisam reproduzir a distribuição dos escores.
+        scores = [p.get("score") for p in
+                  (f["properties"] for f in feats) if p is not None]
+        try:
+            exp_cut = percentile_cutoffs(scores)
+            diffs = {k: abs(float(band_cutoffs.get(k, -9)) - exp_cut[k])
+                     for k in ("Urgente", "Alta", "Média")}
+            max_diff = max(diffs.values())
+        except (TypeError, ValueError):
+            exp_cut, diffs, max_diff = {}, {}, float("inf")
+        if max_diff <= 5e-4:
+            check("PASS", "cortes conferem com os percentis da distribuição "
+                  f"({exp_cut})", checks, "V11")
+        else:
+            check("FAIL", f"cortes não seguem a distribuição: pub "
+                  f"{band_cutoffs} vs calc {exp_cut}", checks, "V11")
+
+        n_bad = 0
+        n_down = 0
+        for f in feats:
+            p = f["properties"]
+            if p.get("band_method") != "percentile":
+                n_bad += 1
+                check("FAIL", f"{p.get('id')}: band_method "
+                      f"{p.get('band_method')!r} != 'percentile'", checks, "V11")
+                continue
+            expected = published_band(p.get("score"), p.get("score_ci"))
+            if expected != (p.get("band"), p.get("band_reason") or None):
+                n_bad += 1
+                check("FAIL", f"{p.get('id')}: banda publicada "
+                      f"{p.get('band')}/{p.get('band_reason')} != "
+                      f"calculada {expected}", checks, "V11")
+            if expected[1]:
+                n_down += 1
+        if n_bad == 0:
+            check("PASS", f"bandas conferem com cortes+CI em {len(feats)} "
+                  f"trechos ({n_down} rebaixados por CI)", checks, "V11")
+
+        # Distribuição pontual (antes do rebaixamento) deve seguir as fatias.
+        point_counts = Counter(band_for_score(p.get("score"), band_cutoffs)
+                               for p in (f["properties"] for f in feats))
+        expected_counts = {label: round(share * len(feats))
+                           for label, share in BAND_SHARES.items()}
+        tol = max(1, math.ceil(0.01 * max(len(feats), 1)))
+        off = {label: (point_counts.get(label, 0), expected)
+               for label, expected in expected_counts.items()
+               if abs(point_counts.get(label, 0) - expected) > tol}
+        if off:
+            check("WARN", f"distribuição pontual fora da fatia (n pequeno/empates): "
+                  f"{off} (tolerância {tol})", checks, "V11")
+        else:
+            check("PASS", f"distribuição pontual segue as fatias "
+                  f"{dict(point_counts)}", checks, "V11")
+
+        # Contagens publicadas = bandas pontuais após o rebaixamento por CI.
+        expected_pub = Counter(
+            published_band(p.get("score"), p.get("score_ci"))[0]
+            for p in (f["properties"] for f in feats))
+        actual = Counter(p["band"] for p in
+                         (f["properties"] for f in feats))
+        if actual == expected_pub:
+            check("PASS", f"contagens pós-CI reconciliam: {dict(actual)}",
+                  checks, "V11")
+        else:
+            check("FAIL", f"contagens pós-CI divergem: pub {dict(actual)} vs "
+                  f"calc {dict(expected_pub)}", checks, "V11")
+
+        full_counts = {label: actual.get(label, 0) for label in BAND_ORDER}
+        if (summary.get("band_method") == "percentile"
+                and summary.get("band_counts") == full_counts):
+            check("PASS", "summary.band_counts/band_method reconciliados",
+                  checks, "V11")
+        else:
+            check("FAIL", f"summary band_counts/method divergem: "
+                  f"{summary.get('band_counts')}/{summary.get('band_method')} "
+                  f"vs {full_counts}", checks, "V11")
+
+        if (manifest.get("band_method") == "percentile"
+                and manifest.get("band_cutoffs") == band_cutoffs):
+            check("PASS", "manifest.band_method/band_cutoffs reconciliados",
+                  checks, "V11")
+        else:
+            check("FAIL", f"manifest band_method/cutoffs divergem: "
+                  f"{manifest.get('band_method')}/{manifest.get('band_cutoffs')}",
+                  checks, "V11")
+
+        empty = [label for label in BAND_ORDER if actual.get(label, 0) == 0]
+        if empty:
+            check("WARN", f"banda(s) vazia(s): {empty} — distribuição "
+                  "publicada, mas o relatório precisa de outra rodada/corte",
+                  checks, "V11")
+        else:
+            check("PASS", "quatro bandas populadas", checks, "V11")
+
+    # ---- V12: sensibilidade dos pesos (v4) ----
+    sensitivity = None
+    if not is_buffer_version:
+        check("WARN", "versão sem sensibilidade dos pesos (pré-v4): V12 não "
+              "se aplica", checks, "V12")
+    else:
+        from app.services.sensitivity import (
+            DIRICHLET_CONCENTRATION,
+            DIRICHLET_DRAWS,
+            DIRICHLET_SEED,
+            RANK_STABILITY_THRESHOLD,
+            TOP_N as SENSITIVITY_TOP_N,
+            sensitivity_report,
+            sensitivity_summary,
+        )
+
+        meta = methods.get("sensitivity") or {}
+        try:
+            published_draws = int(meta.get("draws"))
+            published_concentration = float(meta.get("concentration"))
+            published_seed = int(meta.get("seed"))
+            published_top_n = int(meta.get("top_n"))
+        except (TypeError, ValueError):
+            published_draws = published_concentration = None
+            published_seed = published_top_n = None
+
+        config_ok = (
+            meta.get("method") == "dirichlet_weights"
+            and published_draws == DIRICHLET_DRAWS
+            and published_concentration is not None
+            and published_concentration > 0
+            and published_seed is not None
+            and published_top_n == SENSITIVITY_TOP_N
+        )
+        if config_ok:
+            check("PASS", f"método publicado: {DIRICHLET_DRAWS} sorteios "
+                  f"Dirichlet (concentração {published_concentration}, seed "
+                  f"{published_seed}, top-{SENSITIVITY_TOP_N})", checks, "V12")
+        else:
+            check("FAIL", "bloco sensitivity ausente/fora do contrato: "
+                  f"method={meta.get('method')!r}, draws={meta.get('draws')!r}, "
+                  f"concentration={meta.get('concentration')!r}, "
+                  f"seed={meta.get('seed')!r}, top_n={meta.get('top_n')!r}",
+                  checks, "V12")
+
+        sens_reaches = [
+            {"id": f["properties"].get("id"),
+             "components": f["properties"].get("components")}
+            for f in feats
+        ]
+        try:
+            sensitivity = sensitivity_report(
+                sens_reaches,
+                draws=published_draws or DIRICHLET_DRAWS,
+                concentration=(published_concentration
+                               or DIRICHLET_CONCENTRATION),
+                seed=(published_seed
+                      if published_seed is not None else DIRICHLET_SEED),
+                top_n=published_top_n or SENSITIVITY_TOP_N,
+                stability_threshold=float(
+                    meta.get("rank_stability_threshold")
+                    or RANK_STABILITY_THRESHOLD),
+            )
+        except (TypeError, ValueError) as exc:
+            check("FAIL", f"sensibilidade não recomputável: {exc}",
+                  checks, "V12")
+
+        if sensitivity is not None:
+            computed = sensitivity_summary(sensitivity)
+            published = meta.get("summary") or {}
+            diffs = []
+            for key in ("top20_overlap_mean", "kendall_tau_mean"):
+                try:
+                    if abs(float(published.get(key)) - float(computed[key])) > 1e-9:
+                        diffs.append(f"{key} pub {published.get(key)} vs "
+                                     f"calc {computed[key]}")
+                except (TypeError, ValueError):
+                    diffs.append(f"{key} ausente/inválido: "
+                                 f"{published.get(key)!r}")
+            for key in ("top20_robust", "n_rank_unstable",
+                        "rank_unstable_ids"):
+                if published.get(key) != computed[key]:
+                    diffs.append(f"{key} pub {published.get(key)!r} vs "
+                                 f"calc {computed[key]!r}")
+            if diffs:
+                check("FAIL", "resumo de sensibilidade divergente: "
+                      + "; ".join(diffs), checks, "V12")
+            else:
+                check("PASS", f"resumo reconciliado: overlap "
+                      f"{computed['top20_overlap_mean']}, tau "
+                      f"{computed['kendall_tau_mean']}, "
+                      f"{computed['n_rank_unstable']} instáveis no top-20",
+                      checks, "V12")
+
+            bad = []
+            published_by_id = {
+                p.get("id"): p for p in
+                (f["properties"] for f in feats)
+            }
+            for item in sensitivity["reaches"]:
+                stab = item.get("rank_stability")
+                if (not isinstance(stab, (int, float))
+                        or not 0.0 <= float(stab) <= 1.0):
+                    bad.append(f"{item.get('id')}: rank_stability={stab!r}")
+                    continue
+                pub = published_by_id.get(item["id"])
+                if pub is None:
+                    bad.append(f"{item['id']}: ausente do GeoJSON")
+                    continue
+                if pub.get("rank_stability") != item["rank_stability"]:
+                    bad.append(
+                        f"{item['id']}: rank_stability pub "
+                        f"{pub.get('rank_stability')!r} vs "
+                        f"{item['rank_stability']!r}")
+                if pub.get("rank_unstable") != item["rank_unstable"]:
+                    bad.append(
+                        f"{item['id']}: rank_unstable pub "
+                        f"{pub.get('rank_unstable')!r} vs "
+                        f"{item['rank_unstable']!r}")
+                if pub.get("baseline_rank") != item["baseline_rank"]:
+                    bad.append(
+                        f"{item['id']}: baseline_rank pub "
+                        f"{pub.get('baseline_rank')!r} vs "
+                        f"{item['baseline_rank']!r}")
+            if len(sensitivity["reaches"]) != len(feats):
+                bad.append(f"{len(sensitivity['reaches'])} trechos vs "
+                           f"{len(feats)} features")
+            if bad:
+                check("FAIL", "rank_stability por trecho divergente/ausente: "
+                      + "; ".join(bad[:5]), checks, "V12")
+            else:
+                check("PASS", f"rank_stability reconciliado por trecho em "
+                      f"{len(feats)} features; "
+                      f"{sensitivity['n_rank_unstable']} do top-20 "
+                      "sinalizados", checks, "V12")
+
+            if not 0.0 <= sensitivity["top20_overlap_mean"] <= 1.0:
+                check("FAIL", "top20_overlap_mean fora de [0,1]: "
+                      f"{sensitivity['top20_overlap_mean']}", checks, "V12")
+            if not -1.0 <= sensitivity["kendall_tau_mean"] <= 1.0:
+                check("FAIL", "kendall_tau_mean fora de [-1,1]: "
+                      f"{sensitivity['kendall_tau_mean']}", checks, "V12")
 
     # ---- V5: terreno conhecido ----
     rivers = {f["properties"].get("river") for f in feats}
@@ -317,16 +936,49 @@ def main(argv=None) -> int:
 
     fails = sum(1 for c in checks if c["status"] == "FAIL")
     warns = sum(1 for c in checks if c["status"] == "WARN")
+    gates = ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10",
+             "V11", "V12"]
+
+    def _subset_summary(subset):
+        f = sum(1 for c in subset if c["status"] == "FAIL")
+        w = sum(1 for c in subset if c["status"] == "WARN")
+        return {
+            "n_checks": len(subset), "n_fail": f, "n_warn": w,
+            "verdict": "FAIL" if f else ("PASS_WITH_WARNS" if w else "PASS"),
+        }
+
+    # V7 é a segunda opinião inter-sensores (CBERS), não a consistência do
+    # artefato. Publicar os dois vereditos separados evita ler o FAIL absoluto
+    # do crosscheck como falha da metodologia ou esconder o V7 atrás de um
+    # PASS global.
+    consistency_gates = [g for g in gates if g != "V7"]
     report = {
         "basin": args.basin, "version": args.version,
         "validated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "gates": ["V1", "V2", "V3", "V4", "V5", "V6", "V7"],
+        "gates": gates,
         "n_checks": len(checks), "n_fail": fails, "n_warn": warns,
         "verdict": "FAIL" if fails else ("PASS_WITH_WARNS" if warns else "PASS"),
+        "verdicts": {
+            "consistency": {
+                "gates": consistency_gates,
+                **_subset_summary(
+                    [c for c in checks if c["gate"] != "V7"]),
+            },
+            "crosscheck_v7": {
+                "gates": ["V7"],
+                **_subset_summary(
+                    [c for c in checks if c["gate"] == "V7"]),
+            },
+            "overall": {
+                "gates": gates, **_subset_summary(checks),
+            },
+        },
         "checks": checks,
         "limits": ("sem verdade de campo: veredito máximo = consistente + "
                    "fisicamente plausível + SR fiel; escore é prospecção, não diagnóstico."),
     }
+    if sensitivity is not None:
+        report["sensitivity"] = sensitivity
     Path(args.out).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(f"{report['verdict']}: {len(checks)} checagens, {fails} FAIL, {warns} WARN → {args.out}")
     return 1 if fails else 0

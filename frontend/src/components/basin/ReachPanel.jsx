@@ -16,13 +16,24 @@ const TECNICA_POR_BANDA = {
    Baixa: "Monitoramento periódico; manter a cobertura atual.",
 };
 
-/* Janelas Sentinel-2 do build (espelha WINDOWS_DEFAULT do job; as datas
- * exatas por trecho variam conforme as cenas disponíveis — ver n_cenas). */
-const JANELAS = [
-   { chave: "stats_pre", rotulo: "pré 01–03/24" },
-   { chave: "stats_pos", rotulo: "pós 06–08/24" },
-   { chave: "stats_regen", rotulo: "regen 06–08/25" },
-];
+/* Janelas exibidas derivam dos campos que o payload realmente publica.
+ * v1–v3 têm stats_pre/pos/regen (regen 2025) e não têm baseline; a v4
+ * acrescenta stats_baseline e stats_regen_2025 (regen 2026). Sem fallback
+ * hard-coded de 2023/2026 para versões antigas. */
+function windowSeries(properties) {
+   const legacy = !properties.stats_regen_2025;
+   return [
+      ...(properties.stats_baseline
+         ? [{ chave: "stats_baseline", rotulo: "baseline 06–08/23" }]
+         : []),
+      { chave: "stats_pre", rotulo: "pré 01–03/24" },
+      { chave: "stats_pos", rotulo: "pós 06–08/24" },
+      {
+         chave: "stats_regen",
+         rotulo: legacy ? "regen 06–08/25" : "regen 06–08/26",
+      },
+   ];
+}
 
 const ROTULOS = {
    severity: "Severidade atual",
@@ -31,6 +42,38 @@ const ROTULOS = {
    risk: "Dano novo",
    cost: "Custo (inverso)",
 };
+
+/* Rótulos da confiança (ticket #7). A regra publicada em methods.json é:
+ * low se n_cenas_min < 3, valid_fraction < 0,60 ou largura do CI > 0,10;
+ * medium na faixa limítrofe (valid_fraction < 0,75 ou largura > 0,08);
+ * high caso contrário. */
+const CONFIDENCE_STYLES = {
+   low: {
+      rotulo: "Confiança baixa",
+      bg: "#FEF3C7",
+      border: "#FCD34D",
+      color: "#92400E",
+      dot: "#D97706",
+   },
+   medium: {
+      rotulo: "Confiança média",
+      bg: "#FEFCE8",
+      border: "#FDE68A",
+      color: "#854D0E",
+      dot: "#CA8A04",
+   },
+   high: {
+      rotulo: "Confiança alta",
+      bg: "#F0FDF4",
+      border: "#BBF7D0",
+      color: "#166534",
+      dot: "#16A34A",
+   },
+};
+
+const fmt3 = (v) => (typeof v === "number" ? v.toFixed(3) : "—");
+const pct = (v) =>
+   typeof v === "number" ? `${Math.round(v * 100)}%` : "—";
 
 /* Painel editorial do trecho (revisão R3 — identidade orbee).
  * Props: detail (Feature do /v2/reaches/{id}, com bloco `sr` opcional),
@@ -59,14 +102,57 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
       nome: ROTULOS[k] || k,
       valor: v,
    }));
-   const serie = JANELAS.map((j) => ({
+   const serie = windowSeries(p).map((j) => ({
       janela: j.rotulo,
       ndvi: p[j.chave]?.ndvi_mean ?? null,
       n_cenas: p[j.chave]?.n_cenas ?? null,
    }));
    const color = BAND_COLORS[p.band] || BAND_COLORS.Baixa;
+   const confidenceStyle = CONFIDENCE_STYLES[p.confidence] || null;
+   const ci =
+      Array.isArray(p.score_ci) && p.score_ci.length === 2 ? p.score_ci : null;
+   const ciWidth = ci ? Math.max(0, ci[1] - ci[0]) : null;
+   const hasConfidence = Boolean(confidenceStyle && ci);
+   const confidenceNotes = [];
+   if (hasConfidence) {
+      if (typeof p.n_cenas_min === "number") {
+         confidenceNotes.push(
+            `mínimo ${p.n_cenas_min} cena${p.n_cenas_min === 1 ? "" : "s"} nas janelas do escore (mínimo 3)`
+         );
+      }
+      if (typeof p.valid_fraction === "number") {
+         confidenceNotes.push(
+            `cobertura válida ${pct(p.valid_fraction)} (mínimo 60%)`
+         );
+      }
+      if (ciWidth != null) {
+         confidenceNotes.push(
+            `intervalo ${fmt3(ci[0])}–${fmt3(ci[1])} (largura ${fmt3(ciWidth)}; limite 0,10)`
+         );
+      }
+   }
    const lowValid =
-      typeof p.valid_fraction === "number" && p.valid_fraction < 0.5;
+      !hasConfidence &&
+      typeof p.valid_fraction === "number" &&
+      p.valid_fraction < 0.5;
+   const isRelative = p.band_method === "percentile";
+   const bandDowngraded =
+      isRelative && p.band_reason === "ci_crosses_alta_cutoff";
+   const sensitivity = detail.sensitivity || null;
+   const rankStability =
+      typeof sensitivity?.rank_stability === "number"
+         ? sensitivity.rank_stability
+         : null;
+   const topN = sensitivity?.top_n || 20;
+   const inTop20 =
+      typeof sensitivity?.baseline_rank === "number" &&
+      sensitivity.baseline_rank <= topN;
+   const rankUnstable = sensitivity?.rank_unstable === true;
+   const stabilityLimit =
+      typeof sensitivity?.rank_stability_threshold === "number"
+         ? sensitivity.rank_stability_threshold
+         : 0.9;
+   const draws = sensitivity?.draws || 1000;
 
    return (
       <div className="flex h-full flex-col gap-5 overflow-y-auto p-6">
@@ -97,7 +183,94 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
                   {p.band || "—"}
                </span>
             </div>
+            {isRelative && (
+               <p className="mt-2 text-xs leading-relaxed text-gray-500">
+                  Banda <strong>relativa</strong> ao ranking desta versão:
+                  top 10% Urgente · 25% Alta · 40% Média · 25% Baixa.
+               </p>
+            )}
          </div>
+
+         {hasConfidence && (
+            <div
+               className="rounded-xl border p-3 text-xs leading-relaxed"
+               style={{
+                  backgroundColor: confidenceStyle.bg,
+                  borderColor: confidenceStyle.border,
+                  color: confidenceStyle.color,
+               }}
+            >
+               <div className="flex flex-wrap items-center gap-2">
+                  <span
+                     className="inline-flex items-center gap-1.5 rounded-full border bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide"
+                     style={{ borderColor: confidenceStyle.border }}
+                  >
+                     <span
+                        className="inline-block h-2 w-2 rounded-full"
+                        style={{ backgroundColor: confidenceStyle.dot }}
+                     />
+                     {confidenceStyle.rotulo}
+                  </span>
+                  <span className="font-medium">
+                     Escore provável {fmt3(ci[0])}–{fmt3(ci[1])}
+                  </span>
+               </div>
+               <p className="mt-1.5">{confidenceNotes.join(" · ")}.</p>
+               <p className="mt-1 opacity-80">
+                  Baixa se &lt;3 cenas, cobertura &lt;60% ou intervalo
+                  &gt;0,10; média na faixa limítrofe; alta caso contrário. O
+                  intervalo é um bootstrap semeado (1000×) dos pixels do
+                  buffer — mede ruído de amostragem, não erro de modelo.
+               </p>
+            </div>
+         )}
+
+         {rankStability != null && (
+            <div
+               className={`rounded-xl border p-3 text-xs leading-relaxed ${
+                  rankUnstable
+                     ? "border-amber-200 bg-amber-50 text-amber-900"
+                     : "border-sky-200 bg-sky-50 text-sky-900"
+               }`}
+            >
+               <strong>
+                  {rankUnstable
+                     ? "Rank instável sob mudança de pesos."
+                     : "Robustez do rank."}
+               </strong>{" "}
+               {inTop20 ? (
+                  <>
+                     Este trecho permanece no top-{topN} em{" "}
+                     {pct(rankStability)} dos {draws} sorteios de pesos.
+                  </>
+               ) : (
+                  <>
+                     Fora do top-{topN} publicado, mas entra nele em{" "}
+                     {pct(rankStability)} dos {draws} sorteios de pesos.
+                  </>
+               )}{" "}
+               {rankUnstable && (
+                  <>
+                     Sinalizado como instável: abaixo do limite de{" "}
+                     {pct(stabilityLimit)} de permanência (posição publicada{" "}
+                     {sensitivity.baseline_rank}).
+                  </>
+               )}{" "}
+               Monte Carlo Dirichlet sobre os pesos aprovados; detalhes na
+               Metodologia.
+            </div>
+         )}
+
+         {bandDowngraded && (
+            <div className="rounded-xl border border-sky-200 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900">
+               <strong>Banda relativa rebaixada por confiança.</strong>{" "}
+               {ci
+                  ? `O intervalo [${fmt3(ci[0])}–${fmt3(ci[1])}] cruza o corte de Alta desta versão.`
+                  : "O intervalo de confiança cruza o corte de Alta desta versão."}{" "}
+               Por isso o trecho não é promovido a Alta e fica em Média
+               (<code>band_reason</code>); o escore pontual continua publicado.
+            </div>
+         )}
 
          {lowValid && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
@@ -162,8 +335,14 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
                   {p.delta_regen.toFixed(3)} (mesma estação)
                </p>
             )}
+            {typeof p.stats_regen_2025?.ndvi_mean === "number" && (
+               <p className="text-xs text-gray-500">
+                  Regen 2025 (comparação):{" "}
+                  {p.stats_regen_2025.ndvi_mean.toFixed(3)}
+               </p>
+            )}
             <p className="mt-1 text-xs text-gray-400">
-               Cenas por janela (pré/pós/regen):{" "}
+               Cenas por janela (na ordem exibida):{" "}
                {serie.map((s) => s.n_cenas ?? "—").join(" / ")} · pós ’24 é
                pós-enchente: queda pode ser soterramento, não só desmate.
             </p>
@@ -195,6 +374,10 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
                   Segunda opinião (CBERS-4A).
                </strong>{" "}
                Status {detail.crosscheck.status}
+               {Array.isArray(detail.crosscheck.window) &&
+                  detail.crosscheck.window.length === 2 && (
+                  <> · janela {detail.crosscheck.window[0]}..{detail.crosscheck.window[1]}</>
+               )}
                {typeof detail.crosscheck.delta_ndvi_mean === "number" && (
                   <>
                      {" "}· Δ NDVI {detail.crosscheck.delta_ndvi_mean >= 0 ? "+" : ""}
@@ -228,6 +411,7 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
             </button>
             <div className="text-center text-xs text-gray-400">
                Metodologia {p.methods_version || "—"} · {p.area_ha ?? "—"} ha
+               {isRelative ? " · banda relativa" : ""}
             </div>
          </div>
       </div>
