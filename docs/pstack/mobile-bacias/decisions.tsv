@@ -1,0 +1,5 @@
+timestamp	decision	evidence	owner
+2026-11-29T10:20:00Z	Altura explícita do card do mapa no mobile	Bacias.jsx h-[50vh] min-h-[340px] max-h-[560px]; canvas 328x400 em 360x800	worker mobile-bacias
+2026-11-29T10:21:00Z	Root do mapa absolute + ResizeObserver	BasinMap.jsx absolute inset-0, map.resize() após load/fitBounds e em resize; 145 feições em 390x844	worker mobile-bacias
+2026-11-29T10:22:00Z	Filtros mobile em grid 2 colunas	Bacias.jsx sem overflow (scrollWidth=clientWidth) e alvos 44px	worker mobile-bacias
+2026-11-29T10:23:00Z	Painel com scroll e scroll-into-view	ReachPanel.jsx max-h 65vh; scrollHeight 1524 vs 547 em 390x844	worker mobile-bacias

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "head": "26fa5fc36140a6f97e337ce21b5ad99e71b9bffd",
+  "intent": "Melhorar a experiência mobile de /bacias (mapa, filtros, painel) sem alterar dados, backend ou o layout desktop.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "OpenCode worker mobile-bacias (DeepSeek V4.1 Flash)"
+  ],
+  "findings": [
+    {
+      "id": "M1",
+      "severity": "MAJOR",
+      "criterion": "C1",
+      "title": "Mapa em branco no mobile por altura 0 do canvas",
+      "evidence": "O card usava apenas min-h em flex-col e o root do BasinMap h-full; o canvas ficava 0. Altura explícita + absolute inset-0 + ResizeObserver; canvas 328x400 em 360x800 e 358x422 em 390x844 com tiles e 145 feições.",
+      "decision": "act on",
+      "status": "fixed"
+    },
+    {
+      "id": "M2",
+      "severity": "MAJOR",
+      "criterion": "C2",
+      "title": "Barra de filtros quebrava em blob no mobile",
+      "evidence": "Card arredondado com flex-wrap e botão Metodologia em linha própria. Grid de 2 colunas para Bacia/Versão, bandas full-width, botão full-width, alvos 44px e sem overflow horizontal.",
+      "decision": "act on",
+      "status": "fixed"
+    },
+    {
+      "id": "M3",
+      "severity": "MINOR",
+      "criterion": "C3",
+      "title": "Painel do trecho empurrava a página no mobile",
+      "evidence": "max-h 65vh com scroll e scroll-into-view abaixo de 1024px; desktop inalterado.",
+      "decision": "act on",
+      "status": "fixed"
+    }
+  ]
+}
