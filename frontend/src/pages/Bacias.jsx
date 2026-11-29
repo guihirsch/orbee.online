@@ -619,7 +619,8 @@ export default function Bacias() {
                                              }
                                           )}`}{" "}
                                        — divergência absoluta DN vs reflectância
-                                       é esperada e não invalida V1–V6.
+                                       é esperada e não invalida a consistência
+                                       (V1–V6 + V8–V12).
                                     </li>
                                  )}
                               </>
@@ -648,7 +649,17 @@ export default function Bacias() {
                         >
                            v2_validation/evidencias no GitHub
                         </a>{" "}
-                        (notebook Fase 0, relatórios V1–V7, figuras, jobs de build).
+                        (notebook Fase 0, relatórios V1–V12, figuras, jobs de
+                        build). Impacto v3→v4:{" "}
+                        <a
+                           className="font-medium text-[#2f4538] underline"
+                           href="https://github.com/guihirsch/orbee.online/blob/main/v2_validation/relatorio_v3_v4.md"
+                           target="_blank"
+                           rel="noreferrer"
+                        >
+                           relatório v3→v4
+                        </a>
+                        .
                      </p>
                      <button
                         onClick={() => setShowMethods(false)}

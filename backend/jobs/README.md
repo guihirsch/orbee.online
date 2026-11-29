@@ -168,6 +168,30 @@ O gate V12 exige o bloco `sensitivity` com 1000 sorteios/top-20, recomputa o
 ranking a partir dos componentes publicados e falha se o resumo do
 `methods.json` ou o `rank_stability` divergirem.
 
+### v4 — publicação como `latest` e relatório de impacto
+
+O ticket #11 fecha a v4: `frontend/public/data/basins/basins.json` passa a
+`latest: v4` (sem `preview`), a validação final com o crosscheck 2026 é
+publicada em `backend/data/basins/taquari/v4/validation.json` e no payload
+estático, e o relatório v3→v4 fica em
+`v2_validation/relatorio_v3_v4.md` (diff por trecho em
+`v2_validation/evidencias/taquari_v3_v4_impacto.json`).
+
+O `validation.json` separa `verdicts.consistency` (V1–V6 + V8–V12) de
+`verdicts.crosscheck_v7`. No build v4 publicado o V7 tem 0 PASS / 1 WARN /
+143 FAIL absolutos e Spearman 0.226; por isso o veredito global é FAIL, mas
+a consistência fecha 0 FAIL. O relatório documenta ainda a distribuição de
+confiança 140 low / 1 medium / 3 high e a necessidade de recalibrar o corte
+de `valid_fraction` 0.60 (a pegada do buffer reduz a fração válida).
+
+```bash
+/tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
+  --basin taquari --version v4 \
+  --out backend/data/basins/taquari/v4/validation.json
+cp backend/data/basins/taquari/v4/validation.json \
+  frontend/public/data/basins/taquari/v4/validation.json
+```
+
 ## build_crosscheck.py
 
 Segunda opinião independente: compõe o NDVI CBERS-4A/WPM 8 m (INPE STAC) e

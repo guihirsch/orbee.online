@@ -66,13 +66,26 @@ Pendente (não resgatado): nada — resgate completo em 2026-09-06.
   e 14 com 2 (composição mediana do que existe na janela). **Não houve
   fallback para 2025**; o job falharia com WARN explícito se não houvesse cena
   2026.
-- `validate_basin` v4 (evidência local em `.agents-local/`, não commitada):
-  **430 checagens, 143 FAIL (todos V7 por trecho), 268 WARN**. V1–V6, V8 e V9
-  sem FAIL (V2 tem 262 WARN de `n_cenas` baixo nas janelas, tema do #7; V4
-  WARN por ausência de SR na v4; V6 WARN de proveniência). O V7 registra
-  PASS no gate de janela 2026 e na cobertura 144/144, WARN na ordenação
-  (Spearman < 0,5) e os 143 FAIL absolutos — DN sem correção atmosférica
-  domina o absoluto; o crosscheck não é prova de acurácia.
+- `taquari_v4_validacao.json` — bateria final **V1–V12 publicada**
+  (`backend/jobs/validate_basin.py`, só leitura): **446 checagens, 143 FAIL
+  (todos no V7 por trecho), 268 WARN; veredito global FAIL**. O documento
+  separa `verdicts.consistency` (V1–V6 + V8–V12: **299 checagens, 0 FAIL,
+  266 WARN → PASS_WITH_WARNS**) de `verdicts.crosscheck_v7` (**147 checagens,
+  143 FAIL, 2 WARN → FAIL**). V1/V3/V8/V9/V10/V11/V12 sem FAIL; V2 tem 262
+  WARN de `n_cenas`/`frac_validos` baixos; V4 WARN por ausência de SR na v4;
+  V5 WARN de ordens não-sequenciais; V6 WARN de proveniência. O V7 registra
+  PASS na janela 2026 e na cobertura 144/144, WARN na ordenação (Spearman
+  0.226 < 0.5) e os 143 FAIL absolutos — DN sem correção atmosférica domina
+  o absoluto; o crosscheck não é prova de acurácia.
+- `taquari_v3_v4_impacto.json` — diff machine-readable dos 144 trechos
+  (score/rank/banda/confiança/estabilidade), com resumo de migração de
+  bandas, contadores de confiança e o V7. A média do escore vai de 0.4266
+  (v3) para 0.5220 (v4); Spearman entre versões 0.2676 e apenas 6/20 trechos
+  do top-20 em comum.
+- `../relatorio_v3_v4.md` — relatório narrativo v3→v4 com o top-20, a
+  distribuição **140 low / 1 medium / 3 high** (e por que o corte de
+  `valid_fraction` 0.60 precisa de recalibração) e o **V7 2026 com 0 PASS /
+  1 WARN / 143 FAIL absolutos e Spearman 0.226**, sem maquiar.
 - Checkpoint/resume em `.agents-local/crosscheck_taquari_v4_2026.jsonl`
   (23,4 min, sem 429 persistente); retomada recusa janela diferente.
 

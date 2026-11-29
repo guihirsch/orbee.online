@@ -265,20 +265,77 @@ def test_artefato_v4_publicado_tem_baseline_2023_e_regen_2026():
         assert p["components"]["risk"] == pytest.approx(exp_risk, abs=1e-3)
 
     validation = _load(vdir, "validation.json")
-    assert validation["n_fail"] == 0
+    assert validation["verdicts"]["consistency"]["n_fail"] == 0
     v9 = [c for c in validation["checks"] if c["gate"] == "V9"]
     assert v9 and all(c["status"] != "FAIL" for c in v9)
 
 
-def test_basins_json_lista_v4_como_preview_e_mantem_latest_v3():
+def test_basins_json_abre_v4_por_padrao():
     doc = json.loads(
         (REPO_ROOT / "frontend" / "public" / "data" / "basins" / "basins.json")
         .read_text()
     )
     taquari = next(b for b in doc if b["basin"] == "taquari")
     assert "v4" in taquari["versions"]
-    assert taquari["latest"] == "v3"
-    assert taquari["preview"] == "v4"
+    assert taquari["latest"] == "v4"
+    # v4 não é mais preview: o seletor abre nela sem o sufixo "(preview)".
+    assert not taquari.get("preview")
+
+
+def test_validacao_v4_publicada_separa_consistencia_do_crosscheck():
+    from collections import Counter
+
+    vdir = BACKEND / "data" / "basins" / "taquari" / "v4"
+    validation = _load(vdir, "validation.json")
+    assert validation["gates"] == [
+        "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10", "V11",
+        "V12",
+    ]
+    # O veredito global é FAIL porque o V7 (CBERS) falha no absoluto. A
+    # consistência do artefato é publicada separada e não tem FAIL.
+    assert validation["verdict"] == "FAIL"
+    consistency = validation["verdicts"]["consistency"]
+    assert consistency["n_fail"] == 0
+    assert consistency["verdict"] == "PASS_WITH_WARNS"
+    v7 = validation["verdicts"]["crosscheck_v7"]
+    assert v7["n_fail"] == 143
+    assert v7["n_warn"] == 2
+    assert v7["verdict"] == "FAIL"
+
+    v7_checks = [c for c in validation["checks"] if c["gate"] == "V7"]
+    assert any("2026-06-01..2026-08-31" in c["detail"] for c in v7_checks)
+    assert any("Spearman 0.226" in c["detail"] for c in v7_checks)
+
+    crosscheck = _load(vdir, "crosscheck.json")
+    counts = Counter(r["status"] for r in crosscheck["reaches"])
+    assert counts.get("PASS", 0) == 0
+    assert counts["WARN"] == 1
+    assert counts["FAIL"] == 143
+    assert crosscheck["rank_corr_spearman"] == 0.226
+    assert crosscheck["window"]["regen"] == ["2026-06-01", "2026-08-31"]
+    assert crosscheck["mask_method"] == "rasterized_buffer_polygon"
+
+
+def test_relatorio_v3_v4_e_evidencia_publicados():
+    report = REPO_ROOT / "v2_validation" / "relatorio_v3_v4.md"
+    text = report.read_text()
+    assert "140 low / 1 medium / 3 high" in text
+    assert "0 PASS / 1 WARN / 143 FAIL" in text
+    assert "Spearman 0.226" in text
+    assert "top-20" in text.lower()
+    assert "v3 → v4" in text
+
+    impact = json.loads(
+        (REPO_ROOT / "v2_validation" / "evidencias"
+         / "taquari_v3_v4_impacto.json").read_text()
+    )
+    assert impact["summary"]["n_reaches"] == 144
+    assert impact["summary"]["rank"]["spearman_v3_v4"] == 0.2676
+    assert impact["summary"]["rank"]["top20_overlap"] == 6
+    assert impact["summary"]["confidence"]["counts"] == {
+        "low": 140, "medium": 1, "high": 3}
+    assert len(impact["top20"]) == 20
+    assert len(impact["reaches"]) == 144
 
 
 def test_v4_publica_confianca_e_intervalo_do_escore(v4_dir):
@@ -374,7 +431,7 @@ def test_artefato_v4_publicado_tem_confianca_e_ci():
             p["stats_baseline"]["n_cenas"], p["stats_pos"]["n_cenas"],
             p["stats_regen"]["n_cenas"])
     validation = _load(vdir, "validation.json")
-    assert validation["n_fail"] == 0
+    assert validation["verdicts"]["consistency"]["n_fail"] == 0
     v10 = [c for c in validation["checks"] if c["gate"] == "V10"]
     assert v10 and all(c["status"] != "FAIL" for c in v10)
     assert "V10" in validation["gates"]
@@ -513,7 +570,7 @@ def test_artefato_v4_publicado_tem_bandas_relativas():
         b: counts[b] for b in ("Urgente", "Alta", "Média", "Baixa")}
 
     validation = _load(vdir, "validation.json")
-    assert validation["n_fail"] == 0
+    assert validation["verdicts"]["consistency"]["n_fail"] == 0
     v11 = [c for c in validation["checks"] if c["gate"] == "V11"]
     assert v11 and all(c["status"] != "FAIL" for c in v11)
     assert "V11" in validation["gates"]
@@ -634,7 +691,7 @@ def test_artefato_v4_publicado_tem_sensibilidade():
     assert meta["summary"]["top20_robust"] == "robust"
     assert meta["summary"]["n_rank_unstable"] > 0
 
-    assert validation["n_fail"] == 0
+    assert validation["verdicts"]["consistency"]["n_fail"] == 0
     assert "V12" in validation["gates"]
     v12 = [c for c in validation["checks"] if c["gate"] == "V12"]
     assert v12 and all(c["status"] != "FAIL" for c in v12)

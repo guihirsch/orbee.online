@@ -39,6 +39,28 @@ npm run build
 
 O build estático do portal usa `VITE_V2_STATIC=1`.
 
+## Metodologia v4 (Taquari, `latest`)
+
+A v4 é a versão publicada por padrão em
+`frontend/public/data/basins/basins.json` (`latest: v4`). Ela mede o NDVI
+dentro do **buffer ripário de 200 m** (não no quadrado do centroide),
+compara `risk` e o déficit do `no_regen` com a **baseline jun–ago/2023**,
+usa a janela **jun–ago/2026** como `regen` atual (2025 fica em
+`regen_2025`), publica confiança/intervalo por trecho e usa **bandas
+relativas** (p90/p65/p25) em vez dos cortes absolutos 0.66/0.40/0.20, que
+continuam em `band_cutoffs_absolute`. O texto consolidado fica no
+`methods.json` de cada versão e no modal “Metodologia aberta” do portal.
+
+- Relatório de impacto v3→v4 (score, rank, banda e top-20):
+  [`v2_validation/relatorio_v3_v4.md`](v2_validation/relatorio_v3_v4.md).
+- Validação final V1–V12:
+  [`v2_validation/evidencias/taquari_v4_validacao.json`](v2_validation/evidencias/taquari_v4_validacao.json).
+  O veredito global é FAIL porque o V7 (CBERS 2026) tem 0 PASS / 1 WARN /
+  143 FAIL absolutos e Spearman 0.226; a consistência V1–V6 + V8–V12 fecha
+  0 FAIL. Sem verdade de campo o escore é prospecção, não diagnóstico.
+- Comandos e regras dos jobs:
+  [`backend/jobs/README.md`](backend/jobs/README.md).
+
 ## Backend
 
 Requer Python 3.12 (o pin de `pydantic-core` não compila em 3.14).
