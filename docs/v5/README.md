@@ -19,6 +19,7 @@ v1–v4.
 | [`04-harness-convergencia.md`](04-harness-convergencia.md) | Métricas, blocos espaciais, seed, entrada/saída e uso do harness |
 | [`05-geometria-riparia.md`](05-geometria-riparia.md) | Fase 2 (prefactor): faixa marginal do Código Florestal, buffer variável por largura, recorte de linha, HAND e máscaras |
 | [`05-modo-campo.md`](05-modo-campo.md) | Modo campo (ticket #18): bases HOT/Topo, acesso, `place`, áreas protegidas, declive, export GPX/GeoJSON e kit |
+| [`06-convergencia-v4.md`](06-convergencia-v4.md) | Convergência da v4 (ticket #17): MapBiomas, alertas, Hansen/GFW, CAR agregado, OSM contexto; `convergencia_v4.json`, figura e nota de validade convergente |
 
 
 ## Código e testes
@@ -29,6 +30,18 @@ v1–v4.
   bootstrap, fixture, determinismo, CLI).
 - `backend/tests/fixtures/convergence/synthetic_v4.json` — fixture de 12
   trechos em 3 blocos, com valores conferíveis à mão.
+
+Convergência da v4 (ticket #17):
+
+- `backend/app/services/convergence_v4.py` — agregação MapBiomas/alerta/
+  Hansen/CAR, limiares, subconjuntos e contrato do artefato.
+- `backend/jobs/convergence_v4.py` — aquisição e geração de
+  `convergencia_v4.json`, relatório e figura.
+- `backend/tests/test_convergence_v4.py` — cálculo, supressão CAR k≥5,
+  determinismo e contrato/privacidade.
+- `v2_validation/convergencia_v4.json` e
+  `v2_validation/evidencias/convergencia_v4.png` — artefato e figura.
+- `docs/v5/06-convergencia-v4.md` — relatório e nota de validade convergente.
 
 Fase 2 (prefactor de geometria, ticket #19):
 
@@ -47,9 +60,10 @@ python -m pytest tests -q
 
 ## O que fica para as próximas fases
 
-- **#17:** rodar a convergência da v4 contra MapBiomas, alertas, Hansen/SOS,
-  CAR/APP e OSM, publicar `convergencia_v4.json` + relatório + figura + nota na
-  UI. O harness já aceita as referências; a agregação espacial real é do #17.
+- **#17 (feito):** convergência da v4 contra MapBiomas, alertas, Hansen/GFW,
+  CAR agregado e OSM contexto; `convergencia_v4.json`, relatório, figura e
+  nota de validade convergente. SOS ficou de fora sem autorização; GLAD/RADD
+  sem chave/footprint. O score da v4 não mudou.
 - **#18 (feito):** modo campo com bases HOT/Topo, acesso/distância, `place`,
   áreas protegidas, declive, export GPX/GeoJSON e kit imprimível no portal.
   O artefato aditivo é `field.json`; a v4 e o score não mudaram. Ver

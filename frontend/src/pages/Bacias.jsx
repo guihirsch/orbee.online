@@ -517,6 +517,24 @@ export default function Bacias() {
                               .join(" · ")}
                         </p>
                      )}
+                     {version === "v4" && (
+                        <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Validade convergente não é acurácia
+                           </p>
+                           <p className="mt-1">
+                              A v4 foi confrontada com MapBiomas, alertas de
+                              desmatamento, Hansen/GFW, CAR agregado e OSM
+                              (contexto). Concordar com mapas independentes
+                              não mede acerto: cada referência tem seus
+                              próprios erros, datas e vieses. Acurácia
+                              (precisão/recall contra verdade) só depois do
+                              protocolo de campo. O relatório de convergência
+                              fica em{" "}
+                              <code>docs/v5/06-convergencia-v4.md</code>.
+                           </p>
+                        </div>
+                     )}
                      {methods && methods.band_method === "percentile" && (
                         <div className="mt-4 rounded-2xl border border-[#2f4538]/15 bg-[#2f4538]/5 p-4 text-sm leading-relaxed text-gray-700">
                            <p className="font-medium text-[#2f4538]">
