@@ -77,15 +77,16 @@ O checker lê a política da base, encontra os requisitos `proof`, `review`,
 mesmo comando foi repetido após o commit dos artefatos.
 
 ```text
-pstack-gate: head=fe30a5b28e27 base=origin/main changed=1010 stateful=False risk=True local=False
+pstack-gate: head=3cb1c5917bef base=origin/main changed=1010 stateful=False risk=True local=False
 pstack-gate: requisitos=proof, review, blast_radius, decisions
 pstack-gate: artefatos=/home/ghirsch/orca/workspaces/orbee.online/t12-review-fixes/docs/pstack/metodologia-v4
 pstack-gate: ok
 ```
 
-Exit code 0. O run final usa a política da base e o head do commit de artefatos,
-mas valida o review contra `9457fe665f7a` (commit de código revisado). O
-checker advisory não é required check.
+Exit code 0. O run final usa a política da base e valida o review contra
+`9457fe665f7a` (commit de código revisado); o head corrente é o commit dos
+artefatos, permitido por `review_artifacts_paths`. O checker advisory não é
+required check.
 
 ## Notas
 
