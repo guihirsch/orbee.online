@@ -49,7 +49,7 @@ Este documento confronta o ranking **congelado** da v4 com mapas independentes. 
 | car_sicar | CAR/SICAR RS (imóveis rurais, agregado por bloco) | used_aggregated | 144 | dado público com restrições de privacidade (LGPD) | Autodeclarado, incompleto e desatualizado; não é validação fundiária. A camada pública usada é de imóveis, não de APP declarada; a sobreposição é proxy de pr… |
 | osm_landuse | OpenStreetMap landuse (contexto) | context_only | 144 | ODbL 1.0; © OpenStreetMap contributors | OSM não é verdade ecológica nem APP legal; completude rural é esparsa e variável. landuse é usado só como contexto de acesso/uso, nunca como referência de ac… |
 
-O detalhamento por fonte fica em `sources` no JSON. Dados brutos de CAR/OSM/alerta não são versionados; o artefato publica apenas agregados e métricas.
+Na tabela, `n` é o número de **trechos avaliados** com a fonte; contagens de alertas e de imóveis aparecem nas seções 2 e 5. O detalhamento por fonte fica em `sources` no JSON. Dados brutos de CAR/OSM/alerta não são versionados; o artefato publica apenas agregados e métricas.
 
 ## Resultados
 

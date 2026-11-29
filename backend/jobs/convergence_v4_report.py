@@ -475,7 +475,9 @@ def build_report(
     lines.append(_source_table(artifact))
     lines.append("")
     lines.append(
-        "O detalhamento por fonte fica em `sources` no JSON. Dados brutos de "
+        "Na tabela, `n` é o número de **trechos avaliados** com a fonte; "
+        "contagens de alertas e de imóveis aparecem nas seções 2 e 5. O "
+        "detalhamento por fonte fica em `sources` no JSON. Dados brutos de "
         "CAR/OSM/alerta não são versionados; o artefato publica apenas "
         "agregados e métricas."
     )
