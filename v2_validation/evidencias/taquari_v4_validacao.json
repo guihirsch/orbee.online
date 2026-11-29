@@ -1,7 +1,7 @@
 {
   "basin": "taquari",
   "version": "v4",
-  "validated_at": "2026-11-29T01:47:51.270200+00:00",
+  "validated_at": "2026-11-29T02:15:11.160722+00:00",
   "gates": [
     "V1",
     "V2",
@@ -16,9 +16,9 @@
     "V11",
     "V12"
   ],
-  "n_checks": 446,
+  "n_checks": 456,
   "n_fail": 143,
-  "n_warn": 268,
+  "n_warn": 266,
   "verdict": "FAIL",
   "verdicts": {
     "consistency": {
@@ -35,9 +35,9 @@
         "V11",
         "V12"
       ],
-      "n_checks": 299,
+      "n_checks": 309,
       "n_fail": 0,
-      "n_warn": 266,
+      "n_warn": 264,
       "verdict": "PASS_WITH_WARNS"
     },
     "crosscheck_v7": {
@@ -64,9 +64,9 @@
         "V11",
         "V12"
       ],
-      "n_checks": 446,
+      "n_checks": 456,
       "n_fail": 143,
-      "n_warn": 268,
+      "n_warn": 266,
       "verdict": "FAIL"
     }
   },
@@ -1423,8 +1423,58 @@
     },
     {
       "gate": "V4",
-      "status": "WARN",
-      "detail": "sem sr_summary (versão sem SR)"
+      "status": "PASS",
+      "detail": "reach_7ea0d536ea: pixels SR fora de [-1,1] = 0.0001 (média 0.460, n=738432)"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_7ea0d536ea: 189 tiles íntegros em disco"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_803709f74a: pixels SR fora de [-1,1] = 0.0001 (média 0.386, n=732736)"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_803709f74a: 188 tiles íntegros em disco"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_aa483f428c: pixels SR fora de [-1,1] = 0.0002 (média 0.360, n=724256)"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_aa483f428c: 188 tiles íntegros em disco"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_6a37f35764: pixels SR fora de [-1,1] = 0.0001 (média 0.352, n=732512)"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_6a37f35764: 189 tiles íntegros em disco"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_8925310867: pixels SR fora de [-1,1] = 0.0001 (média 0.359, n=718912)"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "reach_8925310867: 189 tiles íntegros em disco"
+    },
+    {
+      "gate": "V4",
+      "status": "PASS",
+      "detail": "figura 10m×SR em v2_validation/evidencias/taquari_v4_sr_25m.png"
     },
     {
       "gate": "V7",
@@ -2279,7 +2329,7 @@
     {
       "gate": "V12",
       "status": "PASS",
-      "detail": "rank_stability publicado para 144 trechos; 3 do top-20 sinalizados"
+      "detail": "rank_stability reconciliado por trecho em 144 features; 3 do top-20 sinalizados"
     },
     {
       "gate": "V5",
@@ -2293,8 +2343,8 @@
     },
     {
       "gate": "V6",
-      "status": "WARN",
-      "detail": "pesos SR fora do alcance (não recomputado)"
+      "status": "PASS",
+      "detail": "SHA dos pesos confere (c895c7da8a8d…)"
     },
     {
       "gate": "V6",

@@ -41,13 +41,32 @@ BAND_SHARES: Dict[str, float] = {
     "Baixa": 0.25,
 }
 
-# Percentil inferior de cada banda (a Baixa começa em 0).
-BAND_PERCENTILES: Dict[str, float] = {
-    "Urgente": 90.0,
-    "Alta": 65.0,
-    "Média": 25.0,
-    "Baixa": 0.0,
-}
+
+def percentiles_from_shares(shares: Mapping[str, float]) -> Dict[str, float]:
+    """Percentil inferior de cada banda, derivado das fatias da distribuição.
+
+    As duas representações precisam ser a mesma coisa: top 10% Urgente ⇒
+    corte no p90; mais 25% Alta ⇒ p65; mais 40% Média ⇒ p25; Baixa ⇒ p0.
+    Uma fatia ausente/inválida falha alto em vez de virar corte 0.
+    """
+    missing = [label for label in BAND_ORDER if label not in shares]
+    if missing:
+        raise ValueError(f"fatias ausentes para as bandas: {missing}")
+    values = {label: float(shares[label]) for label in BAND_ORDER}
+    if any(not math.isfinite(v) or v < 0 or v > 1 for v in values.values()):
+        raise ValueError(f"fatias inválidas: {shares!r}")
+    if abs(sum(values.values()) - 1.0) > 1e-9:
+        raise ValueError(f"fatias devem somar 1: {shares!r}")
+    out: Dict[str, float] = {}
+    cumulative = 0.0
+    for label in BAND_ORDER:
+        out[label] = round((1.0 - cumulative - values[label]) * 100.0, 6)
+        cumulative += values[label]
+    return out
+
+
+# Percentil inferior de cada banda, derivado de BAND_SHARES (fonte única).
+BAND_PERCENTILES: Dict[str, float] = percentiles_from_shares(BAND_SHARES)
 
 ABSOLUTE_CUTOFFS: Dict[str, float] = {
     label: cutoff for cutoff, label in ABSOLUTE_BANDS
@@ -55,6 +74,23 @@ ABSOLUTE_CUTOFFS: Dict[str, float] = {
 
 CI_DOWNGRADE_REASON = "ci_crosses_alta_cutoff"
 CI_DOWNGRADE_TO = "Média"
+
+
+def _validated_cutoffs(cutoffs: Mapping[str, float]) -> Dict[str, float]:
+    """Cortes completos e finitos; cutoff ausente é erro, não 0.0."""
+    missing = [label for label in BAND_ORDER if label not in cutoffs]
+    if missing:
+        raise ValueError(f"cortes ausentes para as bandas: {missing}")
+    out: Dict[str, float] = {}
+    for label in BAND_ORDER:
+        try:
+            value = float(cutoffs[label])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"corte inválido para {label}: {cutoffs[label]!r}") from exc
+        if not math.isfinite(value):
+            raise ValueError(f"corte não finito para {label}: {value!r}")
+        out[label] = value
+    return out
 
 
 def _finite_scores(scores: Iterable[Any]) -> np.ndarray:
@@ -98,8 +134,9 @@ def band_for_score(score: float, cutoffs: Mapping[str, float]) -> str:
         return "Baixa"
     if not math.isfinite(s):
         return "Baixa"
+    cutoffs = _validated_cutoffs(cutoffs)
     for label in BAND_ORDER:
-        if s >= float(cutoffs.get(label, 0.0)):
+        if s >= cutoffs[label]:
             return label
     return "Baixa"
 
@@ -118,13 +155,17 @@ def apply_ci_downgrade(
         return band, None
     if not score_ci or len(score_ci) < 2:
         return band, None
+    cutoffs = _validated_cutoffs(cutoffs)
     try:
         p05 = float(score_ci[0])
     except (TypeError, ValueError):
         return band, None
     if not math.isfinite(p05):
         return band, None
-    if p05 < float(cutoffs.get("Alta", 0.0)):
+    # O ticket #8 diz explicitamente "rebaixado para Média". O texto do
+    # story 11 ("not promoted to Alta") é ambíguo e poderia sugerir
+    # Urgente→Alta; o comportamento aprovado é Urgente/Alta→Média.
+    if p05 < cutoffs["Alta"]:
         return CI_DOWNGRADE_TO, CI_DOWNGRADE_REASON
     return band, None
 
@@ -141,7 +182,7 @@ def assign_bands(
     """
     if cutoffs is None:
         cutoffs = percentile_cutoffs(r.get("score") for r in scored)
-    cutoffs = {label: float(cutoffs.get(label, 0.0)) for label in BAND_ORDER}
+    cutoffs = _validated_cutoffs(cutoffs)
     for reach in scored:
         band = band_for_score(reach.get("score"), cutoffs)
         band, reason = apply_ci_downgrade(band, reach.get("score_ci"), cutoffs)
@@ -165,13 +206,13 @@ def band_counts(scored: Iterable[Mapping[str, Any]]) -> Dict[str, int]:
 
 def band_metadata(cutoffs: Mapping[str, float]) -> Dict[str, Any]:
     """Bloco `bands` publicado no `methods.json` (método + cortes)."""
+    cutoffs = _validated_cutoffs(cutoffs)
     return {
         "method": BAND_METHOD,
         "relative": True,
         "shares": dict(BAND_SHARES),
         "percentiles": dict(BAND_PERCENTILES),
-        "cutoffs": {label: float(cutoffs.get(label, 0.0))
-                    for label in BAND_ORDER},
+        "cutoffs": dict(cutoffs),
         "absolute": {
             "method": BAND_METHOD_ABSOLUTE,
             "cutoffs": dict(ABSOLUTE_CUTOFFS),

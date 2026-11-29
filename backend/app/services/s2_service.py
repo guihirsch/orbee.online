@@ -174,7 +174,13 @@ def buffer_stats_for_ndvi(
     from app.services.buffer_stats import buffer_stats
 
     mask = rasterize_buffer_mask(ndvi, polygon, epsg=epsg)
-    n_buffer = int(mask.sum())
+    # buffer_stats devolve as contagens junto das estatísticas: máscara,
+    # pixels válidos e frações saem de uma única varredura.
+    stats = buffer_stats(
+        ndvi, valid, mask,
+        ndvi_critical=ndvi_critical, ndvi_moderate=ndvi_moderate,
+    )
+    n_buffer = int(stats["n_pixels_buffer"])
     if n_buffer == 0:
         raise S2BufferOutside(
             "máscara do buffer vazia: o buffer caiu fora do raster do NDVI"
@@ -191,14 +197,6 @@ def buffer_stats_for_ndvi(
             f"~{expected:.0f} esperados (buffer fora do raster?)"
         )
 
-    valid_arr = np.asarray(valid).astype(bool)
-    finite = np.isfinite(np.asarray(ndvi, dtype="float64"))
-    stats = buffer_stats(
-        ndvi, valid, mask,
-        ndvi_critical=ndvi_critical, ndvi_moderate=ndvi_moderate,
-    )
-    stats["n_pixels_buffer"] = n_buffer
-    stats["n_pixels_validos"] = int((mask & valid_arr & finite).sum())
     return stats, mask
 
 
@@ -227,18 +225,15 @@ def composite_ndvi(
 ) -> CompositeResult:
     """Composite mediano + NDVI-10m + stats (port da Célula 3 do notebook).
 
-    Com `buffer_geometry` (GeoJSON do trecho), o bbox de busca é derivado do
-    buffer + margem e as estatísticas são recortadas pela máscara rasterizada
-    do buffer. Sem ele, mantém o comportamento v3 (bbox inteiro) usando a
-    função pura `buffer_stats` com máscara toda verdadeira.
+    Com `buffer_geometry` (GeoJSON do trecho), `bbox` deve ser o bbox de
+    busca já derivado do buffer + margem (o build calcula uma vez por
+    trecho) e as estatísticas são recortadas pela máscara rasterizada do
+    buffer. Sem ele, mantém o comportamento v3 (bbox inteiro) usando a função
+    pura `buffer_stats` com máscara toda verdadeira.
     """
+    # Com `buffer_geometry`, o chamador já passa `bbox` derivado do buffer +
+    # margem (calculado uma vez por trecho no build); aqui não se recalcula.
     search_bbox_used = bbox
-    if buffer_geometry is not None:
-        from app.services.buffer_geometry import search_bbox as _search_bbox
-
-        search_bbox_used = _search_bbox(
-            buffer_geometry, buffer_m, buffer_margin_m
-        )
 
     comp = composite_rgbn(search_bbox_used, start, end, cloud_max, top_n,
                           catalog_url, collection)
@@ -269,11 +264,6 @@ def composite_ndvi(
         stats = buffer_stats(
             ndvi, valid, ones,
             ndvi_critical=ndvi_critical, ndvi_moderate=ndvi_moderate,
-        )
-        finite = np.isfinite(np.asarray(ndvi, dtype="float64"))
-        stats["n_pixels_buffer"] = int(ones.sum())
-        stats["n_pixels_validos"] = int(
-            (ones & np.asarray(valid).astype(bool) & finite).sum()
         )
 
     stats["n_cenas"] = comp.n_scenes

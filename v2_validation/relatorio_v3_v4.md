@@ -28,7 +28,7 @@ jun–ago/2026, confiança/bootstrap, bandas relativas e sensibilidade).
 - **Crosscheck V7 (CBERS 2026)**: **0 PASS / 1 WARN / 143 FAIL absolutos**,
   Spearman **0.226**. É um FAIL honesto e esperado para DN sem correção
   atmosférica; não é prova de acurácia.
-- **Validação final**: 446 checagens totais, **143 FAIL (todos no V7)** e 268
+- **Validação final**: 456 checagens totais, **143 FAIL (todos no V7)** e 266
   WARN. A consistência (V1–V6 + V8–V12) fecha **PASS_WITH_WARNS, 0 FAIL**; o
   veredito global é **FAIL** por causa do V7, sem maquiar.
 
@@ -52,6 +52,20 @@ O buffer é uma pegada menor e mais ribeirinha: contém mais água, sombra,
 borda e pixels não-válidos pela SCL. Por isso `frac_validos` cai de ~0.78
 para ~0.47 **mesmo com a mesma janela de 2025** — o dado que explica a
 saturação do rótulo de confiança (seção 5).
+
+**Mudança de denominador (v3 → v4).** Na v3, `frac_critico` e
+`frac_moderado` eram calculadas sobre **todos os pixels do bbox** do
+centroide: pixels inválidos/NaN entravam no denominador e `NaN < 0.2` era
+`False`, então a fração publicada subestimava a criticidade da parte válida.
+A v4 passou a usar o denominador correto do contrato: **pixels válidos
+dentro do buffer** para `frac_critico`/`frac_moderado`, e **pixels do
+buffer** para `frac_validos`. Só o denominador explica parte do salto: na
+mesma janela de 2025, o `frac_critico` médio da v3 seria **0.1721** se
+recalculado sobre os pixels válidos do quadrado (contra 0.1335 publicado no
+bbox); o restante (0.1721 → 0.2817 no buffer) é a mudança de pegada. A
+comparação v3×v4 do relatório, portanto, não isola um único efeito — ela
+publica a correção completa, e o contrafactual de denominador fica explícito
+aqui.
 
 ### 2. Baseline same-season jun–ago/2023
 
@@ -78,7 +92,22 @@ para 0.3340 (2026) e o NDVI médio cai de 0.3051 para 0.2859. A severidade
 média publicada é 0.3340, contra 0.1335 na v3 (que media 2025 no quadrado):
 o salto combina a pegada do buffer com a janela mais recente.
 
-### 4. Confiança, bandas e sensibilidade
+### 3b. SR 2,5 m na v4 (janela 2026)
+
+O SR deixou de ser ausente na v4. O `build_sr.py` agora resolve a janela do
+`manifest.windows.regen` (em vez do default 2025) e recusou o fallback
+silencioso para a v4; rodou nos **top-5 por escore** (`--top-n 5`) com a
+mesma janela `regen` 2026-06-01..2026-08-31 do score. Resultado: **5/5 PASS**
+nos gates G1/G2, 189/188 tiles por trecho, COGs `sr_rgbn.tif`/`ndvi_sr.tif`
+publicados em `frontend/public/data/basins/taquari/v4/sr/` e
+`sr_summary.json` com a janela e o SHA dos pesos. O V4 passou de WARN para
+**11/11 PASS** (incluindo a figura 10 m × SR) e o V6 passou a conferir o SHA
+dos pesos (`c895c7da8a8d…`), restando só o WARN de IDs de cena STAC por
+trecho. Os cinco trechos com SR são os cinco primeiros do top-20
+(`reach_7ea0d536ea`, `reach_803709f74a`, `reach_aa483f428c`,
+`reach_6a37f35764`, `reach_8925310867`).
+
+## 4. Confiança, bandas e sensibilidade
 
 - Cada trecho publica `n_cenas_min`, `valid_fraction`, `score_ci` [p05, p95]
   (bootstrap semeado, 1000 reamostragens) e `confidence`.
@@ -245,9 +274,9 @@ separa explicitamente `verdicts.consistency` (V1–V6 + V8–V12) de
 | V1 — consistência interna | 4 | 4 | 0 | 0 | PASS |
 | V2 — cobertura S2 | 263 | 1 | 262 | 0 | PASS_WITH_WARNS |
 | V3 — plausibilidade física | 3 | 3 | 0 | 0 | PASS |
-| V4 — SR | 1 | 0 | 1 | 0 | PASS_WITH_WARNS |
+| V4 — SR | 11 | 11 | 0 | 0 | PASS |
 | V5 — terreno conhecido | 2 | 1 | 1 | 0 | PASS_WITH_WARNS |
-| V6 — proveniência | 2 | 0 | 2 | 0 | PASS_WITH_WARNS |
+| V6 — proveniência | 2 | 1 | 1 | 0 | PASS_WITH_WARNS |
 | V7 — crosscheck CBERS 2026 | 147 | 2 | 2 | 143 | FAIL |
 | V8 — máscara do buffer | 4 | 4 | 0 | 0 | PASS |
 | V9 — baseline same-season | 4 | 4 | 0 | 0 | PASS |
@@ -255,16 +284,16 @@ separa explicitamente `verdicts.consistency` (V1–V6 + V8–V12) de
 | V11 — bandas relativas | 11 | 11 | 0 | 0 | PASS |
 | V12 — sensibilidade | 3 | 3 | 0 | 0 | PASS |
 
-Totais: **446 checagens, 143 FAIL (todos V7), 268 WARN**. Consistência:
-**299 checagens, 0 FAIL, 266 WARN → PASS_WITH_WARNS**. Crosscheck:
+Totais: **456 checagens, 143 FAIL (todos V7), 266 WARN**. Consistência:
+**309 checagens, 0 FAIL, 264 WARN → PASS_WITH_WARNS**. Crosscheck:
 **147 checagens, 143 FAIL, 2 WARN → FAIL**. Global: **FAIL** — o FAIL é o V7,
 e é o resultado que o crosscheck encontrou.
 
 WARNs que continuam documentados: V2 com 262 avisos de `n_cenas < top_n` e
-`frac_validos` baixo nas janelas (tema da recalibração de confiança); V4 sem
-SR na v4; V5 com ordens não-sequenciais (várias linhas OSM); V6 sem SHA dos
-pesos SR e sem IDs de cena STAC por trecho; V7 com a ordenação fraca e o
-WARN de um trecho.
+`frac_validos` baixo nas janelas (tema da recalibração de confiança); V5 com
+ordens não-sequenciais (várias linhas OSM); V6 sem IDs de cena STAC por
+trecho (o SHA dos pesos SR agora confere); V7 com a ordenação fraca e o WARN
+de um trecho.
 
 ## Metodologia consolidada
 
@@ -288,6 +317,34 @@ e no modal “Metodologia aberta” do portal. Em resumo:
 - **Sensibilidade**: 1000 Dirichlet (alpha = 50 × peso), seed 42; overlap do
   top-20 0.9726, Kendall tau 0.9347, 3 trechos instáveis.
 
+## Correções do code review (esta revisão)
+
+- **pstack**: artefatos em `docs/pstack/metodologia-v4/`
+  (`05-review.md`, `05-blast-radius.md`, `06-prova.md`, `decisions.tsv`,
+  `review.json`) para o gate advisory.
+- **`valid_fraction`**: passou a usar somente `regen` (sem fallback
+  `pos`/`pre`) em `confidence.py`, com teste e metadado
+  `valid_fraction_window: regen`.
+- **V12**: o `rank_stability`/`rank_unstable`/`baseline_rank` por trecho é
+  publicado no `reaches.geojson` e reconciliado com o relatório completo e o
+  resumo do `methods.json`; divergência vira FAIL. O `refresh_sensitivity.py`
+  mantém o GeoJSON sincronizado.
+- **UI antiga**: v1–v3 não renderizam baseline/janelas/confiança/bandas v4;
+  as janelas exibidas vêm dos campos publicados (sem fallback 2023/2026).
+- **SR v4**: janela lida do manifest (2026), top-5 publicado, V4 11/11 PASS.
+- **No-scenes**: janelas sem cena publicam `no_scenes`/`status` explícito,
+  sem `ndvi_mean`/frações zeradas; o V2 falha se o marcador aparecer.
+- **Smells**: `_retry` usa `isinstance`; `splitValidation`/`v16` viraram
+  `splitValidationVerdicts`/`consistency`; o predicado de baseline é único
+  (`usable_baseline_stats`); contagens de pixels e bbox são calculadas uma vez;
+  `BAND_PERCENTILES` deriva de `BAND_SHARES` e cutoff ausente falha; o branch
+  morto de `preview` saiu; `_pseudo_pixels` foi removido (bootstrap usa os
+  pixels reais ou o valor pontual).
+- **`apply_ci_downgrade`**: alvo Média mantido; comentário e teste registram
+  que o texto do story 11 é ambíguo.
+- **Relatório**: gerador v3→v4 movido para `v2_validation/relatorio_v3_v4.py`
+  e referenciado acima.
+
 ## Limitações restantes
 
 1. **Sem verdade de campo** o escore é prospecção, não diagnóstico; nenhum
@@ -295,14 +352,17 @@ e no modal “Metodologia aberta” do portal. Em resumo:
 2. **V7 absoluto FAIL e Spearman 0.226**: DN do CBERS sem correção
    atmosférica e só 1–2 cenas em 2026; a ordenação é fraca e o absoluto não é
    comparável.
-3. **Confiança saturada**: 140/144 low, 136 por `valid_fraction < 0.60`;
-   o corte precisa de recalibração e o top-20 tem 19 low. O CI cobre só ruído
-   de amostragem.
+3. **Confiança saturada (limitação declarada)**: 140/144 low, 136 por
+   `valid_fraction < 0.60`; o corte precisa de recalibração e o top-20 tem 19
+   low. O CI cobre só ruído de amostragem dos pixels — não erro de modelo,
+   sensor ou atmosfera. `valid_fraction` usa exclusivamente a janela `regen`;
+   não há fallback para `pos`/`pre`.
 4. **Bandas relativas são calibração temporária**: quatro bandas populadas
    por construção não significam quatro níveis de urgência validados; até
    haver campo, não comparar bandas v4 com cortes v3.
-5. **Sem SR na v4** (V4 WARN) e **proveniência incompleta** (V6: sem SHA dos
-   pesos SR e sem IDs de cena STAC por trecho).
+5. **SR v4 publicado** (top-5, 2026, 5/5 PASS), mas a proveniência ainda é
+   incompleta: o V6 mantém WARN de IDs de cena STAC por trecho/janela (só
+   `n_cenas` é registrado). O SR cobre 5 dos 144 trechos, não a bacia.
 6. **Runtime**: a janela extra aumenta o custo de STAC/composite; o build
    segue offline e sequencial.
 7. **Sensibilidade**: 3 trechos do top-20 com rank instável; o top-20 é
@@ -313,19 +373,27 @@ e no modal “Metodologia aberta” do portal. Em resumo:
 ## Reprodução
 
 ```bash
+# SR top-5 na janela regen do manifest 2026 (grava backend/.../v4/sr)
+/tmp/orbee-jobs/bin/python backend/jobs/build_sr.py \
+  --basin taquari --version v4 --top-n 5
+
 # validação final (crosscheck.json já presente na versão)
 /tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
   --basin taquari --version v4 \
-  --out backend/data/basins/taquari/v4/validation.json
+  --out backend/data/basins/taquari/v4/validation.json \
+  --fig v2_validation/evidencias/taquari_v4_sr_25m.png
+
+# diff machine-readable v3→v4 (script versionado)
+/tmp/orbee-jobs/bin/python v2_validation/relatorio_v3_v4.py
 
 # testes e build do portal
 /tmp/orbee-jobs/bin/python -m pytest backend/tests -q
 cd frontend && VITE_V2_STATIC=1 npm run build
 ```
 
-O relatório machine-readable por trecho é gerado pelo script one-off
-`.agents-local/relatorio_v3_v4.py` (não versionado), a partir dos GeoJSONs v3
-e v4, do `validation.json` e do `crosscheck.json`.
+O relatório machine-readable por trecho é gerado pelo script versionado
+[`v2_validation/relatorio_v3_v4.py`](relatorio_v3_v4.py), a partir dos
+GeoJSONs v3 e v4, do `validation.json` e do `crosscheck.json`.
 
 ## Evidências publicadas
 

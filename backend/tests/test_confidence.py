@@ -17,8 +17,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "backend"))
 
 from app.services.confidence import (  # noqa: E402
+    confidence_fields,
     confidence_label,
     confidence_rule,
+    score_windows,
+    usable_baseline_stats,
+    valid_fraction_from_stats,
 )
 from app.services.reaches_service import score_all, score_reach  # noqa: E402
 
@@ -61,6 +65,7 @@ def windows(
 
 def test_regra_de_confianca_e_documentada():
     rule = confidence_rule()
+    assert rule["valid_fraction_window"] == "regen"
     assert rule["low"]["n_cenas_min_lt"] == 3
     assert rule["low"]["valid_fraction_lt"] == 0.60
     assert rule["low"]["ci_width_gt"] == 0.10
@@ -86,6 +91,32 @@ def test_faixa_limitrofe_e_media():
     assert confidence_label(3, 0.65, [0.40, 0.45]) == "medium"
     # CI entre 0,08 e 0,10 também é limítrofe.
     assert confidence_label(3, 0.95, [0.40, 0.49]) == "medium"
+
+
+def test_valid_fraction_usa_so_a_janela_regen_sem_fallback():
+    stats_w = windows(valid=0.90)
+    stats_w["pos"]["frac_validos"] = 0.20
+    stats_w["pre"]["frac_validos"] = 0.10
+    del stats_w["regen"]["frac_validos"]
+
+    # A regra publicada mede a janela atual; pos/pre não são fallback.
+    assert valid_fraction_from_stats(stats_w) == 0.0
+    out_fields = confidence_fields(stats_w, seed=11, draws=100)
+    assert out_fields["valid_fraction"] == 0.0
+    assert out_fields["confidence"] == "low"
+
+
+def test_predicado_de_baseline_e_o_mesmo_no_score_e_na_confianca():
+    # Sem metadados de disponibilidade, a fixture legada continua válida.
+    assert usable_baseline_stats({"ndvi_mean": 0.5, "frac_critico": 0.0})
+    assert score_windows({"baseline": {"ndvi_mean": 0.5}}) == (
+        "baseline", "pos", "regen")
+    # Com metadados, cenas/pixels precisam ser > 0 nos dois consumidores.
+    assert not usable_baseline_stats(
+        {"n_cenas": 0, "n_pixels_buffer": 0, "ndvi_mean": 0.0})
+    assert score_windows(
+        {"baseline": {"n_cenas": 0, "n_pixels_buffer": 0}}
+    ) == ("pre", "pos", "regen")
 
 
 def test_dados_solidos_sao_alta():

@@ -37,11 +37,11 @@ def parse_args(argv=None):
     return p.parse_args(argv)
 
 
-def _write_json_atomic(path: Path, obj: dict) -> None:
+def _write_json_atomic(path: Path, obj: dict, indent: int | None = 2) -> None:
     fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=str(path.parent))
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            fh.write(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+            fh.write(json.dumps(obj, indent=indent, ensure_ascii=False) + "\n")
         os.chmod(tmp, path.stat().st_mode & 0o777)
         os.replace(tmp, path)
     finally:
@@ -53,6 +53,7 @@ def main(argv=None) -> int:
     from app.core.priority_weights import METHODS_TEXT
     from app.services.sensitivity import (
         DIRICHLET_SEED,
+        annotate_rank_stability,
         sensitivity_metadata,
         sensitivity_report,
         sensitivity_summary,
@@ -85,6 +86,12 @@ def main(argv=None) -> int:
     # sensibilidade é documentado no METHODS_TEXT do ticket #9).
     methods["text"] = METHODS_TEXT
     _write_json_atomic(methods_path, methods)
+
+    # O V12 reconcilia o rank_stability por trecho com o relatório completo;
+    # manter o GeoJSON sincronizado evita que o refresh deixe o gate stale.
+    annotate_rank_stability(
+        [f["properties"] for f in fc.get("features", [])], report)
+    _write_json_atomic(reaches_path, fc, indent=None)
 
     summary = sensitivity_summary(report)
     print(f"OK: {len(reaches)} trechos · overlap {summary['top20_overlap_mean']} "

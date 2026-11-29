@@ -146,15 +146,18 @@ def _retry(fn, retries: int, label: str):
     """Executa fn com backoff linear; não desiste no primeiro 429."""
     import time
 
+    from app.services.cbers_service import CBERSNoScenes
+    from app.services.s2_service import S2BufferOutside
+
     last = None
     for attempt in range(max(1, retries + 1)):
         try:
             return fn()
+        except (CBERSNoScenes, S2BufferOutside) as e:
+            # Ausência de cena/máscara inválida não melhora com backoff.
+            raise
         except Exception as e:  # noqa: BLE001
             last = e
-            # Ausência de cena/máscara inválida não melhora com backoff.
-            if e.__class__.__name__ in ("CBERSNoScenes", "S2BufferOutside"):
-                break
             if attempt >= retries:
                 break
             wait = min(120, 15 * (attempt + 1))

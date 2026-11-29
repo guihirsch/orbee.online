@@ -38,7 +38,9 @@ quadrado de ~1 km ao redor do centroide:
   `app/services/buffer_stats.py` (`frac_critico` relativa aos pixels válidos do
   buffer; `frac_validos` relativa aos pixels do buffer);
 - o build falha rápido (`S2BufferOutside`) se a máscara vier vazia ou se o
-  buffer cair fora/truncado no raster;
+  buffer cair fora/truncado no raster; janela sem cena é marcada com
+  `no_scenes`/`status` explícito (sem `ndvi_mean`/frações zeradas) e o V2
+  falha, para nunca publicar zero silencioso;
 - `manifest.json`/`methods.json` registram `buffer_m`, margem, método da
   máscara, bbox derivado e as janelas; cada trecho publica `search_bbox`,
   `n_pixels_buffer`/`n_pixels_validos` e as stats por janela.
@@ -155,8 +157,10 @@ dos componentes já publicados — não refaz STAC nem composite.
   `moderate` se ambos >= 0,75, `fragile` caso contrário.
 
 O `methods.json` publica o método e o resumo; o `validation.json` publica o
-relatório completo (`sensitivity`) e o gate V12 reconcilia os dois. Para
-atualizar só a sensibilidade de uma versão já publicada:
+relatório completo (`sensitivity`) e o `reaches.geojson` publica
+`rank_stability`/`rank_unstable`/`baseline_rank` por trecho. O gate V12
+reconcilia os três e falha se o resumo ou qualquer `rank_stability` divergir.
+Para atualizar só a sensibilidade de uma versão já publicada:
 
 ```bash
 python backend/jobs/refresh_sensitivity.py --basin taquari --version v4
@@ -166,7 +170,8 @@ python backend/jobs/validate_basin.py --basin taquari --version v4 \
 
 O gate V12 exige o bloco `sensitivity` com 1000 sorteios/top-20, recomputa o
 ranking a partir dos componentes publicados e falha se o resumo do
-`methods.json` ou o `rank_stability` divergirem.
+`methods.json` ou o `rank_stability`/`rank_unstable`/`baseline_rank` de
+qualquer trecho divergirem (o refresh regrava o GeoJSON junto).
 
 ### v4 — publicação como `latest` e relatório de impacto
 
@@ -236,6 +241,9 @@ pip install -r backend/jobs/requirements.txt
 pip install torch sen2sr mlstac cubo   # extras SR (CPU basta)
 
 python backend/jobs/build_sr.py --basin pardo --version v1 --top-n 12
+
+# v4: a janela vem de manifest.windows.regen (2026); a v4 recusa 2025 silencioso
+python backend/jobs/build_sr.py --basin taquari --version v4 --top-n 5
 ```
 
 Pesos: baixados via `mlstac` de
@@ -243,4 +251,10 @@ Pesos: baixados via `mlstac` de
 `<JOBS_DATA_DIR>/models/` — **fora do repo**; SHA-256 registrado no
 `sr_summary.json`. Saídas por trecho: `sr_rgbn.tif` + `ndvi_sr.tif` (COGs) e
 `tiles/ndvi_sr/{z}/{x}/{y}.png` (zooms 13–17, paleta YlGn). Gates G1/G2
-revalidados por trecho (`sr_status` PASS/FAILED + motivo).
+revalidados por trecho (`sr_status` PASS/FAILED + motivo). O
+`sr_summary.json` registra a janela usada e sua origem (`manifest.windows.regen`,
+`cli` ou `fallback_2025_legacy`).
+
+A v4 publicada tem SR top-5 na janela 2026 (5/5 PASS), com os COGs/tiles apenas
+no payload estático (`frontend/public/data/basins/taquari/v4/sr/`) para não
+duplicar ~73 MB no backend; o `sr_summary.json` fica nos dois lados.
