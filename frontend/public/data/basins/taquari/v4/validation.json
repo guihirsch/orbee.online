@@ -1,7 +1,7 @@
 {
   "basin": "taquari",
   "version": "v4",
-  "validated_at": "2026-11-29T01:23:32.723349+00:00",
+  "validated_at": "2026-11-29T01:36:42.137142+00:00",
   "gates": [
     "V1",
     "V2",
@@ -13,9 +13,10 @@
     "V8",
     "V9",
     "V10",
-    "V11"
+    "V11",
+    "V12"
   ],
-  "n_checks": 297,
+  "n_checks": 300,
   "n_fail": 0,
   "n_warn": 267,
   "verdict": "PASS_WITH_WARNS",
@@ -1486,6 +1487,21 @@
       "detail": "quatro bandas populadas"
     },
     {
+      "gate": "V12",
+      "status": "PASS",
+      "detail": "método publicado: 1000 sorteios Dirichlet (concentração 50.0, seed 42, top-20)"
+    },
+    {
+      "gate": "V12",
+      "status": "PASS",
+      "detail": "resumo reconciliado: overlap 0.9726, tau 0.9347, 3 instáveis no top-20"
+    },
+    {
+      "gate": "V12",
+      "status": "PASS",
+      "detail": "rank_stability publicado para 144 trechos; 3 do top-20 sinalizados"
+    },
+    {
       "gate": "V5",
       "status": "PASS",
       "detail": "todos os trechos no rio_taquari (Lajeado/RS)"
@@ -1506,5 +1522,926 @@
       "detail": "gap de proveniência: IDs das cenas STAC por trecho/janela (só n_cenas registrado) (registrar no próximo build)"
     }
   ],
-  "limits": "sem verdade de campo: veredito máximo = consistente + fisicamente plausível + SR fiel; escore é prospecção, não diagnóstico."
+  "limits": "sem verdade de campo: veredito máximo = consistente + fisicamente plausível + SR fiel; escore é prospecção, não diagnóstico.",
+  "sensitivity": {
+    "method": "dirichlet_weights",
+    "draws": 1000,
+    "concentration": 50.0,
+    "seed": 42,
+    "top_n": 20,
+    "effective_top_n": 20,
+    "n_reaches": 144,
+    "weights": {
+      "severity": 0.35,
+      "no_regen": 0.25,
+      "connectivity": 0.2,
+      "risk": 0.15,
+      "cost": 0.05
+    },
+    "component_order": [
+      "severity",
+      "no_regen",
+      "connectivity",
+      "risk",
+      "cost"
+    ],
+    "rank_stability_definition": "fração dos sorteios em que o trecho permanece no top-20",
+    "rank_stability_threshold": 0.9,
+    "robust_thresholds": {
+      "top20_overlap_mean": 0.9,
+      "kendall_tau_mean": 0.9,
+      "moderate_overlap_mean": 0.75,
+      "moderate_kendall_tau_mean": 0.75
+    },
+    "top20_overlap_mean": 0.9726,
+    "kendall_tau_mean": 0.9347,
+    "top20_robust": "robust",
+    "n_rank_unstable": 3,
+    "rank_unstable": [
+      {
+        "id": "reach_673973be9c",
+        "baseline_rank": 18,
+        "rank_stability": 0.831,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_0b74ff2e45",
+        "baseline_rank": 19,
+        "rank_stability": 0.767,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_8ab56afa30",
+        "baseline_rank": 20,
+        "rank_stability": 0.881,
+        "rank_unstable": true
+      }
+    ],
+    "reaches": [
+      {
+        "id": "reach_7ea0d536ea",
+        "baseline_rank": 1,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_803709f74a",
+        "baseline_rank": 2,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_aa483f428c",
+        "baseline_rank": 3,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_6a37f35764",
+        "baseline_rank": 4,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_8925310867",
+        "baseline_rank": 5,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_aa5efa600c",
+        "baseline_rank": 6,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_344a2809b6",
+        "baseline_rank": 7,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_5b9fb6787c",
+        "baseline_rank": 8,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_9fe5ab970a",
+        "baseline_rank": 9,
+        "rank_stability": 0.999,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d16b0df888",
+        "baseline_rank": 10,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ba0e389a44",
+        "baseline_rank": 11,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_a5869f03e9",
+        "baseline_rank": 12,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ffa4144255",
+        "baseline_rank": 13,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f3224ab100",
+        "baseline_rank": 14,
+        "rank_stability": 0.996,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_dd3bd22a93",
+        "baseline_rank": 15,
+        "rank_stability": 0.997,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_404ad193b3",
+        "baseline_rank": 16,
+        "rank_stability": 0.984,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_797e17a534",
+        "baseline_rank": 17,
+        "rank_stability": 0.996,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_673973be9c",
+        "baseline_rank": 18,
+        "rank_stability": 0.831,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_0b74ff2e45",
+        "baseline_rank": 19,
+        "rank_stability": 0.767,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_8ab56afa30",
+        "baseline_rank": 20,
+        "rank_stability": 0.881,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_5fae6306b2",
+        "baseline_rank": 21,
+        "rank_stability": 0.13,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b68121f35d",
+        "baseline_rank": 22,
+        "rank_stability": 0.213,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_5a440d984d",
+        "baseline_rank": 23,
+        "rank_stability": 0.05,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_c42cf1d407",
+        "baseline_rank": 24,
+        "rank_stability": 0.034,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_42e089c6ad",
+        "baseline_rank": 25,
+        "rank_stability": 0.002,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_81d4712500",
+        "baseline_rank": 26,
+        "rank_stability": 0.007,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_1a01fad12c",
+        "baseline_rank": 27,
+        "rank_stability": 0.041,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ecc0ad7bbc",
+        "baseline_rank": 28,
+        "rank_stability": 0.059,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f2ba2f5a84",
+        "baseline_rank": 29,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3d3b752a3f",
+        "baseline_rank": 30,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_a0282c3bc4",
+        "baseline_rank": 31,
+        "rank_stability": 0.008,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_1dcf823fcf",
+        "baseline_rank": 32,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_9f5a30283a",
+        "baseline_rank": 33,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_9645e89df0",
+        "baseline_rank": 34,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2a1fd99551",
+        "baseline_rank": 35,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_fd60a15ed1",
+        "baseline_rank": 36,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f4cf439b00",
+        "baseline_rank": 37,
+        "rank_stability": 0.004,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f754dc427f",
+        "baseline_rank": 38,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_a7c38345eb",
+        "baseline_rank": 39,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ded1d3a7b2",
+        "baseline_rank": 40,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_fc1c926add",
+        "baseline_rank": 41,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_21e13af9c2",
+        "baseline_rank": 42,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_e809f30561",
+        "baseline_rank": 43,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_411f2221fb",
+        "baseline_rank": 44,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_4fb4ba8b33",
+        "baseline_rank": 45,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_0245df56f0",
+        "baseline_rank": 46,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d0e36e653b",
+        "baseline_rank": 47,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b4554713bd",
+        "baseline_rank": 48,
+        "rank_stability": 0.001,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_cdb416edf3",
+        "baseline_rank": 49,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_bb6c8c8545",
+        "baseline_rank": 50,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7236d02ed8",
+        "baseline_rank": 51,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7007419362",
+        "baseline_rank": 52,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_4708abf208",
+        "baseline_rank": 53,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_a132218f83",
+        "baseline_rank": 54,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_45eb8999a8",
+        "baseline_rank": 55,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_73a3280bde",
+        "baseline_rank": 56,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_04cce42693",
+        "baseline_rank": 57,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2754c8b25c",
+        "baseline_rank": 58,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_23ac72398a",
+        "baseline_rank": 59,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_8e7dbccc17",
+        "baseline_rank": 60,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_0834718841",
+        "baseline_rank": 61,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_57c30532a5",
+        "baseline_rank": 62,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3c5d2c4873",
+        "baseline_rank": 63,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_96c6a4a75e",
+        "baseline_rank": 64,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d02b504996",
+        "baseline_rank": 65,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7dd3628634",
+        "baseline_rank": 66,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3afc15807d",
+        "baseline_rank": 67,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_26526c0878",
+        "baseline_rank": 68,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2e24961877",
+        "baseline_rank": 69,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_000a816f46",
+        "baseline_rank": 70,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2103625ca8",
+        "baseline_rank": 71,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_147f560a39",
+        "baseline_rank": 72,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7995312810",
+        "baseline_rank": 73,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_79adcc6ec6",
+        "baseline_rank": 74,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2a6f304e2c",
+        "baseline_rank": 75,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_837a3ec528",
+        "baseline_rank": 76,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_674173c944",
+        "baseline_rank": 77,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_738aaf8d40",
+        "baseline_rank": 78,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d701a49d04",
+        "baseline_rank": 79,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_c268c6a85e",
+        "baseline_rank": 80,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_e3b6e0f79b",
+        "baseline_rank": 81,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d51e2efc02",
+        "baseline_rank": 82,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_981bb924c0",
+        "baseline_rank": 83,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_56b3354dea",
+        "baseline_rank": 84,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_aad630c563",
+        "baseline_rank": 85,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_6a888cfc28",
+        "baseline_rank": 86,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_55fadacff1",
+        "baseline_rank": 87,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_e283ca3c6e",
+        "baseline_rank": 88,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7098e29005",
+        "baseline_rank": 89,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3a3b2bcd2b",
+        "baseline_rank": 90,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3608b9ed33",
+        "baseline_rank": 91,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_aeabd0fb78",
+        "baseline_rank": 92,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7667eab8e8",
+        "baseline_rank": 93,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_debb591845",
+        "baseline_rank": 94,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_537bb6c9c4",
+        "baseline_rank": 95,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_a9bb0c7794",
+        "baseline_rank": 96,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_94c367631d",
+        "baseline_rank": 97,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_c920fff593",
+        "baseline_rank": 98,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_4481a356c7",
+        "baseline_rank": 99,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b7e3ebe1ca",
+        "baseline_rank": 100,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_86a9f19751",
+        "baseline_rank": 101,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_4cb6659f1e",
+        "baseline_rank": 102,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f6290d4143",
+        "baseline_rank": 103,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b56d767a0c",
+        "baseline_rank": 104,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b451f9b9c2",
+        "baseline_rank": 105,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f556bac258",
+        "baseline_rank": 106,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ba47660aed",
+        "baseline_rank": 107,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_66dc5458ba",
+        "baseline_rank": 108,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_5e88240e65",
+        "baseline_rank": 109,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_646f666c04",
+        "baseline_rank": 110,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_5edc89858d",
+        "baseline_rank": 111,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f4f74928d9",
+        "baseline_rank": 112,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_0da8662155",
+        "baseline_rank": 113,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_68c933a9cd",
+        "baseline_rank": 114,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_54ebf03b0d",
+        "baseline_rank": 115,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_92fc318495",
+        "baseline_rank": 116,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3029ea2c51",
+        "baseline_rank": 117,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_708296b249",
+        "baseline_rank": 118,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2222101815",
+        "baseline_rank": 119,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7bd1f1b0e4",
+        "baseline_rank": 120,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2b66c9170a",
+        "baseline_rank": 121,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_cf54aaffd5",
+        "baseline_rank": 122,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d435b4fe98",
+        "baseline_rank": 123,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_159bd0f90f",
+        "baseline_rank": 124,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ea26882f77",
+        "baseline_rank": 125,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b5f68a9621",
+        "baseline_rank": 126,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_eebf90fa5e",
+        "baseline_rank": 127,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_e7f59001fc",
+        "baseline_rank": 128,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f76e3bb968",
+        "baseline_rank": 129,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_37a64273c7",
+        "baseline_rank": 130,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3a4be1d7f5",
+        "baseline_rank": 131,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_78a5db4203",
+        "baseline_rank": 132,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b7bb7040c3",
+        "baseline_rank": 133,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_e216c82955",
+        "baseline_rank": 134,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b379027f86",
+        "baseline_rank": 135,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_dd1b1cc34e",
+        "baseline_rank": 136,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_27bc71c7e3",
+        "baseline_rank": 137,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2f45ccd3c3",
+        "baseline_rank": 138,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f2be8a0290",
+        "baseline_rank": 139,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7a0cc84808",
+        "baseline_rank": 140,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3a140cb0c3",
+        "baseline_rank": 141,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3d9ed468a6",
+        "baseline_rank": 142,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_1523791a4d",
+        "baseline_rank": 143,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_21ca990c85",
+        "baseline_rank": 144,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      }
+    ]
+  }
 }
