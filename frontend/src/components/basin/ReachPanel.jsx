@@ -155,7 +155,7 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
    const draws = sensitivity?.draws || 1000;
 
    return (
-      <div className="flex h-full flex-col gap-5 overflow-y-auto p-6">
+      <div className="flex h-full flex-col gap-5 overflow-y-auto p-5 sm:p-6">
          <div>
             <div className="text-xs uppercase tracking-widest text-gray-400">
                Trecho {(p.id || "").slice(0, 18)} · {p.river || "rio"}
@@ -399,13 +399,13 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
          <div className="mt-auto flex flex-col gap-2 pt-2">
             <button
                onClick={() => onAdopt(detail)}
-               className="rounded-full bg-[#2f4538] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#2f4538]/80"
+               className="min-h-[44px] rounded-full bg-[#2f4538] px-6 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#2f4538]/80 sm:min-h-0 sm:py-2.5"
             >
                Adotar este trecho
             </button>
             <button
                onClick={() => onDownload(detail)}
-               className="rounded-full border border-[#2f4538]/30 px-6 py-2.5 text-sm font-medium text-[#2f4538] transition-colors hover:bg-[#2f4538]/10"
+               className="min-h-[44px] rounded-full border border-[#2f4538]/30 px-6 py-3 text-sm font-medium text-[#2f4538] transition-colors hover:bg-[#2f4538]/10 sm:min-h-0 sm:py-2.5"
             >
                Baixar GeoJSON do trecho
             </button>
