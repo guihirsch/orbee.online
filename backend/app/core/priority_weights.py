@@ -85,6 +85,17 @@ os cortes absolutos antigos (0,66/0,40/0,20) continuam em
 cujo `score_ci` tem o p05 abaixo do corte de Alta é rebaixado para Média com
 `band_reason=ci_crosses_alta_cutoff`; o CI nunca promove um trecho.
 
+Sensibilidade dos pesos (v4): 1000 sorteios de uma Dirichlet com média nos
+pesos aprovados (alpha_i = 50 * w_i), semeados com a seed do build. Para cada
+sorteio os escores são recalculados a partir dos componentes já publicados
+(sem STAC) e comparados ao ranking publicado: `top20_overlap_mean` (fração do
+top-20 que permanece) e `kendall_tau_mean` (tau-b de Kendall do ranking
+completo). Cada trecho publica `rank_stability` — a fração dos sorteios em que
+permanece no top-20 — e os trechos do top-20 com estabilidade < 0,90 são
+sinalizados como instáveis. O top-20 é `robust` se overlap e tau médios forem
+ambos >= 0,90, `moderate` se ambos >= 0,75 e `fragile` caso contrário. O
+relatório completo fica no `validation.json` da versão.
+
 Medição no buffer (v4): as estatísticas de NDVI passam a ser calculadas dentro
 do buffer ripário de 200 m, rasterizado na grade de 10 m do composite. O bbox
 de busca STAC é derivado dos limites do buffer + 30 m de margem. `frac_critico`

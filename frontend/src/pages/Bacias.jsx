@@ -41,6 +41,15 @@ function formatCutoff(value) {
    return typeof value === "number" ? value.toFixed(3) : "—";
 }
 
+const ROBUST_LABELS = {
+   robust: "robusto",
+   moderate: "moderado",
+   fragile: "frágil",
+};
+
+const pct = (value) =>
+   typeof value === "number" ? `${Math.round(value * 100)}%` : "—";
+
 /* Janelas do manifest na ordem metodológica (fallback: v4 documentada). */
 function formatWindows(windows) {
    const fallback = {
@@ -278,6 +287,7 @@ export default function Bacias() {
    }, [methods, manifest, srInfo, validation, basin, version]);
 
    const validationSplit = splitValidation(validation);
+   const sensitivity = validation?.sensitivity || null;
 
    return (
       <div className="bg-gradient-to-b from-white via-[#f4f7f2] to-white">
@@ -476,6 +486,72 @@ export default function Bacias() {
                            </p>
                         </div>
                      )}
+                     {sensitivity && (
+                        <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Sensibilidade dos pesos (top-20)
+                           </p>
+                           <p className="mt-1">
+                              Em{" "}
+                              {(sensitivity.draws || 1000).toLocaleString(
+                                 "pt-BR"
+                              )}{" "}
+                              sorteios Dirichlet em torno dos pesos aprovados
+                              (seed {sensitivity.seed}), o top-20 manteve em
+                              média{" "}
+                              <strong>
+                                 {pct(sensitivity.top20_overlap_mean)}
+                              </strong>{" "}
+                              dos trechos e a ordenação completa teve Kendall
+                              tau médio{" "}
+                              <strong>
+                                 {formatCutoff(sensitivity.kendall_tau_mean)}
+                              </strong>
+                              . Leitura:{" "}
+                              <strong>
+                                 {ROBUST_LABELS[sensitivity.top20_robust] ||
+                                    sensitivity.top20_robust ||
+                                    "—"}
+                              </strong>
+                              .
+                           </p>
+                           {sensitivity.n_rank_unstable > 0 ? (
+                              <p className="mt-1 text-xs text-gray-600">
+                                 {sensitivity.n_rank_unstable} trecho(s) do
+                                 top-20 com rank instável (permanecem no top-20
+                                 em menos de{" "}
+                                 {pct(
+                                    sensitivity.rank_stability_threshold
+                                 )}{" "}
+                                 dos cenários):{" "}
+                                 {(sensitivity.rank_unstable || [])
+                                    .map(
+                                       (r) =>
+                                          `${r.id.slice(0, 18)} (${pct(
+                                             r.rank_stability
+                                          )})`
+                                    )
+                                    .join(" · ")}
+                                 .
+                              </p>
+                           ) : (
+                              <p className="mt-1 text-xs text-gray-600">
+                                 Nenhum trecho do top-20 ficou abaixo do limite
+                                 de{" "}
+                                 {pct(
+                                    sensitivity.rank_stability_threshold
+                                 )}{" "}
+                                 de permanência.
+                              </p>
+                           )}
+                           <p className="mt-1 text-xs text-gray-600">
+                              <code>rank_stability</code> por trecho = fração
+                              dos sorteios em que ele permanece no top-20. O
+                              relatório completo fica no{" "}
+                              <code>validation.json</code> da versão.
+                           </p>
+                        </div>
+                     )}
                      <h3
                         className="mt-6 text-lg text-[#2f4538]"
                         style={{ fontFamily: '"Fraunces", serif' }}
@@ -521,7 +597,7 @@ export default function Bacias() {
                            (validationSplit ? (
                               <>
                                  <li>
-                                    Validação independente V1–V6:{" "}
+                                    Validação independente V1–V6 + V8–V12:{" "}
                                     {validationSplit.v16.verdict} (
                                     {validationSplit.v16.n} checagens,{" "}
                                     {validationSplit.v16.fail} FAIL,{" "}

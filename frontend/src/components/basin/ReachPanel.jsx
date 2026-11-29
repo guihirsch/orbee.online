@@ -129,6 +129,21 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
    const isRelative = p.band_method === "percentile";
    const bandDowngraded =
       isRelative && p.band_reason === "ci_crosses_alta_cutoff";
+   const sensitivity = detail.sensitivity || null;
+   const rankStability =
+      typeof sensitivity?.rank_stability === "number"
+         ? sensitivity.rank_stability
+         : null;
+   const topN = sensitivity?.top_n || 20;
+   const inTop20 =
+      typeof sensitivity?.baseline_rank === "number" &&
+      sensitivity.baseline_rank <= topN;
+   const rankUnstable = sensitivity?.rank_unstable === true;
+   const stabilityLimit =
+      typeof sensitivity?.rank_stability_threshold === "number"
+         ? sensitivity.rank_stability_threshold
+         : 0.9;
+   const draws = sensitivity?.draws || 1000;
 
    return (
       <div className="flex h-full flex-col gap-5 overflow-y-auto p-6">
@@ -198,6 +213,42 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
                   intervalo é um bootstrap semeado (1000×) dos pixels do
                   buffer — mede ruído de amostragem, não erro de modelo.
                </p>
+            </div>
+         )}
+
+         {rankStability != null && (
+            <div
+               className={`rounded-xl border p-3 text-xs leading-relaxed ${
+                  rankUnstable
+                     ? "border-amber-200 bg-amber-50 text-amber-900"
+                     : "border-sky-200 bg-sky-50 text-sky-900"
+               }`}
+            >
+               <strong>
+                  {rankUnstable
+                     ? "Rank instável sob mudança de pesos."
+                     : "Robustez do rank."}
+               </strong>{" "}
+               {inTop20 ? (
+                  <>
+                     Este trecho permanece no top-{topN} em{" "}
+                     {pct(rankStability)} dos {draws} sorteios de pesos.
+                  </>
+               ) : (
+                  <>
+                     Fora do top-{topN} publicado, mas entra nele em{" "}
+                     {pct(rankStability)} dos {draws} sorteios de pesos.
+                  </>
+               )}{" "}
+               {rankUnstable && (
+                  <>
+                     Sinalizado como instável: abaixo do limite de{" "}
+                     {pct(stabilityLimit)} de permanência (posição publicada{" "}
+                     {sensitivity.baseline_rank}).
+                  </>
+               )}{" "}
+               Monte Carlo Dirichlet sobre os pesos aprovados; detalhes na
+               Metodologia.
             </div>
          )}
 

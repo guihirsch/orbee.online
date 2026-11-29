@@ -143,6 +143,8 @@ def test_methods_documentam_o_buffer_e_as_janelas(v4_dir):
     texto = methods["text"].lower()
     assert "baseline" in texto and "2023" in texto and "2026" in texto
     assert "regen_2025" in texto
+    assert "sensibilidade dos pesos" in texto
+    assert "top-20" in texto and "kendall" in texto
 
 
 def test_gate_v8_passa_no_v4_sintetico_e_rejeita_mascara_vazia(v4_dir, tmp_path):
@@ -530,3 +532,116 @@ def test_reaches_from_reusa_geometrias_da_v3_sem_osm():
         assert r["river_key"] == "rio_taquari"
         assert r["centroid"] and len(r["centroid"]) == 2
         assert r["area_ha"] > 0 and r["length_m"] > 0
+
+
+def _sensitivity_reaches(v4_dir: Path):
+    fc = _load(v4_dir, "reaches.geojson")
+    return [
+        {"id": f["properties"]["id"], "components": f["properties"]["components"]}
+        for f in fc["features"]
+    ]
+
+
+def test_v4_publica_sensibilidade_dos_pesos_no_artefato(v4_dir, tmp_path):
+    from app.services.sensitivity import sensitivity_report, sensitivity_summary
+
+    methods = _load(v4_dir, "methods.json")
+    meta = methods["sensitivity"]
+    assert meta["method"] == "dirichlet_weights"
+    assert meta["draws"] == 1000
+    assert meta["concentration"] == 50.0
+    assert meta["seed"] == 7
+    assert meta["top_n"] == 20
+    assert meta["rank_stability_threshold"] == 0.90
+    assert "top-20" in meta["rank_stability_definition"]
+
+    # Com 8 trechos sintéticos o top-20 é a lista inteira: nenhum sai do
+    # top-20 (overlap 1), mas a ordem interna ainda pode trocar (tau < 1).
+    summary = meta["summary"]
+    assert summary["top20_overlap_mean"] == 1.0
+    assert 0.0 < summary["kendall_tau_mean"] <= 1.0
+    assert summary["top20_robust"] == "robust"
+    assert summary["n_rank_unstable"] == 0
+    assert summary["rank_unstable_ids"] == []
+
+    report = _validate(v4_dir, tmp_path / "validation.json")
+    assert "V12" in report["gates"]
+    v12 = [c for c in report["checks"] if c["gate"] == "V12"]
+    assert v12 and all(c["status"] != "FAIL" for c in v12)
+    sensitivity = report["sensitivity"]
+    assert len(sensitivity["reaches"]) == N_REACHES
+    assert sensitivity["top20_overlap_mean"] == 1.0
+    assert sensitivity["effective_top_n"] == N_REACHES
+    assert 0.0 < sensitivity["kendall_tau_mean"] <= 1.0
+    assert sensitivity["n_rank_unstable"] == 0
+    recomputed = sensitivity_report(_sensitivity_reaches(v4_dir), seed=7)
+    assert sensitivity_summary(recomputed) == summary
+    assert sensitivity["reaches"] == recomputed["reaches"]
+
+
+def test_gate_v12_rejeita_resumo_de_sensibilidade_incoerente(v4_dir, tmp_path):
+    bad = tmp_path / "bad12" / "taquari" / "v4"
+    bad.parent.mkdir(parents=True)
+    bad.mkdir()
+    for name in ("reaches.geojson", "summary.json", "methods.json",
+                 "manifest.json"):
+        (bad / name).write_text((v4_dir / name).read_text())
+    methods = json.loads((bad / "methods.json").read_text())
+    methods["sensitivity"]["summary"]["top20_overlap_mean"] = 0.10
+    (bad / "methods.json").write_text(json.dumps(methods))
+
+    report = _validate(bad, tmp_path / "bad12_validation.json")
+    v12 = [c for c in report["checks"] if c["gate"] == "V12"]
+    assert [c for c in v12 if c["status"] == "FAIL"], v12
+    assert report["verdict"] == "FAIL"
+
+
+def test_sensibilidade_reproduz_com_a_mesma_seed(tmp_path):
+    out_a = tmp_path / "a" / "taquari" / "v4"
+    out_b = tmp_path / "b" / "taquari" / "v4"
+    for out in (out_a, out_b):
+        r = _run_build(out)
+        assert r.returncode == 0, r.stderr
+
+    a = _load(out_a, "methods.json")["sensitivity"]
+    b = _load(out_b, "methods.json")["sensitivity"]
+    assert a == b
+
+
+def test_artefato_v4_publicado_tem_sensibilidade():
+    from app.services.sensitivity import sensitivity_report, sensitivity_summary
+
+    vdir = BACKEND / "data" / "basins" / "taquari" / "v4"
+    methods = _load(vdir, "methods.json")
+    validation = _load(vdir, "validation.json")
+    fc = _load(vdir, "reaches.geojson")
+
+    meta = methods["sensitivity"]
+    assert meta["method"] == "dirichlet_weights"
+    assert meta["draws"] == 1000
+    assert meta["seed"] == 42
+    assert meta["top_n"] == 20
+    assert "sensibilidade dos pesos" in methods["text"].lower()
+
+    reaches = [
+        {"id": f["properties"]["id"], "components": f["properties"]["components"]}
+        for f in fc["features"]
+    ]
+    report = sensitivity_report(reaches, seed=meta["seed"])
+    assert meta["summary"] == sensitivity_summary(report)
+    assert 0.0 <= meta["summary"]["top20_overlap_mean"] <= 1.0
+    assert -1.0 <= meta["summary"]["kendall_tau_mean"] <= 1.0
+    assert meta["summary"]["top20_robust"] == "robust"
+    assert meta["summary"]["n_rank_unstable"] > 0
+
+    assert validation["n_fail"] == 0
+    assert "V12" in validation["gates"]
+    v12 = [c for c in validation["checks"] if c["gate"] == "V12"]
+    assert v12 and all(c["status"] != "FAIL" for c in v12)
+    sensitivity = validation["sensitivity"]
+    assert len(sensitivity["reaches"]) == 144
+    assert sensitivity["top20_overlap_mean"] == meta["summary"]["top20_overlap_mean"]
+    assert sensitivity["kendall_tau_mean"] == meta["summary"]["kendall_tau_mean"]
+    assert {r["id"] for r in sensitivity["rank_unstable"]} == set(
+        meta["summary"]["rank_unstable_ids"])
+    assert sensitivity["reaches"] == report["reaches"]

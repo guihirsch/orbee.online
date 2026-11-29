@@ -406,11 +406,18 @@ def main(argv=None) -> int:
     from app.services.buffer_geometry import buffer_metadata
     from app.services.confidence import confidence_rule
     from app.services.reaches_service import score_all, to_geojson
+    from app.services.sensitivity import (
+        sensitivity_metadata,
+        sensitivity_report,
+    )
 
     scored = score_all(reaches_raw, bootstrap_seed=args.seed)
     # v4: bandas relativas por percentil (top 10/25/40/25) e rebaixamento
     # por CI que cruza o corte de Alta (ticket #8).
     cutoffs = assign_bands(scored)
+    # v4: sensibilidade dos pesos (ticket #9) sobre os componentes publicados.
+    # A mesma seed do build reproduz os 1000 sorteios Dirichlet.
+    sensitivity = sensitivity_report(scored, seed=args.seed)
     fc = to_geojson(scored)
 
     bands = band_counts(scored)
@@ -452,6 +459,7 @@ def main(argv=None) -> int:
             "band_method_absolute": BAND_METHOD_ABSOLUTE,
             "band_cutoffs_absolute": dict(ABSOLUTE_CUTOFFS),
             "bands": band_metadata(cutoffs),
+            "sensitivity": sensitivity_metadata(sensitivity),
         })
         _write_json(tmp / "manifest.json",
                     _manifest(args.basin, args, len(scored), reaches_raw,

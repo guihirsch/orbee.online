@@ -65,11 +65,13 @@ export const getTilejson = (params) =>
    V2_STATIC ? staticTilejson(params) : get("/tilejson", params);
 export const getManifest = (params) =>
    V2_STATIC ? sget(staticPath(params, "manifest.json")) : get("/manifest", params);
-/* Relatório de validação V1–V7 (só existe no payload estático; null se ausente). */
-export const getValidation = async (params) => {
+/* Relatório de validação V1–V12 (só existe no payload estático; null se ausente). */
+export const getValidation = async (params = {}) => {
    if (!V2_STATIC) return null;
    try {
-      return await sget(staticPath(params, "validation.json"));
+      const basin = params.basin || "taquari";
+      const version = await staticVersion(basin, params.version);
+      return await staticValidation(basin, version);
    } catch {
       return null;
    }
@@ -120,6 +122,23 @@ async function staticReaches(params = {}) {
    return { ...fc, features: feats };
 }
 
+const validationCache = new Map();
+
+function staticValidation(basin, version) {
+   const key = `${basin}/${version}`;
+   if (!validationCache.has(key)) {
+      const path = `/${encodeURIComponent(basin)}/${encodeURIComponent(version)}/validation.json`;
+      validationCache.set(
+         key,
+         sget(path).catch((e) => {
+            validationCache.delete(key);
+            throw e;
+         })
+      );
+   }
+   return validationCache.get(key);
+}
+
 async function staticReach(id, params = {}) {
    const basin = params.basin || "taquari";
    const version = await staticVersion(basin, params.version);
@@ -140,6 +159,20 @@ async function staticReach(id, params = {}) {
       if (c) out.crosscheck = c;
    } catch {
       /* sem crosscheck nesta versão */
+   }
+   try {
+      const v = await staticValidation(basin, version);
+      const s = (v.sensitivity?.reaches || []).find((x) => x.id === id);
+      if (s) {
+         out.sensitivity = {
+            ...s,
+            draws: v.sensitivity.draws,
+            top_n: v.sensitivity.top_n,
+            rank_stability_threshold: v.sensitivity.rank_stability_threshold,
+         };
+      }
+   } catch {
+      /* sem sensibilidade nesta versão */
    }
    return out;
 }
