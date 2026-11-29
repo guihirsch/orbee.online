@@ -8,7 +8,9 @@ Bateria V1..V12 sobre os artefatos publicados por build_basin.py/build_sr.py:
   V4 SR além dos gates (COGs locais: NaN, intervalo, n_tiles, figura 10m×SR);
   V5 aderência ao terreno conhecido (nomes, bbox, ordem);
   V6 proveniência (gaps + SHA dos pesos recomputado);
-  V7 crosscheck inter-sensores (S2 × CBERS-4A);
+  V7 crosscheck inter-sensores (S2 × CBERS-4A) na janela `regen` do score
+     (v4: 2026); WARN explícito se o crosscheck não cobrir essa janela ou se
+     o CBERS estiver indisponível (nunca aceita 2025 em silêncio);
   V8 máscara do buffer (v4): buffer_m, método, bbox derivado, cobertura e
      rejeição de máscara vazia;
   V9 baseline same-season (v4): janela jun–ago/2023 presente no
@@ -340,19 +342,59 @@ def main(argv=None) -> int:
     cc = vdir / "crosscheck.json"
     if cc.is_file():
         doc = json.loads(cc.read_text())
-        for r in doc.get("reaches", []):
-            st = r.get("status", "FAIL")
-            check(st, f"{r.get('id')}: S2×CBERS Δmean={r.get('delta_ndvi_mean')} "
-                  f"Δcrit={r.get('delta_frac_critico')} "
-                  f"(cenas: {len(r.get('scene_ids', []))})", checks, "V7")
-        rho = doc.get("rank_corr_spearman")
-        if rho is not None and rho < 0.5:
-            check("WARN", f"ordenação S2×CBERS inconclusiva (Spearman {rho}, n=6; "
-                  "viés absoluto DN-vs-SR domina; campo decide)", checks, "V7")
+        expected_regen = (windows.get("regen")
+                          if isinstance(windows, dict) else None)
+        got_window = doc.get("window") if isinstance(doc.get("window"), dict) else {}
+        got_regen = got_window.get("regen")
+        if got_regen is None:
+            check("WARN", "crosscheck.json sem janela declarada: impossível "
+                  "provar que cobre a regen do score", checks, "V7")
+        elif expected_regen and list(got_regen) == list(expected_regen):
+            check("PASS", f"crosscheck na janela regen {expected_regen[0]}.."
+                  f"{expected_regen[1]} (a mesma do score)", checks, "V7")
         else:
-            check("PASS", f"ordenação S2×CBERS preservada (Spearman {rho})", checks, "V7")
+            check("WARN", f"crosscheck em {got_regen} ≠ regen {expected_regen}: "
+                  "não cobre a janela do score; 2025 não é reutilizado em "
+                  "silêncio", checks, "V7")
+
+        n_expected = manifest.get("n_reaches") or len(feats)
+        n_doc = len(doc.get("reaches", []))
+        if n_expected and n_doc < n_expected:
+            check("WARN", f"crosscheck cobre {n_doc}/{n_expected} trechos: "
+                  "justificar os ausentes no relatório", checks, "V7")
+        else:
+            check("PASS", f"crosscheck cobre {n_doc}/{n_expected} trechos",
+                  checks, "V7")
+
+        avail = doc.get("availability") or {}
+        if avail.get("available") is False or doc.get("status") == "WARN":
+            check("WARN", "CBERS indisponível na janela: "
+                  f"{avail.get('note') or doc.get('note') or 'sem nota'}",
+                  checks, "V7")
+        else:
+            for r in doc.get("reaches", []):
+                st = r.get("status", "FAIL")
+                if r.get("reason"):
+                    check(st, f"{r.get('id')}: {r.get('reason')}", checks, "V7")
+                    continue
+                check(st, f"{r.get('id')}: S2×CBERS "
+                      f"Δmean={r.get('delta_ndvi_mean')} "
+                      f"Δcrit={r.get('delta_frac_critico')} "
+                      f"(cenas: {len(r.get('scene_ids', []))})", checks, "V7")
+        rho = doc.get("rank_corr_spearman")
+        n_pairs = sum(1 for r in doc.get("reaches", [])
+                      if isinstance(r.get("s2_ndvi_mean"), (int, float))
+                      and isinstance(r.get("cbers_ndvi_mean"), (int, float)))
+        if rho is not None and rho < 0.5:
+            check("WARN", f"ordenação S2×CBERS inconclusiva (Spearman {rho}, "
+                  f"n={n_pairs}; viés absoluto DN-vs-SR domina; campo decide)",
+                  checks, "V7")
+        elif rho is not None:
+            check("PASS", f"ordenação S2×CBERS preservada (Spearman {rho}, "
+                  f"n={n_pairs})", checks, "V7")
     else:
-        check("WARN", "sem crosscheck.json (Fase A não rodada p/ esta versão)", checks, "V7")
+        check("WARN", "sem crosscheck.json (Fase A não rodada p/ esta versão; "
+              "v4 exige a janela regen 2026)", checks, "V7")
 
     # ---- V8: máscara do buffer (v4) ----
     mask_method = str(manifest.get("mask_method") or "")
