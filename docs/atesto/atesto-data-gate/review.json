@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "af367ee73a53f58a3052ebe314bcc31099222f02",
+  "tree_sha256": "95c6e6d87392236732bad2ea79697a5d1114f83fc3b1ec6c9bfa044892db6784",
+  "intent": "Cobre o payload servido frontend/public/data no dom\u00ednio do gate e documenta main PR-only com gate required, mantendo lista autoprotegida e teste exato de 19 paths.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "atesto-bot-reviewer"
+  ],
+  "findings": []
+}
