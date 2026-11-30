@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "artifacts_root": "docs/atesto",
+  "review_artifacts_paths": ["docs/atesto/"],
+  "require": ["proof", "review"],
+  "min_reviewers": 1,
+  "test_timeout_seconds": 300
+}
