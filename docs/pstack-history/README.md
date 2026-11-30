@@ -1,5 +1,10 @@
 # Gate advisory do pstack
 
+> **Histórico.** Este gate advisory foi substituído pelo Atesto 0.3.1 em
+> 2026-11-29: o gate real está em `.github/workflows/atesto-gate.yml`,
+> com a política em `atesto.json` e evidência em `docs/atesto/`. Os
+> artefatos abaixo são registro da migração, não evidência Atesto.
+
 Consumer advisory do pstack para o OrBee.Online. O gate roda em PRs para
 `main`, valida a política de `pstack-advisory.json` contra o diff e publica o
 resultado no step summary. **Não é required check**: falha não bloqueia o

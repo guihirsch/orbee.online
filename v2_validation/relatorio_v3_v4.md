@@ -319,7 +319,7 @@ e no modal “Metodologia aberta” do portal. Em resumo:
 
 ## Correções do code review (esta revisão)
 
-- **pstack**: artefatos em `docs/pstack/metodologia-v4/`
+- **pstack**: artefatos em `docs/pstack-history/metodologia-v4/`
   (`05-review.md`, `05-blast-radius.md`, `06-prova.md`, `decisions.tsv`,
   `review.json`) para o gate advisory.
 - **`valid_fraction`**: passou a usar somente `regen` (sem fallback

@@ -1,0 +1,48 @@
+#!/bin/bash
+# =============================================
+# bin/atesto-postmerge-slugs
+# =============================================
+# Imprime os slugs de artefato alterados entre <base> e <head>, um por
+# linha, para o job pós-merge do atesto gate rodar `atesto check --slug`.
+#
+# Só entram arquivos alterados sob docs/atesto/<slug>/; um diretório
+# inteiro apagado, um arquivo direto no artifacts_root (ex.: README.md)
+# e o lado antigo de rename não são slugs. O chamador decide o que fazer
+# com a lista vazia.
+#
+# Uso:
+#   bin/atesto-postmerge-slugs --base <sha> [--head <ref>]
+#
+# Falha (exit 2) se a base não resolver para um commit.
+set -euo pipefail
+
+base=""
+head="HEAD"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --base) base="${2:-}"; shift 2 ;;
+    --head) head="${2:-}"; shift 2 ;;
+    *)
+      echo "uso: $0 --base <sha> [--head <ref>]" >&2
+      exit 2
+      ;;
+  esac
+done
+
+if [[ -z "$base" ]]; then
+  echo "ERRO: --base é obrigatório" >&2
+  exit 2
+fi
+if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+  echo "ERRO: base $base não resolve para um commit" >&2
+  exit 2
+fi
+
+git diff --name-only "$base...$head" -- docs/atesto |
+  awk -F/ 'NF > 2 && $1 == "docs" && $2 == "atesto" { print $3 }' |
+  sort -u |
+  while IFS= read -r slug; do
+    if [[ -n "$slug" && -d "docs/atesto/$slug" ]]; then
+      printf '%s\n' "$slug"
+    fi
+  done

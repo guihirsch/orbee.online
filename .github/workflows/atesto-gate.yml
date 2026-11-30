@@ -1,0 +1,122 @@
+name: atesto gate
+
+# Gate de evidência do Orbee.Online com Atesto 0.3.1.
+#
+# PR que toca o domínio de risco (paths abaixo) precisa de
+# docs/atesto/<slug>/proof.json + review.json e passa em
+# `atesto check --ci --base origin/main`.
+#
+# O squash do GitHub reescreve o commit do PR; o job `post-merge` em
+# `push: main` revalida o artefato com `--allow-squash` (tree-bound: o head
+# sai do histórico, a árvore tem de ser exatamente a provada).
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - backend/app/api/v2/api.py
+      - backend/jobs/build_basin.py
+      - frontend/src/lib/apiV2.js
+      - frontend/src/pages/Bacias.jsx
+      - .github/workflows/deploy-pages.yml
+      - docs/atesto/**
+      - atesto.json
+      - bin/atesto-postmerge-slugs
+      - tests/test_atesto_postmerge_slugs.py
+      - tests/test_atesto_config.py
+      - .github/atesto-requirements.txt
+      - .github/workflows/atesto-gate.yml
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  # PR pode cancelar o run anterior; push NÃO, senão um push rápido cancela
+  # a verificação do anterior. Cada push tem grupo próprio (run_id).
+  group: atesto-gate-${{ github.event_name }}-${{ github.ref }}-${{ github.event_name == 'push' && github.run_id || 'pr' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE_REF: origin/${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # O gate precisa do head do PR, não do merge commit.
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Atesto 0.3.1 (wheel com hash)
+        run: |
+          python -m pip install --require-hashes --no-deps \
+            -r .github/atesto-requirements.txt
+      - name: Smoke atesto --version
+        run: atesto --version
+      - name: Testar gate e helper de slugs
+        run: |
+          python3 tests/test_atesto_config.py
+          python3 tests/test_atesto_postmerge_slugs.py
+      - name: Atesto (proof/review)
+        run: atesto check --ci --base "$BASE_REF"
+
+  post-merge:
+    # Prova que a evidência do PR squash-merged continua válida na main.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Atesto 0.3.1 (wheel com hash)
+        run: |
+          python -m pip install --require-hashes --no-deps \
+            -r .github/atesto-requirements.txt
+      - name: Smoke atesto --version
+        run: atesto --version
+      - name: Evidência do push (tree-bound)
+        run: |
+          set -eu
+          base="${{ github.event.before }}"
+          head="${{ github.sha }}"
+          if [[ ! "$base" =~ ^[0-9a-f]{40}$ ]] || [[ "$base" =~ ^0+$ ]]; then
+            echo "push sem base comparável; nada a verificar"
+            exit 0
+          fi
+          if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "ERRO: base $base não está no clone; verifique o fetch-depth" >&2
+            exit 1
+          fi
+          if ! git cat-file -e "$base:atesto.json" 2>/dev/null; then
+            echo "base sem atesto.json (bootstrap do gate); nada a verificar"
+            exit 0
+          fi
+          # O helper também vem da base; no bootstrap (base sem ele) usa o head.
+          slug_helper="$RUNNER_TEMP/atesto-postmerge-slugs"
+          if git cat-file -e "$base:bin/atesto-postmerge-slugs" 2>/dev/null; then
+            git show "$base:bin/atesto-postmerge-slugs" > "$slug_helper"
+          else
+            cp bin/atesto-postmerge-slugs "$slug_helper"
+          fi
+          chmod +x "$slug_helper"
+          slugs="$("$slug_helper" --base "$base" --head "$head")"
+          if [[ -z "$slugs" ]]; then
+            echo "push sem artefato em docs/atesto; nada a verificar"
+            exit 0
+          fi
+          for slug in $slugs; do
+            echo "=== $slug"
+            atesto check --ci --base "$base" --slug "$slug" --allow-squash
+          done
