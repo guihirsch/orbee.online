@@ -1,0 +1,41 @@
+........................................................................ [ 63%]
+..........................................                               [100%]
+=============================== warnings summary ===============================
+backend/tests/test_buffer_geometry.py: 7 warnings
+backend/tests/test_s2_buffer.py: 3 warnings
+  /tmp/atesto-campo/backend/app/services/buffer_geometry.py:61: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+    line_utm = shp_transform(fwd.transform, geom)
+
+backend/tests/test_buffer_geometry.py: 7 warnings
+backend/tests/test_s2_buffer.py: 3 warnings
+  /tmp/atesto-campo/backend/app/services/buffer_geometry.py:67: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+    buf_wgs = shp_transform(inv.transform, buf_utm)
+
+backend/tests/test_buffer_geometry.py::test_mascara_rasterizada_na_grade_do_ndvi_exclui_fora_do_buffer
+backend/tests/test_buffer_geometry.py::test_mascara_vazia_quando_buffer_cai_fora_do_raster
+backend/tests/test_s2_buffer.py::test_stats_do_buffer_ignoram_pixels_criticos_fora_da_mascara
+backend/tests/test_s2_buffer.py::test_stats_do_buffer_ignoram_pixels_criticos_fora_da_mascara
+backend/tests/test_s2_buffer.py::test_frac_validos_do_buffer_usa_so_pixels_do_buffer_no_denominador
+backend/tests/test_s2_buffer.py::test_frac_validos_do_buffer_usa_so_pixels_do_buffer_no_denominador
+backend/tests/test_s2_buffer.py::test_buffer_fora_do_raster_falha_alto
+  /tmp/atesto-campo/backend/app/services/buffer_geometry.py:150: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+    poly_utm = shp_transform(fwd.transform, polygon)
+
+backend/tests/test_field_mode.py::test_api_serves_field_artifact
+backend/tests/test_v2_reads.py::test_basins_public
+backend/tests/test_v2_reads.py::test_reaches_schema_and_filters
+backend/tests/test_v2_reads.py::test_reach_detail_and_404
+backend/tests/test_v2_reads.py::test_methods_summary_manifest
+backend/tests/test_v2_tiles.py::test_tiles_and_tilejson
+  /tmp/atesto-v5-venv/lib/python3.12/site-packages/httpx/_client.py:690: DeprecationWarning: The 'app' shortcut is now deprecated. Use the explicit style 'transport=WSGITransport(app=...)' instead.
+    warnings.warn(message, DeprecationWarning)
+
+backend/tests/test_s2_buffer.py::test_stats_do_buffer_ignoram_pixels_criticos_fora_da_mascara
+backend/tests/test_s2_buffer.py::test_stats_do_buffer_ignoram_pixels_criticos_fora_da_mascara
+backend/tests/test_s2_buffer.py::test_frac_validos_do_buffer_usa_so_pixels_do_buffer_no_denominador
+backend/tests/test_s2_buffer.py::test_frac_validos_do_buffer_usa_so_pixels_do_buffer_no_denominador
+  /tmp/atesto-campo/backend/app/services/s2_service.py:209: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+    return float(shp_transform(fwd.transform, polygon).area)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+114 passed, 37 warnings in 18.39s
