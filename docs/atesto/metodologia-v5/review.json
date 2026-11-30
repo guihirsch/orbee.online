@@ -4,9 +4,9 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "0909fcf906602c943e61a1c4f4912b7551612011",
-  "tree_sha256": "11b9910a60b16c8362b4fb9e01785b86a7ddf74126d72aa853e5a6f7a2f85da3",
-  "intent": "v5-geometria #20: HAND/buffer vari\u00e1vel/ANA+OSM/m\u00e1scaras, V14 PASS, 242 testes; v4 latest e intocada, v5-geometria preview. Evid\u00eancia atualizada na integra\u00e7\u00e3o ap\u00f3s o #20.",
+  "head": "23cbe5b4e20636cb8dcd5e72a950539803137973",
+  "tree_sha256": "4d46043cdb3e35b05176296771dce6985da1e6af7b74c2df7445cf0262021039",
+  "intent": "v5-sinal #22: S1 RTC VV/VH, NDMI/EVI/SAV, s\u00e9rie 2019-2026, gap-fill, abla\u00e7\u00e3o e V15 PASS; 270 testes; v4/v5-geometria intocadas. Evid\u00eancia atualizada na integra\u00e7\u00e3o.",
   "verdict": "APPROVED",
   "reviewers": [
     "Orbee Bot"
