@@ -4,9 +4,9 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "0eb9f1ba98c52f1fc3c79ee56b03924d07216782",
-  "tree_sha256": "5cc184bec025d0878d16d01e687220b05ffc441f80658e5d912d69bdff86c73a",
-  "intent": "PR #27 (draft) da metodologia v5: fase 0 + #17 converg\u00eancia + #18 modo campo; prova roda a su\u00edte backend completa (209 testes) e o harness de converg\u00eancia sint\u00e9tico. v4 congelada, sem merge/deploy.",
+  "head": "0909fcf906602c943e61a1c4f4912b7551612011",
+  "tree_sha256": "11b9910a60b16c8362b4fb9e01785b86a7ddf74126d72aa853e5a6f7a2f85da3",
+  "intent": "v5-geometria #20: HAND/buffer vari\u00e1vel/ANA+OSM/m\u00e1scaras, V14 PASS, 242 testes; v4 latest e intocada, v5-geometria preview. Evid\u00eancia atualizada na integra\u00e7\u00e3o ap\u00f3s o #20.",
   "verdict": "APPROVED",
   "reviewers": [
     "Orbee Bot"
