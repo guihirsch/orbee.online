@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "0eb9f1ba98c52f1fc3c79ee56b03924d07216782",
+  "tree_sha256": "5cc184bec025d0878d16d01e687220b05ffc441f80658e5d912d69bdff86c73a",
+  "intent": "PR #27 (draft) da metodologia v5: fase 0 + #17 converg\u00eancia + #18 modo campo; prova roda a su\u00edte backend completa (209 testes) e o harness de converg\u00eancia sint\u00e9tico. v4 congelada, sem merge/deploy.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "Orbee Bot"
+  ],
+  "findings": []
+}
