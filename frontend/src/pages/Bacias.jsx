@@ -3,6 +3,7 @@ import BasinMap from "../components/basin/BasinMap";
 import ReachPanel from "../components/basin/ReachPanel";
 import FieldKit from "../components/basin/FieldKit";
 import PortfolioPanel from "../components/basin/PortfolioPanel";
+import UncertaintyPanel from "../components/basin/UncertaintyPanel";
 import AuthModal from "../components/AuthModal";
 import useAuth from "../hooks/useAuth";
 import {
@@ -16,6 +17,7 @@ import {
    getReaches,
    getSrSummary,
    getTilejson,
+   getUncertainty,
    getValidation,
    listBasins,
 } from "../lib/apiV2";
@@ -126,6 +128,7 @@ export default function Bacias() {
    const [version, setVersion] = useState("");
    const [versions, setVersions] = useState([]);
    const [previewVersions, setPreviewVersions] = useState([]);
+   const [frozenVersions, setFrozenVersions] = useState([]);
    const [bandFilter, setBandFilter] = useState("");
    const [reaches, setReaches] = useState(null);
    const [selectedId, setSelectedId] = useState(null);
@@ -141,6 +144,7 @@ export default function Bacias() {
    const [field, setField] = useState(null);
    const [portfolio, setPortfolio] = useState(null);
    const [portfolioOn, setPortfolioOn] = useState(true);
+   const [uncertainty, setUncertainty] = useState(null);
    const [kitFeature, setKitFeature] = useState(null);
    const [showMethods, setShowMethods] = useState(false);
    const [error, setError] = useState("");
@@ -160,6 +164,9 @@ export default function Bacias() {
                setVersions(b.versions || []);
                setPreviewVersions(
                   b.previews || (b.preview ? [b.preview] : [])
+               );
+               setFrozenVersions(
+                  b.frozen || (b.candidate ? [b.candidate] : [])
                );
                setVersion(b.latest || "");
             }
@@ -218,6 +225,25 @@ export default function Bacias() {
          })
          .catch(() => {
             if (alive) setPortfolio(null);
+         });
+      return () => {
+         alive = false;
+      };
+   }, [basin, version]);
+
+   /* Incerteza/robustez da v5 congelada (ticket #25): artefato aditivo.
+    * Versões antigas não têm `uncertainty.json` e simplesmente não mostram
+    * o painel. */
+   useEffect(() => {
+      if (!basin || !version) return undefined;
+      let alive = true;
+      setUncertainty(null);
+      getUncertainty({ basin, version })
+         .then((doc) => {
+            if (alive) setUncertainty(doc);
+         })
+         .catch(() => {
+            if (alive) setUncertainty(null);
          });
       return () => {
          alive = false;
@@ -396,6 +422,28 @@ export default function Bacias() {
                   {notice}
                </div>
             )}
+            {version && frozenVersions.includes(version) && (
+               <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-sm leading-relaxed text-emerald-950">
+                  <strong>v5 congelada (candidata):</strong> a v5 final parte
+                  da v5-portfolio e publica a incerteza de pesos, insumos
+                  (confiança/sinal) e geometria (buffer/HAND), com intervalo
+                  p5–p95 e rank stability por trecho. O escore, as bandas, os
+                  componentes e o portfólio são os da v5-portfolio — só campos
+                  aditivos. A <strong>v4 continua latest</strong>; a promoção
+                  é decidida pelo campo, sem reajustar o alvo. Nenhum peso ou
+                  corte muda depois do congelamento; ajuste exige v6.{" "}
+                  <a
+                     className="underline"
+                     href="https://github.com/guihirsch/orbee.online/blob/feat/metodologia-v5/v2_validation/relatorio_v5_final.md"
+                     target="_blank"
+                     rel="noreferrer"
+                  >
+                     Relatório de incerteza e congelamento
+                  </a>
+                  .
+               </div>
+            )}
+
             {version && previewVersions.includes(version) && (
                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
                   {version === "v5-portfolio" ? (
@@ -506,7 +554,11 @@ export default function Bacias() {
                      {versions.map((v) => (
                         <option key={v} value={v}>
                            {v}
-                           {previewVersions.includes(v) ? " (preview)" : ""}
+                           {frozenVersions.includes(v)
+                              ? " (congelada)"
+                              : previewVersions.includes(v)
+                                ? " (preview)"
+                                : ""}
                         </option>
                      ))}
                   </select>
@@ -601,7 +653,17 @@ export default function Bacias() {
                </div>
             </div>
 
-            <PortfolioPanel portfolio={portfolio} onSelect={selectReach} />
+            <PortfolioPanel
+               portfolio={portfolio}
+               onSelect={selectReach}
+               frozen={frozenVersions.includes(version)}
+            />
+
+            <UncertaintyPanel
+               uncertainty={uncertainty}
+               frozen={frozenVersions.includes(version)}
+               onSelect={selectReach}
+            />
 
             {showMethods && (
                <div
@@ -743,6 +805,37 @@ export default function Bacias() {
                               dos sorteios em que ele permanece no top-20. O
                               relatório completo fica no{" "}
                               <code>validation.json</code> da versão.
+                           </p>
+                        </div>
+                     )}
+                     {manifest?.uncertainty && (
+                        <div className="mt-4 rounded-2xl border border-emerald-300 bg-emerald-50/70 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Incerteza e congelamento da v5
+                           </p>
+                           <p className="mt-1">
+                              Monte Carlo de{" "}
+                              {manifest.uncertainty.draws?.toLocaleString?.(
+                                 "pt-BR"
+                              ) || "—"}{" "}
+                              sorteios (seed {manifest.uncertainty.seed}) sobre
+                              pesos, insumos (confiança/sinal) e geometria
+                              (buffer/HAND). O top-20 combinado manteve{" "}
+                              {pct(
+                                 manifest.uncertainty.combined
+                                    ?.top20_overlap_mean
+                              )}{" "}
+                              dos trechos, com Kendall tau{" "}
+                              {formatCutoff(
+                                 manifest.uncertainty.combined?.kendall_tau_mean
+                              )}
+                              ;{" "}
+                              {manifest.uncertainty.combined?.n_rank_unstable ??
+                                 "—"}{" "}
+                              trecho(s) do top-20 foram sinalizados como
+                              instáveis. A v5 é candidata congelada (v4
+                              continua latest) e nenhum peso/corte muda sem
+                              v6.
                            </p>
                         </div>
                      )}

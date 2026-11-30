@@ -204,6 +204,7 @@ export default function ReachPanel({
    const accessV5 = p.access_v5 || null;
    const costV5 = p.cost_v5 || null;
    const portfolioV5 = p.portfolio_v5 || null;
+   const uncertaintyV5 = p.uncertainty_v5 || null;
    const hasCost = Boolean(accessV5 && costV5);
    const regenSignal = p.stats_regen || {};
    const fieldAccess = field?.access || null;
@@ -329,6 +330,42 @@ export default function ReachPanel({
                )}{" "}
                Monte Carlo Dirichlet sobre os pesos aprovados; detalhes na
                Metodologia.
+            </div>
+         )}
+
+         {uncertaintyV5 && (
+            <div
+               className={`rounded-xl border p-3 text-xs leading-relaxed ${
+                  uncertaintyV5.rank_unstable
+                     ? "border-amber-200 bg-amber-50 text-amber-900"
+                     : "border-emerald-200 bg-emerald-50 text-emerald-950"
+               }`}
+            >
+               <strong>
+                  {uncertaintyV5.rank_unstable
+                     ? "Rank instável no Monte Carlo combinado."
+                     : "Robustez no Monte Carlo combinado."}
+               </strong>{" "}
+               Intervalo de escore p5–p95{" "}
+               <strong>
+                  {fmt3(uncertaintyV5.score_interval?.[0])}–
+                  {fmt3(uncertaintyV5.score_interval?.[1])}
+               </strong>
+               ; rank{" "}
+               {uncertaintyV5.rank_interval?.[0] ?? "—"}–
+               {uncertaintyV5.rank_interval?.[1] ?? "—"}; permanece no top-20
+               em <strong>{pct(uncertaintyV5.rank_stability)}</strong> dos{" "}
+               {uncertaintyV5.draws} sorteios combinados (seed{" "}
+               {uncertaintyV5.seed}). Cenários: pesos{" "}
+               {pct(uncertaintyV5.scenarios?.weights?.rank_stability)},
+               insumos{" "}
+               {pct(uncertaintyV5.scenarios?.inputs?.rank_stability)},
+               geometria{" "}
+               {pct(uncertaintyV5.scenarios?.geometry?.rank_stability)}.{" "}
+               {uncertaintyV5.rank_unstable &&
+                  "Abaixo do limiar publicado; trate como hipótese de planejamento. "}
+               O escore pontual é o da v5 congelada e não foi ajustado; mede
+               robustez, não é acurácia.
             </div>
          )}
 

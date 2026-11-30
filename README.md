@@ -156,6 +156,21 @@ aparecem com `(preview)`. O relatório fica em
 [`v2_validation/relatorio_v4_v5_conectividade.md`](v2_validation/relatorio_v4_v5_conectividade.md)
 e o método em [`docs/v5/07-conectividade-v5.md`](docs/v5/07-conectividade-v5.md).
 
+### Portfólio e v5 final (tickets #24–#25)
+
+A v5-portfolio troca só o componente `cost` pela heurística transparente de
+acesso OSM + declive DEM + área restaurável e publica um portfólio top-20 sob
+o orçamento do top-20 individual. A v5 final congela essa base, acrescenta o
+Monte Carlo de pesos/insumos/geometria (seed 42), intervalos p5–p95 e rank
+stability por trecho, e publica `freeze.json` com os hashes dos artefatos. A
+v4 continua `latest`; a v5 é uma **candidata congelada** e nenhum peso/corte
+muda sem v6. Build: `backend/jobs/build_v5_freeze.py`; serviço:
+`backend/app/services/v5_freeze.py`; gate **V18** em
+`backend/jobs/validate_basin.py`; relatório:
+[`v2_validation/relatorio_v5_final.md`](v2_validation/relatorio_v5_final.md);
+nota de congelamento:
+[`docs/v5/09-congelamento-v5.md`](docs/v5/09-congelamento-v5.md).
+
 ### Modo campo (ticket #18)
 
 O modo campo (ticket #18) é aditivo: `field.json` guarda acesso, `place`,

@@ -1,1 +1,1 @@
-[{"basin": "taquari", "versions": ["v1", "v2", "v3", "v4", "v5-geometria", "v5-sinal", "v5-conectividade", "v5-portfolio"], "latest": "v4", "preview": "v5-portfolio", "previews": ["v5-geometria", "v5-sinal", "v5-conectividade", "v5-portfolio"]}]
+[{"basin": "taquari", "versions": ["v1", "v2", "v3", "v4", "v5", "v5-geometria", "v5-sinal", "v5-conectividade", "v5-portfolio"], "latest": "v4", "preview": "v5-portfolio", "previews": ["v5-geometria", "v5-sinal", "v5-conectividade", "v5-portfolio"], "frozen": ["v5"], "candidate": "v5"}]

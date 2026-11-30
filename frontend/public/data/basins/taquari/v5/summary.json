@@ -1,0 +1,175 @@
+{
+  "basin": "taquari",
+  "version": "v5",
+  "n_reaches": 78,
+  "bands": {
+    "Urgente": 8,
+    "Alta": 16,
+    "Média": 34,
+    "Baixa": 20
+  },
+  "band_counts": {
+    "Urgente": 8,
+    "Alta": 16,
+    "Média": 34,
+    "Baixa": 20
+  },
+  "band_method": "percentile",
+  "confidence_counts": {
+    "low": 4,
+    "medium": 1,
+    "high": 73
+  },
+  "score_mean": 0.3513,
+  "frac_critical_reaches": 0.3077,
+  "portfolio": {
+    "n_selected": 20,
+    "budget_units": 171.825615,
+    "cost_units": 171.648515,
+    "restore_ha": 147.548107,
+    "value": 271.580174,
+    "benefit_per_cost": 1.582188,
+    "n_adjacent_pairs": 13,
+    "n_with_fragment_500m": 18,
+    "individual_top20": {
+      "n": 20,
+      "cost_units": 171.825615,
+      "restore_ha": 144.390496,
+      "value": 248.482891,
+      "benefit_per_cost": 1.446134,
+      "n_adjacent_pairs": 8,
+      "n_with_fragment_500m": 19
+    },
+    "gain": {
+      "value_abs": 23.097283,
+      "value_frac": 0.092953,
+      "benefit_abs": 19.597279,
+      "benefit_frac": 0.085999,
+      "restore_ha_abs": 3.157611,
+      "restore_ha_frac": 0.021869,
+      "cost_abs": -0.1771,
+      "cost_frac": -0.001031,
+      "connectivity_benefit_abs": 16.439668,
+      "connectivity_benefit_frac": 0.196911,
+      "benefit_per_cost_abs": 0.136054,
+      "benefit_per_cost_frac": 0.094081,
+      "n_adjacent_pairs_abs": 5,
+      "n_with_fragment_500m_abs": -1,
+      "top20_overlap": 9,
+      "n_common": 9
+    },
+    "n_with_access": 78,
+    "n_with_slope": 78,
+    "access_distance_m_median": 144.4
+  },
+  "ablation": {
+    "method": "paired_v5_conectividade_v5_portfolio",
+    "n_pairs": 78,
+    "mean_delta": -0.0066,
+    "spearman": 0.998609,
+    "top_k_overlap": 18,
+    "cost_component_mean_delta": -0.131297
+  },
+  "connectivity": {
+    "n_reaches": 78,
+    "n_reaches_with_fragment_5km": 78,
+    "frac_reaches_with_fragment_5km": 1.0,
+    "n_reaches_beyond_5km": 0,
+    "forest_1km_mean": 0.271,
+    "forest_5km_mean": 0.3238,
+    "distance_m_mean": 128.9981,
+    "n_fragments_1km_mean": 6.8846,
+    "n_fragments_5km_mean": 98.0385,
+    "n_edges_5km_mean": 158.6026,
+    "n_components_5km_mean": 5.8718,
+    "largest_component_share_mean": 0.8458,
+    "component_mean": 0.4119,
+    "n_fragments_1km_total": 537,
+    "n_fragments_5km_total": 7647,
+    "n_edges_5km_total": 12371,
+    "n_low_sinal": 4,
+    "n_low_conectividade": 4,
+    "n_low_reduced": 0,
+    "n_low_increased": 0,
+    "ablation": {
+      "n_pairs": 78,
+      "mean_delta": -0.0506,
+      "spearman": 0.955892,
+      "top_k_overlap": 19,
+      "connectivity_mean_delta": -0.2529,
+      "connectivity_spearman": 0.087394
+    }
+  },
+  "connectivity_ablation": {
+    "n_pairs": 78,
+    "mean_delta": -0.0506,
+    "spearman": 0.955892,
+    "top_k_overlap": 19,
+    "connectivity_mean_delta": -0.2529,
+    "n_low_reduced": 0
+  },
+  "coverage": {
+    "basin_area_km2": 27151.837,
+    "pilot_fraction_of_basin": 0.3739,
+    "scored_fraction": 0.75
+  },
+  "source_version": "v5-portfolio",
+  "frozen": true,
+  "candidate": true,
+  "latest": "v4",
+  "freeze": {
+    "frozen": true,
+    "candidate": true,
+    "latest": "v4",
+    "frozen_at": "2026-11-30T20:26:25.993939+00:00",
+    "methods_version": "v5-2026-11",
+    "change_policy": "v6 ou nada"
+  },
+  "uncertainty": {
+    "top20_overlap_mean": 0.905,
+    "kendall_tau_mean": 0.9084,
+    "top20_robust": "robust",
+    "n_rank_unstable": 6,
+    "rank_unstable": [
+      {
+        "id": "reach_fd6180b11b",
+        "baseline_rank": 14,
+        "rank_stability": 0.892,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_835bab3b9c",
+        "baseline_rank": 16,
+        "rank_stability": 0.827,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_32a4658c2e",
+        "baseline_rank": 17,
+        "rank_stability": 0.761,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_4cecebf8ea",
+        "baseline_rank": 18,
+        "rank_stability": 0.676,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_49f8e49636",
+        "baseline_rank": 19,
+        "rank_stability": 0.621,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_ff27f5ada1",
+        "baseline_rank": 20,
+        "rank_stability": 0.438,
+        "rank_unstable": true
+      }
+    ]
+  },
+  "uncertainty_method": "scenario_monte_carlo",
+  "uncertainty_seed": 42,
+  "uncertainty_draws": 1000
+}

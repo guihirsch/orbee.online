@@ -23,7 +23,7 @@ const distance = (value) =>
 /* Painel do portfólio top-20 (ticket #24). Mostra o portfólio otimizado
  * sob o orçamento do top-20 individual, a comparação de área/conectividade
  * e a lista de trechos. Clicar em um trecho seleciona no mapa/painel. */
-export default function PortfolioPanel({ portfolio, onSelect }) {
+export default function PortfolioPanel({ portfolio, onSelect, frozen }) {
    if (!portfolio) return null;
    const selected = portfolio.portfolio || {};
    const individual = portfolio.individual_top20 || {};
@@ -51,7 +51,8 @@ export default function PortfolioPanel({ portfolio, onSelect }) {
                </p>
             </div>
             <span className="rounded-full bg-[#2f4538] px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
-               preview · {budget.max_items || 20} trechos
+               {frozen ? "congelada" : "preview"} ·{" "}
+               {budget.max_items || 20} trechos
             </span>
          </div>
 

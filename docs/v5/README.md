@@ -23,6 +23,8 @@ v1–v4.
 | [`06-geometria-v5.md`](06-geometria-v5.md) | Geometria v5 (ticket #20): HAND, buffer variável, ANA/OSM, máscaras, cobertura, ablação e gate V14 |
 | [`06-sinal-v5.md`](06-sinal-v5.md) | Sinal v5 (ticket #22): Sentinel-1, NDMI/EVI/SAVI, série 2019–2026, gap-fill, cobertura, ablação e gate V15 |
 | [`07-conectividade-v5.md`](07-conectividade-v5.md) | Conectividade v5 (ticket #23): floresta 1/5 km, distância a fragmento, grafo de manchas MapBiomas, normalização, ablação e gate V16 |
+| [`08-portfolio-v5.md`](08-portfolio-v5.md) | Custo/acesso e portfólio v5 (ticket #24): OSM+DEM, custo relativo, orçamento, top-20, ablação e gate V17 |
+| [`09-congelamento-v5.md`](09-congelamento-v5.md) | Incerteza e congelamento da v5 (ticket #25): Monte Carlo de pesos/insumos/geometria, rank stability, hashes, V18 e regras de mudança |
 
 
 ## Código e testes
@@ -94,6 +96,19 @@ Custo/acesso e portfólio da v5 (ticket #24):
 - `docs/v5/08-portfolio-v5.md` — método, orçamento, resultados, ablação e
   limitações.
 
+Incerteza e congelamento da v5 (ticket #25):
+
+- `backend/app/services/v5_freeze.py` — Monte Carlo de pesos/insumos/
+  geometria, intervalos, rank stability, cenários e hashes do freeze.
+- `backend/jobs/build_v5_freeze.py` — congela a v5-portfolio em `v5`,
+  valida V1–V18 e publica como candidata (v4 continua latest).
+- `backend/tests/test_v5_freeze.py` e
+  `backend/tests/test_build_v5_freeze_contract.py` — funções puras, contrato,
+  V18 e corrupção proposital.
+- `docs/v5/09-congelamento-v5.md` e
+  `v2_validation/relatorio_v5_final.md` — hashes, incerteza, validação e
+  regras de mudança.
+
 ```bash
 cd backend
 python -m pytest tests/test_convergence.py -q
@@ -133,8 +148,14 @@ python -m pytest tests -q
   portfólio top-20 sob o orçamento do top-20 individual; ablação
   v5-conectividade×v5-portfolio e gate V17. A v4 continua `latest`; as quatro
   versões v5 são previews. Ver [`08-portfolio-v5.md`](08-portfolio-v5.md).
-- **Fase 4 (restante):** potencial de regeneração, incerteza de
-  pesos/insumos/geometria, congelamento da v5 e validação de campo.
+- **#25 (feito, congelada):** Monte Carlo de pesos/insumos/geometria,
+  intervalos p5–p95, rank stability, top-20 instável sinalizado, hashes do
+  freeze e gate V18. A v5 fica publicada como candidata congelada; a v4
+  continua `latest`. Nenhum ajuste de pesos/cortes sem v6. Ver
+  [`09-congelamento-v5.md`](09-congelamento-v5.md).
+- **Fase 4 (restante):** potencial de regeneração, validação de campo e
+  relatório/preprint. O congelamento da v5 está feito; o campo valida o alvo
+  fixo.
 
 
 ## Decisões pendentes
