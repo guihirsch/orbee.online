@@ -5,22 +5,22 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "538b2a8da740a8183c8116d7d15eec7a6f422aa9",
-  "tree_sha256": "e943cf8df5370a93b222874c75099f15b75e701a5d8711c9d2e6591cb4f44bcf",
+  "head": "4ee1ca558a1dddcc8b4ee4813a28e2600f3ce99a",
+  "tree_sha256": "84e058c3ba4b84f2c638ff43b3d5df7f73391bbecb2f188e966f5b02a73256f3",
   "dirty": false,
   "dirty_paths": [],
   "command": [
     "bash",
     "-lc",
-    "set -euo pipefail; export PYTHONDONTWRITEBYTECODE=1; /tmp/atesto-v5-venv/bin/python -m pytest backend/tests -q -p no:cacheprovider; /tmp/atesto-v5-venv/bin/python backend/jobs/validate_basin.py --basin taquari --version v5-portfolio --out /tmp/atesto-v5-portfolio-validation.json; cd frontend; VITE_V2_STATIC=1 node node_modules/vite/bin/vite.js build"
+    "set -euo pipefail; export PYTHONDONTWRITEBYTECODE=1; /tmp/atesto-v5-venv/bin/python -m pytest backend/tests -q -p no:cacheprovider; /tmp/atesto-v5-venv/bin/python backend/jobs/convergence_harness.py --fixture backend/tests/fixtures/convergence/synthetic_v4.json --out /tmp/atesto-v5final-convergence.json"
   ],
-  "started_at": "2026-11-30T20:10:49.207446+00:00",
-  "finished_at": "2026-11-30T20:11:20.167098+00:00",
+  "started_at": "2026-11-30T20:38:21.756871+00:00",
+  "finished_at": "2026-11-30T20:38:51.535168+00:00",
   "exit": 0,
   "output": {
     "path": "proof-output.txt",
-    "bytes": 8771,
-    "sha256": "d9f06684a8a5b1a3f4ea493294d154deff267408021a3959f662fc908641a72b",
+    "bytes": 6912,
+    "sha256": "7ca38855b1599256e9dc7d11744348036aefc5ccae0ab0185fddb40d1373693c",
     "truncated": false
   }
 }
