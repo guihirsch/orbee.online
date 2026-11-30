@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "23cbe5b4e20636cb8dcd5e72a950539803137973",
+  "tree_sha256": "4d46043cdb3e35b05176296771dce6985da1e6af7b74c2df7445cf0262021039",
+  "intent": "Ticket #22 (Fase 3, preview): v5-sinal integra Sentinel-1 RTC VV/VH, NDMI/EVI/SAVI, s\u00e9rie 2019\u20132026, gap-fill S2\u2192Landsat\u2192interpola\u00e7\u00e3o, cobertura, abla\u00e7\u00e3o v5-geometria\u00d7v5-sinal e gate V15. O escore usa a ponte v4 (NDVI sem offset de baseline + Landsat) para preservar f\u00f3rmula/limiares; as camadas de sinal usam reflect\u00e2ncia corrigida. v4 e v5-geometria seguem intocadas; v4 continua latest.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "Orbee Bot"
+  ],
+  "findings": []
+}
