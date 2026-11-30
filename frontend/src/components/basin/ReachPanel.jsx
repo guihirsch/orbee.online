@@ -8,6 +8,14 @@ import {
    ResponsiveContainer,
 } from "recharts";
 import { BAND_COLORS } from "../../lib/apiV2";
+import {
+   accessLabel,
+   downloadFieldGeoJSON,
+   downloadFieldGPX,
+   formatDistance,
+   placeLabel,
+   slopeLabel,
+} from "../../lib/fieldExport";
 
 const TECNICA_POR_BANDA = {
    Urgente: "Engenharia natural + plantio de nativas + isolamento da área.",
@@ -77,9 +85,18 @@ const pct = (v) =>
 
 /* Painel editorial do trecho (revisão R3 — identidade orbee).
  * Props: detail (Feature do /v2/reaches/{id}, com bloco `sr` opcional),
- *        onAdopt(feature), onDownload(feature).
+ *        field (bloco do field.json p/ o id, opcional), fieldMeta (doc
+ *        completo, p/ attribution), onAdopt(feature), onDownload(feature),
+ *        onOpenKit(feature).
  */
-export default function ReachPanel({ detail, onAdopt, onDownload }) {
+export default function ReachPanel({
+   detail,
+   field,
+   fieldMeta,
+   onAdopt,
+   onDownload,
+   onOpenKit,
+}) {
    if (!detail) {
       return (
          <div className="flex h-full flex-col justify-center p-8 text-center">
@@ -153,6 +170,19 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
          ? sensitivity.rank_stability_threshold
          : 0.9;
    const draws = sensitivity?.draws || 1000;
+   const fieldAccess = field?.access || null;
+   const fieldPlace = field?.place || null;
+   const fieldMunicipality = field?.municipality || null;
+   const fieldAreas = field?.protected_areas || [];
+   const fieldSlope = field?.slope || null;
+   const hasField = Boolean(field);
+   const protectedText = fieldAreas.length
+      ? fieldAreas
+           .map((a) =>
+              a.name ? a.name : `${a.label || "Área protegida"} sem nome`
+           )
+           .join(" · ")
+      : "Nenhuma no OSM num raio de 2 km";
 
    return (
       <div className="flex h-full flex-col gap-5 overflow-y-auto p-5 sm:p-6">
@@ -347,6 +377,100 @@ export default function ReachPanel({ detail, onAdopt, onDownload }) {
                pós-enchente: queda pode ser soterramento, não só desmate.
             </p>
          </section>
+
+         {hasField && (
+            <section className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
+               <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3
+                     className="text-lg text-[#2f4538]"
+                     style={{ fontFamily: '"Fraunces", serif' }}
+                  >
+                     Modo campo
+                  </h3>
+                  <span className="rounded-full bg-[#2f4538] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
+                     acesso · kit
+                  </span>
+               </div>
+               <dl className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Acesso mais próximo
+                     </dt>
+                     <dd className="mt-0.5 text-sm leading-snug text-gray-800">
+                        {fieldAccess
+                           ? `${accessLabel(fieldAccess)}${
+                                fieldAccess.name ? ` (${fieldAccess.name})` : ""
+                             } · ${formatDistance(fieldAccess.distance_m)}`
+                           : "Sem via mapeada no OSM"}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Declive do trecho
+                     </dt>
+                     <dd className="mt-0.5 text-sm leading-snug text-gray-800">
+                        {fieldSlope?.status === "ok"
+                           ? slopeLabel(fieldSlope)
+                           : "DEM indisponível — pendente #24"}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Localidade
+                     </dt>
+                     <dd className="mt-0.5 text-sm leading-snug text-gray-800">
+                        {fieldPlace
+                           ? `${placeLabel(fieldPlace)} · ${formatDistance(
+                                fieldPlace.distance_m
+                             )}`
+                           : "—"}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Áreas protegidas
+                     </dt>
+                     <dd className="mt-0.5 text-sm leading-snug text-gray-800">
+                        {protectedText}
+                     </dd>
+                  </div>
+               </dl>
+               {fieldMunicipality && (
+                  <p className="mt-2 text-[11px] text-gray-500">
+                     Município de referência: {fieldMunicipality.name} ·{" "}
+                     {formatDistance(fieldMunicipality.distance_m)}
+                  </p>
+               )}
+               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  <button
+                     type="button"
+                     onClick={() => downloadFieldGPX(detail, field, fieldMeta)}
+                     className="min-h-[44px] rounded-full bg-[#2f4538] px-3 text-xs font-medium text-white shadow-sm transition-colors hover:bg-[#2f4538]/80"
+                  >
+                     GPX do trecho
+                  </button>
+                  <button
+                     type="button"
+                     onClick={() => downloadFieldGeoJSON(detail, field, fieldMeta)}
+                     className="min-h-[44px] rounded-full border border-[#2f4538]/30 px-3 text-xs font-medium text-[#2f4538] transition-colors hover:bg-[#2f4538]/10"
+                  >
+                     GeoJSON de campo
+                  </button>
+                  <button
+                     type="button"
+                     onClick={() => onOpenKit(detail)}
+                     className="col-span-2 min-h-[44px] rounded-full border border-[#2f4538]/30 px-3 text-xs font-medium text-[#2f4538] transition-colors hover:bg-[#2f4538]/10 sm:col-span-1"
+                  >
+                     Kit de campo
+                  </button>
+               </div>
+               <p className="mt-2 text-[10px] leading-relaxed text-gray-500">
+                  Os arquivos levam coordenadas, acesso e o que medir — sem
+                  score, banda ou rank (campo cego à banda). Fontes: OSM (ODbL)
+                  e DEM ~30 m; declive é indicativo, não levantamento.
+               </p>
+            </section>
+         )}
 
          {detail.sr && (
             <section className="rounded-xl bg-[#2f4538] p-4 text-sm leading-relaxed text-white shadow-sm">

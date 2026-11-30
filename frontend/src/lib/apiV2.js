@@ -65,6 +65,21 @@ export const getTilejson = (params) =>
    V2_STATIC ? staticTilejson(params) : get("/tilejson", params);
 export const getManifest = (params) =>
    V2_STATIC ? sget(staticPath(params, "manifest.json")) : get("/manifest", params);
+
+/* Modo campo (ticket #18): artefato aditivo `field.json`. Em versões sem o
+ * artefato (v1–v3) o portal continua renderizando só o payload antigo. */
+export const getField = async (params = {}) => {
+   if (!V2_STATIC) return get("/field", params);
+   try {
+      const basin = params.basin || "taquari";
+      const version = await staticVersion(basin, params.version);
+      return await sget(
+         `/${encodeURIComponent(basin)}/${encodeURIComponent(version)}/field.json`
+      );
+   } catch {
+      return null;
+   }
+};
 /* Relatório de validação V1–V12 (só existe no payload estático; null se ausente). */
 export const getValidation = async (params = {}) => {
    if (!V2_STATIC) return null;
