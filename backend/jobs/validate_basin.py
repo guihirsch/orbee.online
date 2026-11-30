@@ -23,7 +23,11 @@ Bateria V1..V12 sobre os artefatos publicados por build_basin.py/build_sr.py:
   V12 sensibilidade dos pesos (v4): 1000 sorteios Dirichlet semeados sobre os
      componentes publicados, resumo (overlap do top-20 / Kendall tau)
      reconciliado com o methods.json e `rank_stability` por trecho, com os
-     trechos instáveis do top-20 sinalizados.
+     trechos instáveis do top-20 sinalizados;
+  V15 sinal/ablação (v5-sinal): índices ópticos, SAR VV/VH, série 2019–2026,
+     gap-fill declarado, coverage reconciliado, ablação pareada
+     v5-geometria×v5-sinal (escore, rank estável e confiança menos saturada)
+     e `signal_v5` coerente por trecho.
 
 Uso:
     /tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
@@ -206,6 +210,7 @@ def main(argv=None) -> int:
     geod = Geod(ellps="WGS84")
     pb = manifest.get("pilot_bbox")
     geometry_meta = manifest.get("geometry") or {}
+    signal_meta = manifest.get("signal") or {}
     variable_buffer = (
         geometry_meta.get("buffer_method") == "variable_width"
         or str(manifest.get("mask_method") or "").startswith("variable_")
@@ -1147,6 +1152,316 @@ def main(argv=None) -> int:
             check("PASS", f"geometry_v5 coerente em {n_ok_geo}/{len(feats)} "
                   "trechos (buffer, máscaras, HAND e APP)", checks, "V14")
 
+    # ---- V15: sinal e ablação (v5-sinal, ticket #22) ----
+    if not signal_meta:
+        # v4/v5-geometria não têm o bloco: V15 não se aplica.
+        pass
+    else:
+        from collections import Counter
+
+        from app.services.v5_signal import assert_signal_coverage_consistent
+
+        def _is_num(value):
+            return isinstance(value, (int, float)) and not isinstance(value, bool) \
+                and math.isfinite(float(value))
+
+        method = (methods.get("signal") or {}).get("method")
+        if (signal_meta.get("method") == "optical_multi_index_s1_annual"
+                and method == "optical_multi_index_s1_annual"):
+            check("PASS", "método de sinal publicado em manifest/methods",
+                  checks, "V15")
+        else:
+            check("FAIL", f"método de sinal ausente/divergente: "
+                  f"manifest={signal_meta.get('method')!r}, "
+                  f"methods={method!r}", checks, "V15")
+
+        optical = signal_meta.get("optical") or {}
+        indices = optical.get("indices") or []
+        if set(indices) == {"ndvi", "ndmi", "evi", "savi"}:
+            check("PASS", f"índices ópticos declarados: {indices}", checks, "V15")
+        else:
+            check("FAIL", f"índices ópticos incompletos: {indices}", checks, "V15")
+
+        sar = signal_meta.get("sar") or {}
+        if (sar.get("collection") == "sentinel-1-rtc"
+                and set(sar.get("polarizations") or []) >= {"VV", "VH"}):
+            check("PASS", "SAR declarado: Sentinel-1 RTC VV/VH", checks, "V15")
+        else:
+            check("FAIL", f"SAR ausente/fora do contrato: {sar}", checks, "V15")
+
+        series = signal_meta.get("series") or {}
+        if (list(series.get("years") or []) == list(range(2019, 2027))
+                and list(series.get("months") or []) == [6, 7, 8]):
+            check("PASS", "série declarada: 2019–2026, jun–ago", checks, "V15")
+        else:
+            check("FAIL", f"série fora do contrato: {series}", checks, "V15")
+
+        gap = signal_meta.get("gap_fill") or {}
+        order = gap.get("order") or []
+        if ({"sentinel-2", "landsat-c2-l2", "linear_interpolation"}
+                <= set(order) and int(gap.get("max_interpolated_years") or 0) >= 1):
+            check("PASS", "gap-fill declarado: S2 → Landsat → interpolação "
+                  f"(máx. {gap.get('max_interpolated_years')} anos)",
+                  checks, "V15")
+        else:
+            check("FAIL", f"gap-fill ausente/fora do contrato: {gap}", checks, "V15")
+
+        score_meta = signal_meta.get("score") or {}
+        if (score_meta.get("formula") == "v4_weights_unchanged"
+                and score_meta.get("ndvi_calibration")
+                == "v4_compatible_uncorrected_s2_plus_landsat"):
+            check("PASS", "escore v4 preservado (NDVI na calibração v4; sinal "
+                  "muda observações, não pesos)", checks, "V15")
+        else:
+            check("FAIL", f"fórmula/calibração do escore não declarada: "
+                  f"{score_meta}", checks, "V15")
+
+        cov_path = vdir / "coverage.json"
+        sig_cov = None
+        if not cov_path.is_file():
+            check("FAIL", "coverage.json ausente para o sinal", checks, "V15")
+        else:
+            coverage = json.loads(cov_path.read_text())
+            sig_cov = coverage.get("signal") or {}
+            try:
+                assert_signal_coverage_consistent(sig_cov)
+                summary_sig = sig_cov.get("summary") or {}
+                if int(summary_sig.get("n_reaches") or 0) == len(feats):
+                    check("PASS", f"cobertura do sinal reconciliada em "
+                          f"{len(feats)} trechos", checks, "V15")
+                else:
+                    check("FAIL", f"cobertura do sinal: "
+                          f"{summary_sig.get('n_reaches')} vs {len(feats)} "
+                          "trechos", checks, "V15")
+                if (int(summary_sig.get("n_windows_expected") or 0)
+                        == len(feats) * len(windows)):
+                    check("PASS", f"janelas esperadas = {len(feats)}×"
+                          f"{len(windows)}", checks, "V15")
+                else:
+                    check("FAIL", f"n_windows_expected "
+                          f"{summary_sig.get('n_windows_expected')} != "
+                          f"{len(feats) * len(windows)}", checks, "V15")
+                if (int(summary_sig.get("n_reaches_with_s1") or 0) > 0
+                        and int(summary_sig.get("n_series_observations") or 0)
+                        >= 3 * len(feats)):
+                    check("PASS", f"S1 em {summary_sig.get('n_reaches_with_s1')} "
+                          f"trechos; {summary_sig.get('n_series_observations')} "
+                          "observações anuais", checks, "V15")
+                else:
+                    check("FAIL", "cobertura SAR/série insuficiente: "
+                          f"{summary_sig.get('n_reaches_with_s1')} com S1, "
+                          f"{summary_sig.get('n_series_observations')} "
+                          "observações", checks, "V15")
+                by_window = sig_cov.get("by_window") or {}
+                if set(by_window) == set(windows):
+                    check("PASS", "cobertura por janela reconcilia o manifest",
+                          checks, "V15")
+                else:
+                    check("FAIL", f"janelas de cobertura {sorted(by_window)} "
+                          f"!= manifest {sorted(windows)}", checks, "V15")
+                no_valid_cov = sig_cov.get("no_valid_windows") or []
+                n_no_valid_rows = sum(
+                    int(row.get("n_no_valid") or 0)
+                    for row in by_window.values())
+                if len(no_valid_cov) == n_no_valid_rows:
+                    check("PASS", f"janelas sem pixel válido declaradas "
+                          f"({len(no_valid_cov)})", checks, "V15")
+                else:
+                    check("FAIL", f"no_valid_windows {len(no_valid_cov)} != "
+                          f"{n_no_valid_rows} por janela", checks, "V15")
+            except Exception as exc:  # noqa: BLE001
+                check("FAIL", f"coverage do sinal inconsistente: {exc}",
+                      checks, "V15")
+
+        abl_path = vdir / "ablation.json"
+        abd = None
+        if not abl_path.is_file():
+            check("FAIL", "ablation.json ausente para o sinal", checks, "V15")
+        else:
+            abd = json.loads(abl_path.read_text())
+            n_pairs = int(abd.get("n_pairs") or 0)
+            score = abd.get("score") or {}
+            rank = abd.get("rank") or {}
+            top = int(abd.get("top_k") or 0)
+            overlap = int(abd.get("top_k_overlap") or 0)
+            try:
+                rho = float(rank.get("spearman"))
+                tau = float(rank.get("kendall_tau"))
+            except (TypeError, ValueError):
+                rho = tau = None
+            n_delta = sum(int(score.get(k) or 0) for k in (
+                "n_v5_sinal_higher", "n_v5_sinal_lower", "n_equal"))
+            if (n_pairs == len(feats) and n_delta == n_pairs
+                    and _is_num(score.get("mean_delta"))
+                    and _is_num(score.get("min_delta"))
+                    and _is_num(score.get("max_delta"))
+                    and float(score["min_delta"]) <= float(score["mean_delta"])
+                    <= float(score["max_delta"])):
+                check("PASS", f"ablação pareada v5-geometria×v5-sinal: "
+                      f"{n_pairs} pares, delta médio "
+                      f"{score.get('mean_delta')}", checks, "V15")
+            else:
+                check("FAIL", "ablação de escore fora do contrato: "
+                      f"n_pairs={n_pairs}, delta={score}", checks, "V15")
+            if (rho is not None and -1 <= rho <= 1
+                    and tau is not None and -1 <= tau <= 1
+                    and 0 <= overlap <= top):
+                check("PASS", f"rank da ablação: Spearman {rho:g}, tau {tau:g}, "
+                      f"top-{top} overlap {overlap}", checks, "V15")
+            else:
+                check("FAIL", "rank da ablação fora do contrato: "
+                      f"rho={rho}, tau={tau}, top={top}, overlap={overlap}",
+                      checks, "V15")
+            meta_abl = signal_meta.get("ablation") or {}
+            min_rho = float(meta_abl.get("rank_stable_spearman_min") or 0.8)
+            min_overlap = int(meta_abl.get("top_k_overlap_min") or 10)
+            if rho is not None and rho >= min_rho and overlap >= min(
+                    min_overlap, top):
+                check("PASS", f"rank estável: Spearman {rho:g} ≥ {min_rho:g}, "
+                      f"overlap {overlap} ≥ {min(min_overlap, top)}",
+                      checks, "V15")
+            else:
+                check("FAIL", f"rank instável: Spearman {rho} < {min_rho} ou "
+                      f"overlap {overlap} < {min(min_overlap, top)}",
+                      checks, "V15")
+            conf = abd.get("confidence") or {}
+            counts_g = conf.get("counts_geometria") or {}
+            counts_s = conf.get("counts_sinal") or {}
+            if (sum(int(v or 0) for v in counts_g.values()) == n_pairs
+                    and sum(int(v or 0) for v in counts_s.values()) == n_pairs):
+                check("PASS", "confiança da ablação reconcilia os pares",
+                      checks, "V15")
+            else:
+                check("FAIL", f"confiança da ablação não reconcilia: "
+                      f"{counts_g} / {counts_s} vs {n_pairs}", checks, "V15")
+            n_low_g = int(conf.get("n_low_geometria") or 0)
+            n_low_s = int(conf.get("n_low_sinal") or 0)
+            if n_low_s <= n_low_g:
+                check("PASS", f"confiança menos saturada: low "
+                      f"{n_low_g} → {n_low_s}", checks, "V15")
+            else:
+                check("FAIL", f"confiança mais saturada: low {n_low_g} → "
+                      f"{n_low_s}", checks, "V15")
+            comp = abd.get("components_delta") or {}
+            if {"severity", "no_regen", "connectivity", "risk",
+                    "cost"} <= set(comp):
+                check("PASS", "componentes do escore presentes na ablação",
+                      checks, "V15")
+            else:
+                check("FAIL", f"componentes ausentes na ablação: "
+                      f"{sorted(comp)}", checks, "V15")
+
+            actual_conf = Counter(p.get("confidence") for p in
+                                  (f["properties"] for f in feats))
+            if (counts_s.get("low", 0) == actual_conf.get("low", 0)
+                    and counts_s.get("medium", 0) == actual_conf.get("medium", 0)
+                    and counts_s.get("high", 0) == actual_conf.get("high", 0)):
+                check("PASS", f"confiança publicada reconciliada: "
+                      f"{dict(actual_conf)}", checks, "V15")
+            else:
+                check("FAIL", f"confiança publicada {dict(actual_conf)} != "
+                      f"ablação {counts_s}", checks, "V15")
+
+        n_ok_signal = 0
+        for f in feats:
+            p = f["properties"]
+            rid = p.get("id")
+            sig = p.get("signal_v5") or {}
+            errors = []
+            if not sig:
+                errors.append("signal_v5 ausente")
+            else:
+                ser = sig.get("series") or {}
+                years = ser.get("years") or []
+                if list(years) != list(range(2019, 2027)):
+                    errors.append(f"série {years}")
+                for key in ("ndvi", "ndmi", "evi", "savi", "sar_rvi",
+                            "ndvi_filled", "n_optical", "n_s1", "source"):
+                    values = ser.get(key)
+                    if not isinstance(values, list) or len(values) != len(years):
+                        errors.append(f"{key} com tamanho inválido")
+                gap = sig.get("gap_fill") or {}
+                if (int(gap.get("n_observed") or 0)
+                        + int(gap.get("n_filled") or 0)
+                        + int(gap.get("n_missing") or 0) != len(years)):
+                    errors.append("gap_fill não soma os anos")
+                cal = sig.get("calibration") or {}
+                if (cal.get("score_ndvi")
+                        != "v4_compatible_uncorrected_s2_plus_landsat"
+                        or cal.get("signal_ndvi")
+                        != "processing_baseline_offset_corrected"):
+                    errors.append("calibração do escore/sinal ausente")
+                trend = sig.get("trend") or {}
+                for key in ("ndvi", "ndmi", "evi", "savi", "sar_rvi"):
+                    t = trend.get(key) or {}
+                    if t.get("sufficient"):
+                        if not _is_num(t.get("slope")):
+                            errors.append(f"trend.{key}.slope inválido")
+                    elif t.get("slope") is not None:
+                        errors.append(f"trend.{key} insuficiente com slope")
+                brk = (sig.get("break") or {}).get("ndvi")
+                if brk is not None:
+                    try:
+                        if (not _is_num(brk.get("delta"))
+                                or abs(float(brk["delta"])
+                                       - (float(brk["after"])
+                                          - float(brk["before"]))) > 1e-4):
+                            errors.append("break.ndvi delta incoerente")
+                    except (TypeError, ValueError):
+                        errors.append("break.ndvi inválido")
+                wins = sig.get("windows") or {}
+                if set(wins) != set(windows):
+                    errors.append(f"windows {sorted(wins)}")
+                for w in windows:
+                    row = wins.get(w) or {}
+                    if int(row.get("n_cenas") or 0) != (
+                            int(row.get("n_s2") or 0)
+                            + int(row.get("n_landsat") or 0)):
+                        errors.append(f"{w}: n_cenas != n_s2+n_landsat")
+                    n_valid = int(row.get("n_pixels_validos") or 0)
+                    n_buffer = int(row.get("n_pixels_buffer") or 0)
+                    if n_buffer <= 0 or not 0 <= n_valid <= n_buffer:
+                        errors.append(f"{w}: pixels inválidos")
+                    if not 0 <= float(row.get("valid_fraction") or 0) <= 1:
+                        errors.append(f"{w}: valid_fraction")
+                mask = sig.get("mask") or {}
+                if (int(mask.get("n_pixels_restorable") or 0)
+                        > int(mask.get("n_pixels_buffer") or 0)):
+                    errors.append("máscara restaurável > buffer")
+            for w in windows:
+                s = p.get(f"stats_{w}") or {}
+                if int(s.get("n_cenas") or 0) != (
+                        int(s.get("n_s2") or 0) + int(s.get("n_landsat") or 0)):
+                    errors.append(f"{w}: n_cenas != S2+Landsat")
+                n_valid = int(s.get("n_pixels_validos") or 0)
+                n_buffer = int(s.get("n_pixels_buffer") or 0)
+                if not 0 <= n_valid <= n_buffer:
+                    errors.append(f"{w}: válidos fora do buffer")
+                if n_buffer and abs(float(s.get("frac_validos") or 0)
+                                    - n_valid / n_buffer) > 0.01:
+                    errors.append(f"{w}: frac_validos incoerente")
+                for key, lo, hi in (
+                        ("ndmi_mean", -1.5, 1.5),
+                        ("evi_mean", -1.5, 2.0),
+                        ("savi_mean", -1.5, 2.0),
+                        ("ndvi_corrected_mean", -1.5, 1.5),
+                        ("sar_rvi_mean", 0.0, 10.0)):
+                    value = s.get(key)
+                    if value is not None and (
+                            not _is_num(value) or not lo <= float(value) <= hi):
+                        errors.append(f"{w}.{key}={value} fora de [{lo},{hi}]")
+                frac_neg = s.get("frac_ndmi_negative")
+                if frac_neg is not None and not 0 <= float(frac_neg) <= 1:
+                    errors.append(f"{w}.frac_ndmi_negative={frac_neg}")
+            if errors:
+                check("FAIL", f"{rid}: sinal — " + "; ".join(errors[:4]),
+                      checks, "V15")
+            else:
+                n_ok_signal += 1
+        if feats and n_ok_signal == len(feats):
+            check("PASS", f"signal_v5 coerente em {n_ok_signal}/{len(feats)} "
+                  "trechos (série, gap-fill, janelas, SAR)", checks, "V15")
+
     # ---- V5: terreno conhecido ----
     rivers = {f["properties"].get("river") for f in feats}
     if rivers == {"rio_taquari"}:
@@ -1188,6 +1503,8 @@ def main(argv=None) -> int:
              "V11", "V12"]
     if geometry_meta:
         gates.append("V14")
+    if signal_meta:
+        gates.append("V15")
 
     def _subset_summary(subset):
         f = sum(1 for c in subset if c["status"] == "FAIL")

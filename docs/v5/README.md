@@ -21,6 +21,7 @@ v1–v4.
 | [`05-modo-campo.md`](05-modo-campo.md) | Modo campo (ticket #18): bases HOT/Topo, acesso, `place`, áreas protegidas, declive, export GPX/GeoJSON e kit |
 | [`06-convergencia-v4.md`](06-convergencia-v4.md) | Convergência da v4 (ticket #17): MapBiomas, alertas, Hansen/GFW, CAR agregado, OSM contexto; `convergencia_v4.json`, figura e nota de validade convergente |
 | [`06-geometria-v5.md`](06-geometria-v5.md) | Geometria v5 (ticket #20): HAND, buffer variável, ANA/OSM, máscaras, cobertura, ablação e gate V14 |
+| [`06-sinal-v5.md`](06-sinal-v5.md) | Sinal v5 (ticket #22): Sentinel-1, NDMI/EVI/SAVI, série 2019–2026, gap-fill, cobertura, ablação e gate V15 |
 
 
 ## Código e testes
@@ -43,6 +44,16 @@ Convergência da v4 (ticket #17):
 - `v2_validation/convergencia_v4.json` e
   `v2_validation/evidencias/convergencia_v4.png` — artefato e figura.
 - `docs/v5/06-convergencia-v4.md` — relatório e nota de validade convergente.
+
+Fase 3 (sinal, ticket #22):
+
+- `backend/app/services/v5_signal.py` — índices S2, SAR, gap-fill S2→Landsat,
+  série longa, tendência/quebra, ablação e cobertura do sinal.
+- `backend/jobs/build_v5_signal.py` — build real/sintético da v5-sinal.
+- `backend/tests/test_v5_signal.py` e
+  `backend/tests/test_build_v5_signal_contract.py` — funções puras, contrato e
+  V15.
+- `docs/v5/06-sinal-v5.md` — método, cobertura, ablação e limitações.
 
 Fase 2 (prefactor de geometria, ticket #19) e integração v5-geometria
 (ticket #20):
@@ -81,7 +92,11 @@ python -m pytest tests -q
   da bacia + piloto do baixo Taquari, ablação v4×v5 e gate V14. A v4 continua
   `latest`; a v5-geometria é `preview`. Ver
   [`06-geometria-v5.md`](06-geometria-v5.md).
-- **Fases 3–4:** sinal, índice/portfólio/incerteza e congelamento da v5.
+- **#22 (feito, preview):** sinal com S1 RTC, NDMI/EVI/SAVI, série
+  2019–2026, gap-fill S2→Landsat→interpolação, ablação v5-geometria×v5-sinal
+  e gate V15. A v4 continua `latest`; `v5-geometria` e `v5-sinal` são
+  previews. Ver [`06-sinal-v5.md`](06-sinal-v5.md).
+- **Fase 4:** índice/portfólio/incerteza e congelamento da v5.
 
 
 ## Decisões pendentes

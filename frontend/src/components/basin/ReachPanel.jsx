@@ -170,6 +170,25 @@ export default function ReachPanel({
          ? sensitivity.rank_stability_threshold
          : 0.9;
    const draws = sensitivity?.draws || 1000;
+   const signal = p.signal_v5 || null;
+   const signalSeries =
+      Array.isArray(signal?.series?.years)
+         ? signal.series.years.map((year, i) => ({
+              ano: String(year),
+              ndvi:
+                 signal.series.ndvi_filled?.[i] ??
+                 signal.series.ndvi?.[i] ??
+                 null,
+              ndmi:
+                 signal.series.ndmi_filled?.[i] ??
+                 signal.series.ndmi?.[i] ??
+                 null,
+           }))
+         : [];
+   const signalTrend = signal?.trend?.ndvi || null;
+   const signalGap = signal?.gap_fill || null;
+   const signalSar = signal?.sar || null;
+   const regenSignal = p.stats_regen || {};
    const fieldAccess = field?.access || null;
    const fieldPlace = field?.place || null;
    const fieldMunicipality = field?.municipality || null;
@@ -377,6 +396,114 @@ export default function ReachPanel({
                pós-enchente: queda pode ser soterramento, não só desmate.
             </p>
          </section>
+
+         {signal && (
+            <section className="rounded-2xl border border-sky-200 bg-sky-50/60 p-4">
+               <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3
+                     className="text-lg text-[#2f4538]"
+                     style={{ fontFamily: '"Fraunces", serif' }}
+                  >
+                     Sinal 2019–2026
+                  </h3>
+                  <span className="rounded-full bg-[#2f4538] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
+                     S1 · NDMI · EVI
+                  </span>
+               </div>
+               <dl className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        NDMI regen
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {fmt3(regenSignal.ndmi_mean)}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        EVI regen
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {fmt3(regenSignal.evi_mean)}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        SAVI regen
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {fmt3(regenSignal.savi_mean)}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        SAR RVI
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {fmt3(regenSignal.sar_rvi_mean)}
+                     </dd>
+                  </div>
+               </dl>
+               {signalSeries.length > 0 && (
+                  <ResponsiveContainer width="100%" height={120}>
+                     <BarChart
+                        data={signalSeries}
+                        margin={{ top: 6, right: 4, left: -22, bottom: 0 }}
+                     >
+                        <XAxis
+                           dataKey="ano"
+                           tick={{ fontSize: 10, fill: "#6b7280" }}
+                           axisLine={false}
+                           tickLine={false}
+                        />
+                        <YAxis
+                           domain={[0, 1]}
+                           tick={{ fontSize: 10, fill: "#6b7280" }}
+                           axisLine={false}
+                           tickLine={false}
+                        />
+                        <Tooltip
+                           formatter={(v) =>
+                              v == null ? "—" : Number(v).toFixed(3)
+                           }
+                           contentStyle={{
+                              borderRadius: 12,
+                              border: "1px solid #e5e7eb",
+                           }}
+                        />
+                        <Bar
+                           dataKey="ndvi"
+                           fill="#0f766e"
+                           radius={[6, 6, 0, 0]}
+                        />
+                     </BarChart>
+                  </ResponsiveContainer>
+               )}
+               <p className="mt-1 text-[11px] leading-relaxed text-gray-600">
+                  Tendência NDVI (Theil–Sen):{" "}
+                  {signalTrend?.sufficient
+                     ? `${signalTrend.slope >= 0 ? "+" : ""}${Number(
+                          signalTrend.slope
+                       ).toFixed(4)}/ano (r² ${fmt3(signalTrend.r2)})`
+                     : "série insuficiente"}
+                  .{" "}
+                  {signalGap
+                     ? `Gap-fill: ${signalGap.n_observed} anos observados, ${signalGap.n_filled} interpolados de ${signalGap.n_years}.`
+                     : ""}{" "}
+                  {signalSar?.status === "ok"
+                     ? `SAR em ${signalSar.n_years} anos (RVI médio ${fmt3(
+                          signalSar.rvi_mean
+                       )}).`
+                     : "SAR insuficiente nesta janela."}
+               </p>
+               <p className="mt-1 text-[10px] leading-relaxed text-gray-500">
+                  S2 → Landsat 30 m → interpolação só em lacuna curta; a
+                  interpolação não conta como cena. NDMI/EVI/SAVI/SAR são
+                  camadas interpretáveis; os pesos do escore v4 não mudam.
+                  Sem campo, isto é robustez, não acurácia.
+               </p>
+            </section>
+         )}
 
          {hasField && (
             <section className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">

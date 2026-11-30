@@ -48,9 +48,9 @@ def _basin_dir(basin: str, version: Optional[str]) -> Path:
     return vdir
 
 
-def _preview_version(bdir: Path) -> Optional[str]:
-    """Última versão marcada com ``preview: true`` no manifest (v5+)."""
-    preview = None
+def _preview_versions(bdir: Path) -> List[str]:
+    """Todas as versões marcadas com ``preview: true`` no manifest (v5+)."""
+    previews: List[str] = []
     for vdir in sorted(p for p in bdir.iterdir() if p.is_dir()):
         manifest = vdir / "manifest.json"
         try:
@@ -58,17 +58,27 @@ def _preview_version(bdir: Path) -> Optional[str]:
         except (OSError, json.JSONDecodeError):
             continue
         if doc.get("preview") is True:
-            preview = vdir.name
-    return preview
+            previews.append(vdir.name)
+    return previews
+
+
+def _preview_version(bdir: Path) -> Optional[str]:
+    """Preview mais recente (compatibilidade do seletor)."""
+    previews = _preview_versions(bdir)
+    return previews[-1] if previews else None
 
 
 def _latest_version(bdir: Path) -> Optional[str]:
-    """Versão estável mais recente; preview nunca vira latest por acidente."""
+    """Versão estável mais recente; previews nunca viram latest por acidente.
+
+    Pode haver mais de uma preview (v5-geometria e v5-sinal); todas ficam
+    fora do ``latest``. A v4 continua sendo a última versão estável.
+    """
     versions = sorted(p.name for p in bdir.iterdir() if p.is_dir())
     if not versions:
         return None
-    preview = _preview_version(bdir)
-    stable = [v for v in versions if v != preview]
+    previews = set(_preview_versions(bdir))
+    stable = [v for v in versions if v not in previews]
     return (stable or versions)[-1]
 
 
@@ -95,11 +105,13 @@ async def list_basins() -> JSONResponse:
             if not bdir.is_dir():
                 continue
             versions = sorted(p.name for p in bdir.iterdir() if p.is_dir())
+            previews = _preview_versions(bdir)
             out.append({
                 "basin": bdir.name,
                 "versions": versions,
                 "latest": _latest_version(bdir),
-                "preview": _preview_version(bdir),
+                "preview": previews[-1] if previews else None,
+                "previews": previews,
             })
     return _ok(out)
 

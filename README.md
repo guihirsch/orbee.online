@@ -117,6 +117,25 @@ A v4 continua `latest` no `basins.json`; a v5-geometria aparece como
 [`v2_validation/relatorio_v4_v5_geometria.md`](v2_validation/relatorio_v4_v5_geometria.md)
 e o método em [`docs/v5/06-geometria-v5.md`](docs/v5/06-geometria-v5.md).
 
+### Sinal v5 (ticket #22, preview)
+
+A v5-sinal integra Sentinel-1 RTC (VV/VH), NDMI/EVI/SAVI, série anual
+2019–2026, gap-fill S2 → Landsat → interpolação curta e ablação
+v5-geometria×v5-sinal. O build fica em
+`backend/jobs/build_v5_signal.py`, o serviço em
+`backend/app/services/v5_signal.py`, os testes em
+`backend/tests/test_v5_signal.py` e
+`backend/tests/test_build_v5_signal_contract.py`, e o gate **V15** em
+`backend/jobs/validate_basin.py`. O artefato publicado é
+`backend/data/basins/taquari/v5-sinal/` (com `coverage.json`,
+`ablation.json` e `signal_series.json`) e o preview no seletor está em
+`frontend/public/data/basins/taquari/v5-sinal/`.
+
+A v4 continua `latest`; `v5-geometria` e `v5-sinal` aparecem com
+`(preview)`. O relatório fica em
+[`v2_validation/relatorio_v4_v5_sinal.md`](v2_validation/relatorio_v4_v5_sinal.md)
+e o método em [`docs/v5/06-sinal-v5.md`](docs/v5/06-sinal-v5.md).
+
 ### Modo campo (ticket #18)
 
 O modo campo (ticket #18) é aditivo: `field.json` guarda acesso, `place`,

@@ -123,7 +123,7 @@ export default function Bacias() {
    const [basin, setBasin] = useState("pardo");
    const [version, setVersion] = useState("");
    const [versions, setVersions] = useState([]);
-   const [previewVersion, setPreviewVersion] = useState("");
+   const [previewVersions, setPreviewVersions] = useState([]);
    const [bandFilter, setBandFilter] = useState("");
    const [reaches, setReaches] = useState(null);
    const [selectedId, setSelectedId] = useState(null);
@@ -154,7 +154,9 @@ export default function Bacias() {
             if (b) {
                setBasin(b.basin);
                setVersions(b.versions || []);
-               setPreviewVersion(b.preview || "");
+               setPreviewVersions(
+                  b.previews || (b.preview ? [b.preview] : [])
+               );
                setVersion(b.latest || "");
             }
             setLoading(false);
@@ -372,22 +374,45 @@ export default function Bacias() {
                   {notice}
                </div>
             )}
-            {version && version === previewVersion && (
+            {version && previewVersions.includes(version) && (
                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
-                  <strong>Preview {version}:</strong> buffer ripário variável
-                  pela largura do leito, HAND do Copernicus DEM GLO-30 e
-                  máscaras de água/urbano/estrada/infraestrutura. A cobertura
-                  é um piloto declarado no relatório; a v4 continua publicada
-                  como <em>latest</em>.{" "}
-                  <a
-                     className="underline"
-                     href="https://github.com/guihirsch/orbee.online/blob/feat/metodologia-v5/v2_validation/relatorio_v4_v5_geometria.md"
-                     target="_blank"
-                     rel="noreferrer"
-                  >
-                     Relatório de cobertura e ablação
-                  </a>
-                  .
+                  {version === "v5-sinal" ? (
+                     <>
+                        <strong>Preview {version}:</strong> Sentinel-1 RTC
+                        (VV/VH), NDMI/EVI/SAVI, série 2019–2026 e
+                        preenchimento de lacunas (S2 → Landsat →
+                        interpolação curta). O escore v4 não muda de pesos;
+                        o sinal muda as observações. A cobertura é um piloto
+                        declarado; a v4 continua <em>latest</em>.{" "}
+                        <a
+                           className="underline"
+                           href="https://github.com/guihirsch/orbee.online/blob/feat/metodologia-v5/v2_validation/relatorio_v4_v5_sinal.md"
+                           target="_blank"
+                           rel="noreferrer"
+                        >
+                           Relatório de sinal e ablação
+                        </a>
+                        .
+                     </>
+                  ) : (
+                     <>
+                        <strong>Preview {version}:</strong> buffer ripário
+                        variável pela largura do leito, HAND do Copernicus DEM
+                        GLO-30 e máscaras de
+                        água/urbano/estrada/infraestrutura. A cobertura é um
+                        piloto declarado no relatório; a v4 continua
+                        publicada como <em>latest</em>.{" "}
+                        <a
+                           className="underline"
+                           href="https://github.com/guihirsch/orbee.online/blob/feat/metodologia-v5/v2_validation/relatorio_v4_v5_geometria.md"
+                           target="_blank"
+                           rel="noreferrer"
+                        >
+                           Relatório de cobertura e ablação
+                        </a>
+                        .
+                     </>
+                  )}
                </div>
             )}
 
@@ -420,7 +445,8 @@ export default function Bacias() {
                   >
                      {versions.map((v) => (
                         <option key={v} value={v}>
-                           {v}{v === previewVersion ? " (preview)" : ""}
+                           {v}
+                           {previewVersions.includes(v) ? " (preview)" : ""}
                         </option>
                      ))}
                   </select>
@@ -691,6 +717,45 @@ export default function Bacias() {
                                  )}{" "}
                                  do buffer de 200 m cai na APP legal medida.
                                  Ablação v4×v5 e limitações no relatório.
+                              </p>
+                           )}
+                        </div>
+                     )}
+                     {manifest?.signal && (
+                        <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Sinal v5: Sentinel-1, NDMI/EVI/SAVI e série
+                              2019–2026
+                           </p>
+                           <p className="mt-1">
+                              Sentinel-2 L2A (B02/B04/B08/B11, SCL 4/5) para
+                              NDVI, NDMI, EVI e SAVI; Sentinel-1 RTC VV/VH
+                              para RVI, razão e dB. Série anual na estação
+                              seca (jun–ago), com gap-fill S2 → Landsat 30 m
+                              → interpolação só em lacuna interna curta. A
+                              interpolação não conta como cena e não é
+                              observação. Pesos do escore v4 preservados.
+                           </p>
+                           {manifest.signal_coverage && (
+                              <p className="mt-1 text-xs text-gray-600">
+                                 Cobertura do sinal:{" "}
+                                 {pct(
+                                    manifest.signal_coverage
+                                       .frac_windows_observed
+                                 )}{" "}
+                                 das janelas observadas;{" "}
+                                 {pct(
+                                    manifest.signal_coverage
+                                       .frac_valid_mean
+                                 )}{" "}
+                                 de pixels válidos em média;{" "}
+                                 {manifest.signal_coverage
+                                    .n_reaches_with_s1 ?? "—"}{" "}
+                                 trechos com S1;{" "}
+                                 {manifest.signal_coverage
+                                    .n_series_filled ?? "—"}{" "}
+                                 anos interpolados. Ablação e limitações no
+                                 relatório.
                               </p>
                            )}
                         </div>

@@ -256,11 +256,29 @@ def _load_osm_json(path: Path) -> dict:
     return json.loads(Path(path).read_text())
 
 
+def _osm_coord(point):
+    """Aceita ``{"lon":..,"lat":..}`` (Overpass) e ``[lon, lat]`` (cache)."""
+    if isinstance(point, dict):
+        return (float(point["lon"]), float(point["lat"]))
+    return (float(point[0]), float(point[1]))
+
+
+def _osm_way_points(coords):
+    """Aceita lista de pontos ou lista de anéis (primeiro anel)."""
+    if not coords:
+        return []
+    first = coords[0]
+    if (isinstance(first, (list, tuple)) and first
+            and isinstance(first[0], (list, tuple))):
+        coords = first
+    return [_osm_coord(p) for p in coords if p]
+
+
 def _osm_way_geom(el):
     from shapely.geometry import LineString, Polygon
 
     coords = el.get("geometry") or []
-    pts = [(float(p["lon"]), float(p["lat"])) for p in coords if p]
+    pts = _osm_way_points(coords)
     if len(pts) < 2:
         return None
     tags = el.get("tags") or {}
@@ -296,8 +314,7 @@ def _relation_geom(el):
         return None
     outer, inner = [], []
     for member in el.get("members") or []:
-        pts = [(float(p["lon"]), float(p["lat"]))
-               for p in (member.get("geometry") or []) if p]
+        pts = _osm_way_points(member.get("geometry") or [])
         if len(pts) < 2:
             continue
         line = LineString(pts)

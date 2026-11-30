@@ -368,3 +368,50 @@ cp backend/data/basins/taquari/v5-geometria/validation.json \
   (v4) vs buffer variável ∩ HAND ∩ máscaras (v5).
 - **Gate V14**: valida o bloco `geometry`, `coverage.json`, `ablation.json` e
   as contagens por trecho; a v4 mantém V1–V12 e não recebe V14.
+
+## build_v5_signal.py
+
+Sinal v5 (ticket #22): lê os trechos publicados da v5-geometria e mede, na
+mesma máscara restaurável, Sentinel-2 L2A (NDVI/NDMI/EVI/SAVI), Sentinel-1
+RTC (VV/VH → RVI/razão/dB) e a série anual 2019–2026 na estação seca. O
+gap-fill é S2 → Landsat C2 L2 (30 m reamostrado para 10 m) → interpolação
+linear curta; interpolação não conta como cena. Publica
+`reaches.geojson`, `summary.json`, `methods.json`, `manifest.json`,
+`coverage.json`, `ablation.json` e `signal_series.json` em
+`backend/data/basins/<bacia>/v5-sinal/`. A v4 e a v5-geometria não são
+recalculadas; a v5-sinal é `preview` (`latest` continua `v4`).
+
+```bash
+# insumos pesados do #20 em cache; build real do piloto (78 trechos)
+/tmp/atesto-v5-venv/bin/python backend/jobs/build_v5_signal.py \
+  --basin taquari --workers 4 \
+  --out backend/data/basins/taquari/v5-sinal
+
+# contrato sintético (sem rede/geo; usa o mesmo schema e o V15)
+python backend/jobs/build_v5_signal.py --synthetic 12 --seed 7 \
+  --out /tmp/v5/taquari/v5-sinal
+
+# validação (V1–V15) e publicação estática
+/tmp/atesto-v5-venv/bin/python backend/jobs/validate_basin.py \
+  --basin taquari --version v5-sinal \
+  --out backend/data/basins/taquari/v5-sinal/validation.json
+python -c "from backend.jobs.build_v5_signal import parse_args, _publish; \
+from pathlib import Path; a=parse_args(['--basin','taquari','--publish']); \
+_publish(a, Path('backend/data/basins/taquari/v5-sinal'))"
+```
+
+- **Índices**: NDVI/NDMI/EVI/SAVI em reflectância 0..1; S2 com SCL 4/5 por
+  cena (não mediana de SCL); Landsat usa `qa_pixel`.
+- **SAR**: RTC em potência linear; RVI e razão; sem normalização por ângulo
+  (o STAC não publica incidência) — declarado no `methods.json`.
+- **Série**: 2019–2026 jun–ago; Theil–Sen + OLS/r²; quebra de degrau
+  descritiva, sem p-valor; série curta → `sufficient=false`.
+- **Gap-fill**: S2 completo, Landsat no que faltar, interpolação só em lacuna
+  interna de até 2 anos; `source` por ano e contagem separada.
+- **Confiança**: `n_cenas` = cenas ópticas S2 + Landsat com pixel válido na
+  máscara; a regra low/médium/high é a mesma da v4.
+- **Escore**: pesos/componentes v4 preservados; o sinal muda observações,
+  não a fórmula. A ablação pareada publica delta, rank e migração de
+  confiança.
+- **Gate V15**: valida bloco `signal`, `coverage.json`, `ablation.json` e
+  `signal_v5` por trecho; V14 continua valendo pela geometria herdada.
