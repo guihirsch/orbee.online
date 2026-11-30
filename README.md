@@ -61,6 +61,13 @@ continuam em `band_cutoffs_absolute`. O texto consolidado fica no
 - Comandos e regras dos jobs:
   [`backend/jobs/README.md`](backend/jobs/README.md).
 
+## Modo campo (v4)
+
+O modo campo é aditivo: `field.json` guarda acesso, `place`, áreas protegidas e
+declive por trecho, e o portal ganhou as bases HOT/Topo, export GPX/GeoJSON e
+kit imprimível. O build fica em `backend/jobs/build_field.py`, o contrato em
+[`docs/field-mode.md`](docs/field-mode.md); o score e os dados da v4 não mudam.
+ (v5: modo campo com HOT/Topo, acesso, export e kit (#18))
 ## Backend
 
 Requer Python 3.12 (o pin de `pydantic-core` não compila em 3.14).

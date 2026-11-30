@@ -375,3 +375,36 @@ html {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
+
+/* Impressão do kit de campo (ticket #18): só o kit vai para o papel/PDF. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .field-kit-print,
+  .field-kit-print * {
+    visibility: visible;
+  }
+  .field-kit-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .field-kit-backdrop {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  .field-kit-no-print {
+    display: none !important;
+  }
+}

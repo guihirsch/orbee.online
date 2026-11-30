@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "88f0de4aa6c2a1a4e474f7a77658d970078034a3",
+  "tree_sha256": "3dd5b44fdba9aee97ddf552b002eb6ca3973a7f55492f5b82613b3883b34bc63",
+  "intent": "Modo campo v4 (HOT/Topo, acesso, place, \u00e1reas protegidas, declive, GPX/GeoJSON, kit) + caveat de converg\u00eancia da v4. Prova: su\u00edte backend 114 testes; build do frontend verificado localmente; score e dados da v4 intocados.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "Orbee Bot"
+  ],
+  "findings": []
+}
