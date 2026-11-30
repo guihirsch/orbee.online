@@ -1,0 +1,5 @@
+# Atesto 0.3.1 (wheel py3-none-any), instalado com
+# `pip install --require-hashes --no-deps -r .github/atesto-requirements.txt`.
+# O wheel é stdlib-only. Para atualizar o Atesto, troque a versão e o
+# sha256 do wheel publicado no PyPI.
+atesto==0.3.1 --hash=sha256:a6a1998bead502db080912928b9ddd8680df234878a55ba3bc41c11058dba265

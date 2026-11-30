@@ -1,0 +1,172 @@
+name: atesto gate
+
+# Gate de evidência do Orbee.Online com Atesto 0.3.1.
+#
+# PR que toca o domínio de risco (paths abaixo) precisa de
+# docs/atesto/<slug>/proof.json + review.json e passa em
+# `atesto check --ci --base origin/main`.
+#
+# O squash do GitHub reescreve o commit do PR; o job `post-merge` em
+# `push: main` revalida o artefato com `--allow-squash` (tree-bound: o head
+# sai do histórico, a árvore tem de ser exatamente a provada).
+on:
+  # Sem `paths:`: um check required com filtro de paths não roda em PR
+  # fora do filtro e fica pendente para sempre. O job roda sempre e usa
+  # bin/atesto-gate-required (atesto-gate-paths.txt) para decidir.
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  # PR pode cancelar o run anterior; push NÃO, senão um push rápido cancela
+  # a verificação do anterior. Cada push tem grupo próprio (run_id).
+  group: atesto-gate-${{ github.event_name }}-${{ github.ref }}-${{ github.event_name == 'push' && github.run_id || 'pr' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE_REF: origin/${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # O gate precisa do head do PR, não do merge commit.
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Atesto 0.3.1 (wheel com hash)
+        run: |
+          python -m pip install --require-hashes --no-deps \
+            -r .github/atesto-requirements.txt
+      - name: Smoke atesto --version
+        run: atesto --version
+      - name: Testar gate e helpers
+        run: |
+          python3 tests/test_atesto_config.py
+          python3 tests/test_atesto_gate_required.py
+          python3 tests/test_atesto_postmerge_slugs.py
+      - name: Gate é exigido para este PR?
+        id: gate_required
+        run: |
+          set -eu
+          # Domínio e helper vêm da base quando existem: um PR não pode
+          # encolher a própria lista e escapar do gate.
+          req_helper="$RUNNER_TEMP/atesto-gate-required"
+          req_paths="$RUNNER_TEMP/atesto-gate-paths.txt"
+          if git cat-file -e "$BASE_REF:bin/atesto-gate-required" 2>/dev/null; then
+            git show "$BASE_REF:bin/atesto-gate-required" > "$req_helper"
+            git show "$BASE_REF:atesto-gate-paths.txt" > "$req_paths"
+          else
+            cp bin/atesto-gate-required "$req_helper"
+            cp atesto-gate-paths.txt "$req_paths"
+          fi
+          chmod +x "$req_helper"
+          set +e
+          "$req_helper" --base "$BASE_REF" --paths "$req_paths"
+          rc=$?
+          set -e
+          case "$rc" in
+            0) echo "required=true" >> "$GITHUB_OUTPUT" ;;
+            1) echo "required=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "ERRO: atesto-gate-required falhou (exit $rc)" >&2; exit 1 ;;
+          esac
+      - name: Atesto (proof/review)
+        if: steps.gate_required.outputs.required == 'true'
+        run: atesto check --ci --base "$BASE_REF"
+      - name: PR fora do domínio de risco
+        if: steps.gate_required.outputs.required != 'true'
+        run: echo "PR fora do domínio de risco; evidência não exigida"
+
+  post-merge:
+    # Prova que a evidência do PR squash-merged continua válida na main.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Atesto 0.3.1 (wheel com hash)
+        run: |
+          python -m pip install --require-hashes --no-deps \
+            -r .github/atesto-requirements.txt
+      - name: Smoke atesto --version
+        run: atesto --version
+      - name: Evidência do push (tree-bound)
+        run: |
+          set -eu
+          base="${{ github.event.before }}"
+          head="${{ github.sha }}"
+          if [[ ! "$base" =~ ^[0-9a-f]{40}$ ]] || [[ "$base" =~ ^0+$ ]]; then
+            echo "push sem base comparável; nada a verificar"
+            exit 0
+          fi
+          if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "ERRO: base $base não está no clone; verifique o fetch-depth" >&2
+            exit 1
+          fi
+          if ! git cat-file -e "$base:atesto.json" 2>/dev/null; then
+            echo "base sem atesto.json (bootstrap do gate); nada a verificar"
+            exit 0
+          fi
+          # O helper também vem da base; no bootstrap (base sem ele) usa o head.
+          slug_helper="$RUNNER_TEMP/atesto-postmerge-slugs"
+          if git cat-file -e "$base:bin/atesto-postmerge-slugs" 2>/dev/null; then
+            git show "$base:bin/atesto-postmerge-slugs" > "$slug_helper"
+          else
+            cp bin/atesto-postmerge-slugs "$slug_helper"
+          fi
+          chmod +x "$slug_helper"
+          req_helper="$RUNNER_TEMP/atesto-gate-required"
+          req_paths="$RUNNER_TEMP/atesto-gate-paths.txt"
+          if git cat-file -e "$base:bin/atesto-gate-required" 2>/dev/null; then
+            git show "$base:bin/atesto-gate-required" > "$req_helper"
+            git show "$base:atesto-gate-paths.txt" > "$req_paths"
+          else
+            cp bin/atesto-gate-required "$req_helper"
+            cp atesto-gate-paths.txt "$req_paths"
+          fi
+          chmod +x "$req_helper"
+          slugs="$("$slug_helper" --base "$base" --head "$head")"
+          if [[ -z "$slugs" ]]; then
+            # Limpeza de evidência (só docs/atesto) não é mudança de domínio.
+            changed="$(git diff --name-only --no-renames "$base...$head")"
+            outside="$(grep -v '^docs/atesto/' <<< "$changed" || true)"
+            if [[ -z "$outside" ]]; then
+              echo "push só mexe em docs/atesto; nada a verificar"
+              exit 0
+            fi
+            # O domínio sem docs/atesto: limpeza/rename de evidência não
+            # pode virar "domínio sem artefato" só por docs/atesto.
+            req_paths_no_docs="$RUNNER_TEMP/atesto-gate-paths-no-docs.txt"
+            grep -v '^docs/atesto/$' "$req_paths" > "$req_paths_no_docs" || true
+            set +e
+            "$req_helper" --base "$base" --head "$head" \
+              --paths "$req_paths_no_docs"
+            rc=$?
+            set -e
+            case "$rc" in
+              0) echo "ERRO: push tocou o domínio de risco sem artefato em docs/atesto" >&2; exit 1 ;;
+              1) echo "push fora do domínio; nada a verificar" ;;
+              *) echo "ERRO: atesto-gate-required falhou (exit $rc)" >&2; exit 1 ;;
+            esac
+            exit 0
+          fi
+          for slug in $slugs; do
+            echo "=== $slug"
+            atesto check --ci --base "$base" --slug "$slug" --allow-squash
+          done
