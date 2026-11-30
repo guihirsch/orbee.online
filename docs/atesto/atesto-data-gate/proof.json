@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "af367ee73a53f58a3052ebe314bcc31099222f02",
+  "tree_sha256": "95c6e6d87392236732bad2ea79697a5d1114f83fc3b1ec6c9bfa044892db6784",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "bash",
+    "-lc",
+    "python3 tests/test_atesto_config.py && python3 tests/test_atesto_gate_required.py"
+  ],
+  "started_at": "2026-11-30T02:55:11.239315+00:00",
+  "finished_at": "2026-11-30T02:55:12.434735+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 215,
+    "sha256": "93f45fa1e4fc3d719e74d078a241d554f4627a989a16e24b0719fc47a989f0b6",
+    "truncated": false
+  }
+}

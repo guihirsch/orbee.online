@@ -2,8 +2,9 @@
 # Prefixo de diretório termina com "/"; arquivo é exato.
 # Inclui services/core porque jobs/build_basin importa bands, confidence,
 # reaches_service, buffer_geometry, s2_service e sensitivity. Fora do
-# domínio: API v1 (não deployada), docs/dados gerados e o portal fora de
-# basin/Bacias/lib (estático, sem estado publicado).
+# domínio: API v1 (não deployada), backend/data (fonte gerada), docs fora
+# de docs/atesto e o portal fora de basin/Bacias/lib. Dados publicados
+# (frontend/public/data) entram: edição direta do payload servido é risco.
 backend/app/api/v2/
 backend/app/services/
 backend/app/core/
@@ -11,6 +12,7 @@ backend/jobs/
 frontend/src/lib/
 frontend/src/pages/Bacias.jsx
 frontend/src/components/basin/
+frontend/public/data/
 .github/workflows/deploy-pages.yml
 docs/atesto/
 atesto.json
