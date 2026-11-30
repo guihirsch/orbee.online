@@ -18,9 +18,11 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents
 
 O domínio de aprovação está em `atesto-gate-paths.txt` (API v2,
 `backend/services`/`core`, `backend/jobs`, `frontend/src/lib`,
-`components/basin` e `Bacias.jsx`, deploy do Pages e os arquivos do gate). PR que toca esse domínio exige `docs/atesto/<slug>/proof.json` +
+`components/basin`, `Bacias.jsx` e `frontend/public/data`, deploy do Pages e
+os arquivos do gate). PR que toca esse domínio exige `docs/atesto/<slug>/proof.json` +
 `review.json`. O workflow roda em todo PR; para PR fora do domínio o check
-`gate` passa sem evidência, então ele pode ser required sem filtro de paths.
+`gate` passa sem evidência. O check `gate` é **required** na branch
+protection da `main` e push direto é bloqueado: toda mudança entra por PR.
 
 - Gere a prova com `atesto proof <slug> -- <comando>` e o review com
   `atesto review <slug> --head HEAD --verdict APPROVED --reviewer <nome>`

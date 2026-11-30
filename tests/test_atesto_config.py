@@ -90,6 +90,7 @@ class AtestoConfigTest(unittest.TestCase):
             "frontend/src/lib/",
             "frontend/src/pages/Bacias.jsx",
             "frontend/src/components/basin/",
+            "frontend/public/data/",
             ".github/workflows/deploy-pages.yml",
             "docs/atesto/",
             "atesto.json",
