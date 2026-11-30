@@ -2009,7 +2009,11 @@ def main(argv=None) -> int:
                       f"gain={value_gain}", checks, "V17")
             overlap_expected = len(
                 port_ids & {str(x) for x in (port_ind.get("ids") or [])})
-            if int(port_gain.get("top20_overlap") or -1) == overlap_expected:
+            try:
+                overlap_pub = int(port_gain.get("top20_overlap"))
+            except (TypeError, ValueError):
+                overlap_pub = None
+            if overlap_pub is not None and overlap_pub == overlap_expected:
                 check("PASS", f"overlap do top-20 reconciliado "
                       f"({overlap_expected})", checks, "V17")
             else:
