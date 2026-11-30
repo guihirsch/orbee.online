@@ -61,7 +61,14 @@ continuam em `band_cutoffs_absolute`. O texto consolidado fica no
 - Comandos e regras dos jobs:
   [`backend/jobs/README.md`](backend/jobs/README.md).
 
-## Metodologia v5 (em construção)
+## Metodologia v5 (candidata congelada, pré-campo)
+
+A v5 está congelada como **candidata** em `docs/v5/`; a v4 continua
+`latest`. O relatório técnico/preprint consolidado (ticket #26) está em
+[`docs/v5/10-relatorio-tecnico-v5.md`](docs/v5/10-relatorio-tecnico-v5.md),
+com o pacote de reprodutibilidade em
+[`v2_validation/repro_v5/`](v2_validation/repro_v5/). Sem campo, a v5 alega
+validade convergente, reprodutibilidade e robustez — não acurácia.
 
 A Fase 0 do programa v5 está documentada em [`docs/v5/`](docs/v5/README.md):
 inventário de dados e licenças, harness de convergência com blocos espaciais,

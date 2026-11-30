@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "package": "orbee-v5-repro",
+  "ticket": 26,
+  "spec": 15,
+  "generated_at": "2026-11-30",
+  "base": {
+    "branch": "feat/metodologia-v5",
+    "commit": "6d5dfa4f",
+    "frozen_commit": "e77d070aeac1a396f91622eb86bd484972e94306",
+    "report": "docs/v5/10-relatorio-tecnico-v5.md"
+  },
+  "status": {
+    "version": "v5",
+    "methods_version": "v5-2026-11",
+    "source_version": "v5-portfolio",
+    "frozen": true,
+    "candidate": true,
+    "latest": "v4",
+    "field_validated": false,
+    "promotion": "candidata congelada; v4 latest. A promoção depende do campo e de decisão explícita do responsável, nunca de reajuste do alvo."
+  },
+  "seeds": {
+    "convergence": {
+      "seed": 42,
+      "draws": 1000,
+      "ci_level": 0.95,
+      "block_size_m": 5000
+    },
+    "v5_confidence": {
+      "seed": 42,
+      "draws": 1000,
+      "quantiles": [5.0, 95.0]
+    },
+    "uncertainty": {
+      "seed": 42,
+      "draws": 1000,
+      "input_model_seed": 1051,
+      "geometry_seed": 2069
+    },
+    "field_protocol": {
+      "draw_seed": "v5-campo-2026-11",
+      "code_seed": "v5-campo-codigos-2026-11",
+      "bootstrap_seed": "v5-campo-bootstrap-2026-11",
+      "bootstrap_draws": 10000
+    },
+    "synthetic_contract": {
+      "seed": 7
+    }
+  },
+  "weights": {
+    "severity": 0.35,
+    "no_regen": 0.25,
+    "connectivity": 0.2,
+    "risk": 0.15,
+    "cost": 0.05
+  },
+  "band_cutoffs": {
+    "Urgente": 0.629,
+    "Alta": 0.4285,
+    "Média": 0.2177,
+    "Baixa": 0.0
+  },
+  "windows": {
+    "baseline": ["2023-06-01", "2023-08-31"],
+    "pre": ["2024-01-01", "2024-03-31"],
+    "pos": ["2024-06-01", "2024-08-31"],
+    "regen_2025": ["2025-06-01", "2025-08-31"],
+    "regen": ["2026-06-01", "2026-08-31"],
+    "series": ["2019", "2026"]
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": [
+      "backend/requirements.txt",
+      "backend/jobs/requirements.txt"
+    ],
+    "frontend_build": "Node 24.x (apenas verificação; não é necessário para ler os artefatos)",
+    "venv_example": "/tmp/atesto-v5-venv",
+    "note": "O venv e os caches pesados não são versionados."
+  },
+  "artifacts": {
+    "frozen_v5_backend": "backend/data/basins/taquari/v5/",
+    "frozen_v5_frontend": "frontend/public/data/basins/taquari/v5/",
+    "freeze_manifest": "backend/data/basins/taquari/v5/freeze.json",
+    "final_validation": "backend/data/basins/taquari/v5/validation.json",
+    "v4_baseline": "backend/data/basins/taquari/v4/",
+    "convergence": [
+      "v2_validation/convergencia_v4.json",
+      "v2_validation/evidencias/convergencia_v4.png"
+    ],
+    "phase_evidence_glob": "v2_validation/evidencias/taquari_v5_*.json",
+    "final_evidence_glob": "v2_validation/evidencias/taquari_v5_final_*.json",
+    "checksums": "v2_validation/repro_v5/SHA256SUMS"
+  },
+  "commands": {
+    "verify": "sha256sum -c v2_validation/repro_v5/SHA256SUMS",
+    "synthetic": [
+      "python backend/jobs/build_v5_geometry.py --synthetic 12 --seed 7 --out /tmp/v5repro/taquari/v5-geometria",
+      "python backend/jobs/build_v5_signal.py --synthetic 12 --seed 7 --out /tmp/v5repro/taquari/v5-sinal",
+      "python backend/jobs/build_v5_connectivity.py --synthetic 12 --seed 7 --out /tmp/v5repro/taquari/v5-conectividade",
+      "python backend/jobs/build_v5_portfolio.py --synthetic 12 --seed 7 --out /tmp/v5repro/taquari/v5-portfolio",
+      "python backend/jobs/build_v5_freeze.py --synthetic 24 --seed 7 --out /tmp/v5repro/taquari/v5"
+    ],
+    "real": [
+      "python backend/jobs/convergence_v4.py --offline --reaches backend/data/basins/taquari/v4/reaches.geojson --out v2_validation/convergencia_v4.json",
+      "python backend/jobs/build_v5_geometry.py --basin taquari --max-main 64 --max-trib 40 --workers 2 --out backend/data/basins/taquari/v5-geometria",
+      "python backend/jobs/build_v5_signal.py --basin taquari --workers 4 --out backend/data/basins/taquari/v5-sinal",
+      "python backend/jobs/build_v5_connectivity.py --basin taquari --publish",
+      "python backend/jobs/build_field.py --basin taquari --version v5-portfolio --margin-m 3000",
+      "python backend/jobs/build_v5_portfolio.py --basin taquari --publish",
+      "python backend/jobs/build_v5_freeze.py --basin taquari --publish",
+      "python backend/jobs/validate_basin.py --basin taquari --version v5 --out backend/data/basins/taquari/v5/validation.json"
+    ],
+    "tests": [
+      "cd backend && python -m pytest tests -q",
+      "cd frontend && VITE_V2_STATIC=1 npm run build"
+    ]
+  },
+  "not_included": [
+    "ANA/BHO geoft_bho_trecho_drenagem.gpkg (~1.1 GB)",
+    "Tiles Copernicus GLO-30 e Mapzen/SRTM",
+    "Cenas Sentinel-1/2 e Landsat",
+    "Snapshots OSM/Overpass",
+    "Dados brutos de CAR e alertas (privacidade/licença)",
+    "Venv e caches de /tmp"
+  ],
+  "limitations": [
+    "Sem campo: validade convergente, reprodutibilidade e robustez, não acurácia.",
+    "Piloto de 78 trechos; não extrapolar para a bacia inteira.",
+    "A convergência externa medida é da v4; a v5 não tem confronto externo próprio.",
+    "O custo é relativo, sem moeda ou tabela real; não é orçamento executável.",
+    "O portfólio é heurístico, não ótimo global.",
+    "A incerteza cobre pesos, insumos e geometria declarados; não cobre todos os erros de dados/modelo/campo.",
+    "Licenças e autorizações pendentes estão listadas em docs/v5/00-inventario-dados.md."
+  ]
+}

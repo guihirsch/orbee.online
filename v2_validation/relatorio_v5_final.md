@@ -2,6 +2,11 @@
 
 **Ticket:** #25 (Fase 4) · **Spec:** #15 · **Base:** `feat/metodologia-v5` · **Fonte:** v5-portfolio · **Gerado de:** `backend/data/basins/taquari/v5/`.
 
+> Este é o relatório parcial de incerteza e congelamento. O relatório
+> técnico consolidado da v5 (ticket #26) é
+> [`docs/v5/10-relatorio-tecnico-v5.md`](../docs/v5/10-relatorio-tecnico-v5.md);
+> o pacote de reprodutibilidade é [`repro_v5/`](repro_v5/).
+
 A v5 final congela a v5-portfolio. O escore pontual, as bandas, os
 componentes, o custo e o portfólio **não** foram recalculados: a v5
 acrescenta incerteza (Monte Carlo de pesos, insumos e geometria),

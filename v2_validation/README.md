@@ -5,6 +5,20 @@ Portão científico antes de qualquer código de produto: responder, com número
 
 Nada em `backend/` ou `frontend/` muda até o veredito deste notebook.
 
+## Metodologia v5 (candidata congelada)
+
+Os relatórios parciais da v5 são:
+[`relatorio_v4_v5_geometria.md`](relatorio_v4_v5_geometria.md),
+[`relatorio_v4_v5_sinal.md`](relatorio_v4_v5_sinal.md),
+[`relatorio_v4_v5_conectividade.md`](relatorio_v4_v5_conectividade.md),
+[`relatorio_v4_v5_portfolio.md`](relatorio_v4_v5_portfolio.md) e
+[`relatorio_v5_final.md`](relatorio_v5_final.md). O relatório técnico
+consolidado (ticket #26) fica em
+[`../docs/v5/10-relatorio-tecnico-v5.md`](../docs/v5/10-relatorio-tecnico-v5.md)
+e o pacote de reprodutibilidade (seeds, hashes e comandos) em
+[`repro_v5/`](repro_v5/). Sem campo, a v5 alega validade convergente,
+reprodutibilidade e robustez — não acurácia.
+
 ## Como executar
 
 1. Abra `fase0_ndvi_sr_validacao.ipynb` no Google Colab (GPU opcional; CPU basta para o modelo primário).

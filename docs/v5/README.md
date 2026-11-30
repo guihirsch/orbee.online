@@ -1,12 +1,12 @@
-# Metodologia v5 — Fase 0 (fundação)
+# Metodologia v5 — índice de documentação
 
-**Ticket:** #16 · **Spec pai:** #15 · **Base:** `feat/metodologia-v5`
-(`f55b6fd2`) · **Status:** fundação versionada; v4 congelada.
+**Spec pai:** #15 · **Base:** `feat/metodologia-v5` · **Status:** fases 0–4
+documentadas; v5 congelada como candidata; v4 `latest`; campo pendente.
 
-Esta pasta reúne os entregáveis da Fase 0: inventário de dados e licenças,
-harness de convergência, protocolo de campo pré-registrado, template de kit e
-nota de congelamento da v4. Nada aqui altera score, dados, backend da API ou
-v1–v4.
+Esta pasta reúne os entregáveis do programa v5: inventário de dados e
+licenças, harness de convergência, protocolo de campo pré-registrado,
+template de kit, notas de congelamento, métodos por fase e o relatório
+técnico consolidado. Nada aqui altera score, dados, backend da API ou v1–v4.
 
 ## Índice
 
@@ -25,6 +25,12 @@ v1–v4.
 | [`07-conectividade-v5.md`](07-conectividade-v5.md) | Conectividade v5 (ticket #23): floresta 1/5 km, distância a fragmento, grafo de manchas MapBiomas, normalização, ablação e gate V16 |
 | [`08-portfolio-v5.md`](08-portfolio-v5.md) | Custo/acesso e portfólio v5 (ticket #24): OSM+DEM, custo relativo, orçamento, top-20, ablação e gate V17 |
 | [`09-congelamento-v5.md`](09-congelamento-v5.md) | Incerteza e congelamento da v5 (ticket #25): Monte Carlo de pesos/insumos/geometria, rank stability, hashes, V18 e regras de mudança |
+| [`10-relatorio-tecnico-v5.md`](10-relatorio-tecnico-v5.md) | Relatório técnico/preprint consolidado (ticket #26): sumário executivo, métodos, resultados por fase, limitações, protocolo de campo e reprodutibilidade |
+
+O relatório consolidado é o ponto de entrada para revisão externa; os
+documentos de fase continuam sendo a fonte detalhada. O pacote de
+reprodutibilidade (manifest, seeds e checksums) fica em
+[`v2_validation/repro_v5/`](../../v2_validation/repro_v5/).
 
 
 ## Código e testes
@@ -153,9 +159,17 @@ python -m pytest tests -q
   freeze e gate V18. A v5 fica publicada como candidata congelada; a v4
   continua `latest`. Nenhum ajuste de pesos/cortes sem v6. Ver
   [`09-congelamento-v5.md`](09-congelamento-v5.md).
-- **Fase 4 (restante):** potencial de regeneração, validação de campo e
-  relatório/preprint. O congelamento da v5 está feito; o campo valida o alvo
-  fixo.
+- **#26 (feito):** relatório técnico/preprint consolidado com sumário
+  executivo, métodos, resultados por fase, incerteza, limitações, protocolo
+  de campo e pacote de reprodutibilidade. É um relatório para revisão, não
+  uma submissão a periódico. Ver
+  [`10-relatorio-tecnico-v5.md`](10-relatorio-tecnico-v5.md) e
+  [`v2_validation/repro_v5/`](../../v2_validation/repro_v5/).
+- **Campo (restante):** sorteio/selagem da amostra, campanha, data lock e
+  análise pré-registrada. O campo valida a v5 congelada; não se ajusta o
+  alvo depois.
+- **Fase 4 (restante):** potencial de regeneração, revisão interna/externa
+  do relatório e decisão de promoção. A v5 permanece candidata até lá.
 
 
 ## Decisões pendentes
