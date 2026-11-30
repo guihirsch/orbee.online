@@ -1,7 +1,7 @@
 ........................................................................ [ 29%]
 ........................................................................ [ 59%]
 ........................................................................ [ 89%]
-.........................                                                [100%]
+..........................                                               [100%]
 =============================== warnings summary ===============================
 ../../../../../../tmp/atesto-v5-venv/lib/python3.12/site-packages/rasterio/transform.py:178
 backend/tests/test_riparian_geometry.py::test_buffer_exige_grade_em_crs_projetado
@@ -74,7 +74,7 @@ backend/tests/test_v5_geometry.py::test_area_da_bacia_em_km2
     return round(float(shp_transform(fwd.transform, geom).area) / 1e6, 3)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-241 passed, 53 warnings in 20.66s
+242 passed, 53 warnings in 21.09s
 PASS_WITH_WARNS: 79 checagens, 0 FAIL, 40 WARN → /tmp/atesto-v5-geometria-validation.json
 vite v5.4.19 building for production...
 transforming...
@@ -94,7 +94,7 @@ dist/assets/jpeg-JhJy4lL1.js             8.98 kB │ gzip:   3.85 kB
 dist/assets/pako.esm-BkaqWuDM.js        21.55 kB │ gzip:   7.64 kB
 dist/assets/lerc-D0XERZrK.js            63.95 kB │ gzip:  25.80 kB
 dist/assets/index-DB1X34uB.js        1,826.67 kB │ gzip: 523.94 kB
-✓ built in 12.77s
+✓ built in 11.26s
 Browserslist: browsers data (caniuse-lite) is 15 months old. Please run:
   npx update-browserslist-db@latest
   Why you should do it regularly: https://github.com/browserslist/update-db#readme
