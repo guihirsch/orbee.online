@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "fbdb9946be426877421c398e92571bc29fe34dee",
+  "tree_sha256": "345dab118817eca5cf6f581e2014e4a828c3ff9cc96f82339a1f70d0040a6acb",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "bash",
+    "-lc",
+    "set -euo pipefail; export PYTHONDONTWRITEBYTECODE=1; /tmp/atesto-v5-venv/bin/python -m pytest backend/tests -q -p no:cacheprovider; /tmp/atesto-v5-venv/bin/python backend/jobs/validate_basin.py --basin taquari --version v5-conectividade --out /tmp/atesto-v5-conectividade-validation.json; cd frontend; VITE_V2_STATIC=1 node node_modules/vite/bin/vite.js build"
+  ],
+  "started_at": "2026-11-30T19:33:07.656505+00:00",
+  "finished_at": "2026-11-30T19:33:41.348596+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 8812,
+    "sha256": "a3f0a90bf1d09be999ea321e8152a277aace3f4d08690d118aa61419ca242fb8",
+    "truncated": false
+  }
+}
