@@ -37,6 +37,10 @@ Bateria V1..V12 sobre os artefatos publicados por build_basin.py/build_sr.py:
      somente o componente cost substituído, coverage, portfólio top-20 sob
      orçamento, comparação com o top-20 individual e ablação
      v5-conectividade×v5-portfolio.
+  V18 incerteza e congelamento (v5, ticket #25): Monte Carlo de pesos,
+     insumos e geometria com seed, intervalos/rank stability por trecho,
+     top-20 estável/instável, hashes do freeze, invariância do escore em
+     relação à v5-portfolio, v4 intocada e v4 ainda latest.
 
 Uso:
     /tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
@@ -72,6 +76,19 @@ SCORE_TOL = 1e-6
 OUT_OF_RANGE_WARN = 0.01  # fração de pixels SR fora de [-1,1] que vira FAIL
 BASELINE_WINDOW = ["2023-06-01", "2023-08-31"]
 SEASON_MONTHS = (6, 7, 8)  # inverno (jun–ago): baseline, pós e regen
+
+# Hashes congelados da v4 (docs/v5/03-congelamento-v4.md). O V18 só compara
+# quando a bacia é taquari e a pasta v4 existe; outra bacia não é afetada.
+V4_SHA256 = {
+    "manifest.json": "8be075fe5becca048511970ccad63b333b244db9120b0cd5647d8d5438f8d155",
+    "methods.json": "f8e5fd383765c42ade22d9ac8f717b15b4b84b7e7e602576a605ff5c4e807e03",
+    "reaches.geojson": "bca8c7c181b119b5f2994c8a80f09bc30e5a488e220887c677b08c8197160e1b",
+    "summary.json": "c7563ba688cc8e179e3a12529565dd2522f4592474a5376ed809d75fe738945e",
+    "crosscheck.json": "e935c72a3b64a8d3c45fbbf75e7e2a0d7cd32283bd9e247bdf07e049c7092160",
+    "validation.json": "fcfd0909f8b7d8a1c957669bd5ddc2b73cecbb2ffd26dbeea9475fb2424d9a69",
+    "sr_summary.json": "5431abbca278ea11c72244793bf1612e903fd7dc3d42b9c3f6478c2f2d5e2879",
+    "field.json": "35ae7ad8a84ed6253db23898c924bc095a0b7eadf5c07a60aa9df6b661fdbb6b",
+}
 
 
 def parse_args(argv=None):
@@ -225,6 +242,8 @@ def main(argv=None) -> int:
     signal_meta = manifest.get("signal") or {}
     connectivity_meta = manifest.get("connectivity") or {}
     portfolio_meta = manifest.get("portfolio") or {}
+    freeze_meta = manifest.get("freeze") or {}
+    uncertainty_meta = manifest.get("uncertainty") or {}
     variable_buffer = (
         geometry_meta.get("buffer_method") == "variable_width"
         or str(manifest.get("mask_method") or "").startswith("variable_")
@@ -2213,6 +2232,258 @@ def main(argv=None) -> int:
                 check("FAIL", f"confiança da ablação não reconcilia: "
                       f"{counts_a} / {counts_b} vs {n_pairs}", checks, "V17")
 
+    # ---- V18: incerteza e congelamento (v5, ticket #25) ----
+    if not freeze_meta:
+        # v4 e as previews v5 não têm o bloco: V18 não se aplica.
+        pass
+    else:
+        from app.services.v5_freeze import (
+            FREEZE_RULES,
+            METHOD as FREEZE_METHOD,
+            TOP_N as FREEZE_TOP_N,
+            assert_uncertainty_consistent,
+            freeze_artifact_names,
+            verify_freeze_hashes,
+        )
+
+        feat_props = [f["properties"] for f in feats]
+        n_feats = len(feats)
+        if (freeze_meta.get("frozen") is True
+                and freeze_meta.get("candidate") is True
+                and freeze_meta.get("latest") == "v4"
+                and freeze_meta.get("version") == "v5"
+                and freeze_meta.get("change_policy")):
+            check("PASS", "v5 congelada como candidata; v4 continua latest",
+                  checks, "V18")
+        else:
+            check("FAIL", "manifest não declara v5 congelada/candidata com "
+                  f"v4 latest: {freeze_meta}", checks, "V18")
+
+        if (uncertainty_meta.get("method") == FREEZE_METHOD
+                and int(uncertainty_meta.get("draws") or 0) > 0
+                and uncertainty_meta.get("seed") is not None
+                and set(uncertainty_meta.get("scenarios") or {}) == {
+                    "weights", "inputs", "geometry", "combined"}
+                and (uncertainty_meta.get("combined") or {}).get(
+                    "top20_robust") in ("robust", "moderate", "fragile")):
+            check("PASS", f"Monte Carlo declarado: {uncertainty_meta.get('method')}"
+                  f", seed {uncertainty_meta.get('seed')}, "
+                  f"{uncertainty_meta.get('draws')} sorteios e quatro cenários",
+                  checks, "V18")
+        else:
+            check("FAIL", "bloco de incerteza ausente/fora do contrato: "
+                  f"{uncertainty_meta}", checks, "V18")
+
+        freeze_doc = None
+        unc_doc = None
+        freeze_path = vdir / "freeze.json"
+        unc_path = vdir / "uncertainty.json"
+        if not freeze_path.is_file():
+            check("FAIL", "freeze.json ausente", checks, "V18")
+        else:
+            freeze_doc = json.loads(freeze_path.read_text())
+            errors = verify_freeze_hashes(vdir, freeze_doc)
+            if errors:
+                check("FAIL", "hashes do congelamento divergem/ausentam: "
+                      + ", ".join(errors[:6]), checks, "V18")
+            else:
+                check("PASS", f"hashes SHA-256 de "
+                      f"{len(freeze_doc.get('artifacts') or {})} artefatos "
+                      "conferem", checks, "V18")
+            missing = set(freeze_artifact_names()) - set(
+                freeze_doc.get("artifacts") or {})
+            if missing:
+                check("FAIL", f"freeze sem hashes obrigatórios: {sorted(missing)}",
+                      checks, "V18")
+            else:
+                check("PASS", "todos os artefatos do contrato estão no freeze",
+                      checks, "V18")
+            if (freeze_doc.get("weights") == methods.get("weights")
+                    and freeze_doc.get("band_cutoffs")
+                    == methods.get("band_cutoffs")
+                    and freeze_doc.get("methods_version")
+                    == methods.get("methods_version")
+                    and freeze_doc.get("source_version")
+                    == manifest.get("source_version")):
+                check("PASS", "pesos, cortes, methods_version e fonte "
+                      "congelados reconciliam", checks, "V18")
+            else:
+                check("FAIL", "pesos/cortes/versão do freeze divergem do "
+                      "methods/manifest", checks, "V18")
+            if set(FREEZE_RULES) <= set(freeze_doc.get("rules") or []):
+                check("PASS", "regras de mudança publicadas: v6 ou nada; "
+                      "a v5 não é editada", checks, "V18")
+            else:
+                check("FAIL", "freeze sem as regras de mudança completas",
+                      checks, "V18")
+
+        if not unc_path.is_file():
+            check("FAIL", "uncertainty.json ausente", checks, "V18")
+        else:
+            unc_doc = json.loads(unc_path.read_text())
+            try:
+                assert_uncertainty_consistent(unc_doc, feat_props)
+                check("PASS", "relatório de incerteza reconciliado com "
+                      f"{n_feats} trechos e cenários completos", checks, "V18")
+            except Exception as exc:  # noqa: BLE001
+                check("FAIL", f"relatório de incerteza inconsistente: {exc}",
+                      checks, "V18")
+
+            combined = unc_doc.get("combined") or {}
+            expected_top = min(FREEZE_TOP_N, n_feats)
+            overlap = combined.get("top20_overlap_mean")
+            tau = combined.get("kendall_tau_mean")
+            if (int(combined.get("effective_top_n") or 0) == expected_top
+                    and isinstance(overlap, (int, float))
+                    and 0 <= float(overlap) <= 1
+                    and isinstance(tau, (int, float))
+                    and -1 <= float(tau) <= 1
+                    and combined.get("top20_robust") in (
+                        "robust", "moderate", "fragile")):
+                check("PASS", f"top-20 combinado: overlap {float(overlap):.4f}, "
+                      f"Kendall tau {float(tau):.4f}, "
+                      f"{combined.get('n_rank_unstable')} instável(is) "
+                      f"({combined.get('top20_robust')})", checks, "V18")
+            else:
+                check("FAIL", "resumo do top-20 combinado inválido: "
+                      f"{combined}", checks, "V18")
+
+            entries = {
+                str(e.get("id")): e
+                for e in combined.get("reaches") or []}
+            outside = []
+            per_feature = []
+            for p in feat_props:
+                rid = str(p.get("id"))
+                unc = p.get("uncertainty_v5") or {}
+                expected = entries.get(rid)
+                if not unc or expected is None:
+                    per_feature.append(f"{rid}: bloco ausente")
+                    continue
+                for key in ("score_interval", "rank_interval",
+                            "rank_stability", "rank_unstable",
+                            "top20_probability", "baseline_rank"):
+                    if unc.get(key) != expected.get(key):
+                        per_feature.append(f"{rid}.{key}")
+                interval = unc.get("score_interval") or []
+                score = p.get("score")
+                if (len(interval) == 2 and isinstance(score, (int, float))
+                        and not (float(interval[0]) - 1e-6 <= float(score)
+                                 <= float(interval[1]) + 1e-6)):
+                    outside.append(rid)
+            if per_feature:
+                check("FAIL", "uncertainty_v5 por trecho diverge do relatório: "
+                      + ", ".join(per_feature[:6]), checks, "V18")
+            else:
+                check("PASS", "uncertainty_v5 por trecho reconhece intervalo, "
+                      "rank e cenários em todos os trechos", checks, "V18")
+            if outside:
+                check("FAIL", f"intervalo p5–p95 não contém o escore publicado "
+                      f"em {len(outside)} trecho(s): {outside[:4]}",
+                      checks, "V18")
+            else:
+                check("PASS", "intervalo p5–p95 contém o escore publicado em "
+                      f"{n_feats}/{n_feats} trechos", checks, "V18")
+
+        # Invariância: a v5 final só acrescenta campos; o escore/banda/
+        # componentes/portfólio da v5-portfolio não podem mudar.
+        source_dir = vdir.parent / "v5-portfolio"
+        if freeze_doc is not None and source_dir.is_dir():
+            src_errors = verify_freeze_hashes(
+                source_dir, {"artifacts": freeze_doc.get("source_artifacts")})
+            src_fc = json.loads((source_dir / "reaches.geojson").read_text())
+            src_by = {
+                str(f["properties"].get("id")): f["properties"]
+                for f in src_fc.get("features") or []}
+            diffs = []
+            for p in feat_props:
+                rid = str(p.get("id"))
+                ref = src_by.get(rid)
+                if ref is None:
+                    diffs.append(f"{rid}: ausente na fonte")
+                    continue
+                for key in ("score", "band", "components", "score_ci",
+                            "confidence", "portfolio_selected", "portfolio_v5",
+                            "cost_v5", "access_v5"):
+                    if p.get(key) != ref.get(key):
+                        diffs.append(f"{rid}.{key}")
+            if src_errors:
+                check("FAIL", "hashes da v5-portfolio fonte divergem do "
+                      f"freeze: {src_errors[:6]}", checks, "V18")
+            elif diffs:
+                check("FAIL", "v5 alterou escore/banda/componentes/portfólio "
+                      "da v5-portfolio: " + ", ".join(diffs[:8]),
+                      checks, "V18")
+            else:
+                check("PASS", "escore/banda/componentes/CI/portfólio idênticos "
+                      f"à v5-portfolio em {n_feats} trechos (só campos "
+                      "aditivos)", checks, "V18")
+            try:
+                src_methods = json.loads(
+                    (source_dir / "methods.json").read_text())
+                if (src_methods.get("weights") == methods.get("weights")
+                        and src_methods.get("band_cutoffs")
+                        == methods.get("band_cutoffs")):
+                    check("PASS", "pesos e cortes da v5 são os da v5-portfolio; "
+                          "nenhum ajuste depois do congelamento", checks, "V18")
+                else:
+                    check("FAIL", "pesos/cortes foram ajustados em relação à "
+                          "v5-portfolio", checks, "V18")
+            except (OSError, json.JSONDecodeError):
+                check("FAIL", "methods.json da v5-portfolio ilegível",
+                      checks, "V18")
+        elif freeze_doc is not None:
+            check("WARN", "v5-portfolio fonte ausente no data-root: invariância "
+                  "do escore não recomputada", checks, "V18")
+
+        # A v4 continua publicada e byte a byte intocada.
+        if args.basin == "taquari":
+            v4dir = vdir.parent / "v4"
+            if v4dir.is_dir():
+                bad_v4 = []
+                for name, expected in V4_SHA256.items():
+                    path = v4dir / name
+                    if not path.is_file() or hashlib.sha256(
+                            path.read_bytes()).hexdigest() != expected:
+                        bad_v4.append(name)
+                if bad_v4:
+                    check("FAIL", "v4 mudou: " + ", ".join(bad_v4),
+                          checks, "V18")
+                else:
+                    check("PASS", f"v4 intocada ({len(V4_SHA256)} hashes "
+                          "conferem)", checks, "V18")
+            else:
+                check("WARN", "v4 ausente no data-root: hashes não comparados",
+                      checks, "V18")
+
+        # O portal publicado deve manter v4 latest e listar v5 como
+        # congelada/candidata, nunca como preview.
+        real_root = (REPO_ROOT / "backend" / "data" / "basins").resolve()
+        if Path(root).resolve() == real_root:
+            basins_path = (REPO_ROOT / "frontend" / "public" / "data"
+                           / "basins" / "basins.json")
+            if basins_path.is_file():
+                try:
+                    doc = json.loads(basins_path.read_text())
+                    entry = next(
+                        (b for b in doc if b.get("basin") == args.basin), None)
+                    frozen = (entry or {}).get("frozen") or []
+                    previews = (entry or {}).get("previews") or []
+                    if (entry and entry.get("latest") == "v4"
+                            and "v5" in frozen
+                            and entry.get("candidate") == "v5"
+                            and "v5" not in previews):
+                        check("PASS", "portal mantém v4 latest e lista v5 "
+                              "como congelada/candidata", checks, "V18")
+                    else:
+                        check("FAIL", "basins.json não publica v5 como "
+                              f"congelada/candidata: {entry}", checks, "V18")
+                except (OSError, json.JSONDecodeError) as exc:
+                    check("FAIL", f"basins.json ilegível: {exc}", checks, "V18")
+            else:
+                check("WARN", "basins.json do portal ausente: seleção da v5 "
+                      "não conferida", checks, "V18")
+
     # ---- V5: terreno conhecido ----
     rivers = {f["properties"].get("river") for f in feats}
     if rivers == {"rio_taquari"}:
@@ -2260,6 +2531,8 @@ def main(argv=None) -> int:
         gates.append("V16")
     if portfolio_meta:
         gates.append("V17")
+    if freeze_meta:
+        gates.append("V18")
 
     def _subset_summary(subset):
         f = sum(1 for c in subset if c["status"] == "FAIL")

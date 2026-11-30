@@ -62,6 +62,36 @@ def _preview_versions(bdir: Path) -> List[str]:
     return previews
 
 
+def _frozen_versions(bdir: Path) -> List[str]:
+    """Versões congeladas/candidatas: não são preview e não viram latest."""
+    frozen: List[str] = []
+    for vdir in sorted(p for p in bdir.iterdir() if p.is_dir()):
+        manifest = vdir / "manifest.json"
+        try:
+            doc = json.loads(manifest.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        if doc.get("frozen") is True or doc.get("candidate") is True:
+            frozen.append(vdir.name)
+    return frozen
+
+
+def _frozen_version(bdir: Path) -> Optional[str]:
+    """Candidata congelada mais recente (v5), se houver."""
+    frozen = _frozen_versions(bdir)
+    if not frozen:
+        return None
+
+    def built_at(name: str) -> str:
+        try:
+            doc = json.loads((bdir / name / "manifest.json").read_text())
+        except (OSError, json.JSONDecodeError):
+            return ""
+        return str(doc.get("built_at") or "")
+
+    return max(frozen, key=lambda name: (built_at(name), name))
+
+
 def _preview_version(bdir: Path) -> Optional[str]:
     """Preview mais recente.
 
@@ -83,15 +113,16 @@ def _preview_version(bdir: Path) -> Optional[str]:
 
 
 def _latest_version(bdir: Path) -> Optional[str]:
-    """Versão estável mais recente; previews nunca viram latest por acidente.
+    """Versão estável mais recente; previews e candidatas nunca viram latest.
 
-    Pode haver mais de uma preview (v5-geometria e v5-sinal); todas ficam
-    fora do ``latest``. A v4 continua sendo a última versão estável.
+    Pode haver mais de uma preview (v5-geometria, v5-sinal, ...) e uma
+    candidata congelada (v5). Todas ficam fora do ``latest``; a v4 continua
+    sendo a última versão estável até a promoção explícita.
     """
     versions = sorted(p.name for p in bdir.iterdir() if p.is_dir())
     if not versions:
         return None
-    previews = set(_preview_versions(bdir))
+    previews = set(_preview_versions(bdir)) | set(_frozen_versions(bdir))
     stable = [v for v in versions if v not in previews]
     return (stable or versions)[-1]
 
@@ -126,6 +157,8 @@ async def list_basins() -> JSONResponse:
                 "latest": _latest_version(bdir),
                 "preview": _preview_version(bdir),
                 "previews": previews,
+                "frozen": _frozen_versions(bdir),
+                "candidate": _frozen_version(bdir),
             })
     return _ok(out)
 
@@ -229,6 +262,19 @@ async def get_portfolio(
     """
     vdir = _basin_dir(basin, version)
     return _ok(_read_json(vdir / "portfolio.json"))
+
+
+@router.get("/uncertainty")
+async def get_uncertainty(
+    basin: str = Query("pardo"),
+    version: Optional[str] = Query(None),
+) -> JSONResponse:
+    """Incerteza/robustez da v5 congelada (ticket #25).
+
+    404 em versões sem o artefato; o portal cai no payload antigo.
+    """
+    vdir = _basin_dir(basin, version)
+    return _ok(_read_json(vdir / "uncertainty.json"))
 
 
 def _sr_summary(vdir: Path) -> Optional[Dict[str, Any]]:
