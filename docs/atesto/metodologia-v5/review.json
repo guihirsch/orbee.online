@@ -4,9 +4,9 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "23cbe5b4e20636cb8dcd5e72a950539803137973",
-  "tree_sha256": "4d46043cdb3e35b05176296771dce6985da1e6af7b74c2df7445cf0262021039",
-  "intent": "v5-sinal #22: S1 RTC VV/VH, NDMI/EVI/SAV, s\u00e9rie 2019-2026, gap-fill, abla\u00e7\u00e3o e V15 PASS; 270 testes; v4/v5-geometria intocadas. Evid\u00eancia atualizada na integra\u00e7\u00e3o.",
+  "head": "fbdb9946be426877421c398e92571bc29fe34dee",
+  "tree_sha256": "345dab118817eca5cf6f581e2014e4a828c3ff9cc96f82339a1f70d0040a6acb",
+  "intent": "v5-conectividade #23: MapBiomas % floresta 1/5 km, dist\u00e2ncia a fragmento e grafo; V16 PASS, 293 testes; v4/v5-geometria/v5-sinal intocadas. Evid\u00eancia consolidada na metodologia-v5.",
   "verdict": "APPROVED",
   "reviewers": [
     "Orbee Bot"
