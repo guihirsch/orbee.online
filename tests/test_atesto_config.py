@@ -109,7 +109,12 @@ class AtestoConfigTest(unittest.TestCase):
     def test_workflow_nao_fail_open(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn('case "$rc" in', text)
-        self.assertIn("atesto-gate-required falhou (exit $rc)", text)
+        self.assertIn('1) echo "required=false"', text)
+        self.assertIn(
+            '*) echo "ERRO: atesto-gate-required falhou (exit $rc)" >&2; exit 1',
+            text,
+        )
+        self.assertIn("atesto-gate-paths-no-docs.txt", text)
 
     def test_pstack_nao_volta(self) -> None:
         self.assertFalse(PSTACK_CONFIG.exists())

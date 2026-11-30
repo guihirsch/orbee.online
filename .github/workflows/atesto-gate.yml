@@ -150,8 +150,13 @@ jobs:
               echo "push só mexe em docs/atesto; nada a verificar"
               exit 0
             fi
+            # O domínio sem docs/atesto: limpeza/rename de evidência não
+            # pode virar "domínio sem artefato" só por docs/atesto.
+            req_paths_no_docs="$RUNNER_TEMP/atesto-gate-paths-no-docs.txt"
+            grep -v '^docs/atesto/$' "$req_paths" > "$req_paths_no_docs" || true
             set +e
-            "$req_helper" --base "$base" --head "$head" --paths "$req_paths"
+            "$req_helper" --base "$base" --head "$head" \
+              --paths "$req_paths_no_docs"
             rc=$?
             set -e
             case "$rc" in
