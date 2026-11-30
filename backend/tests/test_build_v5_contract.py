@@ -217,6 +217,43 @@ def test_gate_v2_aceita_janela_sem_pixel_valido_declarada(v5_dir, tmp_path):
             if c["gate"] == "V2" and c["status"] == "FAIL"]
 
 
+def test_osm_fallback_nearest_usa_indice_nao_geometria():
+    """Regressão: Shapely 2 devolve índice em STRtree.nearest, não geometria."""
+    import importlib.util
+
+    import geopandas as gpd
+    from shapely.geometry import LineString, mapping
+
+    spec = importlib.util.spec_from_file_location(
+        "build_v5_geometry_regression",
+        BACKEND / "jobs" / "build_v5_geometry.py",
+    )
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+
+    ana = gpd.GeoDataFrame(
+        {"cotrecho": [1], "noriocomp": ["Rio Taquari"], "nustrahler": [5]},
+        geometry=[LineString([(-52.00, -29.50), (-51.99, -29.50)])],
+        crs="EPSG:4674",
+    )
+
+    def fc(line):
+        return {"features": [{
+            "type": "Feature",
+            "properties": {"id": "reach_x", "river": "rio_x", "order": 0},
+            "geometry": mapping(line),
+        }]}
+
+    near = LineString([(-52.00, -29.5001), (-51.99, -29.5001)])
+    far = LineString([(-52.00, -29.40), (-51.99, -29.40)])
+    # Perto da ANA: o centroide casa e o trecho v4 é descartado (fallback).
+    assert build._osm_fallback_reaches(ana, fc(near), 32722) == []
+    # Longe: não casa; o fallback é publicado com a geometria do v4.
+    out = build._osm_fallback_reaches(ana, fc(far), 32722)
+    assert len(out) == 1
+    assert out[0]["geometry_source"] == "osm_v4_fallback"
+
+
 def test_v4_publicada_continua_no_contrato_antigo():
     vdir = BACKEND / "data" / "basins" / "taquari" / "v4"
     manifest = _load(vdir, "manifest.json")
