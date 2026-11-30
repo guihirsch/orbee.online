@@ -2,7 +2,7 @@
 ........................................................................ [ 42%]
 ........................................................................ [ 64%]
 ........................................................................ [ 85%]
-...............................................                          [100%]
+................................................                         [100%]
 =============================== warnings summary ===============================
 backend/tests/test_buffer_geometry.py: 7 warnings
 backend/tests/test_s2_buffer.py: 3 warnings
@@ -70,7 +70,7 @@ backend/tests/test_v5_geometry.py::test_area_da_bacia_em_km2
     return round(float(shp_transform(fwd.transform, geom).area) / 1e6, 3)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-335 passed, 51 warnings in 21.19s
+336 passed, 51 warnings in 20.44s
 vite v5.4.19 building for production...
 transforming...
 /*! 🌼 daisyUI 5.1.8 */
@@ -89,7 +89,7 @@ dist/assets/jpeg-JhJy4lL1.js             8.98 kB │ gzip:   3.85 kB
 dist/assets/pako.esm-BkaqWuDM.js        21.55 kB │ gzip:   7.64 kB
 dist/assets/lerc-DzbLWhz8.js            63.95 kB │ gzip:  25.80 kB
 dist/assets/index-qg2et4RH.js        1,860.38 kB │ gzip: 530.89 kB
-✓ built in 7.42s
+✓ built in 7.34s
 Browserslist: browsers data (caniuse-lite) is 15 months old. Please run:
   npx update-browserslist-db@latest
   Why you should do it regularly: https://github.com/browserslist/update-db#readme
