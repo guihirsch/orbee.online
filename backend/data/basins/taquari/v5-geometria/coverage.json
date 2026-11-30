@@ -219,14 +219,15 @@
     "ana_length_km": 3580.911
   },
   "reaches": {
-    "n_reaches": 78,
+    "n_reaches": 104,
     "n_reaches_scored": 78,
-    "scored_fraction": 1.0,
+    "scored_fraction": 0.75,
     "n_dropped_no_scenes": 0,
     "n_dropped_small_mask": 26,
     "n_reaches_with_width": 45,
     "n_reaches_with_hand": 78,
-    "n_reaches_with_osm_match": 0
+    "n_reaches_with_osm_match": 45,
+    "n_reaches_osm_fallback": 0
   },
   "buffer": {
     "method": "variable_width",
@@ -269,7 +270,10 @@
       "available": false,
       "status": "not_used_public_cog_unavailable",
       "note": "as máscaras usam OSM/ANA; o bloco MapBiomas fica declarado e pode ser ativado com --mapbiomas"
-    }
+    },
+    "pixels_hand": 542348,
+    "pixels_outside_hand": 292859,
+    "frac_hand": 0.6494
   },
   "hand": {
     "applied": true,
@@ -321,15 +325,27 @@
     "scored_fraction": 0.75,
     "n_reaches_with_width": 45,
     "n_reaches_with_hand": 78,
-    "n_reaches_with_osm_match": 0,
+    "n_reaches_with_osm_match": 45,
     "legal_app_fraction_mean": 0.9805,
-    "mask_fractions": {}
+    "mask_fractions": {
+      "water": 0.6447,
+      "urban": 0.0025,
+      "road": 0.0381,
+      "infrastructure": 0.0028
+    }
   },
   "limitations": [
     "piloto de pontuação no baixo Taquari + afluentes; a bacia inteira entra na cobertura da rede ANA, não no HAND/score por trecho",
     "ANA/BHO é unifilar e não traz largura; a largura medida no OSM cobre só trechos com polígono d'água",
     "HAND euclidiano (sem roteamento de fluxo), DEM GLO-30 (DSM) inclui dossel/edificações; limiar publicado e sensibilidade 2/5/10 m",
     "máscaras OSM/ANA; MapBiomas não entrou nesta build (COG público indisponível sem credencial), declarado no manifest",
-    "sem verdade de campo: cobertura e ablação não são acurácia"
+    "sem verdade de campo: cobertura e ablação não são acurácia",
+    "janelas sem pixel válido (ex.: pos de reach_ec0fa7ec87) publicam NDVI null + valid_status=no_valid_pixels; o escore trata a ausência como sem sinal e a confiança cai para low"
+  ],
+  "no_valid_windows": [
+    {
+      "id": "reach_ec0fa7ec87",
+      "window": "pos"
+    }
   ]
 }

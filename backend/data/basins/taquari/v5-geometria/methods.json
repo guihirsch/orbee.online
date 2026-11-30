@@ -268,9 +268,14 @@
     "scored_fraction": 0.75,
     "n_reaches_with_width": 45,
     "n_reaches_with_hand": 78,
-    "n_reaches_with_osm_match": 0,
+    "n_reaches_with_osm_match": 45,
     "legal_app_fraction_mean": 0.9805,
-    "mask_fractions": {}
+    "mask_fractions": {
+      "water": 0.6447,
+      "urban": 0.0025,
+      "road": 0.0381,
+      "infrastructure": 0.0028
+    }
   },
   "ablation": {
     "method": "paired_v4_v5_geometry",

@@ -133,7 +133,9 @@ def log(msg: str, quiet: bool = False) -> None:
 
 
 def _write_json(path: Path, obj) -> None:
-    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+    path.write_text(
+        json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+    )
 
 
 def _slug(text: str) -> str:
@@ -785,6 +787,15 @@ def _buffer_masks(ndvi, line_geojson, width_m, epsg):
     return variable, v4, transform, shape
 
 
+def _declare_no_valid(stats: dict) -> dict:
+    """Janela sem pixel válido: NDVI vira null explícito, nunca NaN/zero."""
+    if int(stats.get("n_pixels_validos") or 0) == 0:
+        for key in ("ndvi_mean", "ndvi_min", "ndvi_max"):
+            stats[key] = None
+        stats["valid_status"] = "no_valid_pixels"
+    return stats
+
+
 def _reach_window_worker(job: dict) -> dict:
     """Uma janela S2 de um trecho: composite, máscaras e stats."""
     from app.services.s2_service import S2Error, composite_rgbn
@@ -832,8 +843,8 @@ def _reach_window_worker(job: dict) -> dict:
         variable, hand_mask=hand, exclusions=exclusions
     )
     valid = comp.valid
-    stats = mask_stats(ndvi, valid, composed["mask"])
-    v4_stats = mask_stats(ndvi, valid, v4_mask)
+    stats = _declare_no_valid(mask_stats(ndvi, valid, composed["mask"]))
+    v4_stats = _declare_no_valid(mask_stats(ndvi, valid, v4_mask))
     stats["n_cenas"] = comp.n_scenes
     v4_stats["n_cenas"] = comp.n_scenes
     import numpy as np
@@ -1025,9 +1036,12 @@ def _synthetic_coverage(n: int, reaches: list[dict]) -> dict:
             "n_reaches": n,
             "n_reaches_scored": n,
             "scored_fraction": 1.0,
+            "n_dropped_no_scenes": 0,
+            "n_dropped_small_mask": 0,
             "n_reaches_with_width": sum(1 for r in reaches if r["width_m"]),
             "n_reaches_with_hand": n,
-            "n_reaches_with_osm_match": n,
+            "n_reaches_with_osm_match": sum(1 for r in reaches if r["width_m"]),
+            "n_reaches_osm_fallback": 0,
         },
         "buffer": {
             "method": "variable_width",
@@ -1617,7 +1631,12 @@ def _coverage_report(args, reaches, ana_basin, ana_pilot, osm, basin_km2,
     pilot_area = _project_bbox_area_km2(tuple(args.pilot_bbox), epsg)
     n_width = sum(1 for r in reaches if r.get("width_m"))
     n_hand = sum(1 for r in reaches if (r.get("geometry_v5") or {}).get("hand"))
-    n_osm = sum(1 for r in reaches if r.get("geometry_source") == "osm_v4_fallback")
+    n_osm_fallback = sum(
+        1 for r in reaches if r.get("geometry_source") == "osm_v4_fallback")
+    n_osm_match = sum(
+        1 for r in reaches
+        if (r.get("geometry_v5") or {}).get("width_source")
+        == "measured_osm_water_polygon")
     legal = _legal_app_coverage(reaches)
     by_order = []
     if "nuordemcda" in ana_basin:
@@ -1641,11 +1660,12 @@ def _coverage_report(args, reaches, ana_basin, ana_pilot, osm, basin_km2,
         ana_length_km=float(ana_basin["nucomptrec"].sum()) if "nucomptrec" in ana_basin else 0.0,
         pilot_area_km2_value=pilot_area,
         n_ana_trechos=len(ana_basin),
-        n_reaches=len(reaches) + len(dropped) + len(dropped_small or []),
+        n_reaches=(len(reaches) + len(dropped)
+                   + len(dropped_small or [])),
         n_reaches_scored=len(reaches),
         n_reaches_with_width=n_width,
         n_reaches_with_hand=n_hand,
-        n_reaches_with_osm=n_osm,
+        n_reaches_with_osm=n_osm_match,
         legal_fraction_mean=legal.get("mean_frac"),
         mask_fractions={},
     )
@@ -1677,7 +1697,8 @@ def _coverage_report(args, reaches, ana_basin, ana_pilot, osm, basin_km2,
             if "nucomptrec" in ana_pilot else 0.0,
         },
         "reaches": {
-            "n_reaches": len(reaches) + len(dropped) + len(dropped_small or []),
+            "n_reaches": (len(reaches) + len(dropped)
+                          + len(dropped_small or [])),
             "n_reaches_scored": len(reaches),
             "scored_fraction": round(
                 len(reaches) / max(len(reaches) + len(dropped)
@@ -1686,7 +1707,8 @@ def _coverage_report(args, reaches, ana_basin, ana_pilot, osm, basin_km2,
             "n_dropped_small_mask": len(dropped_small or []),
             "n_reaches_with_width": n_width,
             "n_reaches_with_hand": n_hand,
-            "n_reaches_with_osm_match": n_osm,
+            "n_reaches_with_osm_match": n_osm_match,
+            "n_reaches_osm_fallback": n_osm_fallback,
         },
         "buffer": {
             "method": "variable_width",
@@ -1718,6 +1740,8 @@ def _coverage_report(args, reaches, ana_basin, ana_pilot, osm, basin_km2,
             "inclui dossel/edificações; limiar publicado e sensibilidade 2/5/10 m",
             "máscaras OSM/ANA; MapBiomas não entrou nesta build (COG público "
             "indisponível sem credencial), declarado no manifest",
+            "janelas sem pixel válido publicam NDVI null + "
+            "valid_status=no_valid_pixels; não viram zero silencioso",
             "sem verdade de campo: cobertura e ablação não são acurácia",
         ],
     }

@@ -359,6 +359,9 @@ cp backend/data/basins/taquari/v5-geometria/validation.json \
 - **Máscaras**: água/urbano/estrada/infraestrutura OSM; MapBiomas opcional
   (`--mapbiomas`). As estatísticas passam a ser relativas ao buffer
   restaurável.
+- **Janela sem pixel válido**: `ndvi_mean/min/max=null` +
+  `valid_status=no_valid_pixels`, nunca NaN/zero silencioso; V2 aceita só com
+  o status declarado e `coverage.json` lista a janela.
 - **Cobertura**: `coverage.json` declara bacia ANA, rede, piloto, APP legal,
   máscaras, completude OSM, HAND e limitações; nada é extrapolado.
 - **Ablação**: `ablation.json` compara, no mesmo trecho/janela, buffer 200 m

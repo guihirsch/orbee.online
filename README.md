@@ -113,7 +113,7 @@ A v5-geometria integra HAND, buffer variável pela largura do leito, ANA/BHO
 `frontend/public/data/basins/taquari/v5-geometria/`.
 
 A v4 continua `latest` no `basins.json`; a v5-geometria aparece como
-`v5-geometria (preview)`. O relatório de cobertura/ablacao fica em
+`v5-geometria (preview)`. O relatório de cobertura/ablação fica em
 [`v2_validation/relatorio_v4_v5_geometria.md`](v2_validation/relatorio_v4_v5_geometria.md)
 e o método em [`docs/v5/06-geometria-v5.md`](docs/v5/06-geometria-v5.md).
 

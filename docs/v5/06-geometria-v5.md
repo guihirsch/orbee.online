@@ -137,6 +137,18 @@ O `coverage.json` publica, no mínimo:
 - HAND: fonte, resolução, limiar, sensibilidade, cobertura;
 - limitações.
 
+### Janela sem pixel válido
+
+Uma janela S2 pode não ter nenhum pixel válido no buffer restaurável (nuvem,
+borda ou máscara). Nesse caso o build publica `ndvi_mean/min/max = null` e
+`valid_status="no_valid_pixels"`; `frac_critico`, `frac_moderado` e
+`frac_validos` ficam `0`. Nunca publica `NaN` (JSON inválido) nem zero
+silencioso. O escore usa a ausência como sem sinal (o pior caso entra no
+`no_regen`) e a confiança cai para `low`; o V2 aceita o `null` **somente**
+com o `valid_status` declarado e o V14 continua exigindo as contagens
+publicadas. No piloto atual isso ocorre em uma janela (`reach_ec0fa7ec87`/`pos`)
+e fica em `coverage.json` (`no_valid_windows`).
+
 A ablação (`ablation.json`) usa **o mesmo trecho, a mesma janela S2 e a mesma
 data**: compara o buffer fixo de 200 m (v4) com o buffer variável ∩ HAND ∩
 máscaras (v5). Publica delta de escore (média/mediana/mín/máx), migração de
@@ -212,6 +224,8 @@ python -m pytest tests -q
   níveis diferentes. DEM DSM inclui dossel/edificações.
 - **MapBiomas**: ausente nesta build; usar `--mapbiomas` quando houver COG
   local. As máscaras OSM/ANA são conservadoras, não completas.
+- **Janela sem observação**: NDVI `null` declarado, não zero. O trecho
+  continua publicado com confiança `low`; não é acurácia nem imputação.
 - **ANA 1:250.000**: rede generalizada e defasada; o erro posicional é
   declarado no manifest. OSM não é verdade ecológica.
 

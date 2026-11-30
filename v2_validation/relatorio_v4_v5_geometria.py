@@ -82,6 +82,7 @@ def main() -> int:
     )
     v14 = [c for c in validation.get("checks", []) if c.get("gate") == "V14"]
     v14_fail = [c for c in v14 if c["status"] == "FAIL"]
+    no_valid_windows = coverage.get("no_valid_windows") or []
     consistency = validation.get("verdicts", {}).get("consistency", {})
     v4_consistency = v4_validation.get("verdicts", {}).get("consistency", {})
 
@@ -110,6 +111,9 @@ def main() -> int:
         f"  {coverage['reaches'].get('n_dropped_no_scenes', 0)} sem cena e",
         f"  {coverage['reaches'].get('n_dropped_small_mask', 0)} com máscara",
         "  restaurável pequena foram descartados e declarados.",
+        *([f"- {len(no_valid_windows)} janela(s) sem pixel válido declarada(s)",
+           "  com `valid_status=no_valid_pixels`; NDVI fica `null`, nunca NaN",
+           "  nem zero silencioso."] if no_valid_windows else []),
         f"- Buffer variável: {buf['n_width_measured']} trechos com largura",
         f"  medida no OSM (mediana {num(width.get('median'), 1)} m; faixa",
         f"  {num(width.get('min'), 1)}–{num(width.get('max'), 1)} m);",
@@ -157,7 +161,7 @@ def main() -> int:
         f"O piloto `{pilot['bbox']}` inclui o baixo Taquari, a Forqueta e o",
         "Pardinho. O Pardinho não está no polígono DMI Taquari/Antas; ele entra",
         "como recorte explícito do piloto, e a fração da bacia é reportada como",
-        "aproximação do recorte analisado, não como sub-bacia official.",
+        "aproximação do recorte analisado, não como sub-bacia oficial.",
         "",
         "## Método",
         "",

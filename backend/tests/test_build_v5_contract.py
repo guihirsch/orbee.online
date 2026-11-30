@@ -189,6 +189,34 @@ def test_gate_v14_rejeita_coverage_e_ablacao_inconsistentes(v5_dir, tmp_path):
     assert report["verdict"] == "FAIL"
 
 
+def test_gate_v2_aceita_janela_sem_pixel_valido_declarada(v5_dir, tmp_path):
+    declared = tmp_path / "novalid" / "taquari" / "v5-geometria"
+    declared.parent.mkdir(parents=True)
+    declared.mkdir()
+    for name in ("reaches.geojson", "summary.json", "methods.json",
+                 "manifest.json", "coverage.json", "ablation.json"):
+        (declared / name).write_text((v5_dir / name).read_text())
+    fc = json.loads((declared / "reaches.geojson").read_text())
+    s = fc["features"][0]["properties"]["stats_regen_2025"]
+    s.update({
+        "n_pixels_validos": 0, "ndvi_mean": None, "ndvi_min": None,
+        "ndvi_max": None, "frac_validos": 0.0, "frac_critico": 0.0,
+        "frac_moderado": 0.0, "valid_status": "no_valid_pixels",
+    })
+    (declared / "reaches.geojson").write_text(
+        json.dumps(fc, allow_nan=False))
+    report = _validate(declared, tmp_path / "novalid_validation.json")
+    assert not [c for c in report["checks"]
+                if c["gate"] == "V2" and c["status"] == "FAIL"]
+
+    # Sem o status declarado, null/NaN continua FAIL: não é zero silencioso.
+    s.pop("valid_status")
+    (declared / "reaches.geojson").write_text(json.dumps(fc))
+    report = _validate(declared, tmp_path / "novalid2_validation.json")
+    assert [c for c in report["checks"]
+            if c["gate"] == "V2" and c["status"] == "FAIL"]
+
+
 def test_v4_publicada_continua_no_contrato_antigo():
     vdir = BACKEND / "data" / "basins" / "taquari" / "v4"
     manifest = _load(vdir, "manifest.json")

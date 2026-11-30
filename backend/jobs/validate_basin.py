@@ -271,9 +271,26 @@ def main(argv=None) -> int:
             if s.get("n_cenas", 0) < TOP_N:
                 check("WARN", f"{p['id']}/{w}: n_cenas={s.get('n_cenas')} < top_n={TOP_N} "
                       "(janela apertada; déficit de cobertura)", checks, "V2")
+            no_valid = (int(s.get("n_pixels_validos") or 0) == 0
+                        and s.get("valid_status") == "no_valid_pixels")
+            if no_valid:
+                # Sem pixel válido é ausência de observação: NDVI null
+                # declarado, não NaN nem zero silencioso.
+                for k in ("ndvi_mean", "ndvi_min", "ndvi_max"):
+                    if s.get(k) is not None:
+                        check("FAIL", f"{p['id']}/{w}.{k}={s.get(k)} deveria "
+                              "ser null (n_pixels_validos=0)", checks, "V2")
+                for k in ("frac_critico", "frac_moderado", "frac_validos"):
+                    v = s.get(k)
+                    if v is None or not (0.0 <= v <= 1.0):
+                        check("FAIL", f"{p['id']}/{w}.{k}={v} fora do "
+                              "intervalo", checks, "V2")
+                continue
             for k in ("ndvi_mean", "ndvi_min", "ndvi_max", "frac_critico", "frac_moderado", "frac_validos"):
                 v = s.get(k)
-                if v is None or not (-1.5 <= v <= 1.5 if "ndvi" in k else 0.0 <= v <= 1.0):
+                if v is None or not (math.isfinite(float(v))
+                                     and (-1.5 <= v <= 1.5 if "ndvi" in k
+                                          else 0.0 <= v <= 1.0)):
                     check("FAIL", f"{p['id']}/{w}.{k}={v} fora do intervalo", checks, "V2")
         if (p.get("stats_pos") or {}).get("frac_validos", 1) < MIN_VALID_POS:
             check("WARN", f"{p['id']}: frac_validos pos baixo "
@@ -284,18 +301,35 @@ def main(argv=None) -> int:
         check("PASS", "intervalos S2 íntegros; déficits só como WARN", checks, "V2")
 
     # ---- V3: plausibilidade física ----
-    qf = sum(1 for f in feats if (f["properties"].get("stats_pos") or {}).get("ndvi_mean", 9)
-             < (f["properties"].get("stats_pre") or {}).get("ndvi_mean", -9))
-    rc = sum(1 for f in feats if (f["properties"].get("stats_regen") or {}).get("ndvi_mean", -9)
-             > (f["properties"].get("stats_pos") or {}).get("ndvi_mean", 9))
-    if qf >= len(feats) - 1:
-        check("PASS", f"queda pre→pos em {qf}/{len(feats)} (dano do evento)", checks, "V3")
+    def _ndvi_mean(stats):
+        v = (stats or {}).get("ndvi_mean")
+        if isinstance(v, (int, float)) and math.isfinite(float(v)):
+            return float(v)
+        return None
+
+    pairs = [(f["properties"].get("stats_pre"),
+              f["properties"].get("stats_pos"),
+              f["properties"].get("stats_regen")) for f in feats]
+    cmp_q = [(pre, pos) for pre, pos, _ in pairs
+             if _ndvi_mean(pre) is not None and _ndvi_mean(pos) is not None]
+    cmp_r = [(pos, reg) for _, pos, reg in pairs
+             if _ndvi_mean(pos) is not None and _ndvi_mean(reg) is not None]
+    qf = sum(1 for pre, pos in cmp_q
+             if _ndvi_mean(pos) < _ndvi_mean(pre))
+    rc = sum(1 for pos, reg in cmp_r
+             if _ndvi_mean(reg) > _ndvi_mean(pos))
+    if cmp_q and qf >= len(cmp_q) - 1:
+        check("PASS", f"queda pre→pos em {qf}/{len(cmp_q)} comparáveis "
+              "(dano do evento)", checks, "V3")
     else:
-        check("WARN", f"queda pre→pos só em {qf}/{len(feats)}", checks, "V3")
-    if rc >= len(feats) - 1:
-        check("PASS", f"recuperação pos→regen em {rc}/{len(feats)}", checks, "V3")
+        check("WARN", f"queda pre→pos só em {qf}/{len(cmp_q)} comparáveis",
+              checks, "V3")
+    if cmp_r and rc >= len(cmp_r) - 1:
+        check("PASS", f"recuperação pos→regen em {rc}/{len(cmp_r)} "
+              "comparáveis", checks, "V3")
     else:
-        check("WARN", f"recuperação pos→regen só em {rc}/{len(feats)}", checks, "V3")
+        check("WARN", f"recuperação pos→regen só em {rc}/{len(cmp_r)} "
+              "comparáveis", checks, "V3")
     for f in feats:
         p = f["properties"]
         # v4: risco contra a baseline same-season; v1–v3: contra o pré (legado).
