@@ -188,6 +188,19 @@ export default function ReachPanel({
    const signalTrend = signal?.trend?.ndvi || null;
    const signalGap = signal?.gap_fill || null;
    const signalSar = signal?.sar || null;
+   const connectivity = p.connectivity_v5 || null;
+   const connectivityDistance =
+      typeof connectivity?.distance_to_fragment_m === "number"
+         ? connectivity.distance_to_fragment_m
+         : null;
+   const connectivityNearest = connectivity?.nearest_fragment || null;
+   const connectivityLargest = connectivity?.largest_fragment || null;
+   const connectivityComponent =
+      typeof connectivity?.component === "number"
+         ? connectivity.component
+         : typeof p.components?.connectivity === "number"
+           ? p.components.connectivity
+           : null;
    const regenSignal = p.stats_regen || {};
    const fieldAccess = field?.access || null;
    const fieldPlace = field?.place || null;
@@ -501,6 +514,114 @@ export default function ReachPanel({
                   interpolação não conta como cena. NDMI/EVI/SAVI/SAR são
                   camadas interpretáveis; os pesos do escore v4 não mudam.
                   Sem campo, isto é robustez, não acurácia.
+               </p>
+            </section>
+         )}
+
+         {connectivity && (
+            <section className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+               <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3
+                     className="text-lg text-[#2f4538]"
+                     style={{ fontFamily: '"Fraunces", serif' }}
+                  >
+                     Conectividade da paisagem
+                  </h3>
+                  <span className="rounded-full bg-[#2f4538] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
+                     MapBiomas · 1/5 km
+                  </span>
+               </div>
+               <dl className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Floresta 1 km
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {pct(connectivity.forest_fraction_1km)}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Floresta 5 km
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {pct(connectivity.forest_fraction_5km)}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Distância ao fragmento
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {connectivityDistance != null
+                           ? formatDistance(connectivityDistance)
+                           : "> 5 km"}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Componente (isolamento)
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {connectivityComponent != null
+                           ? connectivityComponent.toFixed(2)
+                           : "—"}
+                     </dd>
+                  </div>
+               </dl>
+               <dl className="mt-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Manchas em 5 km
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {connectivity.n_fragments_5km ?? "—"} ·{" "}
+                        {connectivity.n_components_5km ?? "—"} componentes
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Maior fragmento
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {typeof connectivityLargest?.area_ha === "number"
+                           ? `${connectivityLargest.area_ha.toFixed(1)} ha`
+                           : "—"}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Maior componente
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {pct(connectivity.largest_component_share)} da área
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Fragmento mais próximo
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {typeof connectivityNearest?.area_ha === "number"
+                           ? `${connectivityNearest.area_ha.toFixed(1)} ha`
+                           : "—"}
+                     </dd>
+                  </div>
+               </dl>
+               <p className="mt-2 text-[11px] leading-relaxed text-gray-600">
+                  Nesta preview o componente <code>connectivity</code> é a
+                  paisagem, não o vizinho-de-rio: floresta em 1/5 km,
+                  distância ao fragmento (mancha ≥ 1 ha) e grafo de manchas
+                  com arestas de vão ≤ 500 m. Maior = mais isolado. A
+                  normalização fixa é 50% de floresta em 1 km, 60% em 5 km,
+                  500 m e a maior componente conectada.
+               </p>
+               <p className="mt-1 text-[10px] leading-relaxed text-gray-500">
+                  MapBiomas Coleção 11 ({connectivity.source?.year || 2025}),
+                  imagem pública renderizada (~30–40 m no piloto) — não é o
+                  COG de 30 m. O CI do escore é herdado da v5-sinal e
+                  deslocado pelo delta do componente; sem campo, isto é
+                  contexto e hipótese, não acurácia.
                </p>
             </section>
          )}

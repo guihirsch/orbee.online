@@ -52,12 +52,17 @@ def score_reach(
     reach_area_ha: float = 5.0,
     ndvi_critical: float = 0.2,
     stats_baseline: Optional[Dict[str, Any]] = None,
+    connectivity_component: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Escore 0..1 + breakdown. Entradas: dicts `stats` do s2_service.
 
     A baseline de mesma estação (jun–ago/2023) é a referência do `risk` e do
     déficit do `no_regen`. Sem ela (payloads v1–v3), usa o pré-evento — o
     comportamento legado, para a reexecução dos artefatos antigos não mudar.
+
+    ``connectivity_component`` é o override da v5-conectividade: quando
+    informado, substitui o vizinho-de-rio no componente ``connectivity`` sem
+    mexer nos pesos ou nos demais componentes. ``None`` preserva v1–v5-sinal.
     """
 
     def g(s: Dict[str, Any], k: str, default: float = 0.0) -> float:
@@ -85,7 +90,10 @@ def score_reach(
         recovered = _clamp01(regen_gain / deficit)
         no_regen = (1.0 - recovered) * _clamp01(deficit / 0.1)
 
-    connectivity = 1.0 - _clamp01(neighbor_regen_mean)
+    if connectivity_component is None:
+        connectivity = 1.0 - _clamp01(neighbor_regen_mean)
+    else:
+        connectivity = _clamp01(connectivity_component)
 
     emergence = g(stats_pos, "frac_critico") - g(reference, "frac_critico")
     risk = _clamp01(emergence * 3.0)
@@ -119,9 +127,12 @@ def score_all(
 
     Cada reach: {"river_key", "order", "stats_pre/pos/regen", "area_ha", ...}.
     Vizinhos = ordens adjacentes do mesmo river_key (usa ndvi_mean regen).
-    Quando o build anexa `_bootstrap` (pixels válidos do buffer por janela),
-    o `score_ci` é o bootstrap semeado desses pixels; um `score_ci` já
-    publicado é preservado para a reexecução não mudar o intervalo.
+    Quando o reach traz ``connectivity_component`` (v5-conectividade), esse
+    valor substitui o vizinho-de-rio no componente; os demais componentes e
+    pesos ficam iguais. Quando o build anexa `_bootstrap` (pixels válidos do
+    buffer por janela), o `score_ci` é o bootstrap semeado desses pixels; um
+    `score_ci` já publicado é preservado para a reexecução não mudar o
+    intervalo.
     """
     by_river: Dict[str, List[Dict[str, Any]]] = {}
     for r in reaches:
@@ -141,6 +152,7 @@ def score_all(
             if i < len(lst) - 1:
                 neigh.append(means[i + 1])
             nmean = sum(neigh) / len(neigh) if neigh else means[i]
+            conn_override = r.get("connectivity_component")
             scored = score_reach(
                 r.get("stats_pre") or {},
                 r.get("stats_pos") or {},
@@ -148,6 +160,7 @@ def score_all(
                 neighbor_regen_mean=nmean,
                 reach_area_ha=float(r.get("area_ha", 5.0)),
                 stats_baseline=r.get("stats_baseline"),
+                connectivity_component=conn_override,
             )
             stats_by_window = {
                 "baseline": r.get("stats_baseline") or {},
@@ -163,6 +176,7 @@ def score_all(
                 published_ci=r.get("score_ci"),
                 neighbor_regen_mean=nmean,
                 reach_area_ha=float(r.get("area_ha", 5.0)),
+                connectivity_component=conn_override,
                 seed=seed_for_reach(
                     bootstrap_seed, str(r.get("id") or "reach")
                 ),

@@ -1,0 +1,116 @@
+{
+  "basin": "taquari",
+  "version": "v5-conectividade",
+  "method": "mapbiomas_landscape_patch_graph",
+  "source": {
+    "collection": 11,
+    "year": 2025,
+    "legend": "coverage-bypu14",
+    "license": "CC BY 4.0",
+    "image_size": [
+      2800,
+      2778
+    ],
+    "pixel_size_m": [
+      39.0657,
+      34.1739
+    ],
+    "forest_fraction": 0.3628,
+    "unknown_color_pixels": 0
+  },
+  "min_fragment_ha": 1.0,
+  "edge_distance_m": 500.0,
+  "n_fragments": 10624,
+  "forest_area_ha": 371479.406,
+  "n_edges": 18751,
+  "n_components": 310,
+  "largest_component": {
+    "n_fragments": 9668,
+    "area_ha": 365785.472
+  },
+  "largest_component_share": 0.9847,
+  "n_isolated_fragments": 186,
+  "mean_degree": 3.5299,
+  "components_top": [
+    {
+      "n_fragments": 9668,
+      "area_ha": 365785.472
+    },
+    {
+      "n_fragments": 162,
+      "area_ha": 2169.152
+    },
+    {
+      "n_fragments": 29,
+      "area_ha": 601.163
+    },
+    {
+      "n_fragments": 55,
+      "area_ha": 262.333
+    },
+    {
+      "n_fragments": 51,
+      "area_ha": 199.453
+    },
+    {
+      "n_fragments": 36,
+      "area_ha": 172.619
+    },
+    {
+      "n_fragments": 18,
+      "area_ha": 108.938
+    },
+    {
+      "n_fragments": 23,
+      "area_ha": 98.258
+    },
+    {
+      "n_fragments": 11,
+      "area_ha": 65.55
+    },
+    {
+      "n_fragments": 14,
+      "area_ha": 60.477
+    },
+    {
+      "n_fragments": 2,
+      "area_ha": 52.867
+    },
+    {
+      "n_fragments": 10,
+      "area_ha": 50.464
+    },
+    {
+      "n_fragments": 4,
+      "area_ha": 44.189
+    },
+    {
+      "n_fragments": 4,
+      "area_ha": 42.854
+    },
+    {
+      "n_fragments": 10,
+      "area_ha": 38.315
+    },
+    {
+      "n_fragments": 9,
+      "area_ha": 36.98
+    },
+    {
+      "n_fragments": 6,
+      "area_ha": 36.58
+    },
+    {
+      "n_fragments": 9,
+      "area_ha": 32.975
+    },
+    {
+      "n_fragments": 7,
+      "area_ha": 32.975
+    },
+    {
+      "n_fragments": 4,
+      "area_ha": 31.106
+    }
+  ]
+}

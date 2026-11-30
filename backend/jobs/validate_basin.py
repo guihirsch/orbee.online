@@ -27,7 +27,11 @@ Bateria V1..V12 sobre os artefatos publicados por build_basin.py/build_sr.py:
   V15 sinal/ablação (v5-sinal): índices ópticos, SAR VV/VH, série 2019–2026,
      gap-fill declarado, coverage reconciliado, ablação pareada
      v5-geometria×v5-sinal (escore, rank estável e confiança menos saturada)
-     e `signal_v5` coerente por trecho.
+     e `signal_v5` coerente por trecho;
+  V16 conectividade de paisagem (v5-conectividade, ticket #23): MapBiomas,
+     floresta 1/5 km, fragmento/grafo, normalização, pesos v4 preservados,
+     coverage, ablação v5-sinal×v5-conectividade e `connectivity_v5`
+     coerente por trecho.
 
 Uso:
     /tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
@@ -161,6 +165,8 @@ def main(argv=None) -> int:
             "stats_regen_2025": f["properties"].get("stats_regen_2025") or {},
             "stats_regen": f["properties"].get("stats_regen") or {},
             "score_ci": f["properties"].get("score_ci"),
+            "connectivity_component": f["properties"].get(
+                "connectivity_component"),
             "area_ha": f["properties"].get("area_ha", 5.0)} for f in feats]
     rescored = {r["id"]: r for r in score_all(raw)}
     nok = 0
@@ -211,6 +217,7 @@ def main(argv=None) -> int:
     pb = manifest.get("pilot_bbox")
     geometry_meta = manifest.get("geometry") or {}
     signal_meta = manifest.get("signal") or {}
+    connectivity_meta = manifest.get("connectivity") or {}
     variable_buffer = (
         geometry_meta.get("buffer_method") == "variable_width"
         or str(manifest.get("mask_method") or "").startswith("variable_")
@@ -1279,88 +1286,93 @@ def main(argv=None) -> int:
             check("FAIL", "ablation.json ausente para o sinal", checks, "V15")
         else:
             abd = json.loads(abl_path.read_text())
-            n_pairs = int(abd.get("n_pairs") or 0)
-            score = abd.get("score") or {}
-            rank = abd.get("rank") or {}
-            top = int(abd.get("top_k") or 0)
-            overlap = int(abd.get("top_k_overlap") or 0)
-            try:
-                rho = float(rank.get("spearman"))
-                tau = float(rank.get("kendall_tau"))
-            except (TypeError, ValueError):
-                rho = tau = None
-            n_delta = sum(int(score.get(k) or 0) for k in (
-                "n_v5_sinal_higher", "n_v5_sinal_lower", "n_equal"))
-            if (n_pairs == len(feats) and n_delta == n_pairs
-                    and _is_num(score.get("mean_delta"))
-                    and _is_num(score.get("min_delta"))
-                    and _is_num(score.get("max_delta"))
-                    and float(score["min_delta"]) <= float(score["mean_delta"])
-                    <= float(score["max_delta"])):
-                check("PASS", f"ablação pareada v5-geometria×v5-sinal: "
-                      f"{n_pairs} pares, delta médio "
-                      f"{score.get('mean_delta')}", checks, "V15")
+            if abd.get("method") != "paired_v5_geometria_v5_sinal":
+                check("PASS", "ablação do sinal herdada da v5-sinal; V15 "
+                      "valida só a coerência do sinal (a ablação de "
+                      "conectividade fica no V16)", checks, "V15")
             else:
-                check("FAIL", "ablação de escore fora do contrato: "
-                      f"n_pairs={n_pairs}, delta={score}", checks, "V15")
-            if (rho is not None and -1 <= rho <= 1
-                    and tau is not None and -1 <= tau <= 1
-                    and 0 <= overlap <= top):
-                check("PASS", f"rank da ablação: Spearman {rho:g}, tau {tau:g}, "
-                      f"top-{top} overlap {overlap}", checks, "V15")
-            else:
-                check("FAIL", "rank da ablação fora do contrato: "
-                      f"rho={rho}, tau={tau}, top={top}, overlap={overlap}",
-                      checks, "V15")
-            meta_abl = signal_meta.get("ablation") or {}
-            min_rho = float(meta_abl.get("rank_stable_spearman_min") or 0.8)
-            min_overlap = int(meta_abl.get("top_k_overlap_min") or 10)
-            if rho is not None and rho >= min_rho and overlap >= min(
-                    min_overlap, top):
-                check("PASS", f"rank estável: Spearman {rho:g} ≥ {min_rho:g}, "
-                      f"overlap {overlap} ≥ {min(min_overlap, top)}",
-                      checks, "V15")
-            else:
-                check("FAIL", f"rank instável: Spearman {rho} < {min_rho} ou "
-                      f"overlap {overlap} < {min(min_overlap, top)}",
-                      checks, "V15")
-            conf = abd.get("confidence") or {}
-            counts_g = conf.get("counts_geometria") or {}
-            counts_s = conf.get("counts_sinal") or {}
-            if (sum(int(v or 0) for v in counts_g.values()) == n_pairs
-                    and sum(int(v or 0) for v in counts_s.values()) == n_pairs):
-                check("PASS", "confiança da ablação reconcilia os pares",
-                      checks, "V15")
-            else:
-                check("FAIL", f"confiança da ablação não reconcilia: "
-                      f"{counts_g} / {counts_s} vs {n_pairs}", checks, "V15")
-            n_low_g = int(conf.get("n_low_geometria") or 0)
-            n_low_s = int(conf.get("n_low_sinal") or 0)
-            if n_low_s <= n_low_g:
-                check("PASS", f"confiança menos saturada: low "
-                      f"{n_low_g} → {n_low_s}", checks, "V15")
-            else:
-                check("FAIL", f"confiança mais saturada: low {n_low_g} → "
-                      f"{n_low_s}", checks, "V15")
-            comp = abd.get("components_delta") or {}
-            if {"severity", "no_regen", "connectivity", "risk",
-                    "cost"} <= set(comp):
-                check("PASS", "componentes do escore presentes na ablação",
-                      checks, "V15")
-            else:
-                check("FAIL", f"componentes ausentes na ablação: "
-                      f"{sorted(comp)}", checks, "V15")
+                n_pairs = int(abd.get("n_pairs") or 0)
+                score = abd.get("score") or {}
+                rank = abd.get("rank") or {}
+                top = int(abd.get("top_k") or 0)
+                overlap = int(abd.get("top_k_overlap") or 0)
+                try:
+                    rho = float(rank.get("spearman"))
+                    tau = float(rank.get("kendall_tau"))
+                except (TypeError, ValueError):
+                    rho = tau = None
+                n_delta = sum(int(score.get(k) or 0) for k in (
+                    "n_v5_sinal_higher", "n_v5_sinal_lower", "n_equal"))
+                if (n_pairs == len(feats) and n_delta == n_pairs
+                        and _is_num(score.get("mean_delta"))
+                        and _is_num(score.get("min_delta"))
+                        and _is_num(score.get("max_delta"))
+                        and float(score["min_delta"]) <= float(score["mean_delta"])
+                        <= float(score["max_delta"])):
+                    check("PASS", f"ablação pareada v5-geometria×v5-sinal: "
+                          f"{n_pairs} pares, delta médio "
+                          f"{score.get('mean_delta')}", checks, "V15")
+                else:
+                    check("FAIL", "ablação de escore fora do contrato: "
+                          f"n_pairs={n_pairs}, delta={score}", checks, "V15")
+                if (rho is not None and -1 <= rho <= 1
+                        and tau is not None and -1 <= tau <= 1
+                        and 0 <= overlap <= top):
+                    check("PASS", f"rank da ablação: Spearman {rho:g}, tau {tau:g}, "
+                          f"top-{top} overlap {overlap}", checks, "V15")
+                else:
+                    check("FAIL", "rank da ablação fora do contrato: "
+                          f"rho={rho}, tau={tau}, top={top}, overlap={overlap}",
+                          checks, "V15")
+                meta_abl = signal_meta.get("ablation") or {}
+                min_rho = float(meta_abl.get("rank_stable_spearman_min") or 0.8)
+                min_overlap = int(meta_abl.get("top_k_overlap_min") or 10)
+                if rho is not None and rho >= min_rho and overlap >= min(
+                        min_overlap, top):
+                    check("PASS", f"rank estável: Spearman {rho:g} ≥ {min_rho:g}, "
+                          f"overlap {overlap} ≥ {min(min_overlap, top)}",
+                          checks, "V15")
+                else:
+                    check("FAIL", f"rank instável: Spearman {rho} < {min_rho} ou "
+                          f"overlap {overlap} < {min(min_overlap, top)}",
+                          checks, "V15")
+                conf = abd.get("confidence") or {}
+                counts_g = conf.get("counts_geometria") or {}
+                counts_s = conf.get("counts_sinal") or {}
+                if (sum(int(v or 0) for v in counts_g.values()) == n_pairs
+                        and sum(int(v or 0) for v in counts_s.values()) == n_pairs):
+                    check("PASS", "confiança da ablação reconcilia os pares",
+                          checks, "V15")
+                else:
+                    check("FAIL", f"confiança da ablação não reconcilia: "
+                          f"{counts_g} / {counts_s} vs {n_pairs}", checks, "V15")
+                n_low_g = int(conf.get("n_low_geometria") or 0)
+                n_low_s = int(conf.get("n_low_sinal") or 0)
+                if n_low_s <= n_low_g:
+                    check("PASS", f"confiança menos saturada: low "
+                          f"{n_low_g} → {n_low_s}", checks, "V15")
+                else:
+                    check("FAIL", f"confiança mais saturada: low {n_low_g} → "
+                          f"{n_low_s}", checks, "V15")
+                comp = abd.get("components_delta") or {}
+                if {"severity", "no_regen", "connectivity", "risk",
+                        "cost"} <= set(comp):
+                    check("PASS", "componentes do escore presentes na ablação",
+                          checks, "V15")
+                else:
+                    check("FAIL", f"componentes ausentes na ablação: "
+                          f"{sorted(comp)}", checks, "V15")
 
-            actual_conf = Counter(p.get("confidence") for p in
-                                  (f["properties"] for f in feats))
-            if (counts_s.get("low", 0) == actual_conf.get("low", 0)
-                    and counts_s.get("medium", 0) == actual_conf.get("medium", 0)
-                    and counts_s.get("high", 0) == actual_conf.get("high", 0)):
-                check("PASS", f"confiança publicada reconciliada: "
-                      f"{dict(actual_conf)}", checks, "V15")
-            else:
-                check("FAIL", f"confiança publicada {dict(actual_conf)} != "
-                      f"ablação {counts_s}", checks, "V15")
+                actual_conf = Counter(p.get("confidence") for p in
+                                      (f["properties"] for f in feats))
+                if (counts_s.get("low", 0) == actual_conf.get("low", 0)
+                        and counts_s.get("medium", 0) == actual_conf.get("medium", 0)
+                        and counts_s.get("high", 0) == actual_conf.get("high", 0)):
+                    check("PASS", f"confiança publicada reconciliada: "
+                          f"{dict(actual_conf)}", checks, "V15")
+                else:
+                    check("FAIL", f"confiança publicada {dict(actual_conf)} != "
+                          f"ablação {counts_s}", checks, "V15")
 
         n_ok_signal = 0
         for f in feats:
@@ -1462,6 +1474,323 @@ def main(argv=None) -> int:
             check("PASS", f"signal_v5 coerente em {n_ok_signal}/{len(feats)} "
                   "trechos (série, gap-fill, janelas, SAR)", checks, "V15")
 
+    # ---- V16: conectividade de paisagem (v5-conectividade, ticket #23) ----
+    if not connectivity_meta:
+        # v4/v5-geometria/v5-sinal não têm o bloco: V16 não se aplica.
+        pass
+    else:
+        from app.services.v5_connectivity import (
+            assert_connectivity_coverage_consistent,
+            connectivity_score,
+        )
+
+        def _is_num16(value):
+            return (isinstance(value, (int, float))
+                    and not isinstance(value, bool)
+                    and math.isfinite(float(value)))
+
+        method = (methods.get("connectivity") or {}).get("method")
+        if (connectivity_meta.get("method")
+                == "mapbiomas_landscape_patch_graph"
+                and method == connectivity_meta.get("method")):
+            check("PASS", "método de conectividade publicado em "
+                  "manifest/methods", checks, "V16")
+        else:
+            check("FAIL", f"método de conectividade ausente/divergente: "
+                  f"manifest={connectivity_meta.get('method')!r}, "
+                  f"methods={method!r}", checks, "V16")
+
+        source = connectivity_meta.get("source") or {}
+        try:
+            col = int(source.get("collection"))
+            year = int(source.get("year"))
+            h, w = (int(v) for v in source.get("image_size") or [])
+            dy, dx = (float(v) for v in source.get("pixel_size_m") or [])
+        except (TypeError, ValueError):
+            col = year = h = w = dy = dx = None
+        if (col == 11 and year == 2025
+                and source.get("license") == "CC BY 4.0"
+                and source.get("forest_colors")
+                and h and w and dy > 0 and dx > 0):
+            check("PASS", f"MapBiomas declarado: Coleção {col}, {year}, "
+                  f"{w}×{h} px, ~{dx:.1f}×{dy:.1f} m, CC BY 4.0",
+                  checks, "V16")
+        else:
+            check("FAIL", "fonte MapBiomas ausente/fora do contrato: "
+                  f"{source}", checks, "V16")
+
+        radii = connectivity_meta.get("radii_m") or []
+        frag = connectivity_meta.get("fragments") or {}
+        graph = connectivity_meta.get("graph") or {}
+        if (list(radii) == [1000, 5000]
+                and float(frag.get("min_fragment_ha") or 0) > 0
+                and int(frag.get("connectivity") or 0) == 8
+                and float(graph.get("edge_max_gap_m") or 0) > 0):
+            check("PASS", f"raios 1/5 km; fragmento >= "
+                  f"{frag.get('min_fragment_ha')} ha; aresta <= "
+                  f"{graph.get('edge_max_gap_m')} m", checks, "V16")
+        else:
+            check("FAIL", "raios/fragmento/grafo fora do contrato: "
+                  f"radii={radii}, fragments={frag}, graph={graph}",
+                  checks, "V16")
+
+        norm = connectivity_meta.get("normalization") or {}
+        nweights = norm.get("weights") or {}
+        refs = norm.get("references") or {}
+        try:
+            nsum = sum(float(v) for v in nweights.values())
+        except (TypeError, ValueError):
+            nsum = None
+        if (set(nweights) == {"forest_1km", "forest_5km", "distance", "graph"}
+                and nsum is not None and abs(nsum - 1.0) < 1e-9
+                and all(float(refs.get(k) or 0) > 0 for k in (
+                    "forest_1km", "forest_5km", "distance_m", "graph_max"))):
+            check("PASS", f"normalização declarada e soma 1 "
+                  f"({norm.get('formula')})", checks, "V16")
+        else:
+            check("FAIL", f"normalização ausente/fora do contrato: {norm}",
+                  checks, "V16")
+
+        score_meta = connectivity_meta.get("score") or {}
+        weights = score_meta.get("weights") or {}
+        v4_weights = {"severity": 0.35, "no_regen": 0.25,
+                      "connectivity": 0.2, "risk": 0.15, "cost": 0.05}
+        if (score_meta.get("formula") == "v4_weights_connectivity_replaced"
+                and weights == v4_weights
+                and float(score_meta.get("connectivity_weight") or 0) == 0.2
+                and score_meta.get("ci")
+                == "v5_sinal_ci_shifted_by_connectivity_delta"):
+            check("PASS", "pesos v4 preservados; só o componente "
+                  "connectivity é substituído", checks, "V16")
+        else:
+            check("FAIL", f"pesos/fórmula do escore fora do contrato: "
+                  f"{score_meta}", checks, "V16")
+
+        cov_path = vdir / "coverage.json"
+        conn_cov = None
+        if not cov_path.is_file():
+            check("FAIL", "coverage.json ausente para conectividade",
+                  checks, "V16")
+        else:
+            coverage = json.loads(cov_path.read_text())
+            conn_cov = coverage.get("connectivity") or {}
+            try:
+                assert_connectivity_coverage_consistent(conn_cov)
+                cs = conn_cov.get("summary") or {}
+                if int(cs.get("n_reaches") or 0) == len(feats):
+                    check("PASS", f"cobertura de conectividade reconciliada "
+                          f"em {len(feats)} trechos", checks, "V16")
+                else:
+                    check("FAIL", f"cobertura de conectividade: "
+                          f"{cs.get('n_reaches')} vs {len(feats)} trechos",
+                          checks, "V16")
+                if (int(cs.get("n_reaches_with_fragment_5km") or 0)
+                        + int(cs.get("n_reaches_beyond_5km") or 0)
+                        == int(cs.get("n_reaches") or 0)):
+                    check("PASS", "trechos com/sem fragmento em 5 km "
+                          "reconciliam a cobertura", checks, "V16")
+                else:
+                    check("FAIL", "cobertura com/sem fragmento não reconcilia",
+                          checks, "V16")
+            except Exception as exc:  # noqa: BLE001
+                check("FAIL", f"coverage de conectividade inconsistente: {exc}",
+                      checks, "V16")
+
+        abl_path = vdir / "ablation.json"
+        conn_abd = None
+        if not abl_path.is_file():
+            check("FAIL", "ablation.json ausente para conectividade",
+                  checks, "V16")
+        else:
+            conn_abd = json.loads(abl_path.read_text())
+            n_pairs = int(conn_abd.get("n_pairs") or 0)
+            score = conn_abd.get("score") or {}
+            conn_delta = conn_abd.get("connectivity") or {}
+            rank = conn_abd.get("rank") or {}
+            top = int(conn_abd.get("top_k") or 0)
+            overlap = int(conn_abd.get("top_k_overlap") or 0)
+            try:
+                rho = float(rank.get("spearman"))
+                tau = float(rank.get("kendall_tau"))
+                conn_rho = float(conn_delta.get("spearman"))
+                conn_tau = float(conn_delta.get("kendall_tau"))
+            except (TypeError, ValueError):
+                rho = tau = conn_rho = conn_tau = None
+            n_delta = sum(int(score.get(k) or 0) for k in (
+                "n_v5_conectividade_higher", "n_v5_conectividade_lower",
+                "n_equal"))
+            if (conn_abd.get("method")
+                    == "paired_v5_sinal_v5_connectivity"
+                    and n_pairs == len(feats)
+                    and n_delta == n_pairs
+                    and _is_num16(score.get("mean_delta"))
+                    and _is_num16(score.get("min_delta"))
+                    and _is_num16(score.get("max_delta"))
+                    and float(score["min_delta"]) <= float(score["mean_delta"])
+                    <= float(score["max_delta"])):
+                check("PASS", f"ablação v5-sinal×v5-conectividade: "
+                      f"{n_pairs} pares, delta médio "
+                      f"{score.get('mean_delta')}", checks, "V16")
+            else:
+                check("FAIL", "ablação de escore fora do contrato: "
+                      f"n_pairs={n_pairs}, delta={score}", checks, "V16")
+            n_conn_delta = sum(int(conn_delta.get(k) or 0) for k in (
+                "n_v5_conectividade_higher", "n_v5_conectividade_lower",
+                "n_equal"))
+            if (n_conn_delta == n_pairs
+                    and _is_num16(conn_delta.get("mean_delta"))
+                    and conn_rho is not None and -1 <= conn_rho <= 1
+                    and conn_tau is not None and -1 <= conn_tau <= 1):
+                check("PASS", f"componente connectivity medido: delta médio "
+                      f"{conn_delta.get('mean_delta')}, Spearman "
+                      f"{conn_rho:g}", checks, "V16")
+            else:
+                check("FAIL", "delta do componente connectivity fora do "
+                      f"contrato: {conn_delta}", checks, "V16")
+            if (rho is not None and -1 <= rho <= 1
+                    and tau is not None and -1 <= tau <= 1
+                    and 0 <= overlap <= top):
+                check("PASS", f"rank da ablação: Spearman {rho:g}, tau "
+                      f"{tau:g}, top-{top} overlap {overlap}",
+                      checks, "V16")
+            else:
+                check("FAIL", "rank da ablação fora do contrato: "
+                      f"rho={rho}, tau={tau}, top={top}, overlap={overlap}",
+                      checks, "V16")
+            meta_abl = connectivity_meta.get("ablation") or {}
+            min_rho = float(meta_abl.get("rank_stable_spearman_min") or 0.8)
+            min_overlap = int(meta_abl.get("top_k_overlap_min") or 10)
+            if (rho is not None and rho >= min_rho
+                    and overlap >= min(min_overlap, top)):
+                check("PASS", f"rank estável: Spearman {rho:g} ≥ "
+                      f"{min_rho:g}, overlap {overlap} ≥ "
+                      f"{min(min_overlap, top)}", checks, "V16")
+            else:
+                check("FAIL", f"rank instável: Spearman {rho} < {min_rho} "
+                      f"ou overlap {overlap} < {min(min_overlap, top)}",
+                      checks, "V16")
+            conf = conn_abd.get("confidence") or {}
+            counts_s = conf.get("counts_sinal") or {}
+            counts_c = conf.get("counts_conectividade") or {}
+            if (sum(int(v or 0) for v in counts_s.values()) == n_pairs
+                    and sum(int(v or 0) for v in counts_c.values()) == n_pairs):
+                check("PASS", "confiança da ablação reconcilia os pares",
+                      checks, "V16")
+            else:
+                check("FAIL", f"confiança da ablação não reconcilia: "
+                      f"{counts_s} / {counts_c} vs {n_pairs}", checks, "V16")
+            comp = conn_abd.get("components_delta") or {}
+            if {"severity", "no_regen", "connectivity", "risk",
+                    "cost"} <= set(comp):
+                check("PASS", "componentes do escore presentes na ablação",
+                      checks, "V16")
+            else:
+                check("FAIL", f"componentes ausentes na ablação: "
+                      f"{sorted(comp)}", checks, "V16")
+
+        n_ok_conn = 0
+        for f in feats:
+            p = f["properties"]
+            rid = p.get("id")
+            cv = p.get("connectivity_v5") or {}
+            errors = []
+            if not cv:
+                errors.append("connectivity_v5 ausente")
+            else:
+                comp = p.get("components") or {}
+                try:
+                    component = float(cv.get("component"))
+                    published = float(comp.get("connectivity"))
+                    override = float(p.get("connectivity_component"))
+                except (TypeError, ValueError):
+                    errors.append("componente não numérico")
+                    component = published = override = None
+                if component is not None:
+                    if abs(component - published) > 1e-4:
+                        errors.append(f"componente {component} != "
+                                      f"components.connectivity {published}")
+                    if abs(component - override) > 1e-4:
+                        errors.append(f"componente {component} != "
+                                      f"connectivity_component {override}")
+                    recomputed = connectivity_score(cv)
+                    if abs(float(recomputed["component"]) - component) > 1e-3:
+                        errors.append("normalização não reproduz o componente")
+                    if abs(float(recomputed["landscape_connectivity"])
+                           - float(cv.get("landscape_connectivity"))) > 1e-3:
+                        errors.append("landscape_connectivity incoerente")
+                for key in ("forest_fraction_1km", "forest_fraction_5km",
+                            "largest_component_share"):
+                    value = cv.get(key)
+                    if value is None or not _is_num16(value) \
+                            or not 0 <= float(value) <= 1:
+                        errors.append(f"{key}={value} fora de [0,1]")
+                distance = cv.get("distance_to_fragment_m")
+                if distance is not None and (
+                        not _is_num16(distance) or float(distance) < 0):
+                    errors.append(f"distance_to_fragment_m={distance}")
+                status = cv.get("distance_status")
+                expected = ("within_search_radius" if distance is not None
+                            else "beyond_search_radius")
+                if status != expected:
+                    errors.append(f"distance_status={status!r} != {expected!r}")
+                try:
+                    n1 = int(cv.get("n_fragments_1km"))
+                    n5 = int(cv.get("n_fragments_5km"))
+                    ne = int(cv.get("n_edges_5km"))
+                    nc = int(cv.get("n_components_5km"))
+                except (TypeError, ValueError):
+                    n1 = n5 = ne = nc = None
+                    errors.append("contagens do grafo não inteiras")
+                if n1 is not None:
+                    if n1 < 0 or n5 < n1:
+                        errors.append(f"n_fragments_1km={n1} > 5km={n5}")
+                    if nc < 0 or nc > n5:
+                        errors.append(f"n_components_5km={nc} fora de [0,n5]")
+                    if ne < 0 or (n5 > 1 and ne > n5 * (n5 - 1) // 2):
+                        errors.append(f"n_edges_5km={ne} impossível")
+                    deg = cv.get("mean_degree_5km")
+                    if deg is None or not _is_num16(deg) or float(deg) < 0:
+                        errors.append(f"mean_degree_5km={deg}")
+                src = cv.get("source") or {}
+                if (int(src.get("collection") or 0) != 11
+                        or int(src.get("year") or 0) != 2025):
+                    errors.append("source collection/year ausente")
+            for w in windows:
+                s = p.get(f"stats_{w}") or {}
+                if int(s.get("n_cenas") or 0) < 0:
+                    errors.append(f"{w}: n_cenas negativo")
+            if errors:
+                check("FAIL", f"{rid}: conectividade — "
+                      + "; ".join(errors[:4]), checks, "V16")
+            else:
+                n_ok_conn += 1
+        if feats and n_ok_conn == len(feats):
+            check("PASS", f"connectivity_v5 coerente em {n_ok_conn}/"
+                  f"{len(feats)} trechos (componente, floresta, distância, "
+                  "grafo)", checks, "V16")
+
+        # O escore publicado precisa ser a soma dos componentes com os pesos
+        # v4; o V1 já reexecuta, mas aqui a checagem fica explícita para a
+        # conectividade.
+        bad_score = 0
+        for f in feats:
+            p = f["properties"]
+            comp = p.get("components") or {}
+            score = p.get("score")
+            if not isinstance(score, (int, float)):
+                bad_score += 1
+                continue
+            calc = round(sum(float(v4_weights[k]) * float(comp.get(k, 0.0))
+                             for k in v4_weights), 4)
+            if abs(calc - float(score)) > 1e-4:
+                bad_score += 1
+        if bad_score == 0:
+            check("PASS", "escore = soma dos componentes com pesos v4",
+                  checks, "V16")
+        else:
+            check("FAIL", f"{bad_score} trechos com escore != soma dos "
+                  "componentes", checks, "V16")
+
     # ---- V5: terreno conhecido ----
     rivers = {f["properties"].get("river") for f in feats}
     if rivers == {"rio_taquari"}:
@@ -1505,6 +1834,8 @@ def main(argv=None) -> int:
         gates.append("V14")
     if signal_meta:
         gates.append("V15")
+    if connectivity_meta:
+        gates.append("V16")
 
     def _subset_summary(subset):
         f = sum(1 for c in subset if c["status"] == "FAIL")

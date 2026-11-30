@@ -22,6 +22,7 @@ v1–v4.
 | [`06-convergencia-v4.md`](06-convergencia-v4.md) | Convergência da v4 (ticket #17): MapBiomas, alertas, Hansen/GFW, CAR agregado, OSM contexto; `convergencia_v4.json`, figura e nota de validade convergente |
 | [`06-geometria-v5.md`](06-geometria-v5.md) | Geometria v5 (ticket #20): HAND, buffer variável, ANA/OSM, máscaras, cobertura, ablação e gate V14 |
 | [`06-sinal-v5.md`](06-sinal-v5.md) | Sinal v5 (ticket #22): Sentinel-1, NDMI/EVI/SAVI, série 2019–2026, gap-fill, cobertura, ablação e gate V15 |
+| [`07-conectividade-v5.md`](07-conectividade-v5.md) | Conectividade v5 (ticket #23): floresta 1/5 km, distância a fragmento, grafo de manchas MapBiomas, normalização, ablação e gate V16 |
 
 
 ## Código e testes
@@ -69,6 +70,18 @@ Fase 2 (prefactor de geometria, ticket #19) e integração v5-geometria
   incluindo máscara vazia, buffer fora do raster, DEM com NaN e rio sem
   largura.
 
+Conectividade da v5 (ticket #23):
+
+- `backend/app/services/v5_connectivity.py` — manchas florestais, grafo,
+  distância, normalização, ablação, cobertura e metadados.
+- `backend/jobs/build_v5_connectivity.py` — build real/sintético da
+  v5-conectividade a partir da v5-sinal.
+- `backend/tests/test_v5_connectivity.py` e
+  `backend/tests/test_build_v5_connectivity_contract.py` — funções puras,
+  contrato e V16.
+- `docs/v5/07-conectividade-v5.md` — método, normalização, cobertura,
+  ablação e limitações.
+
 ```bash
 cd backend
 python -m pytest tests/test_convergence.py -q
@@ -96,7 +109,14 @@ python -m pytest tests -q
   2019–2026, gap-fill S2→Landsat→interpolação, ablação v5-geometria×v5-sinal
   e gate V15. A v4 continua `latest`; `v5-geometria` e `v5-sinal` são
   previews. Ver [`06-sinal-v5.md`](06-sinal-v5.md).
-- **Fase 4:** índice/portfólio/incerteza e congelamento da v5.
+- **#23 (feito, preview):** conectividade de paisagem MapBiomas (floresta
+  1/5 km, distância ao fragmento e grafo de manchas) substituindo o
+  vizinho-de-rio no componente `connectivity`; ablação v5-sinal×v5-conectividade
+  e gate V16. A v4 continua `latest`; as três versões v5 são previews. Ver
+  [`07-conectividade-v5.md`](07-conectividade-v5.md). O V16 foi usado para
+  conectividade; portfólio/incerteza da Fase 4 fica para o próximo gate.
+- **Fase 4 (restante):** potencial de regeneração, custo/acesso real,
+  portfólio top-20, incerteza e congelamento da v5.
 
 
 ## Decisões pendentes

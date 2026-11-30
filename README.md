@@ -136,6 +136,26 @@ A v4 continua `latest`; `v5-geometria` e `v5-sinal` aparecem com
 [`v2_validation/relatorio_v4_v5_sinal.md`](v2_validation/relatorio_v4_v5_sinal.md)
 e o método em [`docs/v5/06-sinal-v5.md`](docs/v5/06-sinal-v5.md).
 
+### Conectividade v5 (ticket #23, preview)
+
+A v5-conectividade troca apenas o componente `connectivity`: entra floresta
+MapBiomas em 1/5 km, distância ao fragmento mais próximo (mancha >= 1 ha) e
+grafo de manchas com arestas <= 500 m; sai o vizinho-de-rio. Os pesos v4 e
+os outros componentes ficam iguais. O build fica em
+`backend/jobs/build_v5_connectivity.py`, o serviço em
+`backend/app/services/v5_connectivity.py`, os testes em
+`backend/tests/test_v5_connectivity.py` e
+`backend/tests/test_build_v5_connectivity_contract.py`, e o gate **V16** em
+`backend/jobs/validate_basin.py`. O artefato publicado é
+`backend/data/basins/taquari/v5-conectividade/` (com `coverage.json`,
+`ablation.json` e `connectivity_graph.json`) e o preview no seletor está em
+`frontend/public/data/basins/taquari/v5-conectividade/`.
+
+A v4 continua `latest`; `v5-geometria`, `v5-sinal` e `v5-conectividade`
+aparecem com `(preview)`. O relatório fica em
+[`v2_validation/relatorio_v4_v5_conectividade.md`](v2_validation/relatorio_v4_v5_conectividade.md)
+e o método em [`docs/v5/07-conectividade-v5.md`](docs/v5/07-conectividade-v5.md).
+
 ### Modo campo (ticket #18)
 
 O modo campo (ticket #18) é aditivo: `field.json` guarda acesso, `place`,

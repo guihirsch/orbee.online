@@ -376,7 +376,25 @@ export default function Bacias() {
             )}
             {version && previewVersions.includes(version) && (
                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
-                  {version === "v5-sinal" ? (
+                  {version === "v5-conectividade" ? (
+                     <>
+                        <strong>Preview {version}:</strong> conectividade de
+                        paisagem MapBiomas (floresta em 1/5 km, distância ao
+                        fragmento e grafo de manchas) substituindo o
+                        vizinho-de-rio no componente <code>connectivity</code>.
+                        Os pesos v4 e os demais componentes ficam iguais; a
+                        v4 continua <em>latest</em>.{" "}
+                        <a
+                           className="underline"
+                           href="https://github.com/guihirsch/orbee.online/blob/feat/metodologia-v5/v2_validation/relatorio_v4_v5_conectividade.md"
+                           target="_blank"
+                           rel="noreferrer"
+                        >
+                           Relatório de conectividade e ablação
+                        </a>
+                        .
+                     </>
+                  ) : version === "v5-sinal" ? (
                      <>
                         <strong>Preview {version}:</strong> Sentinel-1 RTC
                         (VV/VH), NDMI/EVI/SAVI, série 2019–2026 e
