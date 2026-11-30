@@ -17,8 +17,8 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents
 ### Evidence gate (Atesto)
 
 O domínio de aprovação está em `atesto-gate-paths.txt` (API v2,
-`backend/jobs`, componentes/páginas de bacia, deploy do Pages e arquivos do
-gate). PR que toca esse domínio exige `docs/atesto/<slug>/proof.json` +
+`backend/services`/`core`, `backend/jobs`, `frontend/src/lib`,
+`components/basin` e `Bacias.jsx`, deploy do Pages e os arquivos do gate). PR que toca esse domínio exige `docs/atesto/<slug>/proof.json` +
 `review.json`. O workflow roda em todo PR; para PR fora do domínio o check
 `gate` passa sem evidência, então ele pode ser required sem filtro de paths.
 

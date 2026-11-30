@@ -44,6 +44,7 @@ class RepoFixture:
         )
         self.write("app.py", "x = 1\n")
         self.write("frontend/src/pages/Bacias.jsx", "base\n")
+        self.write("backend/jobs/build_basin.py", "base\n")
         self.commit("base")
         self.base = _git(self.root, "rev-parse", "HEAD")
 
@@ -94,6 +95,19 @@ class GateRequiredTest(unittest.TestCase):
 
     def test_arquivo_exato_do_dominio(self) -> None:
         self.fixture.write("frontend/src/pages/Bacias.jsx", "mudou\n")
+        self.fixture.commit()
+        self.assertEqual(self.fixture.required().returncode, 0)
+
+    def test_rename_para_fora_do_dominio(self) -> None:
+        (self.fixture.root / "backend" / "other").mkdir(
+            parents=True, exist_ok=True
+        )
+        _git(
+            self.fixture.root,
+            "mv",
+            "backend/jobs/build_basin.py",
+            "backend/other/build_basin.py",
+        )
         self.fixture.commit()
         self.assertEqual(self.fixture.required().returncode, 0)
 

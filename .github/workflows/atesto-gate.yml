@@ -71,11 +71,15 @@ jobs:
             cp atesto-gate-paths.txt "$req_paths"
           fi
           chmod +x "$req_helper"
-          if "$req_helper" --base "$BASE_REF" --paths "$req_paths"; then
-            echo "required=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "required=false" >> "$GITHUB_OUTPUT"
-          fi
+          set +e
+          "$req_helper" --base "$BASE_REF" --paths "$req_paths"
+          rc=$?
+          set -e
+          case "$rc" in
+            0) echo "required=true" >> "$GITHUB_OUTPUT" ;;
+            1) echo "required=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "ERRO: atesto-gate-required falhou (exit $rc)" >&2; exit 1 ;;
+          esac
       - name: Atesto (proof/review)
         if: steps.gate_required.outputs.required == 'true'
         run: atesto check --ci --base "$BASE_REF"
@@ -139,12 +143,22 @@ jobs:
           chmod +x "$req_helper"
           slugs="$("$slug_helper" --base "$base" --head "$head")"
           if [[ -z "$slugs" ]]; then
-            if "$req_helper" --base "$base" --head "$head" \
-                --paths "$req_paths"; then
-              echo "ERRO: push tocou o domínio de risco sem artefato em docs/atesto" >&2
-              exit 1
+            # Limpeza de evidência (só docs/atesto) não é mudança de domínio.
+            changed="$(git diff --name-only --no-renames "$base...$head")"
+            outside="$(grep -v '^docs/atesto/' <<< "$changed" || true)"
+            if [[ -z "$outside" ]]; then
+              echo "push só mexe em docs/atesto; nada a verificar"
+              exit 0
             fi
-            echo "push fora do domínio; nada a verificar"
+            set +e
+            "$req_helper" --base "$base" --head "$head" --paths "$req_paths"
+            rc=$?
+            set -e
+            case "$rc" in
+              0) echo "ERRO: push tocou o domínio de risco sem artefato em docs/atesto" >&2; exit 1 ;;
+              1) echo "push fora do domínio; nada a verificar" ;;
+              *) echo "ERRO: atesto-gate-required falhou (exit $rc)" >&2; exit 1 ;;
+            esac
             exit 0
           fi
           for slug in $slugs; do

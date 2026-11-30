@@ -1,15 +1,20 @@
 # Domínio de aprovação do gate Atesto (um path ou prefixo por linha).
 # Prefixo de diretório termina com "/"; arquivo é exato.
-# Fora do domínio: backend v1/services (não deployados), docs/dados gerados
-# e o portal fora de basin/Bacias (estático, sem estado publicado).
+# Inclui services/core porque jobs/build_basin importa bands, confidence,
+# reaches_service, buffer_geometry, s2_service e sensitivity. Fora do
+# domínio: API v1 (não deployada), docs/dados gerados e o portal fora de
+# basin/Bacias/lib (estático, sem estado publicado).
 backend/app/api/v2/
+backend/app/services/
+backend/app/core/
 backend/jobs/
-frontend/src/lib/apiV2.js
+frontend/src/lib/
 frontend/src/pages/Bacias.jsx
 frontend/src/components/basin/
 .github/workflows/deploy-pages.yml
 docs/atesto/
 atesto.json
+atesto-gate-paths.txt
 bin/atesto-gate-required
 bin/atesto-postmerge-slugs
 tests/test_atesto_config.py

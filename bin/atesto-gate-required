@@ -44,7 +44,9 @@ if [[ ! -f "$paths_file" ]]; then
   exit 2
 fi
 
-changed="$(git diff --name-only "$base...$head")"
+# --no-renames: um rename para fora do domínio aparece como D+A; o lado
+# antigo precisa contar como mudança de domínio.
+changed="$(git diff --name-only --no-renames "$base...$head")"
 
 while IFS= read -r pattern; do
   [[ -z "$pattern" || "$pattern" == \#* ]] && continue

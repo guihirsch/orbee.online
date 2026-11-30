@@ -77,15 +77,39 @@ class AtestoConfigTest(unittest.TestCase):
 
     def test_dominio_de_risco(self) -> None:
         paths = (ROOT / "atesto-gate-paths.txt").read_text(encoding="utf-8")
-        for pattern in (
+        actual = {
+            line.strip()
+            for line in paths.splitlines()
+            if line.strip() and not line.strip().startswith("#")
+        }
+        expected = {
             "backend/app/api/v2/",
+            "backend/app/services/",
+            "backend/app/core/",
             "backend/jobs/",
-            "frontend/src/components/basin/",
+            "frontend/src/lib/",
             "frontend/src/pages/Bacias.jsx",
+            "frontend/src/components/basin/",
+            ".github/workflows/deploy-pages.yml",
             "docs/atesto/",
-        ):
-            with self.subTest(pattern=pattern):
-                self.assertIn(pattern, paths)
+            "atesto.json",
+            "atesto-gate-paths.txt",
+            "bin/atesto-gate-required",
+            "bin/atesto-postmerge-slugs",
+            "tests/test_atesto_config.py",
+            "tests/test_atesto_gate_required.py",
+            "tests/test_atesto_postmerge_slugs.py",
+            ".github/atesto-requirements.txt",
+            ".github/workflows/atesto-gate.yml",
+        }
+        self.assertEqual(actual, expected)
+        # A lista se protege: editar só o domínio também exige evidência.
+        self.assertIn("atesto-gate-paths.txt", actual)
+
+    def test_workflow_nao_fail_open(self) -> None:
+        text = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn('case "$rc" in', text)
+        self.assertIn("atesto-gate-required falhou (exit $rc)", text)
 
     def test_pstack_nao_volta(self) -> None:
         self.assertFalse(PSTACK_CONFIG.exists())
