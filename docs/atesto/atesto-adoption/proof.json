@@ -5,8 +5,8 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "1ac32daede5b52b6294c5e9031639111b97fcb4e",
-  "tree_sha256": "4aaf79ee9a3dfc3916acfc9ff41928e4f3e41bec567661956ebba21083463d6c",
+  "head": "483650eed13403ef719acb71301ba43ccc3d908c",
+  "tree_sha256": "bede70618a8ac8d9a7240db5b349e8211d6fdbfcc5b58600296a2691037c2721",
   "dirty": false,
   "dirty_paths": [],
   "command": [
@@ -14,13 +14,13 @@
     "-lc",
     "python3 tests/test_atesto_config.py && python3 tests/test_atesto_gate_required.py && python3 tests/test_atesto_postmerge_slugs.py"
   ],
-  "started_at": "2026-11-30T02:33:35.427339+00:00",
-  "finished_at": "2026-11-30T02:33:37.329128+00:00",
+  "started_at": "2026-11-30T02:38:47.563767+00:00",
+  "finished_at": "2026-11-30T02:38:49.413830+00:00",
   "exit": 0,
   "output": {
     "path": "proof-output.txt",
     "bytes": 322,
-    "sha256": "b4dfa1d326e3132c24fe866a29c0870dc5ed91e300deafd442239abe081f6a5a",
+    "sha256": "192c6bf87628f5b92742216305115cdb34ffbffc0c09e22bcbb0b0908bd1330f",
     "truncated": false
   }
 }

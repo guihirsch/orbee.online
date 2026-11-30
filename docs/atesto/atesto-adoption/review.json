@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "483650eed13403ef719acb71301ba43ccc3d908c",
+  "tree_sha256": "bede70618a8ac8d9a7240db5b349e8211d6fdbfcc5b58600296a2691037c2721",
+  "intent": "Ado\u00e7\u00e3o do gate Atesto 0.3.1: check required sem filtro de paths, dom\u00ednio materializado da base com lista autoprotegida e renames cobertos, services/core do score inclu\u00eddos; p\u00f3s-merge tree-bound e bootstrap admin-merge documentados.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "atesto-bot-reviewer"
+  ],
+  "findings": []
+}
