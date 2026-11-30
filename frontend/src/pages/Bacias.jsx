@@ -1045,6 +1045,25 @@ export default function Bacias() {
                                  {validation.n_warn} WARN). {validation.limits}
                               </li>
                            ))}
+                        {version === "v4" && (
+                           <li>
+                              <strong>Convergência da v4 (em andamento):</strong>{" "}
+                              MapBiomas IoU de classe 0,255 e de transição 0,200;
+                              precisão de Urgente/Alta contra alertas 2,4% no
+                              buffer de 200 m (14,6% em 1 km); Hansen/GFW
+                              Spearman 0,165. Leitura: a v4 é triagem, não
+                              validação; o campo é o teste decisivo.{" "}
+                              <a
+                                 href="https://github.com/guihirsch/orbee.online/blob/main/docs/convergencia-v4.md"
+                                 target="_blank"
+                                 rel="noreferrer"
+                                 className="font-medium text-[#2f4538] underline"
+                              >
+                                 Relatório de convergência
+                              </a>
+                              .
+                           </li>
+                        )}
                         <li>
                            Leitura da janela pós ’24: após a enchente de
                            mai/2024, queda de NDVI pode ser soterramento ou

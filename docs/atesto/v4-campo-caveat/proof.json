@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "88f0de4aa6c2a1a4e474f7a77658d970078034a3",
+  "tree_sha256": "3dd5b44fdba9aee97ddf552b002eb6ca3973a7f55492f5b82613b3883b34bc63",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "bash",
+    "-lc",
+    "set -euo pipefail; export PYTHONDONTWRITEBYTECODE=1; /tmp/atesto-v5-venv/bin/python -m pytest backend/tests -q -p no:cacheprovider"
+  ],
+  "started_at": "2026-11-30T14:58:22.107569+00:00",
+  "finished_at": "2026-11-30T14:58:41.844902+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 3611,
+    "sha256": "811b9ec06afd8e63dd9afb0e76cc7ddabbb7ebf114f13dd57c9119cd4626f59b",
+    "truncated": false
+  }
+}
