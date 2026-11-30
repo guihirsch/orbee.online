@@ -2360,11 +2360,25 @@ def main(argv=None) -> int:
                 if not unc or expected is None:
                     per_feature.append(f"{rid}: bloco ausente")
                     continue
-                for key in ("score_interval", "rank_interval",
-                            "rank_stability", "rank_unstable",
-                            "top20_probability", "baseline_rank"):
+                if (unc.get("method") != unc_doc.get("method")
+                        or unc.get("draws") != unc_doc.get("draws")
+                        or unc.get("seed") != unc_doc.get("seed")):
+                    per_feature.append(f"{rid}.method/draws/seed")
+                for key in ("score_interval", "score_p50", "score_sd",
+                            "rank_interval", "rank_stability",
+                            "rank_unstable", "top20_probability",
+                            "baseline_rank"):
                     if unc.get(key) != expected.get(key):
                         per_feature.append(f"{rid}.{key}")
+                for scenario in ("weights", "inputs", "geometry"):
+                    unc_s = (unc.get("scenarios") or {}).get(scenario) or {}
+                    exp_s = (expected.get("scenarios") or {}).get(
+                        scenario) or {}
+                    for key in ("score_interval", "rank_interval",
+                                "rank_stability", "rank_unstable"):
+                        if unc_s.get(key) != exp_s.get(key):
+                            per_feature.append(
+                                f"{rid}.scenarios.{scenario}.{key}")
                 interval = unc.get("score_interval") or []
                 score = p.get("score")
                 if (len(interval) == 2 and isinstance(score, (int, float))

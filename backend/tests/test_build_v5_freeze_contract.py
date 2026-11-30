@@ -273,6 +273,21 @@ def test_v18_rejeita_rank_instavel_fora_do_top20(v5_dir, tmp_path):
                for c in report["checks"])
 
 
+def test_v18_rejeita_cenario_por_trecho_divergente(v5_dir, tmp_path):
+    bad = _copy(v5_dir, tmp_path)
+    fc = _load(bad, "reaches.geojson")
+    fc["features"][0]["properties"]["uncertainty_v5"]["scenarios"][
+        "weights"]["rank_stability"] = 0.123
+    (bad / "reaches.geojson").write_text(json.dumps(fc))
+    _rewrite_hash(bad, "reaches.geojson")
+    report = _validate(bad, tmp_path / "bad_feature_scenario.json")
+    assert any(c["gate"] == "V18" and c["status"] == "FAIL"
+               for c in report["checks"])
+    assert any(c["gate"] == "V18"
+               and "scenarios.weights" in c["detail"]
+               for c in report["checks"])
+
+
 def test_api_latest_ignora_v5_congelada():
     from app.api.v2 import api as api_v2
     import tempfile
