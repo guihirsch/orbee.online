@@ -5,22 +5,22 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "bf841d6f3b5f521df90b117b6b5fafc1ebc09ef9",
-  "tree_sha256": "167e36ed3c17b575fde41beb845d8a9a72889c7b81e27291e86a7a7a8f79f6d9",
+  "head": "8222b4523cea4358bfcfbec9282dc0d96375edc0",
+  "tree_sha256": "bf0ebb27ac221e1b9097301e3d175cd2751c7bf75ba7a5073d02848cc134bd5f",
   "dirty": false,
   "dirty_paths": [],
   "command": [
     "bash",
     "-lc",
-    "set -euo pipefail; export PYTHONDONTWRITEBYTECODE=1; /tmp/atesto-v5-venv/bin/python -m pytest backend/tests -q -p no:cacheprovider; /tmp/atesto-v5-venv/bin/python backend/jobs/convergence_harness.py --fixture backend/tests/fixtures/convergence/synthetic_v4.json --out /tmp/atesto-v5rel-convergence.json"
+    "set -euo pipefail; export PYTHONDONTWRITEBYTECODE=1; /tmp/atesto-v5-venv/bin/python -m pytest backend/tests -q -p no:cacheprovider; /tmp/atesto-v5-venv/bin/python backend/jobs/convergence_harness.py --fixture backend/tests/fixtures/convergence/synthetic_v4.json --out /tmp/atesto-v5merge-convergence.json"
   ],
-  "started_at": "2026-11-30T20:49:43.735356+00:00",
-  "finished_at": "2026-11-30T20:50:15.011029+00:00",
+  "started_at": "2026-11-30T23:28:30.801950+00:00",
+  "finished_at": "2026-11-30T23:29:11.115354+00:00",
   "exit": 0,
   "output": {
     "path": "proof-output.txt",
-    "bytes": 6892,
-    "sha256": "77085d5520866c22e7600f3313e443291b400f3a58495497dee123487f9f32c5",
+    "bytes": 6912,
+    "sha256": "d8d85c173bd52c4ddccdb741ca85f55be30bb0001cca658be8a9d38ffa5c5693",
     "truncated": false
   }
 }
