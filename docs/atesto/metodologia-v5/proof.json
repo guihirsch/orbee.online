@@ -5,8 +5,8 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "bf445d6a973488ae27c49a2b89c5dbb1311075b0",
-  "tree_sha256": "8929f1c7f38661cd63039aa1e0038c6bf02afffd1b598171fa0c97375365b314",
+  "head": "538b2a8da740a8183c8116d7d15eec7a6f422aa9",
+  "tree_sha256": "e943cf8df5370a93b222874c75099f15b75e701a5d8711c9d2e6591cb4f44bcf",
   "dirty": false,
   "dirty_paths": [],
   "command": [
@@ -14,13 +14,13 @@
     "-lc",
     "set -euo pipefail; export PYTHONDONTWRITEBYTECODE=1; /tmp/atesto-v5-venv/bin/python -m pytest backend/tests -q -p no:cacheprovider; /tmp/atesto-v5-venv/bin/python backend/jobs/validate_basin.py --basin taquari --version v5-portfolio --out /tmp/atesto-v5-portfolio-validation.json; cd frontend; VITE_V2_STATIC=1 node node_modules/vite/bin/vite.js build"
   ],
-  "started_at": "2026-11-30T20:08:10.682703+00:00",
-  "finished_at": "2026-11-30T20:08:43.588143+00:00",
+  "started_at": "2026-11-30T20:10:49.207446+00:00",
+  "finished_at": "2026-11-30T20:11:20.167098+00:00",
   "exit": 0,
   "output": {
     "path": "proof-output.txt",
     "bytes": 8771,
-    "sha256": "d103c2b9e8fd3a5b7ea52cf92eea0d0d2c62c389a70fa3734ed86be9429adfe7",
+    "sha256": "d9f06684a8a5b1a3f4ea493294d154deff267408021a3959f662fc908641a72b",
     "truncated": false
   }
 }

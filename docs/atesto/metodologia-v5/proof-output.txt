@@ -70,7 +70,7 @@ backend/tests/test_v5_geometry.py::test_area_da_bacia_em_km2
     return round(float(shp_transform(fwd.transform, geom).area) / 1e6, 3)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-315 passed, 51 warnings in 25.36s
+315 passed, 51 warnings in 21.16s
 PASS_WITH_WARNS: 95 checagens, 0 FAIL, 9 WARN → /tmp/atesto-v5-portfolio-validation.json
 vite v5.4.19 building for production...
 transforming...
@@ -90,7 +90,7 @@ dist/assets/jpeg-JhJy4lL1.js             8.98 kB │ gzip:   3.85 kB
 dist/assets/pako.esm-BkaqWuDM.js        21.55 kB │ gzip:   7.64 kB
 dist/assets/lerc-CthFDg_i.js            63.95 kB │ gzip:  25.80 kB
 dist/assets/index-4u7kSgHE.js        1,849.83 kB │ gzip: 528.40 kB
-✓ built in 6.16s
+✓ built in 8.48s
 Browserslist: browsers data (caniuse-lite) is 15 months old. Please run:
   npx update-browserslist-db@latest
   Why you should do it regularly: https://github.com/browserslist/update-db#readme
