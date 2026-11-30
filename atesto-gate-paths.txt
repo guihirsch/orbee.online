@@ -1,0 +1,19 @@
+# Domínio de aprovação do gate Atesto (um path ou prefixo por linha).
+# Prefixo de diretório termina com "/"; arquivo é exato.
+# Fora do domínio: backend v1/services (não deployados), docs/dados gerados
+# e o portal fora de basin/Bacias (estático, sem estado publicado).
+backend/app/api/v2/
+backend/jobs/
+frontend/src/lib/apiV2.js
+frontend/src/pages/Bacias.jsx
+frontend/src/components/basin/
+.github/workflows/deploy-pages.yml
+docs/atesto/
+atesto.json
+bin/atesto-gate-required
+bin/atesto-postmerge-slugs
+tests/test_atesto_config.py
+tests/test_atesto_gate_required.py
+tests/test_atesto_postmerge_slugs.py
+.github/atesto-requirements.txt
+.github/workflows/atesto-gate.yml

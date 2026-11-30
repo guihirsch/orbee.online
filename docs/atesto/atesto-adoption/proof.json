@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "b1ed7859097eeaf981539f9a8741fbf99397ab1b",
+  "tree_sha256": "0916cbd2fd4d89cefb4377c722593e2d9b68a990aa5d02bf90cc3dcf50b771d6",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "bash",
+    "-lc",
+    "python3 tests/test_atesto_config.py && python3 tests/test_atesto_postmerge_slugs.py"
+  ],
+  "started_at": "2026-11-30T02:05:20.194282+00:00",
+  "finished_at": "2026-11-30T02:05:21.649858+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 209,
+    "sha256": "c4707e9a93663d5a16c3c5f19b63c60a9650fb8a936b4b800ae111cd2ba61498",
+    "truncated": false
+  }
+}

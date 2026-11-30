@@ -51,6 +51,7 @@ class AtestoConfigTest(unittest.TestCase):
             "atesto check --ci --base",
             "--allow-squash",
             "atesto-postmerge-slugs",
+            "atesto-gate-required",
             "--require-hashes",
             "--no-deps",
         ):
@@ -60,6 +61,31 @@ class AtestoConfigTest(unittest.TestCase):
             "cancel-in-progress: ${{ github.event_name == 'pull_request' }}",
             text,
         )
+
+    def test_sem_paths_no_trigger(self) -> None:
+        # Check required não pode depender de filtro de paths: PR fora do
+        # filtro não roda o workflow e o check fica pendente.
+        text = WORKFLOW.read_text(encoding="utf-8")
+        on_block = text.split("on:", 1)[1].split("permissions:", 1)[0]
+        on_block = "\n".join(
+            line for line in on_block.splitlines()
+            if not line.strip().startswith("#")
+        )
+        self.assertNotIn("paths:", on_block)
+        self.assertIn("atesto-gate-required", text)
+        self.assertIn("$BASE_REF:atesto-gate-paths.txt", text)
+
+    def test_dominio_de_risco(self) -> None:
+        paths = (ROOT / "atesto-gate-paths.txt").read_text(encoding="utf-8")
+        for pattern in (
+            "backend/app/api/v2/",
+            "backend/jobs/",
+            "frontend/src/components/basin/",
+            "frontend/src/pages/Bacias.jsx",
+            "docs/atesto/",
+        ):
+            with self.subTest(pattern=pattern):
+                self.assertIn(pattern, paths)
 
     def test_pstack_nao_volta(self) -> None:
         self.assertFalse(PSTACK_CONFIG.exists())

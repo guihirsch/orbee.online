@@ -10,21 +10,11 @@ name: atesto gate
 # `push: main` revalida o artefato com `--allow-squash` (tree-bound: o head
 # sai do histórico, a árvore tem de ser exatamente a provada).
 on:
+  # Sem `paths:`: um check required com filtro de paths não roda em PR
+  # fora do filtro e fica pendente para sempre. O job roda sempre e usa
+  # bin/atesto-gate-required (atesto-gate-paths.txt) para decidir.
   pull_request:
     branches: [main]
-    paths:
-      - backend/app/api/v2/api.py
-      - backend/jobs/build_basin.py
-      - frontend/src/lib/apiV2.js
-      - frontend/src/pages/Bacias.jsx
-      - .github/workflows/deploy-pages.yml
-      - docs/atesto/**
-      - atesto.json
-      - bin/atesto-postmerge-slugs
-      - tests/test_atesto_postmerge_slugs.py
-      - tests/test_atesto_config.py
-      - .github/atesto-requirements.txt
-      - .github/workflows/atesto-gate.yml
   push:
     branches: [main]
 
@@ -60,12 +50,38 @@ jobs:
             -r .github/atesto-requirements.txt
       - name: Smoke atesto --version
         run: atesto --version
-      - name: Testar gate e helper de slugs
+      - name: Testar gate e helpers
         run: |
           python3 tests/test_atesto_config.py
+          python3 tests/test_atesto_gate_required.py
           python3 tests/test_atesto_postmerge_slugs.py
+      - name: Gate é exigido para este PR?
+        id: gate_required
+        run: |
+          set -eu
+          # Domínio e helper vêm da base quando existem: um PR não pode
+          # encolher a própria lista e escapar do gate.
+          req_helper="$RUNNER_TEMP/atesto-gate-required"
+          req_paths="$RUNNER_TEMP/atesto-gate-paths.txt"
+          if git cat-file -e "$BASE_REF:bin/atesto-gate-required" 2>/dev/null; then
+            git show "$BASE_REF:bin/atesto-gate-required" > "$req_helper"
+            git show "$BASE_REF:atesto-gate-paths.txt" > "$req_paths"
+          else
+            cp bin/atesto-gate-required "$req_helper"
+            cp atesto-gate-paths.txt "$req_paths"
+          fi
+          chmod +x "$req_helper"
+          if "$req_helper" --base "$BASE_REF" --paths "$req_paths"; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "required=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Atesto (proof/review)
+        if: steps.gate_required.outputs.required == 'true'
         run: atesto check --ci --base "$BASE_REF"
+      - name: PR fora do domínio de risco
+        if: steps.gate_required.outputs.required != 'true'
+        run: echo "PR fora do domínio de risco; evidência não exigida"
 
   post-merge:
     # Prova que a evidência do PR squash-merged continua válida na main.
@@ -111,9 +127,24 @@ jobs:
             cp bin/atesto-postmerge-slugs "$slug_helper"
           fi
           chmod +x "$slug_helper"
+          req_helper="$RUNNER_TEMP/atesto-gate-required"
+          req_paths="$RUNNER_TEMP/atesto-gate-paths.txt"
+          if git cat-file -e "$base:bin/atesto-gate-required" 2>/dev/null; then
+            git show "$base:bin/atesto-gate-required" > "$req_helper"
+            git show "$base:atesto-gate-paths.txt" > "$req_paths"
+          else
+            cp bin/atesto-gate-required "$req_helper"
+            cp atesto-gate-paths.txt "$req_paths"
+          fi
+          chmod +x "$req_helper"
           slugs="$("$slug_helper" --base "$base" --head "$head")"
           if [[ -z "$slugs" ]]; then
-            echo "push sem artefato em docs/atesto; nada a verificar"
+            if "$req_helper" --base "$base" --head "$head" \
+                --paths "$req_paths"; then
+              echo "ERRO: push tocou o domínio de risco sem artefato em docs/atesto" >&2
+              exit 1
+            fi
+            echo "push fora do domínio; nada a verificar"
             exit 0
           fi
           for slug in $slugs; do

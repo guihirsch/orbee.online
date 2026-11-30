@@ -1,0 +1,62 @@
+#!/bin/bash
+# =============================================
+# bin/atesto-gate-required
+# =============================================
+# Diz se o diff <base>...<head> toca o domínio de aprovação do gate Atesto
+# (atesto-gate-paths.txt). O workflow roda o check sempre (para o check
+# required não ficar pendente em PR fora do domínio) e usa esta resposta
+# para exigir ou não a evidência.
+#
+# Saída/exit:
+#   0  o diff toca o domínio (evidência exigida)
+#   1  o diff não toca o domínio
+#   2  uso/config/base inválidos
+#
+# Uso:
+#   bin/atesto-gate-required --base <sha> [--head <ref>] [--paths <file>]
+set -euo pipefail
+
+base=""
+head="HEAD"
+paths_file="atesto-gate-paths.txt"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --base) base="${2:-}"; shift 2 ;;
+    --head) head="${2:-}"; shift 2 ;;
+    --paths) paths_file="${2:-}"; shift 2 ;;
+    *)
+      echo "uso: $0 --base <sha> [--head <ref>] [--paths <file>]" >&2
+      exit 2
+      ;;
+  esac
+done
+
+if [[ -z "$base" ]]; then
+  echo "ERRO: --base é obrigatório" >&2
+  exit 2
+fi
+if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+  echo "ERRO: base $base não resolve para um commit" >&2
+  exit 2
+fi
+if [[ ! -f "$paths_file" ]]; then
+  echo "ERRO: domínio ausente: $paths_file" >&2
+  exit 2
+fi
+
+changed="$(git diff --name-only "$base...$head")"
+
+while IFS= read -r pattern; do
+  [[ -z "$pattern" || "$pattern" == \#* ]] && continue
+  if [[ "$pattern" == */ ]]; then
+    if grep -q "^${pattern}" <<< "$changed"; then
+      exit 0
+    fi
+  else
+    if grep -qxF "$pattern" <<< "$changed"; then
+      exit 0
+    fi
+  fi
+done < "$paths_file"
+
+exit 1

@@ -7,13 +7,13 @@
 
 Consumer advisory do pstack para o OrBee.Online. O gate roda em PRs para
 `main`, valida a política de `pstack-advisory.json` contra o diff e publica o
-resultado no step summary. **Não é required check**: falha não bloqueia o
-merge.
+resultado no step summary. **Na época não era required check**: falha não
+bloqueava o merge.
 
-O checker é vendorizado em `tools/check-consumer.py` a partir de
+O checker era vendorizado em `tools/check-consumer.py` a partir de
 `guihirsch/operacao-agentes` (`pstack-core/scripts/check-consumer.py`, commit
-`95e81be96288fd278652b15e4c6ec0594e436257`). Os testes do contrato ficam em
-`tests/test_check_consumer.py`.
+`95e81be96288fd278652b15e4c6ec0594e436257`); ele e os testes do contrato
+(`tests/test_check_consumer.py`) foram removidos na adoção do Atesto.
 
 ## Política
 
@@ -90,29 +90,15 @@ SHA desse commit; em seguida adicione os artefatos em um commit separado. Como
 `review_artifacts_paths` cobre `docs/pstack/`, esse commit posterior não invalida
 o review.
 
-## Rodando localmente
+## Rodando localmente (histórico)
 
-```bash
-python3 tests/test_check_consumer.py
-python3 tools/check-consumer.py --root . --config pstack-advisory.json --base origin/main
-```
+Os comandos desta seção não existem mais: `tests/test_check_consumer.py`,
+`tools/check-consumer.py` e `pstack-advisory.json` foram removidos quando o
+Atesto entrou. O gate atual roda `atesto check --ci --base origin/main` e a
+evidência fica em `docs/atesto/<slug>/`.
 
-O segundo comando, fora de um PR, termina com status 2: o checker carrega a
-política da base (`git show origin/main:pstack-advisory.json`), para que um PR
-não enfraqueça o próprio gate, e essa config ainda não existe em `main` antes
-do merge desta instalação. Depois do merge, sem diff, ele imprime
-`pstack-gate: sem mudanças contra a base` e sai 0.
+## Bootstrap (histórico)
 
-Para testar a política e os artefatos antes de commitar, use o modo local (não
-use no CI):
-
-```bash
-python3 tools/check-consumer.py --root . --config pstack-advisory.json \
-  --base origin/main --local
-```
-
-## Bootstrap
-
-Este PR de instalação é o único que roda o gate sem a config na base. O
-workflow registra o motivo no summary e a falha é advisory. Depois do merge,
-todo PR que toque os `paths` do workflow é avaliado com a política de `main`.
+Este PR de instalação rodou o gate sem a config na base; o workflow
+registrava o motivo e a falha era advisory. O Atesto substituiu esse fluxo:
+a primeira adoção é admin-merged e o pós-merge ignora base sem `atesto.json`.
