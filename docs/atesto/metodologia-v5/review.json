@@ -4,9 +4,9 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "4ee1ca558a1dddcc8b4ee4813a28e2600f3ce99a",
-  "tree_sha256": "84e058c3ba4b84f2c638ff43b3d5df7f73391bbecb2f188e966f5b02a73256f3",
-  "intent": "v5 final congelada #25: Monte Carlo pesos/insumos/geometria, V18, 336 testes; v4 latest, v5 candidata congelada. Evid\u00eancia atualizada na integra\u00e7\u00e3o.",
+  "head": "bf841d6f3b5f521df90b117b6b5fafc1ebc09ef9",
+  "tree_sha256": "167e36ed3c17b575fde41beb845d8a9a72889c7b81e27291e86a7a7a8f79f6d9",
+  "intent": "v5 #26: relat\u00f3rio t\u00e9cnico consolidado + pacote de reprodutibilidade; docs-only, 336 testes; v4 latest e v5 candidata congelada. Evid\u00eancia final da integra\u00e7\u00e3o.",
   "verdict": "APPROVED",
   "reviewers": [
     "Orbee Bot"
