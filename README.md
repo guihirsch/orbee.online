@@ -99,6 +99,24 @@ Detalhes, casos de borda e limitações:
 python -m pytest backend/tests/test_riparian_geometry.py -q
 ```
 
+### Geometria v5 (ticket #20, preview)
+
+A v5-geometria integra HAND, buffer variável pela largura do leito, ANA/BHO
+1:250.000 como base e OSM como fallback/largura/máscaras. O build fica em
+`backend/jobs/build_v5_geometry.py`, o serviço em
+`backend/app/services/v5_geometry.py`, os testes em
+`backend/tests/test_v5_geometry.py` e
+`backend/tests/test_build_v5_contract.py`, e o gate **V14** em
+`backend/jobs/validate_basin.py`. O artefato publicado é
+`backend/data/basins/taquari/v5-geometria/` (com `coverage.json` e
+`ablation.json`) e o preview no seletor está em
+`frontend/public/data/basins/taquari/v5-geometria/`.
+
+A v4 continua `latest` no `basins.json`; a v5-geometria aparece como
+`v5-geometria (preview)`. O relatório de cobertura/ablacao fica em
+[`v2_validation/relatorio_v4_v5_geometria.md`](v2_validation/relatorio_v4_v5_geometria.md)
+e o método em [`docs/v5/06-geometria-v5.md`](docs/v5/06-geometria-v5.md).
+
 ### Modo campo (ticket #18)
 
 O modo campo (ticket #18) é aditivo: `field.json` guarda acesso, `place`,

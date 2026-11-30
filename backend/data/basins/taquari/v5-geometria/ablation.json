@@ -1,0 +1,46 @@
+{
+  "method": "paired_v4_v5_geometry",
+  "n_pairs": 78,
+  "score": {
+    "mean_v4": 0.3761,
+    "mean_v5": 0.4032,
+    "mean_delta": 0.0271,
+    "median_delta": 0.0012,
+    "min_delta": -0.3768,
+    "max_delta": 0.4866,
+    "n_v5_higher": 41,
+    "n_v5_lower": 37,
+    "n_equal": 0
+  },
+  "band_migration": {
+    "Alta->Alta": 3,
+    "Alta->Baixa": 3,
+    "Alta->Média": 7,
+    "Alta->Urgente": 6,
+    "Baixa->Alta": 3,
+    "Baixa->Baixa": 13,
+    "Baixa->Média": 2,
+    "Baixa->Urgente": 1,
+    "Média->Alta": 4,
+    "Média->Baixa": 8,
+    "Média->Média": 15,
+    "Média->Urgente": 5,
+    "Urgente->Alta": 2,
+    "Urgente->Urgente": 6
+  },
+  "band_counts": {
+    "improved": 21,
+    "worsened": 20,
+    "same": 37
+  },
+  "rank": {
+    "n": 78,
+    "spearman": 0.48764788130042863,
+    "kendall_tau": 0.3703335185001389,
+    "top_k": 20,
+    "top_k_overlap": 0.55
+  },
+  "top_k": 20,
+  "top_k_overlap": 11,
+  "top_k_overlap_frac": 0.55
+}

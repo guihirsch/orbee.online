@@ -123,6 +123,7 @@ export default function Bacias() {
    const [basin, setBasin] = useState("pardo");
    const [version, setVersion] = useState("");
    const [versions, setVersions] = useState([]);
+   const [previewVersion, setPreviewVersion] = useState("");
    const [bandFilter, setBandFilter] = useState("");
    const [reaches, setReaches] = useState(null);
    const [selectedId, setSelectedId] = useState(null);
@@ -153,6 +154,7 @@ export default function Bacias() {
             if (b) {
                setBasin(b.basin);
                setVersions(b.versions || []);
+               setPreviewVersion(b.preview || "");
                setVersion(b.latest || "");
             }
             setLoading(false);
@@ -370,6 +372,24 @@ export default function Bacias() {
                   {notice}
                </div>
             )}
+            {version && version === previewVersion && (
+               <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
+                  <strong>Preview {version}:</strong> buffer ripário variável
+                  pela largura do leito, HAND do Copernicus DEM GLO-30 e
+                  máscaras de água/urbano/estrada/infraestrutura. A cobertura
+                  é um piloto declarado no relatório; a v4 continua publicada
+                  como <em>latest</em>.{" "}
+                  <a
+                     className="underline"
+                     href="https://github.com/guihirsch/orbee.online/blob/feat/metodologia-v5/v2_validation/relatorio_v4_v5_geometria.md"
+                     target="_blank"
+                     rel="noreferrer"
+                  >
+                     Relatório de cobertura e ablação
+                  </a>
+                  .
+               </div>
+            )}
 
             {/* Barra de controles — 2 colunas no mobile, pill no desktop */}
             <div className="grid grid-cols-2 gap-2 rounded-2xl border border-gray-200 bg-white/80 p-3 shadow-sm backdrop-blur sm:flex sm:flex-wrap sm:items-center sm:rounded-full sm:px-3 sm:py-2">
@@ -400,7 +420,7 @@ export default function Bacias() {
                   >
                      {versions.map((v) => (
                         <option key={v} value={v}>
-                           {v}
+                           {v}{v === previewVersion ? " (preview)" : ""}
                         </option>
                      ))}
                   </select>
@@ -617,6 +637,46 @@ export default function Bacias() {
                            </p>
                         </div>
                      )}
+                     {manifest?.geometry && (
+                        <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Geometria v5: buffer variável, HAND e máscaras
+                           </p>
+                           <p className="mt-1">
+                              Faixa marginal do art. 4º, I (30/50/100/200/500 m)
+                              medida da margem; buffer = largura/2 + faixa, com
+                              fallback fixo de{" "}
+                              {manifest.geometry.fallback_m ?? 200} m quando a
+                              largura não foi medida. HAND do{" "}
+                              {manifest.geometry.hand?.source ||
+                                 "Copernicus DEM GLO-30"}{" "}
+                              a{" "}
+                              {manifest.geometry.hand?.resolution_m ?? 30} m,
+                              limiar de{" "}
+                              {manifest.geometry.hand?.threshold_m ?? 5} m.
+                              Máscaras removem água, urbano, estrada e
+                              infraestrutura do buffer restaurável.
+                           </p>
+                           {manifest.coverage && (
+                              <p className="mt-1 text-xs text-gray-600">
+                                 Cobertura: bacia{" "}
+                                 {manifest.coverage.basin_area_km2?.toLocaleString(
+                                    "pt-BR"
+                                 )}{" "}
+                                 km²; piloto{" "}
+                                 {pct(
+                                    manifest.coverage.pilot_fraction_of_basin
+                                 )}{" "}
+                                 da bacia;{" "}
+                                 {pct(
+                                    manifest.coverage.legal_app_fraction_mean
+                                 )}{" "}
+                                 do buffer de 200 m cai na APP legal medida.
+                                 Ablação v4×v5 e limitações no relatório.
+                              </p>
+                           )}
+                        </div>
+                     )}
                      <h3
                         className="mt-6 text-lg text-[#2f4538]"
                         style={{ fontFamily: '"Fraunces", serif' }}
@@ -652,9 +712,12 @@ export default function Bacias() {
                            </li>
                         )}
                         <li>
-                           Rios do OpenStreetMap, trechos de ~500 m
+                           {manifest?.geometry
+                              ? "Hidrografia ANA/BHO 2017 1:250.000 como base; OpenStreetMap como fallback, largura e completude"
+                              : "Rios do OpenStreetMap"}
+                           , trechos de ~500 m
                            {manifest?.buffer_m != null &&
-                              ` (faixa ${manifest.buffer_m} m)`}
+                              ` (fallback de faixa ${manifest.buffer_m} m)`}
                            {manifest?.region != null && ` · ${manifest.region}`}
                            .
                         </li>

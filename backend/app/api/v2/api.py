@@ -39,14 +39,37 @@ def _basin_dir(basin: str, version: Optional[str]) -> Path:
     if not bdir.is_dir():
         raise HTTPException(status_code=404, detail=f"Bacia desconhecida: {basin}")
     if version is None:
-        versions = sorted(p.name for p in bdir.iterdir() if p.is_dir())
-        if not versions:
+        version = _latest_version(bdir)
+        if version is None:
             raise HTTPException(status_code=404, detail=f"Bacia sem versões: {basin}")
-        version = versions[-1]
     vdir = bdir / version
     if not vdir.is_dir():
         raise HTTPException(status_code=404, detail=f"Versão inexistente: {basin}/{version}")
     return vdir
+
+
+def _preview_version(bdir: Path) -> Optional[str]:
+    """Última versão marcada com ``preview: true`` no manifest (v5+)."""
+    preview = None
+    for vdir in sorted(p for p in bdir.iterdir() if p.is_dir()):
+        manifest = vdir / "manifest.json"
+        try:
+            doc = json.loads(manifest.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        if doc.get("preview") is True:
+            preview = vdir.name
+    return preview
+
+
+def _latest_version(bdir: Path) -> Optional[str]:
+    """Versão estável mais recente; preview nunca vira latest por acidente."""
+    versions = sorted(p.name for p in bdir.iterdir() if p.is_dir())
+    if not versions:
+        return None
+    preview = _preview_version(bdir)
+    stable = [v for v in versions if v != preview]
+    return (stable or versions)[-1]
 
 
 def _read_json(path: Path) -> Any:
@@ -75,7 +98,8 @@ async def list_basins() -> JSONResponse:
             out.append({
                 "basin": bdir.name,
                 "versions": versions,
-                "latest": versions[-1] if versions else None,
+                "latest": _latest_version(bdir),
+                "preview": _preview_version(bdir),
             })
     return _ok(out)
 

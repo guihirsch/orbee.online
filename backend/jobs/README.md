@@ -319,3 +319,49 @@ confusão, IoU, precisão de Urgente/Alta e rank (Spearman/tau-b/top-k), com
 bootstrap por bloco. O padrão é bloco de 5 km e seed 42; `--block-size-m`,
 `--seed`, `--draws`, `--top-k` e `--reference-lat` sobrescrevem. A metodologia
 e as limitações estão em `docs/v5/04-harness-convergencia.md`.
+
+## build_v5_geometry.py
+
+Geometria v5 (ticket #20): lê ANA/BHO 1:250.000, OSM e Copernicus DEM
+GLO-30, monta um piloto no baixo Taquari + afluentes, mede buffer variável
+pela largura do leito, HAND e máscaras de água/urbano/estrada/infraestrutura,
+e publica `reaches.geojson`, `summary.json`, `methods.json`, `manifest.json`,
+`coverage.json` e `ablation.json` em
+`backend/data/basins/<bacia>/v5-geometria/`. A v4 não é recalculada; a
+v5-geometria é `preview` (`latest` continua `v4`).
+
+```bash
+# insumos pesados (fora do repo): BHO250, tiles DEM, OSM do piloto
+/tmp/orbee-jobs/bin/python /tmp/orbee-jobs/geometry/prep.py
+
+# build real do piloto (104 trechos amostrados; S2 por trecho/janela)
+/tmp/orbee-jobs/bin/python backend/jobs/build_v5_geometry.py \
+  --basin taquari --max-main 64 --max-trib 40 --workers 2 \
+  --out backend/data/basins/taquari/v5-geometria
+
+# contrato sintético (sem rede/geo; usa o mesmo schema e o V14)
+python backend/jobs/build_v5_geometry.py --synthetic 12 --seed 7 --out /tmp/v5
+
+# validação (V1–V12 + V14) e publicação estática
+/tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
+  --basin taquari --version v5-geometria \
+  --out backend/data/basins/taquari/v5-geometria/validation.json
+cp backend/data/basins/taquari/v5-geometria/validation.json \
+  frontend/public/data/basins/taquari/v5-geometria/validation.json
+```
+
+- **Buffer variável**: `largura/2 + faixa` do art. 4º, I; fallback fixo de
+  200 m (método, não faixa legal) quando a largura não foi medida.
+- **Largura OSM**: área do polígono d'água ÷ comprimento no trecho; recorte
+  local para lago grande não inflar. Sem polígono, fallback.
+- **HAND**: Copernicus GLO-30 30 m, distância euclidiana sem roteamento;
+  limiar default 5 m e sensibilidade 2/5/10 m.
+- **Máscaras**: água/urbano/estrada/infraestrutura OSM; MapBiomas opcional
+  (`--mapbiomas`). As estatísticas passam a ser relativas ao buffer
+  restaurável.
+- **Cobertura**: `coverage.json` declara bacia ANA, rede, piloto, APP legal,
+  máscaras, completude OSM, HAND e limitações; nada é extrapolado.
+- **Ablação**: `ablation.json` compara, no mesmo trecho/janela, buffer 200 m
+  (v4) vs buffer variável ∩ HAND ∩ máscaras (v5).
+- **Gate V14**: valida o bloco `geometry`, `coverage.json`, `ablation.json` e
+  as contagens por trecho; a v4 mantém V1–V12 e não recebe V14.

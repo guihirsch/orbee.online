@@ -19,6 +19,7 @@ v1–v4.
 | [`04-harness-convergencia.md`](04-harness-convergencia.md) | Métricas, blocos espaciais, seed, entrada/saída e uso do harness |
 | [`05-geometria-riparia.md`](05-geometria-riparia.md) | Fase 2 (prefactor): faixa marginal do Código Florestal, buffer variável por largura, recorte de linha, HAND e máscaras |
 | [`05-modo-campo.md`](05-modo-campo.md) | Modo campo (ticket #18): bases HOT/Topo, acesso, `place`, áreas protegidas, declive, export GPX/GeoJSON e kit |
+| [`06-geometria-v5.md`](06-geometria-v5.md) | Geometria v5 (ticket #20): HAND, buffer variável, ANA/OSM, máscaras, cobertura, ablação e gate V14 |
 
 
 ## Código e testes
@@ -30,10 +31,16 @@ v1–v4.
 - `backend/tests/fixtures/convergence/synthetic_v4.json` — fixture de 12
   trechos em 3 blocos, com valores conferíveis à mão.
 
-Fase 2 (prefactor de geometria, ticket #19):
+Fase 2 (prefactor de geometria, ticket #19) e integração v5-geometria
+(ticket #20):
 
 - `backend/app/services/riparian_geometry.py` — faixa marginal do Código
   Florestal, buffer variável por largura, recorte de linha, HAND e máscaras.
+- `backend/app/services/v5_geometry.py` — máscara restaurável, APP legal,
+  largura OSM, casamento v4↔v5, ablação e cobertura.
+- `backend/jobs/build_v5_geometry.py` — build real/sintético da v5-geometria.
+- `backend/tests/test_v5_geometry.py` e
+  `backend/tests/test_build_v5_contract.py` — funções puras, contrato e V14.
 - `backend/tests/test_riparian_geometry.py` — DEM 3×3 e grade UTM sintéticos,
   incluindo máscara vazia, buffer fora do raster, DEM com NaN e rio sem
   largura.
@@ -42,6 +49,7 @@ Fase 2 (prefactor de geometria, ticket #19):
 cd backend
 python -m pytest tests/test_convergence.py -q
 python -m pytest tests/test_riparian_geometry.py -q
+python -m pytest tests/test_v5_geometry.py tests/test_build_v5_contract.py -q
 python -m pytest tests -q
 ```
 
@@ -54,9 +62,11 @@ python -m pytest tests -q
   áreas protegidas, declive, export GPX/GeoJSON e kit imprimível no portal.
   O artefato aditivo é `field.json`; a v4 e o score não mudaram. Ver
   [`05-modo-campo.md`](05-modo-campo.md).
-- **#20:** integra o prefactor do #19 (buffer variável/HAND/máscaras) ao build
-  da v5: ANA/BHO + OSM, DEM 30 m/FABDEM, máscaras de não-restaurável, bacia
-  inteira + afluentes e relatório de cobertura.
+- **#20 (feito, preview):** integra o prefactor do #19 ao build da v5:
+  ANA/BHO + OSM, Copernicus GLO-30, buffer variável/HAND/máscaras, cobertura
+  da bacia + piloto do baixo Taquari, ablação v4×v5 e gate V14. A v4 continua
+  `latest`; a v5-geometria é `preview`. Ver
+  [`06-geometria-v5.md`](06-geometria-v5.md).
 - **Fases 3–4:** sinal, índice/portfólio/incerteza e congelamento da v5.
 
 

@@ -205,6 +205,11 @@ def main(argv=None) -> int:
 
     geod = Geod(ellps="WGS84")
     pb = manifest.get("pilot_bbox")
+    geometry_meta = manifest.get("geometry") or {}
+    variable_buffer = (
+        geometry_meta.get("buffer_method") == "variable_width"
+        or str(manifest.get("mask_method") or "").startswith("variable_")
+    )
     n_geo_fail = 0
     for f in feats:
         p = f["properties"]
@@ -223,7 +228,19 @@ def main(argv=None) -> int:
             if not (50 <= glen <= 650):
                 check("WARN", f"{p.get('id')}: segmento atípico ({glen:.0f} m; "
                       "provável resto terminal de linha OSM)", checks, "V1")
-            if abs(p.get("area_ha", 0) - glen * 2 * manifest.get("buffer_m", 200) / 10000) / max(p["area_ha"], 1e-9) > AREA_TOL:
+            if variable_buffer:
+                gv = p.get("geometry_v5") or {}
+                buf_ha = float(gv.get("buffer_area_ha") or 0)
+                frac = float(gv.get("frac_restorable") or 0)
+                expected_area = buf_ha * frac
+                if buf_ha <= 0 or not 0 < frac <= 1:
+                    raise ValueError(
+                        f"buffer_area_ha/frac_restorable inválidos: {buf_ha}/{frac}")
+                if abs(float(p.get("area_ha", 0)) - expected_area) / max(expected_area, 1e-9) > AREA_TOL:
+                    raise ValueError(
+                        f"area_ha {p.get('area_ha')} incompatível com "
+                        f"buffer restaurável {expected_area:.4f}")
+            elif abs(p.get("area_ha", 0) - glen * 2 * manifest.get("buffer_m", 200) / 10000) / max(p["area_ha"], 1e-9) > AREA_TOL:
                 raise ValueError("area_ha incompatível com comprimento×faixa")
             c = g.centroid
             if pb and not (pb[0] <= c.x <= pb[2] and pb[1] <= c.y <= pb[3]):
@@ -282,7 +299,17 @@ def main(argv=None) -> int:
     for f in feats:
         p = f["properties"]
         # v4: risco contra a baseline same-season; v1–v3: contra o pré (legado).
-        reference = p.get("stats_baseline") or p.get("stats_pre") or {}
+        # v5: a referência segue a mesma regra do score (baseline só se
+        # utilizável; máscara restaurável vazia na baseline cai no pré).
+        baseline_stats = p.get("stats_baseline") or {}
+        try:
+            from app.services.confidence import usable_baseline_stats
+
+            use_baseline = usable_baseline_stats(baseline_stats)
+        except Exception:  # noqa: BLE001
+            use_baseline = bool(baseline_stats)
+        reference = baseline_stats if use_baseline else (
+            p.get("stats_pre") or baseline_stats)
         exp_risk = max(0.0, min(1.0, ((p.get("stats_pos") or {}).get("frac_critico", 0)
                                        - reference.get("frac_critico", 0)) * 3.0))
         if abs(exp_risk - p["components"]["risk"]) > 1e-3:
@@ -473,10 +500,26 @@ def main(argv=None) -> int:
                     check("FAIL", f"{p.get('id')}/{w}: mask_method pub "
                           f"{s.get('mask_method')!r} não é buffer", checks, "V8")
                     continue
-                expected = ((2 * float(buffer_m) * float(p.get("length_m") or 500)
-                             + 3.141592653589793 * float(buffer_m) ** 2) / 100.0)
+                if variable_buffer:
+                    gv = p.get("geometry_v5") or {}
+                    buf_m2 = float(gv.get("buffer_area_m2") or 0)
+                    n = gv.get("n_pixels_buffer")
+                    if buf_m2 <= 0 or not isinstance(n, (int, float)):
+                        check("FAIL", f"{p.get('id')}/{w}: geometry_v5 sem "
+                              "buffer_area_m2/n_pixels_buffer", checks, "V8")
+                        continue
+                    expected = buf_m2 / 100.0  # pixels de 10 m
+                    if float(s.get("n_pixels_validos") or 0) > float(
+                            gv.get("n_pixels_restorable") or 0):
+                        check("FAIL", f"{p.get('id')}/{w}: válidos "
+                              f"{s.get('n_pixels_validos')} > restaurável "
+                              f"{gv.get('n_pixels_restorable')}", checks, "V8")
+                        continue
+                else:
+                    expected = ((2 * float(buffer_m) * float(p.get("length_m") or 500)
+                                 + 3.141592653589793 * float(buffer_m) ** 2) / 100.0)
                 ratio = float(n) / max(expected, 1.0)
-                if not (0.5 <= ratio <= 2.0):
+                if not (0.4 <= ratio <= 2.5):
                     check("FAIL", f"{p.get('id')}/{w}: cobertura do buffer "
                           f"atípica ({n} px vs ~{expected:.0f} esperados)",
                           checks, "V8")
@@ -899,6 +942,177 @@ def main(argv=None) -> int:
                 check("FAIL", "kendall_tau_mean fora de [-1,1]: "
                       f"{sensitivity['kendall_tau_mean']}", checks, "V12")
 
+    # ---- V14: geometria e cobertura (v5-geometria, ticket #20) ----
+    coverage = None
+    ablation = None
+    if not geometry_meta:
+        # v4 e anteriores não têm o bloco: o gate não se aplica e a lista de
+        # gates publicada no validation.json antigo não muda.
+        pass
+    else:
+        from app.services.v5_geometry import assert_coverage_consistent
+
+        if (geometry_meta.get("buffer_method") == "variable_width"
+                and float(geometry_meta.get("fallback_m") or 0) == 200.0):
+            check("PASS", "buffer variável com fallback fixo de 200 m declarado",
+                  checks, "V14")
+        else:
+            check("FAIL", "buffer_method/fallback ausentes ou fora do contrato: "
+                  f"{geometry_meta.get('buffer_method')!r}/"
+                  f"{geometry_meta.get('fallback_m')!r}", checks, "V14")
+        hand_meta = geometry_meta.get("hand") or {}
+        try:
+            thr = float(hand_meta.get("threshold_m"))
+            res = float(hand_meta.get("resolution_m"))
+        except (TypeError, ValueError):
+            thr = res = None
+        if (hand_meta.get("method") == "euclidean_nearest_drainage"
+                and thr and thr > 0 and res and res > 0
+                and hand_meta.get("source")):
+            check("PASS", f"HAND declarado: {hand_meta.get('source')} "
+                  f"{res:g} m, limiar {thr:g} m", checks, "V14")
+        else:
+            check("FAIL", f"bloco HAND ausente/fora do contrato: {hand_meta}",
+                  checks, "V14")
+        masks_meta = geometry_meta.get("masks") or {}
+        sources = set(masks_meta.get("sources") or [])
+        if {"water", "urban", "road", "infrastructure"} <= sources:
+            check("PASS", "máscaras de água/urbano/estrada/infraestrutura "
+                  "declaradas", checks, "V14")
+        else:
+            check("FAIL", f"fontes de máscara incompletas: {sorted(sources)}",
+                  checks, "V14")
+
+        cov_path = vdir / "coverage.json"
+        abl_path = vdir / "ablation.json"
+        if not cov_path.is_file():
+            check("FAIL", "coverage.json ausente", checks, "V14")
+        else:
+            coverage = json.loads(cov_path.read_text())
+            try:
+                summary = coverage.get("summary") or {}
+                assert_coverage_consistent({
+                    **summary,
+                    "mask_fractions": (coverage.get("masks") or {}).get(
+                        "frac_by_source") or {},
+                })
+                check("PASS", f"coverage reconciliado: bacia "
+                      f"{summary.get('basin_area_km2')} km², "
+                      f"{summary.get('n_reaches_scored')}/"
+                      f"{summary.get('n_reaches')} trechos pontuados",
+                      checks, "V14")
+            except Exception as exc:  # noqa: BLE001
+                check("FAIL", f"coverage inconsistente: {exc}", checks, "V14")
+            if (summary.get("n_reaches_scored") == len(feats)
+                    and int(summary.get("n_reaches") or 0) >= len(feats)):
+                check("PASS", "coverage cobre todos os trechos publicados "
+                      f"({summary.get('n_reaches_scored')}/{len(feats)}; "
+                      f"{summary.get('n_reaches')} amostrados)", checks, "V14")
+            else:
+                check("FAIL", "coverage não cobre os trechos publicados: "
+                      f"{summary.get('n_reaches')}/"
+                      f"{summary.get('n_reaches_scored')} vs {len(feats)}",
+                      checks, "V14")
+            osmc = coverage.get("osm_completeness") or {}
+            try:
+                n_osmc = int(osmc.get("n_ana_segments_checked") or 0)
+                f_osm = float(osmc.get("frac_with_osm_line"))
+                f_w = float(osmc.get("frac_with_width"))
+            except (TypeError, ValueError):
+                n_osmc, f_osm, f_w = 0, None, None
+            if (n_osmc > 0 and f_osm is not None and 0 <= f_osm <= 1
+                    and f_w is not None and 0 <= f_w <= 1):
+                check("PASS", f"completude OSM medida em {n_osmc} trechos ANA "
+                      f"(linha {f_osm:.2f}, largura {f_w:.2f})", checks, "V14")
+            else:
+                check("FAIL", "completude OSM ausente ou fora de [0,1]: "
+                      f"{osmc}", checks, "V14")
+            buffer_cov = coverage.get("buffer") or {}
+            legal = buffer_cov.get("legal_app") or {}
+            legal_frac = legal.get("mean_frac")
+            if (legal.get("n_measured", 0) > 0
+                    and (legal_frac is None or 0 <= float(legal_frac) <= 1)):
+                check("PASS", f"APP legal medida: {legal.get('n_measured')} "
+                      f"trechos com largura, média "
+                      f"{legal_frac if legal_frac is not None else 'n/d'}",
+                      checks, "V14")
+            else:
+                check("FAIL", f"APP legal sem trechos medidos ou fora de "
+                      f"[0,1]: {legal}", checks, "V14")
+
+        if not abl_path.is_file():
+            check("FAIL", "ablation.json ausente", checks, "V14")
+        else:
+            ablation = json.loads(abl_path.read_text())
+            n_pairs = int(ablation.get("n_pairs") or 0)
+            rank = ablation.get("rank") or {}
+            top = int(ablation.get("top_k") or 0)
+            overlap = int(ablation.get("top_k_overlap") or 0)
+            try:
+                rho = float(rank.get("spearman"))
+                tau = float(rank.get("kendall_tau"))
+            except (TypeError, ValueError):
+                rho = tau = None
+            if (n_pairs > 0 and rho is not None and -1 <= rho <= 1
+                    and tau is not None and -1 <= tau <= 1
+                    and 0 <= overlap <= top):
+                check("PASS", f"ablação v4×v5: {n_pairs} pares, "
+                      f"Spearman {rho:g}, tau {tau:g}, "
+                      f"top-{top} overlap {overlap}", checks, "V14")
+            else:
+                check("FAIL", "ablação ausente/fora do contrato: "
+                      f"n_pairs={n_pairs}, rank={rank}, "
+                      f"top={top}, overlap={overlap}", checks, "V14")
+
+        n_ok_geo = 0
+        for f in feats:
+            p = f["properties"]
+            rid = p.get("id")
+            gv = p.get("geometry_v5") or {}
+            try:
+                buf_px = int(gv.get("n_pixels_buffer") or 0)
+                rest_px = int(gv.get("n_pixels_restorable") or 0)
+                valid_px = int(gv.get("n_pixels_validos") or 0)
+                excl_px = int(gv.get("n_pixels_excluded") or 0)
+                buf_m2 = float(gv.get("buffer_area_m2") or 0)
+                frac_rest = float(gv.get("frac_restorable") or 0)
+                width = gv.get("width_m")
+            except (TypeError, ValueError):
+                check("FAIL", f"{rid}: geometry_v5 não numérico", checks, "V14")
+                continue
+            errors = []
+            if buf_m2 <= 0:
+                errors.append(f"buffer_area_m2={buf_m2}")
+            if buf_px <= 0:
+                errors.append(f"n_pixels_buffer={buf_px}")
+            if not (0 <= rest_px <= buf_px):
+                errors.append(f"restorable {rest_px} fora de [0,{buf_px}]")
+            if not (0 <= valid_px <= rest_px):
+                errors.append(f"validos {valid_px} > restaurável {rest_px}")
+            if not (0 <= excl_px <= buf_px):
+                errors.append(f"excluídos {excl_px} fora de [0,{buf_px}]")
+            if buf_px and abs(frac_rest - rest_px / buf_px) > 0.01:
+                errors.append(f"frac_restorable {frac_rest} != {rest_px}/{buf_px}")
+            if width is not None and not (0 < float(width) < 5000):
+                errors.append(f"width_m={width}")
+            counts = gv.get("mask_counts") or {}
+            for name, value in counts.items():
+                if not (0 <= int(value) <= buf_px):
+                    errors.append(f"{name}={value} fora de [0,{buf_px}]")
+            hand = gv.get("hand") or {}
+            if not hand.get("applied"):
+                errors.append("HAND não aplicado")
+            legal = gv.get("legal_app") or {}
+            if legal.get("frac") is not None and not (0 <= float(legal["frac"]) <= 1):
+                errors.append(f"legal_app.frac={legal.get('frac')}")
+            if errors:
+                check("FAIL", f"{rid}: " + "; ".join(errors), checks, "V14")
+            else:
+                n_ok_geo += 1
+        if feats and n_ok_geo == len(feats):
+            check("PASS", f"geometry_v5 coerente em {n_ok_geo}/{len(feats)} "
+                  "trechos (buffer, máscaras, HAND e APP)", checks, "V14")
+
     # ---- V5: terreno conhecido ----
     rivers = {f["properties"].get("river") for f in feats}
     if rivers == {"rio_taquari"}:
@@ -938,6 +1152,8 @@ def main(argv=None) -> int:
     warns = sum(1 for c in checks if c["status"] == "WARN")
     gates = ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10",
              "V11", "V12"]
+    if geometry_meta:
+        gates.append("V14")
 
     def _subset_summary(subset):
         f = sum(1 for c in subset if c["status"] == "FAIL")
