@@ -82,11 +82,25 @@ Conectividade da v5 (ticket #23):
 - `docs/v5/07-conectividade-v5.md` — método, normalização, cobertura,
   ablação e limitações.
 
+Custo/acesso e portfólio da v5 (ticket #24):
+
+- `backend/app/services/v5_portfolio.py` — custo de acesso/declive,
+  referência p90, otimizador top-20, cobertura, metadados e ablação.
+- `backend/jobs/build_v5_portfolio.py` — build real/sintético da v5-portfolio
+  a partir da v5-conectividade + `field.json` (OSM/DEM).
+- `backend/tests/test_v5_portfolio.py` e
+  `backend/tests/test_build_v5_portfolio_contract.py` — funções puras,
+  contrato e V17.
+- `docs/v5/08-portfolio-v5.md` — método, orçamento, resultados, ablação e
+  limitações.
+
 ```bash
 cd backend
 python -m pytest tests/test_convergence.py -q
 python -m pytest tests/test_riparian_geometry.py -q
 python -m pytest tests/test_v5_geometry.py tests/test_build_v5_contract.py -q
+python -m pytest tests/test_v5_portfolio.py \
+  tests/test_build_v5_portfolio_contract.py -q
 python -m pytest tests -q
 ```
 
@@ -113,10 +127,14 @@ python -m pytest tests -q
   1/5 km, distância ao fragmento e grafo de manchas) substituindo o
   vizinho-de-rio no componente `connectivity`; ablação v5-sinal×v5-conectividade
   e gate V16. A v4 continua `latest`; as três versões v5 são previews. Ver
-  [`07-conectividade-v5.md`](07-conectividade-v5.md). O V16 foi usado para
-  conectividade; portfólio/incerteza da Fase 4 fica para o próximo gate.
-- **Fase 4 (restante):** potencial de regeneração, custo/acesso real,
-  portfólio top-20, incerteza e congelamento da v5.
+  [`07-conectividade-v5.md`](07-conectividade-v5.md).
+- **#24 (feito, preview):** custo/acesso por trecho (OSM + DEM), substituição
+  do componente `cost` por um proxy transparente em unidades relativas e
+  portfólio top-20 sob o orçamento do top-20 individual; ablação
+  v5-conectividade×v5-portfolio e gate V17. A v4 continua `latest`; as quatro
+  versões v5 são previews. Ver [`08-portfolio-v5.md`](08-portfolio-v5.md).
+- **Fase 4 (restante):** potencial de regeneração, incerteza de
+  pesos/insumos/geometria, congelamento da v5 e validação de campo.
 
 
 ## Decisões pendentes

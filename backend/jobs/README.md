@@ -415,3 +415,60 @@ _publish(a, Path('backend/data/basins/taquari/v5-sinal'))"
   confiança.
 - **Gate V15**: valida bloco `signal`, `coverage.json`, `ablation.json` e
   `signal_v5` por trecho; V14 continua valendo pela geometria herdada.
+
+## build_v5_connectivity.py
+
+Conectividade de paisagem v5 (ticket #23): lê os trechos da v5-sinal e a
+imagem pública MapBiomas, mede floresta em 1/5 km, distância ao fragmento
+(mancha 8-conectada ≥ 1 ha) e grafo de manchas (vão ≤ 500 m), substitui o
+componente `connectivity` e publica `reaches.geojson`, `summary.json`,
+`methods.json`, `manifest.json`, `coverage.json`, `ablation.json` e
+`connectivity_graph.json` em `backend/data/basins/<bacia>/v5-conectividade/`.
+A v4 continua `latest`; a v5-conectividade é `preview` e o gate é o V16.
+
+```bash
+/tmp/atesto-v5-venv/bin/python backend/jobs/build_v5_connectivity.py \
+  --basin taquari --publish
+/tmp/atesto-v5-venv/bin/python backend/jobs/validate_basin.py \
+  --basin taquari --version v5-conectividade \
+  --out backend/data/basins/taquari/v5-conectividade/validation.json
+```
+
+## build_v5_portfolio.py
+
+Custo/acesso e portfólio v5 (ticket #24): lê os trechos da v5-conectividade e
+o `field.json` (OSM + DEM), calcula a distância à via de acesso e o declive,
+substitui o componente `cost` por um proxy transparente em unidades relativas
+de esforço e otimiza o portfólio top-20 sob o orçamento do top-20 individual.
+Publica `reaches.geojson`, `summary.json`, `methods.json`, `manifest.json`,
+`coverage.json`, `ablation.json` (conectividade herdada),
+`portfolio_ablation.json`, `portfolio.json` e `field.json` em
+`backend/data/basins/<bacia>/v5-portfolio/`. A v4 continua `latest`; o gate
+é o V17.
+
+```bash
+# 1) acesso/declive do piloto (rede; cacheia Overpass/DEM fora do repo)
+/tmp/atesto-v5-venv/bin/python backend/jobs/build_field.py \
+  --basin taquari --version v5-portfolio --margin-m 3000
+# 2) portfólio (lê <out>/field.json)
+/tmp/atesto-v5-venv/bin/python backend/jobs/build_v5_portfolio.py \
+  --basin taquari --publish
+# 3) validação (V1–V17) e contrato sintético
+/tmp/atesto-v5-venv/bin/python backend/jobs/validate_basin.py \
+  --basin taquari --version v5-portfolio \
+  --out backend/data/basins/taquari/v5-portfolio/validation.json
+python backend/jobs/build_v5_portfolio.py --synthetic 24 --seed 7 \
+  --out /tmp/v5/taquari/v5-portfolio
+```
+
+- **Acesso**: via OSM mais próxima (`track`, `unclassified`, `service`,
+  `residential`) e declive do trecho/caminho no DEM ~30 m; OSM é ODbL 1.0.
+- **Custo**: `restore_ha × (1 + 0,75·d/5 km) × (1 + 0,50·declive/30%)`,
+  em unidades relativas; sem tabela real, sem moeda. Componente
+  `cost = 1 - min(1, custo/p90)` (maior = mais barato).
+- **Portfólio**: benefício = área + área×isolamento×proximidade de
+  fragmento; bônus de 10% para trechos adjacentes no mesmo rio; orçamento =
+  custo do top-20 individual; guloso + busca local, não ótimo global.
+- **Gate V17**: valida custo transparente, fontes/licenças, cobertura,
+  portfólio/orçamento, `access_v5`/`cost_v5`/`portfolio_v5`, ablação que troca
+  só `cost`, rank estável e V14/V15/V16 herdados.

@@ -278,12 +278,13 @@ def test_basins_json_abre_v4_e_marca_v5_como_preview():
     )
     taquari = next(b for b in doc if b["basin"] == "taquari")
     assert taquari["latest"] == "v4"
-    assert taquari["preview"] == "v5-conectividade"
+    assert taquari["preview"] == "v5-portfolio"
     assert taquari["previews"] == [
-        "v5-geometria", "v5-sinal", "v5-conectividade"]
+        "v5-geometria", "v5-sinal", "v5-conectividade", "v5-portfolio"]
     assert "v5-geometria" in taquari["versions"]
     assert "v5-sinal" in taquari["versions"]
     assert "v5-conectividade" in taquari["versions"]
+    assert "v5-portfolio" in taquari["versions"]
     assert "v4" in taquari["versions"]
 
 

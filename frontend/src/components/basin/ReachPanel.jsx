@@ -201,6 +201,10 @@ export default function ReachPanel({
          : typeof p.components?.connectivity === "number"
            ? p.components.connectivity
            : null;
+   const accessV5 = p.access_v5 || null;
+   const costV5 = p.cost_v5 || null;
+   const portfolioV5 = p.portfolio_v5 || null;
+   const hasCost = Boolean(accessV5 && costV5);
    const regenSignal = p.stats_regen || {};
    const fieldAccess = field?.access || null;
    const fieldPlace = field?.place || null;
@@ -244,6 +248,11 @@ export default function ReachPanel({
                >
                   {p.band || "—"}
                </span>
+               {portfolioV5?.selected && (
+                  <span className="mb-1 inline-block rounded-full bg-amber-500 px-3 py-1 text-xs font-semibold text-white shadow-sm">
+                     Portfólio #{portfolioV5.rank}
+                  </span>
+               )}
             </div>
             {isRelative && (
                <p className="mt-2 text-xs leading-relaxed text-gray-500">
@@ -626,6 +635,124 @@ export default function ReachPanel({
             </section>
          )}
 
+         {hasCost && (
+            <section className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+               <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3
+                     className="text-lg text-[#2f4538]"
+                     style={{ fontFamily: '"Fraunces", serif' }}
+                  >
+                     Acesso e custo
+                  </h3>
+                  <span className="rounded-full bg-[#B45309] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
+                     OSM + DEM · relativo
+                  </span>
+               </div>
+               <dl className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Acesso mais próximo
+                     </dt>
+                     <dd className="mt-0.5 text-sm leading-snug text-gray-800">
+                        {accessV5.status === "ok"
+                           ? `${accessLabel(accessV5)}${
+                                accessV5.name ? ` (${accessV5.name})` : ""
+                             } · ${formatDistance(accessV5.distance_m)}`
+                           : "Sem via no raio de busca"}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Declive do trecho
+                     </dt>
+                     <dd className="mt-0.5 text-sm leading-snug text-gray-800">
+                        {slopeLabel(accessV5.reach_slope)}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Custo relativo
+                     </dt>
+                     <dd className="mt-0.5 text-sm leading-snug text-gray-800">
+                        {typeof costV5.cost_units === "number"
+                           ? `${costV5.cost_units.toFixed(2)} un.`
+                           : "—"}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Componente custo
+                     </dt>
+                     <dd className="mt-0.5 text-sm leading-snug text-gray-800">
+                        {typeof costV5.component === "number"
+                           ? costV5.component.toFixed(2)
+                           : "—"}{" "}
+                        <span className="text-[10px] text-gray-500">
+                           (maior = mais barato)
+                        </span>
+                     </dd>
+                  </div>
+               </dl>
+               <dl className="mt-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Área restaurável
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {typeof costV5.restore_ha === "number"
+                           ? `${costV5.restore_ha.toFixed(2)} ha`
+                           : "—"}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Benefício do portfólio
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {typeof portfolioV5?.benefit_ha === "number"
+                           ? `${portfolioV5.benefit_ha.toFixed(2)} ha-eq.`
+                           : "—"}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        No portfólio
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {portfolioV5?.selected
+                           ? `Sim · #${portfolioV5.rank}`
+                           : "Não"}
+                     </dd>
+                  </div>
+                  <div className="rounded-xl bg-white/80 p-2.5">
+                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        Referência do custo
+                     </dt>
+                     <dd className="mt-0.5 text-sm text-gray-800">
+                        {typeof costV5.reference_units === "number"
+                           ? `${costV5.reference_units.toFixed(2)} un.`
+                           : "—"}
+                     </dd>
+                  </div>
+               </dl>
+               <p className="mt-2 text-[11px] leading-relaxed text-gray-600">
+                  Custo = área restaurável × fator de acesso (distância à via)
+                  × fator de declive (DEM ~30 m), em unidades relativas de
+                  esforço. Não há tabela de custo real nem moeda; a referência
+                  é o p90 da versão (heurística). O portfólio top-20
+                  maximiza área ponderada por conectividade e adjacência de
+                  rio sob o orçamento do top-20 individual — heurística, não
+                  ótimo global.
+               </p>
+               <p className="mt-1 text-[10px] leading-relaxed text-gray-500">
+                  Fontes: © OpenStreetMap contributors (ODbL 1.0); DEM
+                  Mapzen/SRTM (~30 m, CC-BY 4.0). OSM é esparso no rural e o
+                  DEM inclui dossel/edificações; sem campo, é planejamento,
+                  não acurácia.
+               </p>
+            </section>
+         )}
+
          {hasField && (
             <section className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
                <div className="flex flex-wrap items-center justify-between gap-2">
@@ -659,7 +786,7 @@ export default function ReachPanel({
                      <dd className="mt-0.5 text-sm leading-snug text-gray-800">
                         {fieldSlope?.status === "ok"
                            ? slopeLabel(fieldSlope)
-                           : "DEM indisponível — pendente #24"}
+                           : "DEM indisponível nesta versão"}
                      </dd>
                   </div>
                   <div className="rounded-xl bg-white/80 p-2.5">

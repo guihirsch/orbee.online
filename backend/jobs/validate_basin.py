@@ -32,6 +32,11 @@ Bateria V1..V12 sobre os artefatos publicados por build_basin.py/build_sr.py:
      floresta 1/5 km, fragmento/grafo, normalização, pesos v4 preservados,
      coverage, ablação v5-sinal×v5-conectividade e `connectivity_v5`
      coerente por trecho.
+  V17 custo/acesso e portfólio (v5-portfolio, ticket #24): OSM+DEM por
+     trecho, custo relativo transparente (sem tabela real), pesos v4 com
+     somente o componente cost substituído, coverage, portfólio top-20 sob
+     orçamento, comparação com o top-20 individual e ablação
+     v5-conectividade×v5-portfolio.
 
 Uso:
     /tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
@@ -167,6 +172,7 @@ def main(argv=None) -> int:
             "score_ci": f["properties"].get("score_ci"),
             "connectivity_component": f["properties"].get(
                 "connectivity_component"),
+            "cost_component": f["properties"].get("cost_component"),
             "area_ha": f["properties"].get("area_ha", 5.0)} for f in feats]
     rescored = {r["id"]: r for r in score_all(raw)}
     nok = 0
@@ -218,6 +224,7 @@ def main(argv=None) -> int:
     geometry_meta = manifest.get("geometry") or {}
     signal_meta = manifest.get("signal") or {}
     connectivity_meta = manifest.get("connectivity") or {}
+    portfolio_meta = manifest.get("portfolio") or {}
     variable_buffer = (
         geometry_meta.get("buffer_method") == "variable_width"
         or str(manifest.get("mask_method") or "").startswith("variable_")
@@ -1791,6 +1798,417 @@ def main(argv=None) -> int:
             check("FAIL", f"{bad_score} trechos com escore != soma dos "
                   "componentes", checks, "V16")
 
+    # ---- V17: custo/acesso e portfólio (v5-portfolio, ticket #24) ----
+    if not portfolio_meta:
+        # v4/v5-geometria/v5-sinal/v5-conectividade não têm o bloco.
+        pass
+    else:
+        from app.services.v5_portfolio import (
+            ACCESS_HIGHWAYS,
+            PORTFOLIO_METHOD,
+            assert_portfolio_coverage_consistent,
+            cost_from_published,
+        )
+
+        def _is_num17(value):
+            return (isinstance(value, (int, float))
+                    and not isinstance(value, bool)
+                    and math.isfinite(float(value)))
+
+        port_method = (methods.get("portfolio") or {}).get("method")
+        if (portfolio_meta.get("method") == "osm_dem_access_cost_portfolio"
+                and port_method == portfolio_meta.get("method")):
+            check("PASS", "método de acesso/custo/portfólio publicado em "
+                  "manifest/methods", checks, "V17")
+        else:
+            check("FAIL", f"método do portfólio ausente/divergente: "
+                  f"manifest={portfolio_meta.get('method')!r}, "
+                  f"methods={port_method!r}", checks, "V17")
+
+        port_cost = portfolio_meta.get("cost") or {}
+        try:
+            port_ref = float(port_cost.get("reference_units"))
+        except (TypeError, ValueError):
+            port_ref = None
+        if (port_cost.get("method") == "relative_effort_units"
+                and port_cost.get("real_table") is False
+                and port_cost.get("currency") is None
+                and port_ref is not None and port_ref > 0
+                and port_cost.get("formula")
+                and port_cost.get("component_formula")):
+            check("PASS", f"custo transparente sem tabela real: referência "
+                  f"{port_ref:g} unidades de esforço, sem moeda",
+                  checks, "V17")
+        else:
+            check("FAIL", "custo/acesso fora do contrato: "
+                  f"{port_cost}", checks, "V17")
+
+        port_sources = portfolio_meta.get("sources") or {}
+        port_osm = port_sources.get("osm") or {}
+        port_dem = port_sources.get("dem") or {}
+        try:
+            port_dem_res = float(port_dem.get("resolution_m") or 0)
+        except (TypeError, ValueError):
+            port_dem_res = 0.0
+        if (port_osm.get("license") == "ODbL 1.0"
+                and set(ACCESS_HIGHWAYS) <= set(port_osm.get("classes") or [])
+                and port_dem.get("license") == "CC-BY 4.0"
+                and port_dem_res > 0):
+            check("PASS", f"fontes OSM ({', '.join(port_osm.get('classes'))}) "
+                  f"e DEM ~{port_dem_res:g} m declaradas com licença",
+                  checks, "V17")
+        else:
+            check("FAIL", f"fontes/licenças do acesso fora do contrato: "
+                  f"{port_sources}", checks, "V17")
+
+        port_meta = portfolio_meta.get("portfolio") or {}
+        try:
+            port_top = int(port_meta.get("top_n"))
+            port_max = int(port_meta.get("max_items"))
+            port_bonus = float(port_meta.get("adjacency_bonus"))
+        except (TypeError, ValueError):
+            port_top = port_max = port_bonus = None
+        if (port_meta.get("method") == PORTFOLIO_METHOD
+                and port_top == 20 and port_max == 20
+                and port_meta.get("budget_rule")
+                and port_meta.get("benefit_formula")
+                and port_bonus is not None and 0 <= port_bonus <= 1):
+            check("PASS", "portfólio top-20 declarado: orçamento, benefício "
+                  "e bônus de adjacência", checks, "V17")
+        else:
+            check("FAIL", f"portfólio fora do contrato: {port_meta}",
+                  checks, "V17")
+
+        port_score = portfolio_meta.get("score") or {}
+        port_weights = port_score.get("weights") or {}
+        port_v4_weights = {"severity": 0.35, "no_regen": 0.25,
+                           "connectivity": 0.2, "risk": 0.15, "cost": 0.05}
+        if (port_score.get("formula") == "v4_weights_cost_replaced"
+                and port_weights == port_v4_weights
+                and float(port_score.get("cost_weight") or 0) == 0.05
+                and port_score.get("ci")
+                == "v5_conectividade_ci_shifted_by_cost_delta"):
+            check("PASS", "pesos v4 preservados; só o componente cost é "
+                  "substituído", checks, "V17")
+        else:
+            check("FAIL", f"pesos/fórmula do escore fora do contrato: "
+                  f"{port_score}", checks, "V17")
+
+        port_cov = None
+        port_cov_path = vdir / "coverage.json"
+        if not port_cov_path.is_file():
+            check("FAIL", "coverage.json ausente para o portfólio",
+                  checks, "V17")
+        else:
+            port_coverage_doc = json.loads(port_cov_path.read_text())
+            port_cov = port_coverage_doc.get("portfolio") or {}
+            try:
+                assert_portfolio_coverage_consistent(port_cov)
+                pcs = port_cov.get("summary") or {}
+                if int(pcs.get("n_reaches") or 0) == len(feats):
+                    check("PASS", f"cobertura do portfólio reconciliada em "
+                          f"{len(feats)} trechos", checks, "V17")
+                else:
+                    check("FAIL", f"cobertura do portfólio: "
+                          f"{pcs.get('n_reaches')} vs {len(feats)} trechos",
+                          checks, "V17")
+                if (int(pcs.get("n_with_access") or 0)
+                        + int(pcs.get("n_without_access") or 0)
+                        == int(pcs.get("n_reaches") or 0)
+                        and int(pcs.get("n_with_slope") or 0)
+                        + int(pcs.get("n_without_slope") or 0)
+                        == int(pcs.get("n_reaches") or 0)):
+                    check("PASS", "acesso e declive com/sem dado reconciliam "
+                          "a cobertura", checks, "V17")
+                else:
+                    check("FAIL", "acesso/declive não reconciliam a cobertura",
+                          checks, "V17")
+            except Exception as exc:  # noqa: BLE001
+                check("FAIL", f"coverage do portfólio inconsistente: {exc}",
+                      checks, "V17")
+
+        port_doc = None
+        port_path = vdir / "portfolio.json"
+        port_ids = set()
+        port_budget = None
+        if not port_path.is_file():
+            check("FAIL", "portfolio.json ausente", checks, "V17")
+        else:
+            port_doc = json.loads(port_path.read_text())
+            port_selected = port_doc.get("selected") or []
+            port_ids = {str(item.get("id")) for item in port_selected}
+            port_budget = (port_doc.get("budget") or {}).get("units")
+            port_ind = port_doc.get("individual_top20") or {}
+            port_sel = port_doc.get("portfolio") or {}
+            port_gain = port_doc.get("gain") or {}
+            feats_ids = {str(f["properties"].get("id")) for f in feats}
+            try:
+                budget_f = float(port_budget)
+            except (TypeError, ValueError):
+                budget_f = None
+            try:
+                sel_cost = float(port_sel.get("cost_units"))
+                ind_cost = float(port_ind.get("cost_units"))
+            except (TypeError, ValueError):
+                sel_cost = ind_cost = None
+            if (port_doc.get("method") == "osm_dem_access_cost_portfolio"
+                    and port_doc.get("portfolio_method") == PORTFOLIO_METHOD
+                    and budget_f is not None and budget_f > 0
+                    and int((port_doc.get("budget") or {}).get("max_items")
+                            or 0) == 20):
+                check("PASS", f"portfólio publicado sob orçamento "
+                      f"{budget_f:g} unidades e top-20",
+                      checks, "V17")
+            else:
+                check("FAIL", f"orçamento/portfólio inválido: "
+                      f"budget={port_budget}, max_items="
+                      f"{(port_doc.get('budget') or {}).get('max_items')}",
+                      checks, "V17")
+            if (len(port_selected) == int(port_sel.get("n") or -1)
+                    and len(port_ids) == len(port_selected)
+                    and port_ids <= feats_ids
+                    and len(port_selected) <= 20):
+                check("PASS", f"seleção do portfólio coerente: "
+                      f"{len(port_selected)} trechos únicos do artefato",
+                      checks, "V17")
+            else:
+                check("FAIL", f"seleção do portfólio inválida: "
+                      f"{len(port_selected)} itens, "
+                      f"{len(port_ids)} ids únicos", checks, "V17")
+            if (budget_f is not None and sel_cost is not None
+                    and sel_cost <= budget_f + 1e-6
+                    and ind_cost is not None
+                    and abs(ind_cost - budget_f) <= 1e-5):
+                check("PASS", f"custo do portfólio ({sel_cost:g}) cabe no "
+                      f"orçamento do top-20 individual ({budget_f:g})",
+                      checks, "V17")
+            else:
+                check("FAIL", f"custo do portfólio estoura ou não reconcilia: "
+                      f"sel={sel_cost}, ind={ind_cost}, budget={budget_f}",
+                      checks, "V17")
+            try:
+                value_sel = float(port_sel.get("value"))
+                value_ind = float(port_ind.get("value"))
+                value_gain = float(port_gain.get("value_abs"))
+                restore_gain = float(port_gain.get("restore_ha_abs"))
+                cost_gain = float(port_gain.get("cost_abs"))
+            except (TypeError, ValueError):
+                value_sel = value_ind = value_gain = None
+                restore_gain = cost_gain = None
+            if (value_sel is not None and value_ind is not None
+                    and value_sel >= value_ind - 1e-6
+                    and abs((value_sel - value_ind) - value_gain) <= 1e-5
+                    and _is_num17(restore_gain) and _is_num17(cost_gain)):
+                check("PASS", f"ganho do portfólio vs top-20 individual: "
+                      f"valor {value_gain:+.4f} "
+                      f"({port_gain.get('value_frac')})",
+                      checks, "V17")
+            else:
+                check("FAIL", f"ganho do portfólio não reconcilia: "
+                      f"sel={value_sel}, ind={value_ind}, "
+                      f"gain={value_gain}", checks, "V17")
+            overlap_expected = len(
+                port_ids & {str(x) for x in (port_ind.get("ids") or [])})
+            if int(port_gain.get("top20_overlap") or -1) == overlap_expected:
+                check("PASS", f"overlap do top-20 reconciliado "
+                      f"({overlap_expected})", checks, "V17")
+            else:
+                check("FAIL", f"overlap do top-20 incoerente: "
+                      f"{port_gain.get('top20_overlap')} vs "
+                      f"{overlap_expected}", checks, "V17")
+
+        n_ok_port = 0
+        ranks = []
+        for f in feats:
+            p = f["properties"]
+            rid = p.get("id")
+            access = p.get("access_v5") or {}
+            cost = p.get("cost_v5") or {}
+            pv = p.get("portfolio_v5") or {}
+            pc = p.get("components") or {}
+            errors = []
+            if not access:
+                errors.append("access_v5 ausente")
+            else:
+                status = access.get("status")
+                distance = access.get("distance_m")
+                if status not in ("ok", "beyond_search_radius"):
+                    errors.append(f"access.status={status!r}")
+                if status == "ok" and (
+                        not _is_num17(distance) or float(distance) < 0):
+                    errors.append(f"access.distance_m={distance}")
+                if status == "beyond_search_radius" and distance is not None:
+                    errors.append("acesso ausente com distância publicada")
+                highway = access.get("highway")
+                if status == "ok" and highway not in ACCESS_HIGHWAYS:
+                    errors.append(f"access.highway={highway!r}")
+                if (access.get("source") or {}).get("osm") is None:
+                    errors.append("access.source.osm ausente")
+            if not cost:
+                errors.append("cost_v5 ausente")
+            else:
+                try:
+                    calc = cost_from_published(
+                        access,
+                        severity=pc.get("severity"),
+                        area_ha=p.get("area_ha"),
+                        reference_units=port_ref,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    errors.append(f"custo não reconstruído: {exc}")
+                    calc = None
+                if calc is not None:
+                    try:
+                        units = float(cost.get("cost_units"))
+                        component = float(cost.get("component"))
+                        restore = float(cost.get("restore_ha"))
+                        ref_pub = float(cost.get("reference_units"))
+                    except (TypeError, ValueError):
+                        errors.append("cost_units/component/restore_ha "
+                                      "não numéricos")
+                    else:
+                        if abs(units - float(calc["cost_units"])) > 1e-3:
+                            errors.append(
+                                f"cost_units={units} != "
+                                f"{calc['cost_units']}")
+                        if abs(component - float(calc["component"])) > 1e-3:
+                            errors.append(
+                                f"cost.component={component} != "
+                                f"{calc['component']}")
+                        if abs(restore - float(calc["restore_ha"])) > 1e-4:
+                            errors.append("restore_ha incoerente")
+                        if abs(ref_pub - float(port_ref)) > 1e-6:
+                            errors.append("reference_units divergente")
+                try:
+                    if abs(float(cost.get("component"))
+                           - float(pc.get("cost"))) > 1e-4:
+                        errors.append("component cost != components.cost")
+                    if abs(float(cost.get("component"))
+                           - float(p.get("cost_component"))) > 1e-4:
+                        errors.append("component cost != cost_component")
+                except (TypeError, ValueError):
+                    errors.append("componente cost não numérico")
+            if not pv:
+                errors.append("portfolio_v5 ausente")
+            else:
+                selected = bool(pv.get("selected"))
+                if selected != (str(rid) in port_ids):
+                    errors.append("portfolio_v5.selected != portfolio.json")
+                if bool(p.get("portfolio_selected")) != selected:
+                    errors.append("portfolio_selected incoerente")
+                if selected:
+                    rank = pv.get("rank")
+                    if not isinstance(rank, int) or rank < 1 \
+                            or rank > len(port_ids):
+                        errors.append(f"portfolio_v5.rank={rank!r}")
+                    else:
+                        ranks.append(rank)
+                    if cost and _is_num17(cost.get("cost_units")) \
+                            and _is_num17(pv.get("cost_units")) \
+                            and abs(float(cost["cost_units"])
+                                    - float(pv["cost_units"])) > 1e-6:
+                        errors.append("portfolio_v5.cost_units != cost_v5")
+                elif pv.get("rank") is not None:
+                    errors.append("trecho fora do portfólio com rank")
+                if _is_num17(pv.get("benefit_ha")):
+                    distance = (p.get("connectivity_v5") or {}).get(
+                        "distance_to_fragment_m")
+                    if distance is None:
+                        prox = 0.0
+                    elif float(distance) <= 500:
+                        prox = 1.0
+                    else:
+                        prox = max(
+                            0.0, 1.0 - (float(distance) - 500.0) / 4500.0)
+                    conn = float(pc.get("connectivity") or 0)
+                    restore = float(cost.get("restore_ha") or 0)
+                    expected = restore + conn * prox * restore
+                    if abs(float(pv["benefit_ha"]) - expected) > 1e-3:
+                        errors.append("benefit_ha não reproduz")
+            if errors:
+                check("FAIL", f"{rid}: portfólio — "
+                      + "; ".join(errors[:4]), checks, "V17")
+            else:
+                n_ok_port += 1
+        if feats and n_ok_port == len(feats):
+            check("PASS", f"access_v5/cost_v5/portfolio_v5 coerentes em "
+                  f"{n_ok_port}/{len(feats)} trechos", checks, "V17")
+        if ranks and sorted(ranks) == list(range(1, len(ranks) + 1)):
+            check("PASS", f"ranks do portfólio únicos (1..{len(ranks)})",
+                  checks, "V17")
+        elif ranks:
+            check("FAIL", f"ranks do portfólio duplicados: {sorted(ranks)}",
+                  checks, "V17")
+
+        port_abl_path = vdir / "portfolio_ablation.json"
+        if not port_abl_path.is_file():
+            check("FAIL", "portfolio_ablation.json ausente",
+                  checks, "V17")
+        else:
+            port_abd = json.loads(port_abl_path.read_text())
+            n_pairs = int(port_abd.get("n_pairs") or 0)
+            pscore = port_abd.get("score") or {}
+            prank = port_abd.get("rank") or {}
+            pcomp = port_abd.get("components_delta") or {}
+            ptop = int(port_abd.get("top_k") or 0)
+            poverlap = int(port_abd.get("top_k_overlap") or 0)
+            try:
+                prho = float(prank.get("spearman"))
+                ptau = float(prank.get("kendall_tau"))
+            except (TypeError, ValueError):
+                prho = ptau = None
+            n_delta = sum(int(pscore.get(k) or 0) for k in (
+                "n_portfolio_higher", "n_portfolio_lower", "n_equal"))
+            if (port_abd.get("method")
+                    == "paired_v5_conectividade_v5_portfolio"
+                    and n_pairs == len(feats)
+                    and n_delta == n_pairs
+                    and _is_num17(pscore.get("mean_delta"))
+                    and float(pscore["min_delta"]) <= float(
+                        pscore["mean_delta"]) <= float(pscore["max_delta"])):
+                check("PASS", f"ablação v5-conectividade×v5-portfolio: "
+                      f"{n_pairs} pares, delta médio "
+                      f"{pscore.get('mean_delta')}", checks, "V17")
+            else:
+                check("FAIL", f"ablação do portfólio fora do contrato: "
+                      f"n_pairs={n_pairs}, delta={pscore}", checks, "V17")
+            other_components = {
+                key: value for key, value in pcomp.items()
+                if key != "cost" and abs(float(value)) > 1e-4
+            }
+            if (_is_num17(pcomp.get("cost"))
+                    and not other_components
+                    and {"severity", "no_regen", "connectivity", "risk",
+                         "cost"} <= set(pcomp)):
+                check("PASS", f"ablação troca só o componente cost "
+                      f"(delta {pcomp.get('cost'):+.4f})", checks, "V17")
+            else:
+                check("FAIL", f"ablação mexeu em componentes além de cost: "
+                      f"{pcomp}", checks, "V17")
+            port_abl_meta = portfolio_meta.get("ablation") or {}
+            min_rho = float(port_abl_meta.get(
+                "rank_stable_spearman_min") or 0.8)
+            min_overlap = int(port_abl_meta.get("top_k_overlap_min") or 10)
+            if (prho is not None and prho >= min_rho
+                    and poverlap >= min(min_overlap, ptop)):
+                check("PASS", f"rank estável: Spearman {prho:g} ≥ "
+                      f"{min_rho:g}, overlap {poverlap} ≥ "
+                      f"{min(min_overlap, ptop)}", checks, "V17")
+            else:
+                check("FAIL", f"rank instável: Spearman {prho} < {min_rho} "
+                      f"ou overlap {poverlap} < {min(min_overlap, ptop)}",
+                      checks, "V17")
+            pconf = port_abd.get("confidence") or {}
+            counts_a = pconf.get("counts_conectividade") or {}
+            counts_b = pconf.get("counts_portfolio") or {}
+            if (sum(int(v or 0) for v in counts_a.values()) == n_pairs
+                    and sum(int(v or 0) for v in counts_b.values()) == n_pairs):
+                check("PASS", "confiança da ablação do portfólio reconcilia "
+                      "os pares", checks, "V17")
+            else:
+                check("FAIL", f"confiança da ablação não reconcilia: "
+                      f"{counts_a} / {counts_b} vs {n_pairs}", checks, "V17")
+
     # ---- V5: terreno conhecido ----
     rivers = {f["properties"].get("river") for f in feats}
     if rivers == {"rio_taquari"}:
@@ -1836,6 +2254,8 @@ def main(argv=None) -> int:
         gates.append("V15")
     if connectivity_meta:
         gates.append("V16")
+    if portfolio_meta:
+        gates.append("V17")
 
     def _subset_summary(subset):
         f = sum(1 for c in subset if c["status"] == "FAIL")

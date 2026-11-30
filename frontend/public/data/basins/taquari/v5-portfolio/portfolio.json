@@ -1,0 +1,799 @@
+{
+  "basin": "taquari",
+  "version": "v5-portfolio",
+  "source_version": "v5-conectividade",
+  "built_at": "2026-11-30T20:05:10.291955+00:00",
+  "synthetic": false,
+  "portfolio_method": "greedy_connectivity_area_per_budget",
+  "reference_units": 11.498846,
+  "cost": {
+    "method": "relative_effort_units",
+    "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+    "restore_ha": "severity * area_ha (buffer restaurável)",
+    "access": {
+      "highway_classes": [
+        "track",
+        "unclassified",
+        "service",
+        "residential"
+      ],
+      "primary_classes": [
+        "track",
+        "unclassified",
+        "service"
+      ],
+      "max_search_m": 20000.0,
+      "distance_definition": "menor distância entre a linha do trecho e a linha da via OSM; ponto de acesso = par mais próximo",
+      "missing_rule": "sem via no raio: distance_m=null e fator de acesso no pior caso (1.75)"
+    },
+    "slope": {
+      "source": "DEM ~30 m (Mapzen Terrarium/SRTM)",
+      "definition": "maior declive mediano entre o trecho e o caminho de acesso",
+      "reference_pct": 30.0,
+      "missing_rule": "sem DEM: fator de declive neutro (1.0) e flag no custo"
+    },
+    "reference_units": 11.498846,
+    "reference_rule": "p90 de cost_units entre os trechos com área restaurável > 0; heurística declarada",
+    "component_formula": "cost = 1 - min(1, cost_units / reference_units); maior = mais barato (mesma semântica do componente v4)",
+    "currency": null,
+    "real_table": false,
+    "note": "não há tabela de custo real no repositório; o proxy de acesso/declive/área é transparente e declarado. Não é R$ nem orçamento executável."
+  },
+  "sources": {
+    "osm": {
+      "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "queried_at": "2026-11-30T19:58:33.083211+00:00",
+      "timestamp_osm_base": "2026-11-30T19:56:30Z",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors (ODbL 1.0)",
+      "classes": [
+        "track",
+        "unclassified",
+        "service",
+        "residential"
+      ],
+      "primary_classes": [
+        "track",
+        "unclassified",
+        "service"
+      ],
+      "max_search_m": 20000.0
+    },
+    "dem": {
+      "name": "Mapzen Terrain Tiles (Terrarium)",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "CC-BY 4.0 (SRTM e outras fontes públicas)",
+      "attribution": "Mapzen Terrain Tiles / SRTM (~30 m) — CC-BY 4.0",
+      "resolution_m": 30.0,
+      "status": "ok"
+    }
+  },
+  "method": "osm_dem_access_cost_portfolio",
+  "max_items": 20,
+  "budget": {
+    "units": 171.825615,
+    "unit": "relative_effort_units",
+    "rule": "cost_of_individual_top20",
+    "max_items": 20
+  },
+  "benefit_formula": "benefit_ha = restore_ha + connectivity_component * proximity * restore_ha; proximity = 1 até 500 m e decai até 0 em 5 km; value = sum(benefit_ha) + 0.10 * sum(benefit_ha de trechos adjacentes no mesmo rio)",
+  "adjacency_bonus": 0.1,
+  "individual_top20": {
+    "ids": [
+      "reach_6af9be0817",
+      "reach_cb24bec152",
+      "reach_98f4f6a484",
+      "reach_e7f0c9b870",
+      "reach_db6bc93a1c",
+      "reach_372622d46a",
+      "reach_dca6f90c3b",
+      "reach_ba4368dcfb",
+      "reach_bb7c5b039f",
+      "reach_4347af2d1c",
+      "reach_6796a0d2d4",
+      "reach_843c516ccf",
+      "reach_7bdb4699aa",
+      "reach_fd6180b11b",
+      "reach_a9d594464b",
+      "reach_835bab3b9c",
+      "reach_32a4658c2e",
+      "reach_4cecebf8ea",
+      "reach_49f8e49636",
+      "reach_ff27f5ada1"
+    ],
+    "n": 20,
+    "cost_units": 171.825615,
+    "restore_ha": 144.390496,
+    "benefit_ha": 227.878147,
+    "adjacency_bonus_ha": 20.604744,
+    "value": 248.482891,
+    "benefit_per_cost": 1.446134,
+    "connectivity_benefit_ha": 83.487651,
+    "n_with_fragment": 20,
+    "n_with_fragment_500m": 19,
+    "nearest_fragment_area_ha_sum": 1315443.0081,
+    "mean_connectivity_component": 0.4194,
+    "n_adjacent_pairs": 8,
+    "n_adjacent_reaches": 14,
+    "bands": {
+      "Urgente": 8,
+      "Alta": 12,
+      "Média": 0,
+      "Baixa": 0
+    }
+  },
+  "portfolio": {
+    "ids": [
+      "reach_bb7c5b039f",
+      "reach_6796a0d2d4",
+      "reach_843c516ccf",
+      "reach_a9d594464b",
+      "reach_835bab3b9c",
+      "reach_49f8e49636",
+      "reach_ff27f5ada1",
+      "reach_a780993b2f",
+      "reach_69865b71bf",
+      "reach_cdef2218ca",
+      "reach_faf5d88dc2",
+      "reach_f732e3c36c",
+      "reach_4cecebf8ea",
+      "reach_ba4368dcfb",
+      "reach_54c78c4c37",
+      "reach_2cbe6aa932",
+      "reach_8ecbf9b2e8",
+      "reach_40870c3d3d",
+      "reach_25f8425f2f",
+      "reach_81d12b27ef"
+    ],
+    "n": 20,
+    "cost_units": 171.648515,
+    "restore_ha": 147.548107,
+    "benefit_ha": 247.475426,
+    "adjacency_bonus_ha": 24.104748,
+    "value": 271.580174,
+    "benefit_per_cost": 1.582188,
+    "connectivity_benefit_ha": 99.927319,
+    "n_with_fragment": 20,
+    "n_with_fragment_500m": 18,
+    "nearest_fragment_area_ha_sum": 1200.9905,
+    "mean_connectivity_component": 0.6568,
+    "n_adjacent_pairs": 13,
+    "n_adjacent_reaches": 18,
+    "bands": {
+      "Urgente": 1,
+      "Alta": 10,
+      "Média": 7,
+      "Baixa": 2
+    }
+  },
+  "gain": {
+    "value_abs": 23.097283,
+    "value_frac": 0.092953,
+    "benefit_abs": 19.597279,
+    "benefit_frac": 0.085999,
+    "restore_ha_abs": 3.157611,
+    "restore_ha_frac": 0.021869,
+    "cost_abs": -0.1771,
+    "cost_frac": -0.001031,
+    "connectivity_benefit_abs": 16.439668,
+    "connectivity_benefit_frac": 0.196911,
+    "benefit_per_cost_abs": 0.136054,
+    "benefit_per_cost_frac": 0.094081,
+    "n_adjacent_pairs_abs": 5,
+    "n_with_fragment_500m_abs": -1,
+    "top20_overlap": 9,
+    "n_common": 9
+  },
+  "selected": [
+    {
+      "id": "reach_49f8e49636",
+      "rank": 1,
+      "restore_ha": 25.947387,
+      "access": {
+        "distance_m": 615.9,
+        "distance_used_m": 615.9,
+        "factor": 1.0924,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 4.1,
+        "factor": 1.0683,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 30.280884,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.0,
+      "benefit_ha": 43.34511,
+      "connectivity_benefit_ha": 17.397723,
+      "score": 0.4724,
+      "band": "Alta",
+      "distance_to_fragment_m": 307.57
+    },
+    {
+      "id": "reach_bb7c5b039f",
+      "rank": 2,
+      "restore_ha": 24.263767,
+      "access": {
+        "distance_m": 121.0,
+        "distance_used_m": 121.0,
+        "factor": 1.0181,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 16.5,
+        "factor": 1.275,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 31.49625,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.0,
+      "benefit_ha": 42.473724,
+      "connectivity_benefit_ha": 18.209957,
+      "score": 0.6251,
+      "band": "Alta",
+      "distance_to_fragment_m": 271.34
+    },
+    {
+      "id": "reach_843c516ccf",
+      "rank": 3,
+      "restore_ha": 21.103958,
+      "access": {
+        "distance_m": 391.0,
+        "distance_used_m": 391.0,
+        "factor": 1.0587,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 2.5,
+        "factor": 1.0417,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 23.274453,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.0,
+      "benefit_ha": 33.629157,
+      "connectivity_benefit_ha": 12.525199,
+      "score": 0.545,
+      "band": "Alta",
+      "distance_to_fragment_m": 156.26
+    },
+    {
+      "id": "reach_835bab3b9c",
+      "rank": 4,
+      "restore_ha": 18.284666,
+      "access": {
+        "distance_m": 111.5,
+        "distance_used_m": 111.5,
+        "factor": 1.0167,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 9.0,
+        "factor": 1.15,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 21.378523,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.0,
+      "benefit_ha": 32.162727,
+      "connectivity_benefit_ha": 13.878061,
+      "score": 0.5201,
+      "band": "Alta",
+      "distance_to_fragment_m": 317.33
+    },
+    {
+      "id": "reach_6796a0d2d4",
+      "rank": 5,
+      "restore_ha": 10.875908,
+      "access": {
+        "distance_m": 93.8,
+        "distance_used_m": 93.8,
+        "factor": 1.0141,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 4.3,
+        "factor": 1.0717,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 11.820056,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.0,
+      "benefit_ha": 19.416759,
+      "connectivity_benefit_ha": 8.540851,
+      "score": 0.5643,
+      "band": "Alta",
+      "distance_to_fragment_m": 207.61
+    },
+    {
+      "id": "reach_faf5d88dc2",
+      "rank": 6,
+      "restore_ha": 8.671408,
+      "access": {
+        "distance_m": 366.7,
+        "distance_used_m": 366.7,
+        "factor": 1.055,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 0.0,
+        "factor": 1.0,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 9.148335,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.2044,
+      "benefit_ha": 14.66075,
+      "connectivity_benefit_ha": 5.989342,
+      "score": 0.3853,
+      "band": "Média",
+      "distance_to_fragment_m": 317.33
+    },
+    {
+      "id": "reach_ba4368dcfb",
+      "rank": 7,
+      "restore_ha": 7.565464,
+      "access": {
+        "distance_m": 402.5,
+        "distance_used_m": 402.5,
+        "factor": 1.0604,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 4.5,
+        "factor": 1.075,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 8.624099,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.25,
+      "benefit_ha": 12.145986,
+      "connectivity_benefit_ha": 4.580522,
+      "score": 0.6381,
+      "band": "Urgente",
+      "distance_to_fragment_m": 516.77
+    },
+    {
+      "id": "reach_a780993b2f",
+      "rank": 8,
+      "restore_ha": 5.021638,
+      "access": {
+        "distance_m": 1814.5,
+        "distance_used_m": 1814.5,
+        "factor": 1.2722,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 4.0,
+        "factor": 1.0667,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 6.814643,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.4074,
+      "benefit_ha": 7.773496,
+      "connectivity_benefit_ha": 2.751858,
+      "score": 0.3806,
+      "band": "Média",
+      "distance_to_fragment_m": 195.33
+    },
+    {
+      "id": "reach_69865b71bf",
+      "rank": 9,
+      "restore_ha": 3.78787,
+      "access": {
+        "distance_m": 607.3,
+        "distance_used_m": 607.3,
+        "factor": 1.0911,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 0.6,
+        "factor": 1.01,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 4.174274,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.637,
+      "benefit_ha": 6.558318,
+      "connectivity_benefit_ha": 2.770448,
+      "score": 0.2679,
+      "band": "Média",
+      "distance_to_fragment_m": 244.16
+    },
+    {
+      "id": "reach_cdef2218ca",
+      "rank": 10,
+      "restore_ha": 4.138596,
+      "access": {
+        "distance_m": 0.0,
+        "distance_used_m": 0.0,
+        "factor": 1.0,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 8.7,
+        "factor": 1.145,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 4.738692,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.5879,
+      "benefit_ha": 6.289838,
+      "connectivity_benefit_ha": 2.151242,
+      "score": 0.2066,
+      "band": "Baixa",
+      "distance_to_fragment_m": 0.0
+    },
+    {
+      "id": "reach_4cecebf8ea",
+      "rank": 11,
+      "restore_ha": 3.619427,
+      "access": {
+        "distance_m": 312.4,
+        "distance_used_m": 312.4,
+        "factor": 1.0469,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 2.5,
+        "factor": 1.0417,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 3.947187,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.6567,
+      "benefit_ha": 5.219214,
+      "connectivity_benefit_ha": 1.599787,
+      "score": 0.4816,
+      "band": "Alta",
+      "distance_to_fragment_m": 205.04
+    },
+    {
+      "id": "reach_a9d594464b",
+      "rank": 12,
+      "restore_ha": 2.660556,
+      "access": {
+        "distance_m": 131.9,
+        "distance_used_m": 131.9,
+        "factor": 1.0198,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 1.5,
+        "factor": 1.025,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 2.781066,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.7581,
+      "benefit_ha": 4.748294,
+      "connectivity_benefit_ha": 2.087738,
+      "score": 0.5212,
+      "band": "Alta",
+      "distance_to_fragment_m": 343.96
+    },
+    {
+      "id": "reach_54c78c4c37",
+      "rank": 13,
+      "restore_ha": 2.868723,
+      "access": {
+        "distance_m": 9.9,
+        "distance_used_m": 9.9,
+        "factor": 1.0015,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 12.2,
+        "factor": 1.2033,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 3.457112,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.6994,
+      "benefit_ha": 4.321444,
+      "connectivity_benefit_ha": 1.452721,
+      "score": 0.175,
+      "band": "Baixa",
+      "distance_to_fragment_m": 0.0
+    },
+    {
+      "id": "reach_ff27f5ada1",
+      "rank": 14,
+      "restore_ha": 2.2196,
+      "access": {
+        "distance_m": 59.2,
+        "distance_used_m": 59.2,
+        "factor": 1.0089,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 10.1,
+        "factor": 1.1683,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 2.616238,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.7725,
+      "benefit_ha": 3.550916,
+      "connectivity_benefit_ha": 1.331316,
+      "score": 0.4606,
+      "band": "Alta",
+      "distance_to_fragment_m": 0.0
+    },
+    {
+      "id": "reach_f732e3c36c",
+      "rank": 15,
+      "restore_ha": 1.779408,
+      "access": {
+        "distance_m": 150.5,
+        "distance_used_m": 150.5,
+        "factor": 1.0226,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 3.5,
+        "factor": 1.0583,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 1.925707,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.8325,
+      "benefit_ha": 3.206393,
+      "connectivity_benefit_ha": 1.426985,
+      "score": 0.439,
+      "band": "Média",
+      "distance_to_fragment_m": 735.35
+    },
+    {
+      "id": "reach_8ecbf9b2e8",
+      "rank": 16,
+      "restore_ha": 1.660176,
+      "access": {
+        "distance_m": 176.2,
+        "distance_used_m": 176.2,
+        "factor": 1.0264,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 3.1,
+        "factor": 1.0517,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 1.792102,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.8441,
+      "benefit_ha": 2.965406,
+      "connectivity_benefit_ha": 1.30523,
+      "score": 0.4528,
+      "band": "Alta",
+      "distance_to_fragment_m": 336.0
+    },
+    {
+      "id": "reach_25f8425f2f",
+      "rank": 17,
+      "restore_ha": 1.320361,
+      "access": {
+        "distance_m": 52.7,
+        "distance_used_m": 52.7,
+        "factor": 1.0079,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 5.7,
+        "factor": 1.095,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 1.457217,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.8733,
+      "benefit_ha": 2.106504,
+      "connectivity_benefit_ha": 0.786143,
+      "score": 0.2227,
+      "band": "Média",
+      "distance_to_fragment_m": 207.2
+    },
+    {
+      "id": "reach_81d12b27ef",
+      "rank": 18,
+      "restore_ha": 0.999706,
+      "access": {
+        "distance_m": 169.0,
+        "distance_used_m": 169.0,
+        "factor": 1.0253,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 1.0,
+        "factor": 1.0167,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 1.042116,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.9094,
+      "benefit_ha": 1.673508,
+      "connectivity_benefit_ha": 0.673802,
+      "score": 0.4573,
+      "band": "Alta",
+      "distance_to_fragment_m": 157.45
+    },
+    {
+      "id": "reach_40870c3d3d",
+      "rank": 19,
+      "restore_ha": 0.359709,
+      "access": {
+        "distance_m": 1087.3,
+        "distance_used_m": 1087.3,
+        "factor": 1.1631,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 3.6,
+        "factor": 1.06,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 0.44348,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.9614,
+      "benefit_ha": 0.622297,
+      "connectivity_benefit_ha": 0.262588,
+      "score": 0.4294,
+      "band": "Média",
+      "distance_to_fragment_m": 438.48
+    },
+    {
+      "id": "reach_2cbe6aa932",
+      "rank": 20,
+      "restore_ha": 0.399779,
+      "access": {
+        "distance_m": 87.3,
+        "distance_used_m": 87.3,
+        "factor": 1.0131,
+        "missing": false,
+        "max_factor": 1.75
+      },
+      "slope": {
+        "pct": 4.6,
+        "factor": 1.0767,
+        "missing": false,
+        "max_factor": 1.5
+      },
+      "cost_units": 0.436081,
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "currency": null,
+      "real_table": false,
+      "reference_units": 11.498846,
+      "component": 0.9621,
+      "benefit_ha": 0.605585,
+      "connectivity_benefit_ha": 0.205806,
+      "score": 0.4285,
+      "band": "Média",
+      "distance_to_fragment_m": 78.13
+    }
+  ],
+  "note": "otimização gulosa + busca local determinística, não ótimo global; o orçamento é o custo do top-20 individual, para comparação justa. Custo em unidades relativas de esforço, sem moeda e sem tabela real.",
+  "limitations": [
+    "OSM é esparso no rural e pode estar desatualizado; distância à via é uma aproximação, não um levantamento de acesso",
+    "DEM ~30 m (SRTM/Terrarium) inclui dossel/edificações; declive é indicativo, não topografia de projeto",
+    "custo em unidades relativas de esforço, sem tabela de custo real e sem moeda; não é orçamento executável",
+    "orçamento do portfólio é o custo do top-20 individual, uma referência interna para comparação — não um edital",
+    "otimização gulosa + busca local: não garante ótimo global",
+    "piloto de trechos da v5-conectividade; não extrapolar para a bacia inteira",
+    "sem campo: conectividade, custo e portfólio são hipóteses de planejamento, não acurácia"
+  ]
+}

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import BasinMap from "../components/basin/BasinMap";
 import ReachPanel from "../components/basin/ReachPanel";
 import FieldKit from "../components/basin/FieldKit";
+import PortfolioPanel from "../components/basin/PortfolioPanel";
 import AuthModal from "../components/AuthModal";
 import useAuth from "../hooks/useAuth";
 import {
@@ -10,6 +11,7 @@ import {
    getField,
    getManifest,
    getMethods,
+   getPortfolio,
    getReach,
    getReaches,
    getSrSummary,
@@ -137,6 +139,8 @@ export default function Bacias() {
    const [srInfo, setSrInfo] = useState(null);
    const [validation, setValidation] = useState(null);
    const [field, setField] = useState(null);
+   const [portfolio, setPortfolio] = useState(null);
+   const [portfolioOn, setPortfolioOn] = useState(true);
    const [kitFeature, setKitFeature] = useState(null);
    const [showMethods, setShowMethods] = useState(false);
    const [error, setError] = useState("");
@@ -196,6 +200,24 @@ export default function Bacias() {
          })
          .catch(() => {
             if (alive) setField(null);
+         });
+      return () => {
+         alive = false;
+      };
+   }, [basin, version]);
+
+   /* Portfólio top-20 (ticket #24): artefato aditivo por versão. Sem o
+    * arquivo, o painel e a camada do mapa não aparecem. */
+   useEffect(() => {
+      if (!basin || !version) return undefined;
+      let alive = true;
+      setPortfolio(null);
+      getPortfolio({ basin, version })
+         .then((doc) => {
+            if (alive) setPortfolio(doc);
+         })
+         .catch(() => {
+            if (alive) setPortfolio(null);
          });
       return () => {
          alive = false;
@@ -376,7 +398,27 @@ export default function Bacias() {
             )}
             {version && previewVersions.includes(version) && (
                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
-                  {version === "v5-conectividade" ? (
+                  {version === "v5-portfolio" ? (
+                     <>
+                        <strong>Preview {version}:</strong> custo/acesso por
+                        trecho (distância à via OSM + declive DEM) e portfólio
+                        top-20 otimizado por conectividade/área sob o
+                        orçamento do top-20 individual. O componente{" "}
+                        <code>cost</code> deixa a heurística de área e passa a
+                        ser o custo transparente em unidades relativas (sem
+                        tabela real nem moeda); os demais componentes e pesos
+                        ficam iguais. A v4 continua <em>latest</em>.{" "}
+                        <a
+                           className="underline"
+                           href="https://github.com/guihirsch/orbee.online/blob/feat/metodologia-v5/v2_validation/relatorio_v4_v5_portfolio.md"
+                           target="_blank"
+                           rel="noreferrer"
+                        >
+                           Relatório de custo/acesso e portfólio
+                        </a>
+                        .
+                     </>
+                  ) : version === "v5-conectividade" ? (
                      <>
                         <strong>Preview {version}:</strong> conectividade de
                         paisagem MapBiomas (floresta em 1/5 km, distância ao
@@ -517,6 +559,9 @@ export default function Bacias() {
                         baseLayer={baseLayer}
                         onBaseLayer={setBaseLayer}
                         field={field}
+                        portfolio={portfolio}
+                        portfolioOn={portfolioOn}
+                        onPortfolioToggle={setPortfolioOn}
                      />
                   )}
                   {/* Legenda flutuante (inferior-esquerda: o attribution do
@@ -555,6 +600,8 @@ export default function Bacias() {
                   />
                </div>
             </div>
+
+            <PortfolioPanel portfolio={portfolio} onSelect={selectReach} />
 
             {showMethods && (
                <div
@@ -774,6 +821,43 @@ export default function Bacias() {
                                     .n_series_filled ?? "—"}{" "}
                                  anos interpolados. Ablação e limitações no
                                  relatório.
+                              </p>
+                           )}
+                        </div>
+                     )}
+                     {manifest?.portfolio && (
+                        <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Custo/acesso e portfólio: OSM + DEM
+                           </p>
+                           <p className="mt-1">
+                              Acesso pela via OSM mais próxima
+                              (track/unclassified/service/residential) e
+                              declive do trecho/caminho no DEM ~30 m. Custo em
+                              unidades relativas de esforço (área restaurável ×
+                              acesso × declive), sem tabela real e sem moeda;
+                              o componente <code>cost</code> substitui a
+                              heurística de área e a referência é o p90 da
+                              versão. O portfólio top-20 maximiza área
+                              ponderada por conectividade e adjacência de rio
+                              sob o orçamento do top-20 individual.
+                           </p>
+                           {manifest.portfolio_coverage && (
+                              <p className="mt-1 text-xs text-gray-600">
+                                 Cobertura:{" "}
+                                 {manifest.portfolio_coverage.n_with_access ?? "—"}/
+                                 {manifest.portfolio_coverage.n_reaches ?? "—"}{" "}
+                                 trechos com acesso e{" "}
+                                 {manifest.portfolio_coverage.n_with_slope ?? "—"}{" "}
+                                 com declive; portfólio de{" "}
+                                 {manifest.portfolio_coverage.n_selected ?? "—"}{" "}
+                                 trechos com{" "}
+                                 {pct(
+                                    manifest.portfolio_coverage
+                                       .value_gain_frac
+                                 )}{" "}
+                                 de ganho de valor. Heurística, não ótimo
+                                 global; sem campo, é planejamento.
                               </p>
                            )}
                         </div>

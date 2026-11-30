@@ -53,6 +53,7 @@ def score_reach(
     ndvi_critical: float = 0.2,
     stats_baseline: Optional[Dict[str, Any]] = None,
     connectivity_component: Optional[float] = None,
+    cost_component: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Escore 0..1 + breakdown. Entradas: dicts `stats` do s2_service.
 
@@ -63,6 +64,9 @@ def score_reach(
     ``connectivity_component`` é o override da v5-conectividade: quando
     informado, substitui o vizinho-de-rio no componente ``connectivity`` sem
     mexer nos pesos ou nos demais componentes. ``None`` preserva v1–v5-sinal.
+    ``cost_component`` é o override da v5-portfolio: quando informado,
+    substitui a heurística ``1 - restore_ha/25`` pelo custo de
+    acesso/declive, preservando os demais componentes e os pesos.
     """
 
     def g(s: Dict[str, Any], k: str, default: float = 0.0) -> float:
@@ -99,7 +103,10 @@ def score_reach(
     risk = _clamp01(emergence * 3.0)
 
     restore_ha = severity * max(reach_area_ha, 0.0)
-    cost = _clamp01(1.0 - restore_ha / RESTORE_REF_HA)
+    if cost_component is None:
+        cost = _clamp01(1.0 - restore_ha / RESTORE_REF_HA)
+    else:
+        cost = _clamp01(cost_component)
 
     components = {
         "severity": round(severity, 4),
@@ -153,6 +160,7 @@ def score_all(
                 neigh.append(means[i + 1])
             nmean = sum(neigh) / len(neigh) if neigh else means[i]
             conn_override = r.get("connectivity_component")
+            cost_override = r.get("cost_component")
             scored = score_reach(
                 r.get("stats_pre") or {},
                 r.get("stats_pos") or {},
@@ -161,6 +169,7 @@ def score_all(
                 reach_area_ha=float(r.get("area_ha", 5.0)),
                 stats_baseline=r.get("stats_baseline"),
                 connectivity_component=conn_override,
+                cost_component=cost_override,
             )
             stats_by_window = {
                 "baseline": r.get("stats_baseline") or {},
@@ -177,6 +186,7 @@ def score_all(
                 neighbor_regen_mean=nmean,
                 reach_area_ha=float(r.get("area_ha", 5.0)),
                 connectivity_component=conn_override,
+                cost_component=cost_override,
                 seed=seed_for_reach(
                     bootstrap_seed, str(r.get("id") or "reach")
                 ),

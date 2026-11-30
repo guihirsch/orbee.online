@@ -63,9 +63,23 @@ def _preview_versions(bdir: Path) -> List[str]:
 
 
 def _preview_version(bdir: Path) -> Optional[str]:
-    """Preview mais recente (compatibilidade do seletor)."""
+    """Preview mais recente.
+
+    A ordem alfabética não é cronológica (`v5-sinal` > `v5-portfolio`), então
+    usa o `built_at` do manifest e cai no nome apenas como desempate.
+    """
     previews = _preview_versions(bdir)
-    return previews[-1] if previews else None
+    if not previews:
+        return None
+
+    def built_at(name: str) -> str:
+        try:
+            doc = json.loads((bdir / name / "manifest.json").read_text())
+        except (OSError, json.JSONDecodeError):
+            return ""
+        return str(doc.get("built_at") or "")
+
+    return max(previews, key=lambda name: (built_at(name), name))
 
 
 def _latest_version(bdir: Path) -> Optional[str]:
@@ -110,7 +124,7 @@ async def list_basins() -> JSONResponse:
                 "basin": bdir.name,
                 "versions": versions,
                 "latest": _latest_version(bdir),
-                "preview": previews[-1] if previews else None,
+                "preview": _preview_version(bdir),
                 "previews": previews,
             })
     return _ok(out)
@@ -202,6 +216,19 @@ async def get_field(
     """
     vdir = _basin_dir(basin, version)
     return _ok(_read_json(vdir / "field.json"))
+
+
+@router.get("/portfolio")
+async def get_portfolio(
+    basin: str = Query("pardo"),
+    version: Optional[str] = Query(None),
+) -> JSONResponse:
+    """Portfólio top-20 da v5-portfolio (custo/acesso e comparação).
+
+    404 em versões sem o artefato; o portal cai no payload antigo.
+    """
+    vdir = _basin_dir(basin, version)
+    return _ok(_read_json(vdir / "portfolio.json"))
 
 
 def _sr_summary(vdir: Path) -> Optional[Dict[str, Any]]:

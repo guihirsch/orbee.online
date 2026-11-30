@@ -160,6 +160,7 @@ def bootstrap_score_ci(
     quantiles: Sequence[float] = CI_QUANTILES,
     score_fn: Optional[Callable[..., Dict[str, Any]]] = None,
     connectivity_component: Optional[float] = None,
+    cost_component: Optional[float] = None,
 ) -> List[float]:
     """Bootstrap do escore reamostrando os pixels válidos de cada janela.
 
@@ -212,6 +213,7 @@ def bootstrap_score_ci(
             reach_area_ha=reach_area_ha,
             stats_baseline=window_stats.get("baseline"),
             connectivity_component=connectivity_component,
+            cost_component=cost_component,
         )
         scores[i] = float(out["score"])
 
@@ -230,6 +232,7 @@ def confidence_fields(
     draws: int = BOOTSTRAP_DRAWS,
     ndvi_critical: float = DEFAULT_NDVI_CRITICAL,
     connectivity_component: Optional[float] = None,
+    cost_component: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Campos publicados por trecho: n_cenas_min, valid_fraction, CI, confidence.
 
@@ -261,6 +264,7 @@ def confidence_fields(
             draws=draws,
             ndvi_critical=ndvi_critical,
             connectivity_component=connectivity_component,
+            cost_component=cost_component,
         )
 
     return {
