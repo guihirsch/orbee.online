@@ -1,0 +1,50 @@
+{
+  "name": "synthetic_v4",
+  "description": "Fixture sintético do harness de convergência: 3 blocos espaciais x 4 trechos, bandas e referências desenhadas para métricas conferíveis à mão. Não representa dados reais do Taquari.",
+  "block_size_m": 2000.0,
+  "seed": 42,
+  "top_k": 4,
+  "reaches": [
+    {"id": "r01", "band": "Urgente", "score": 0.90, "centroid": [-52.001, -29.501]},
+    {"id": "r02", "band": "Urgente", "score": 0.80, "centroid": [-52.000, -29.500]},
+    {"id": "r03", "band": "Alta", "score": 0.70, "centroid": [-51.999, -29.499]},
+    {"id": "r04", "band": "Alta", "score": 0.60, "centroid": [-51.998, -29.498]},
+    {"id": "r05", "band": "Alta", "score": 0.55, "centroid": [-51.901, -29.501]},
+    {"id": "r06", "band": "Média", "score": 0.50, "centroid": [-51.900, -29.500]},
+    {"id": "r07", "band": "Média", "score": 0.40, "centroid": [-51.899, -29.499]},
+    {"id": "r08", "band": "Baixa", "score": 0.30, "centroid": [-51.898, -29.498]},
+    {"id": "r09", "band": "Alta", "score": 0.78, "centroid": [-52.001, -29.401]},
+    {"id": "r10", "band": "Média", "score": 0.45, "centroid": [-52.000, -29.400]},
+    {"id": "r11", "band": "Baixa", "score": 0.20, "centroid": [-51.999, -29.399]},
+    {"id": "r12", "band": "Baixa", "score": 0.10, "centroid": [-51.998, -29.398]}
+  ],
+  "references": {
+    "mapbiomas": {
+      "type": "binary",
+      "description": "Referência sintética de pastagem/desmatamento (1 = não-floresta).",
+      "labels": {
+        "r01": 1, "r02": 1, "r03": 0, "r04": 0,
+        "r05": 1, "r06": 1, "r07": 0, "r08": 0,
+        "r09": 1, "r10": 0, "r11": 0, "r12": 1
+      }
+    },
+    "alertas": {
+      "type": "binary",
+      "description": "Referência sintética de alerta recente (1 = alerta).",
+      "labels": {
+        "r01": 1, "r02": 0, "r03": 1, "r04": 0,
+        "r05": 1, "r06": 0, "r07": 0, "r08": 0,
+        "r09": 1, "r10": 0, "r11": 0, "r12": 0
+      }
+    },
+    "hansen": {
+      "type": "continuous",
+      "description": "Referência sintética de perda florestal (fração 0..1; maior = mais perda).",
+      "values": {
+        "r01": 0.40, "r02": 0.30, "r03": 0.10, "r04": 0.00,
+        "r05": 0.50, "r06": 0.20, "r07": 0.05, "r08": 0.00,
+        "r09": 0.35, "r10": 0.15, "r11": 0.00, "r12": 0.60
+      }
+    }
+  }
+}

@@ -1,0 +1,986 @@
+{
+  "basin": "taquari",
+  "version": "v5-sinal",
+  "validated_at": "2026-11-30T23:55:21.182428+00:00",
+  "gates": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15"
+  ],
+  "gate_map": {
+    "V13": "convergência da v4 (schema, n, fontes, limitações e hashes)",
+    "V14": "geometria/cobertura (buffer variável ou fallback, HAND, máscaras)",
+    "V15": "sinal/ablação (S1, NDMI/EVI/SAVI, série, gap-fill, cobertura)"
+  },
+  "n_checks": 73,
+  "n_fail": 0,
+  "n_warn": 9,
+  "verdict": "PASS_WITH_WARNS",
+  "verdicts": {
+    "consistency": {
+      "gates": [
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15"
+      ],
+      "n_checks": 72,
+      "n_fail": 0,
+      "n_warn": 8,
+      "verdict": "PASS_WITH_WARNS"
+    },
+    "crosscheck_v7": {
+      "gates": [
+        "V7"
+      ],
+      "n_checks": 1,
+      "n_fail": 0,
+      "n_warn": 1,
+      "verdict": "PASS_WITH_WARNS"
+    },
+    "overall": {
+      "gates": [
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15"
+      ],
+      "n_checks": 73,
+      "n_fail": 0,
+      "n_warn": 9,
+      "verdict": "PASS_WITH_WARNS"
+    }
+  },
+  "checks": [
+    {
+      "gate": "V1",
+      "status": "PASS",
+      "detail": "pesos somam 1"
+    },
+    {
+      "gate": "V1",
+      "status": "PASS",
+      "detail": "score/banda/componentes reexecutados em 78 trechos"
+    },
+    {
+      "gate": "V1",
+      "status": "PASS",
+      "detail": "summary/manifest reconciliam (78 trechos, {'Urgente': 8, 'Alta': 17, 'Média': 33, 'Baixa': 20})"
+    },
+    {
+      "gate": "V1",
+      "status": "PASS",
+      "detail": "78 geometrias válidas (~500 m, centroides no piloto)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_49c0819492/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "WARN",
+      "detail": "reach_c4cfb8dfe6/stats_pos: n_cenas=2 < top_n=3 (janela apertada; déficit de cobertura)"
+    },
+    {
+      "gate": "V2",
+      "status": "PASS",
+      "detail": "intervalos S2 íntegros; déficits só como WARN"
+    },
+    {
+      "gate": "V3",
+      "status": "PASS",
+      "detail": "queda pre→pos em 78/78 comparáveis (dano do evento)"
+    },
+    {
+      "gate": "V3",
+      "status": "WARN",
+      "detail": "recuperação pos→regen só em 70/78 comparáveis"
+    },
+    {
+      "gate": "V3",
+      "status": "PASS",
+      "detail": "risk = surgimento de criticidade em todos"
+    },
+    {
+      "gate": "V4",
+      "status": "WARN",
+      "detail": "sem sr_summary (versão sem SR)"
+    },
+    {
+      "gate": "V7",
+      "status": "WARN",
+      "detail": "sem crosscheck.json (Fase A não rodada p/ esta versão; v4 exige a janela regen 2026)"
+    },
+    {
+      "gate": "V8",
+      "status": "PASS",
+      "detail": "buffer_m=200.0 m, máscara=variable_riparian_buffer_hand_masked"
+    },
+    {
+      "gate": "V8",
+      "status": "PASS",
+      "detail": "bbox derivado do buffer + margem (30.0 m)"
+    },
+    {
+      "gate": "V8",
+      "status": "PASS",
+      "detail": "search_bbox do build dentro do WGS84: [-52.573409, -29.929812, -51.718292, -29.050781]"
+    },
+    {
+      "gate": "V8",
+      "status": "PASS",
+      "detail": "máscara do buffer cobriu 390/390 trechos×janelas com contagem de pixels compatível"
+    },
+    {
+      "gate": "V9",
+      "status": "PASS",
+      "detail": "baseline=['2023-06-01', '2023-08-31'] declarada no manifest"
+    },
+    {
+      "gate": "V9",
+      "status": "PASS",
+      "detail": "baseline_window reconciliado entre manifest/methods"
+    },
+    {
+      "gate": "V9",
+      "status": "PASS",
+      "detail": "baseline/pos/regen na mesma estação (jun–ago)"
+    },
+    {
+      "gate": "V9",
+      "status": "PASS",
+      "detail": "baseline presente em 78/78 trechos"
+    },
+    {
+      "gate": "V10",
+      "status": "PASS",
+      "detail": "confiança/CI coerentes em 78/78 trechos (low 4, medium 1, high 73)"
+    },
+    {
+      "gate": "V10",
+      "status": "PASS",
+      "detail": "summary.confidence_counts reconciliado"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "método publicado: band_method=percentile (bandas relativas à distribuição da versão)"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "fatias 10/25/40/25 publicadas"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "cortes p25/p65/p90 ordenados: Média≥0.2575 < Alta≥0.4459 < Urgente≥0.6942"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "cortes absolutos antigos preservados (0,66/0,40/0,20) para comparação"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "cortes conferem com os percentis da distribuição ({'Urgente': 0.6942, 'Alta': 0.4459, 'Média': 0.2575, 'Baixa': 0.0})"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "bandas conferem com cortes+CI em 78 trechos (2 rebaixados por CI)"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "distribuição pontual segue as fatias {'Média': 31, 'Baixa': 20, 'Urgente': 8, 'Alta': 19}"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "contagens pós-CI reconciliam: {'Média': 33, 'Baixa': 20, 'Urgente': 8, 'Alta': 17}"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "summary.band_counts/band_method reconciliados"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "manifest.band_method/band_cutoffs reconciliados"
+    },
+    {
+      "gate": "V11",
+      "status": "PASS",
+      "detail": "quatro bandas populadas"
+    },
+    {
+      "gate": "V12",
+      "status": "PASS",
+      "detail": "método publicado: 1000 sorteios Dirichlet (concentração 50.0, seed 42, top-20)"
+    },
+    {
+      "gate": "V12",
+      "status": "PASS",
+      "detail": "resumo reconciliado: overlap 0.9461, tau 0.9345, 4 instáveis no top-20"
+    },
+    {
+      "gate": "V12",
+      "status": "PASS",
+      "detail": "rank_stability reconciliado por trecho em 78 features; 4 do top-20 sinalizados"
+    },
+    {
+      "gate": "V13",
+      "status": "PASS",
+      "detail": "convergencia_v4.json schema convergencia_v4/v1; n=144 trechos reconciliado com o design"
+    },
+    {
+      "gate": "V13",
+      "status": "PASS",
+      "detail": "convergencia_v4.json: 7 fontes e limitações declaradas para 9 referências"
+    },
+    {
+      "gate": "V13",
+      "status": "PASS",
+      "detail": "hashes SHA-256 de 8 artefatos da v4 conferem"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "buffer por trecho reconciliado no manifest: 45 variable_width + 33 fixed_fallback (variable_width_with_fixed_fallback)"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "fallback fixo de 200 m declarado como método, não como faixa legal"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "HAND declarado: Copernicus DEM GLO-30 Public (2024_1) 30 m, limiar 5 m"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "máscaras de água/urbano/estrada/infraestrutura declaradas"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "coverage reconciliado: bacia 27151.837 km², 78/104 trechos pontuados"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "coverage publica o método real do buffer por trecho (2 método(s), 78 trechos)"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "coverage cobre todos os trechos publicados (78/78; 104 amostrados)"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "completude OSM medida em 777 trechos ANA (linha 0.42, largura 0.22)"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "APP legal medida: 45 trechos com largura, média 0.9805"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "ablação v4×v5: 78 pares, Spearman 0.91181, tau 0.780886, top-20 overlap 14"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "geometry_v5 coerente em 78/78 trechos (buffer, máscaras, HAND e APP)"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "método de sinal publicado em manifest/methods"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "índices ópticos declarados: ['ndvi', 'ndmi', 'evi', 'savi']"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "SAR declarado: Sentinel-1 RTC VV/VH"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "série declarada: 2019–2026, jun–ago"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "gap-fill declarado: S2 → Landsat → interpolação (máx. 2 anos)"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "escore v4 preservado (NDVI na calibração v4; sinal muda observações, não pesos)"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "cobertura do sinal reconciliada em 78 trechos"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "janelas esperadas = 78×5"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "S1 em 78 trechos; 624 observações anuais"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "cobertura por janela reconcilia o manifest"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "janelas sem pixel válido declaradas (0)"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "ablação pareada v5-geometria×v5-sinal: 78 pares, delta médio -0.0327"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "rank da ablação: Spearman 0.91181, tau 0.780886, top-20 overlap 14"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "rank estável: Spearman 0.91181 ≥ 0.8, overlap 14 ≥ 10"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "confiança da ablação reconcilia os pares"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "confiança menos saturada: low 31 → 4"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "componentes do escore presentes na ablação"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "confiança publicada reconciliada: {'high': 73, 'low': 4, 'medium': 1}"
+    },
+    {
+      "gate": "V15",
+      "status": "PASS",
+      "detail": "signal_v5 coerente em 78/78 trechos (série, gap-fill, janelas, SAR)"
+    },
+    {
+      "gate": "V5",
+      "status": "WARN",
+      "detail": "rios mistos: ['arroio_castelhano', 'arroio_do_couto', 'arroio_dos_pinheiros', 'arroio_forquetinha', 'arroio_grande', 'arroio_jacar', 'arroio_jacarezinho', 'arroio_marcelino', 'arroio_marrec_o', 'arroio_pedras_brancas', 'arroio_po_o_d_antas', 'arroio_putinga', 'arroio_sampaio', 'arroio_taquari_mirim', 'rio_das_antas', 'rio_f_o', 'rio_forqueta', 'rio_guapor', 'rio_pardinho', 'rio_taquari']"
+    },
+    {
+      "gate": "V5",
+      "status": "WARN",
+      "detail": "ordens não-sequenciais (várias linhas OSM): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5, 14, 16, 17, 18, 19, 22, 23, 24, 28, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]"
+    },
+    {
+      "gate": "V6",
+      "status": "WARN",
+      "detail": "pesos SR fora do alcance (não recomputado)"
+    },
+    {
+      "gate": "V6",
+      "status": "WARN",
+      "detail": "gap de proveniência: IDs das cenas STAC por trecho/janela (só n_cenas registrado) (registrar no próximo build)"
+    }
+  ],
+  "limits": "sem verdade de campo: veredito máximo = consistente + fisicamente plausível + SR fiel; escore é prospecção, não diagnóstico.",
+  "sensitivity": {
+    "method": "dirichlet_weights",
+    "draws": 1000,
+    "concentration": 50.0,
+    "seed": 42,
+    "top_n": 20,
+    "effective_top_n": 20,
+    "n_reaches": 78,
+    "weights": {
+      "severity": 0.35,
+      "no_regen": 0.25,
+      "connectivity": 0.2,
+      "risk": 0.15,
+      "cost": 0.05
+    },
+    "component_order": [
+      "severity",
+      "no_regen",
+      "connectivity",
+      "risk",
+      "cost"
+    ],
+    "rank_stability_definition": "fração dos sorteios em que o trecho permanece no top-20",
+    "rank_stability_threshold": 0.9,
+    "robust_thresholds": {
+      "top20_overlap_mean": 0.9,
+      "kendall_tau_mean": 0.9,
+      "moderate_overlap_mean": 0.75,
+      "moderate_kendall_tau_mean": 0.75
+    },
+    "top20_overlap_mean": 0.9461,
+    "kendall_tau_mean": 0.9345,
+    "top20_robust": "robust",
+    "n_rank_unstable": 4,
+    "rank_unstable": [
+      {
+        "id": "reach_835bab3b9c",
+        "baseline_rank": 17,
+        "rank_stability": 0.852,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_8fd97d2dda",
+        "baseline_rank": 18,
+        "rank_stability": 0.896,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_2cbe6aa932",
+        "baseline_rank": 19,
+        "rank_stability": 0.601,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_a9d594464b",
+        "baseline_rank": 20,
+        "rank_stability": 0.594,
+        "rank_unstable": true
+      }
+    ],
+    "reaches": [
+      {
+        "id": "reach_6af9be0817",
+        "baseline_rank": 1,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_e7f0c9b870",
+        "baseline_rank": 2,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_98f4f6a484",
+        "baseline_rank": 3,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_dca6f90c3b",
+        "baseline_rank": 4,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_4347af2d1c",
+        "baseline_rank": 5,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_cb24bec152",
+        "baseline_rank": 6,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7bdb4699aa",
+        "baseline_rank": 7,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_fd6180b11b",
+        "baseline_rank": 8,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ba4368dcfb",
+        "baseline_rank": 9,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_db6bc93a1c",
+        "baseline_rank": 10,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_372622d46a",
+        "baseline_rank": 11,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_32a4658c2e",
+        "baseline_rank": 12,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_bb7c5b039f",
+        "baseline_rank": 13,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_6796a0d2d4",
+        "baseline_rank": 14,
+        "rank_stability": 1.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_843c516ccf",
+        "baseline_rank": 15,
+        "rank_stability": 0.994,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_4cecebf8ea",
+        "baseline_rank": 16,
+        "rank_stability": 0.985,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_835bab3b9c",
+        "baseline_rank": 17,
+        "rank_stability": 0.852,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_8fd97d2dda",
+        "baseline_rank": 18,
+        "rank_stability": 0.896,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_2cbe6aa932",
+        "baseline_rank": 19,
+        "rank_stability": 0.601,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_a9d594464b",
+        "baseline_rank": 20,
+        "rank_stability": 0.594,
+        "rank_unstable": true
+      },
+      {
+        "id": "reach_49f8e49636",
+        "baseline_rank": 21,
+        "rank_stability": 0.225,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ff27f5ada1",
+        "baseline_rank": 22,
+        "rank_stability": 0.361,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_9dd9de320b",
+        "baseline_rank": 23,
+        "rank_stability": 0.304,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_62c87854ff",
+        "baseline_rank": 24,
+        "rank_stability": 0.012,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_20f93efaab",
+        "baseline_rank": 25,
+        "rank_stability": 0.016,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_81d12b27ef",
+        "baseline_rank": 26,
+        "rank_stability": 0.072,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_908b5ba0f2",
+        "baseline_rank": 27,
+        "rank_stability": 0.002,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_0178da30d1",
+        "baseline_rank": 28,
+        "rank_stability": 0.055,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_f732e3c36c",
+        "baseline_rank": 29,
+        "rank_stability": 0.001,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_40870c3d3d",
+        "baseline_rank": 30,
+        "rank_stability": 0.001,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_8ecbf9b2e8",
+        "baseline_rank": 31,
+        "rank_stability": 0.001,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_a780993b2f",
+        "baseline_rank": 32,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_faf5d88dc2",
+        "baseline_rank": 33,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7e9a2cc9d5",
+        "baseline_rank": 34,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_0a58bb69d9",
+        "baseline_rank": 35,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_55356c6855",
+        "baseline_rank": 36,
+        "rank_stability": 0.028,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2d6e1f8493",
+        "baseline_rank": 37,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_448329db44",
+        "baseline_rank": 38,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_6d90e649ad",
+        "baseline_rank": 39,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_687aaadbe5",
+        "baseline_rank": 40,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_a5287a522a",
+        "baseline_rank": 41,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_b648109f2a",
+        "baseline_rank": 42,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7bb44282bf",
+        "baseline_rank": 43,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_49c0819492",
+        "baseline_rank": 44,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_d723cdc553",
+        "baseline_rank": 45,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_95cf0d04b3",
+        "baseline_rank": 46,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_5b2fa1da89",
+        "baseline_rank": 47,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_601e5d6fca",
+        "baseline_rank": 48,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_7ccd2cb609",
+        "baseline_rank": 49,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_37b1a1dd67",
+        "baseline_rank": 50,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_846ada6145",
+        "baseline_rank": 51,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_26fc753071",
+        "baseline_rank": 52,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_c69a44c01c",
+        "baseline_rank": 53,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_718c0796c4",
+        "baseline_rank": 54,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_870d157baf",
+        "baseline_rank": 55,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_be0de17e95",
+        "baseline_rank": 56,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_69865b71bf",
+        "baseline_rank": 57,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_79ca3747b4",
+        "baseline_rank": 58,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_cdef2218ca",
+        "baseline_rank": 59,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_774cce1624",
+        "baseline_rank": 60,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_6cc31ecf7e",
+        "baseline_rank": 61,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_c65a0f4801",
+        "baseline_rank": 62,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_25f8425f2f",
+        "baseline_rank": 63,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_c4cfb8dfe6",
+        "baseline_rank": 64,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ef177531aa",
+        "baseline_rank": 65,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_059816bd3c",
+        "baseline_rank": 66,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_3d2260e92f",
+        "baseline_rank": 67,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_6f26590440",
+        "baseline_rank": 68,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_5c820360da",
+        "baseline_rank": 69,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ec0fa7ec87",
+        "baseline_rank": 70,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_65ebf1c9f5",
+        "baseline_rank": 71,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_9ae61973a6",
+        "baseline_rank": 72,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_2605fe1667",
+        "baseline_rank": 73,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_04454e0bd3",
+        "baseline_rank": 74,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_25065be2e4",
+        "baseline_rank": 75,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_68086afb11",
+        "baseline_rank": 76,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_ae3a1e4913",
+        "baseline_rank": 77,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      },
+      {
+        "id": "reach_54c78c4c37",
+        "baseline_rank": 78,
+        "rank_stability": 0.0,
+        "rank_unstable": false
+      }
+    ]
+  }
+}

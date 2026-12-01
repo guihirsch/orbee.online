@@ -1,0 +1,31 @@
+{
+  "basin": "taquari",
+  "version": "v5-geometria",
+  "n_reaches": 78,
+  "bands": {
+    "Urgente": 8,
+    "Alta": 19,
+    "Média": 31,
+    "Baixa": 20
+  },
+  "band_counts": {
+    "Urgente": 8,
+    "Alta": 19,
+    "Média": 31,
+    "Baixa": 20
+  },
+  "band_method": "percentile",
+  "confidence_counts": {
+    "low": 31,
+    "medium": 4,
+    "high": 43
+  },
+  "score_mean": 0.4412,
+  "frac_critical_reaches": 0.3462,
+  "coverage": {
+    "basin_area_km2": 27151.837,
+    "pilot_fraction_of_basin": 0.3739,
+    "scored_fraction": 0.75,
+    "legal_app_fraction_mean": 0.9805
+  }
+}

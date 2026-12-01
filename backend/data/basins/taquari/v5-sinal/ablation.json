@@ -1,0 +1,76 @@
+{
+  "method": "paired_v5_geometria_v5_sinal",
+  "n_pairs": 78,
+  "score": {
+    "mean_v5_geometria": 0.4412,
+    "mean_v5_sinal": 0.4085,
+    "mean_delta": -0.0327,
+    "median_delta": -0.0013,
+    "min_delta": -0.5042,
+    "max_delta": 0.0891,
+    "n_v5_sinal_higher": 38,
+    "n_v5_sinal_lower": 40,
+    "n_equal": 0
+  },
+  "components_delta": {
+    "connectivity": -0.025,
+    "cost": 0.038,
+    "no_regen": -0.1047,
+    "risk": 0.0789,
+    "severity": -0.0437
+  },
+  "band_migration": {
+    "Alta->Alta": 12,
+    "Alta->Média": 3,
+    "Alta->Urgente": 4,
+    "Baixa->Baixa": 17,
+    "Baixa->Média": 3,
+    "Média->Alta": 3,
+    "Média->Baixa": 3,
+    "Média->Média": 25,
+    "Urgente->Alta": 2,
+    "Urgente->Média": 2,
+    "Urgente->Urgente": 4
+  },
+  "band_counts": {
+    "improved": 10,
+    "worsened": 10,
+    "same": 58
+  },
+  "rank": {
+    "n": 78,
+    "spearman": 0.91181,
+    "kendall_tau": 0.780886,
+    "top_k": 20,
+    "top_k_overlap": 0.7
+  },
+  "top_k": 20,
+  "top_k_overlap": 14,
+  "top_k_overlap_frac": 0.7,
+  "confidence": {
+    "n_low_geometria": 31,
+    "n_low_sinal": 4,
+    "n_low_reduced": 27,
+    "n_low_increased": 0,
+    "n_changed": 36,
+    "counts_geometria": {
+      "low": 31,
+      "medium": 4,
+      "high": 43
+    },
+    "counts_sinal": {
+      "low": 4,
+      "medium": 1,
+      "high": 73
+    },
+    "migration": {
+      "high->high": 40,
+      "high->low": 2,
+      "high->medium": 1,
+      "low->high": 29,
+      "low->low": 2,
+      "medium->high": 4
+    }
+  },
+  "note": "mesmos trechos e janelas de escore; o sinal muda as observações (mais cenas S2, Landsat e série longa), não os pesos. Delta é sensibilidade, não acurácia."
+}

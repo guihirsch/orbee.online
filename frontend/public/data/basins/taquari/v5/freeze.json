@@ -1,0 +1,63 @@
+{
+  "basin": "taquari",
+  "version": "v5",
+  "source_version": "v5-portfolio",
+  "methods_version": "v5-2026-11",
+  "method": "sha256_artifact_freeze",
+  "frozen": true,
+  "candidate": true,
+  "latest": "v4",
+  "promotion": "candidata congelada; v4 latest. A promoção depende do campo e de decisão explícita, nunca de reajuste do alvo.",
+  "frozen_at": "2026-11-30T23:55:30.309418+00:00",
+  "synthetic": false,
+  "seed": 42,
+  "draws": 1000,
+  "weights": {
+    "severity": 0.35,
+    "no_regen": 0.25,
+    "connectivity": 0.2,
+    "risk": 0.15,
+    "cost": 0.05
+  },
+  "band_cutoffs": {
+    "Urgente": 0.629,
+    "Alta": 0.4285,
+    "Média": 0.2177,
+    "Baixa": 0.0
+  },
+  "artifacts": {
+    "ablation.json": "6874e102401d5157f3de1be7e360486724b3a492fc821d5344deac816a9256e1",
+    "coverage.json": "12b48766229ee846b20a03244d57ae5d5ad935378a099f0f4c79c8bb5ecaddac",
+    "field.json": "eb55d9c4931f332ae5f9aefe28685bda24b4d9f9184c334a21e94214de029772",
+    "manifest.json": "4166d68f7d717cb4c584eed2d4ea5bc3e8e774e7326751f6a5168a55ad719203",
+    "methods.json": "4388ea699056919be5bd3ed4d8cba0267e4a9b0962d507d592573a9a43915b8a",
+    "portfolio.json": "d47676855e9f50802e0826bad08fbd0c2de3ced8da574bb9b844222a5cfcf1ef",
+    "portfolio_ablation.json": "fccca48c46190b499f194afef35630fa33a26a85c84da77a87b14adf352342fe",
+    "reaches.geojson": "e9f6b77c091ab5fd483a57ac5341deef1bbfedf9c654b6d1c62a1d6021a20028",
+    "summary.json": "7b974845fadacc4e4e42f33a39e4eaa73633bab882c90667aead983a37508c6c",
+    "uncertainty.json": "c7d6de5252423e69d9d94fcc16f2ca21bcfdbffb78372beaad829552756b8598"
+  },
+  "source_artifacts": {
+    "ablation.json": "6874e102401d5157f3de1be7e360486724b3a492fc821d5344deac816a9256e1",
+    "coverage.json": "fc4ecfa6f8240fcc890db2f57ec7249a56e474d709061d011251abbb54c42d17",
+    "field.json": "eb55d9c4931f332ae5f9aefe28685bda24b4d9f9184c334a21e94214de029772",
+    "manifest.json": "a0b292933e86ab8e4b4359d302cda1da60446b3e8ad6a558cf05e998a2e213e0",
+    "methods.json": "d9964c2af5025452688732ca4631089ac8d178c76bc543aabbea31642744287a",
+    "portfolio.json": "d47676855e9f50802e0826bad08fbd0c2de3ced8da574bb9b844222a5cfcf1ef",
+    "portfolio_ablation.json": "fccca48c46190b499f194afef35630fa33a26a85c84da77a87b14adf352342fe",
+    "reaches.geojson": "e45f33e9b88955222e224688befdf5921de18000e88d3ffa02dd4e63c0d42a90",
+    "summary.json": "7bb44e855f349f21fe539e5e9a4a1ce9d4639cf11aa0a70a91b73e6e9eda4094"
+  },
+  "rules": [
+    "v5 é congelada como candidata; a v4 continua latest até o campo.",
+    "Nenhum peso, corte, componente, geometria, insumo ou dado da v5 é ajustado depois do congelamento.",
+    "Correção ou ajuste metodológico exige v6 em pasta nova, com diff explícito e nova validação.",
+    "Os hashes do freeze.json são a evidência; qualquer divergência é uma nova versão, não uma edição da v5.",
+    "O campo valida a v5 congelada; não se ajusta o alvo depois."
+  ],
+  "change_policy": "v5 congelada: qualquer mudança de pesos, cortes, componentes, geometria, sinal, custo, portfólio ou validação exige v6; a v5 não é editada.",
+  "report": "docs/v5/09-congelamento-v5.md",
+  "generated_by": "backend/jobs/build_v5_freeze.py",
+  "git_commit": "7fe6fd2fa3a54ec246b2ac313182fffef9b3fbcd",
+  "note": "v5 congelada como candidata; v4 latest. O campo decide a promoção; nenhum ajuste de pesos, cortes ou alvo depois."
+}

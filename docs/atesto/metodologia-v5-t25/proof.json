@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "4ee1ca558a1dddcc8b4ee4813a28e2600f3ce99a",
+  "tree_sha256": "84e058c3ba4b84f2c638ff43b3d5df7f73391bbecb2f188e966f5b02a73256f3",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "bash",
+    "-lc",
+    "/tmp/atesto-v5-venv/bin/python -m pytest backend/tests -q && cd frontend && VITE_V2_STATIC=1 node node_modules/vite/bin/vite.js build"
+  ],
+  "started_at": "2026-11-30T20:36:01.769766+00:00",
+  "finished_at": "2026-11-30T20:36:30.434660+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 8653,
+    "sha256": "7539768513493fa59102f5157ddc0d7481de19da4ae3304fe24579abebfd70dc",
+    "truncated": false
+  }
+}

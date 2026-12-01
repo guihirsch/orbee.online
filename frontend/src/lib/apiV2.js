@@ -80,7 +80,35 @@ export const getField = async (params = {}) => {
       return null;
    }
 };
-/* Relatório de validação V1–V12 (só existe no payload estático; null se ausente). */
+/* Portfólio top-20 (ticket #24): artefato aditivo `portfolio.json`. Em
+ * versões sem o artefato o painel simplesmente não aparece. */
+export const getPortfolio = async (params = {}) => {
+   if (!V2_STATIC) return get("/portfolio", params);
+   try {
+      const basin = params.basin || "taquari";
+      const version = await staticVersion(basin, params.version);
+      return await sget(
+         `/${encodeURIComponent(basin)}/${encodeURIComponent(version)}/portfolio.json`
+      );
+   } catch {
+      return null;
+   }
+};
+/* Incerteza/robustez e congelamento da v5 (ticket #25): artefato aditivo
+ * `uncertainty.json`. Em versões sem o arquivo o painel não aparece. */
+export const getUncertainty = async (params = {}) => {
+   if (!V2_STATIC) return get("/uncertainty", params);
+   try {
+      const basin = params.basin || "taquari";
+      const version = await staticVersion(basin, params.version);
+      return await sget(
+         `/${encodeURIComponent(basin)}/${encodeURIComponent(version)}/uncertainty.json`
+      );
+   } catch {
+      return null;
+   }
+};
+/* Relatório de validação V1–V18 (só existe no payload estático; null se ausente). */
 export const getValidation = async (params = {}) => {
    if (!V2_STATIC) return null;
    try {

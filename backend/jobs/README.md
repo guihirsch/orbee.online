@@ -265,7 +265,8 @@ Modo campo (ticket #18): lê o `reaches.geojson` publicado, consulta OSM
 (Overpass) para acesso/localidades/áreas protegidas, amostra um DEM ~30 m
 (Mapzen Terrarium/SRTM) para o declive e grava `field.json` **ao lado** do
 GeoJSON. O artefato é aditivo e indexado por `id`; **não recalcula score,
-banda, componentes, stats ou geometria** da v4. A v4 continua com o score e os dados publicados; nada é recalculado.
+banda, componentes, stats ou geometria** da v4. A v4 continua com os hashes
+congelados em `docs/v5/03-congelamento-v4.md`.
 
 ```bash
 # v4 publicada: consulta OSM+DEM, grava backend/data e espelha no frontend
@@ -292,8 +293,184 @@ python backend/jobs/build_field.py --basin taquari --version v4 \
 - **Cache** (fora do repo): `/tmp/orbee-jobs/field/osm_<bacia>_<versão>.json`
   e `/tmp/orbee-jobs/field/dem/`; `--refresh` refaz o OSM.
 
-O contrato e o método completo estão em `docs/field-mode.md`; os testes
+O contrato e o método completo estão em `docs/v5/05-modo-campo.md`; os testes
 ficam em `backend/tests/test_field_mode.py` e cobrem acesso, lugar, áreas
 protegidas, declive, GPX/GeoJSON, o artefato publicado e os hashes da v4.
 
- (v5: modo campo com HOT/Topo, acesso, export e kit (#18))
+## convergence_harness.py
+
+Harness da Fase 0 da v5 (ticket #16): métricas de convergência puras, sem
+rede/raster, com blocos espaciais, seed e IC por bootstrap. Não altera score
+nem artefatos v1–v4; a análise real da v4 é o ticket #17.
+
+```bash
+# fixture sintética (12 trechos, 3 blocos)
+python backend/jobs/convergence_harness.py \
+  --fixture backend/tests/fixtures/convergence/synthetic_v4.json \
+  --out /tmp/convergencia_sintetica.json --draws 200
+
+# testes do harness
+cd backend && python -m pytest tests/test_convergence.py -q
+```
+
+Entrada: JSON com `reaches` (`id`, `band`, `score`, `centroid`/`geometry`) e
+`references` (`binary.labels` ou `continuous.values`). Saída: matriz de
+confusão, IoU, precisão de Urgente/Alta e rank (Spearman/tau-b/top-k), com
+bootstrap por bloco. O padrão é bloco de 5 km e seed 42; `--block-size-m`,
+`--seed`, `--draws`, `--top-k` e `--reference-lat` sobrescrevem. A metodologia
+e as limitações estão em `docs/v5/04-harness-convergencia.md`.
+
+## build_v5_geometry.py
+
+Geometria v5 (ticket #20): lê ANA/BHO 1:250.000, OSM e Copernicus DEM
+GLO-30, monta um piloto no baixo Taquari + afluentes, mede buffer variável
+pela largura do leito, HAND e máscaras de água/urbano/estrada/infraestrutura,
+e publica `reaches.geojson`, `summary.json`, `methods.json`, `manifest.json`,
+`coverage.json` e `ablation.json` em
+`backend/data/basins/<bacia>/v5-geometria/`. A v4 não é recalculada; a
+v5-geometria é `preview` (`latest` continua `v4`).
+
+```bash
+# insumos pesados (fora do repo): BHO250, tiles DEM, OSM do piloto
+/tmp/orbee-jobs/bin/python /tmp/orbee-jobs/geometry/prep.py
+
+# build real do piloto (104 trechos amostrados; S2 por trecho/janela)
+/tmp/orbee-jobs/bin/python backend/jobs/build_v5_geometry.py \
+  --basin taquari --max-main 64 --max-trib 40 --workers 2 \
+  --out backend/data/basins/taquari/v5-geometria
+
+# contrato sintético (sem rede/geo; usa o mesmo schema e o V14)
+python backend/jobs/build_v5_geometry.py --synthetic 12 --seed 7 --out /tmp/v5
+
+# validação (V1–V14; V13 convergência + V14 geometria) e publicação estática
+/tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
+  --basin taquari --version v5-geometria \
+  --out backend/data/basins/taquari/v5-geometria/validation.json
+cp backend/data/basins/taquari/v5-geometria/validation.json \
+  frontend/public/data/basins/taquari/v5-geometria/validation.json
+```
+
+- **Buffer variável**: `largura/2 + faixa` do art. 4º, I; fallback fixo de
+  200 m (método, não faixa legal) quando a largura não foi medida.
+- **Largura OSM**: área do polígono d'água ÷ comprimento no trecho; recorte
+  local para lago grande não inflar. Sem polígono, fallback.
+- **HAND**: Copernicus GLO-30 30 m, distância euclidiana sem roteamento;
+  limiar default 5 m e sensibilidade 2/5/10 m.
+- **Máscaras**: água/urbano/estrada/infraestrutura OSM; MapBiomas opcional
+  (`--mapbiomas`). As estatísticas passam a ser relativas ao buffer
+  restaurável.
+- **Janela sem pixel válido**: `ndvi_mean/min/max=null` +
+  `valid_status=no_valid_pixels`, nunca NaN/zero silencioso; V2 aceita só com
+  o status declarado e `coverage.json` lista a janela.
+- **Cobertura**: `coverage.json` declara bacia ANA, rede, piloto, APP legal,
+  máscaras, completude OSM, HAND e limitações; nada é extrapolado.
+- **Ablação**: `ablation.json` compara, no mesmo trecho/janela, buffer 200 m
+  (v4) vs buffer variável ∩ HAND ∩ máscaras (v5).
+- **Gate V14**: valida o bloco `geometry` (método do buffer por trecho:
+  `variable_width` ou `fixed_fallback`, agregado sem mistura oculta),
+  `coverage.json`, `ablation.json` e as contagens por trecho; a v4 mantém
+  V1–V12 e não recebe V14.
+
+## build_v5_signal.py
+
+Sinal v5 (ticket #22): lê os trechos publicados da v5-geometria e mede, na
+mesma máscara restaurável, Sentinel-2 L2A (NDVI/NDMI/EVI/SAVI), Sentinel-1
+RTC (VV/VH → RVI/razão/dB) e a série anual 2019–2026 na estação seca. O
+gap-fill é S2 → Landsat C2 L2 (30 m reamostrado para 10 m) → interpolação
+linear curta; interpolação não conta como cena. Publica
+`reaches.geojson`, `summary.json`, `methods.json`, `manifest.json`,
+`coverage.json`, `ablation.json` e `signal_series.json` em
+`backend/data/basins/<bacia>/v5-sinal/`. A v4 e a v5-geometria não são
+recalculadas; a v5-sinal é `preview` (`latest` continua `v4`).
+
+```bash
+# insumos pesados do #20 em cache; build real do piloto (78 trechos)
+/tmp/atesto-v5-venv/bin/python backend/jobs/build_v5_signal.py \
+  --basin taquari --workers 4 \
+  --out backend/data/basins/taquari/v5-sinal
+
+# contrato sintético (sem rede/geo; usa o mesmo schema e o V15)
+python backend/jobs/build_v5_signal.py --synthetic 12 --seed 7 \
+  --out /tmp/v5/taquari/v5-sinal
+
+# validação (V1–V15) e publicação estática
+/tmp/atesto-v5-venv/bin/python backend/jobs/validate_basin.py \
+  --basin taquari --version v5-sinal \
+  --out backend/data/basins/taquari/v5-sinal/validation.json
+python -c "from backend.jobs.build_v5_signal import parse_args, _publish; \
+from pathlib import Path; a=parse_args(['--basin','taquari','--publish']); \
+_publish(a, Path('backend/data/basins/taquari/v5-sinal'))"
+```
+
+- **Índices**: NDVI/NDMI/EVI/SAVI em reflectância 0..1; S2 com SCL 4/5 por
+  cena (não mediana de SCL); Landsat usa `qa_pixel`.
+- **SAR**: RTC em potência linear; RVI e razão; sem normalização por ângulo
+  (o STAC não publica incidência) — declarado no `methods.json`.
+- **Série**: 2019–2026 jun–ago; Theil–Sen + OLS/r²; quebra de degrau
+  descritiva, sem p-valor; série curta → `sufficient=false`.
+- **Gap-fill**: S2 completo, Landsat no que faltar, interpolação só em lacuna
+  interna de até 2 anos; `source` por ano e contagem separada.
+- **Confiança**: `n_cenas` = cenas ópticas S2 + Landsat com pixel válido na
+  máscara; a regra low/médium/high é a mesma da v4.
+- **Escore**: pesos/componentes v4 preservados; o sinal muda observações,
+  não a fórmula. A ablação pareada publica delta, rank e migração de
+  confiança.
+- **Gate V15**: valida bloco `signal`, `coverage.json`, `ablation.json` e
+  `signal_v5` por trecho; V14 continua valendo pela geometria herdada.
+
+## build_v5_connectivity.py
+
+Conectividade de paisagem v5 (ticket #23): lê os trechos da v5-sinal e a
+imagem pública MapBiomas, mede floresta em 1/5 km, distância ao fragmento
+(mancha 8-conectada ≥ 1 ha) e grafo de manchas (vão ≤ 500 m), substitui o
+componente `connectivity` e publica `reaches.geojson`, `summary.json`,
+`methods.json`, `manifest.json`, `coverage.json`, `ablation.json` e
+`connectivity_graph.json` em `backend/data/basins/<bacia>/v5-conectividade/`.
+A v4 continua `latest`; a v5-conectividade é `preview` e o gate é o V16.
+
+```bash
+/tmp/atesto-v5-venv/bin/python backend/jobs/build_v5_connectivity.py \
+  --basin taquari --publish
+/tmp/atesto-v5-venv/bin/python backend/jobs/validate_basin.py \
+  --basin taquari --version v5-conectividade \
+  --out backend/data/basins/taquari/v5-conectividade/validation.json
+```
+
+## build_v5_portfolio.py
+
+Custo/acesso e portfólio v5 (ticket #24): lê os trechos da v5-conectividade e
+o `field.json` (OSM + DEM), calcula a distância à via de acesso e o declive,
+substitui o componente `cost` por um proxy transparente em unidades relativas
+de esforço e otimiza o portfólio top-20 sob o orçamento do top-20 individual.
+Publica `reaches.geojson`, `summary.json`, `methods.json`, `manifest.json`,
+`coverage.json`, `ablation.json` (conectividade herdada),
+`portfolio_ablation.json`, `portfolio.json` e `field.json` em
+`backend/data/basins/<bacia>/v5-portfolio/`. A v4 continua `latest`; o gate
+é o V17.
+
+```bash
+# 1) acesso/declive do piloto (rede; cacheia Overpass/DEM fora do repo)
+/tmp/atesto-v5-venv/bin/python backend/jobs/build_field.py \
+  --basin taquari --version v5-portfolio --margin-m 3000
+# 2) portfólio (lê <out>/field.json)
+/tmp/atesto-v5-venv/bin/python backend/jobs/build_v5_portfolio.py \
+  --basin taquari --publish
+# 3) validação (V1–V17) e contrato sintético
+/tmp/atesto-v5-venv/bin/python backend/jobs/validate_basin.py \
+  --basin taquari --version v5-portfolio \
+  --out backend/data/basins/taquari/v5-portfolio/validation.json
+python backend/jobs/build_v5_portfolio.py --synthetic 24 --seed 7 \
+  --out /tmp/v5/taquari/v5-portfolio
+```
+
+- **Acesso**: via OSM mais próxima (`track`, `unclassified`, `service`,
+  `residential`) e declive do trecho/caminho no DEM ~30 m; OSM é ODbL 1.0.
+- **Custo**: `restore_ha × (1 + 0,75·d/5 km) × (1 + 0,50·declive/30%)`,
+  em unidades relativas; sem tabela real, sem moeda. Componente
+  `cost = 1 - min(1, custo/p90)` (maior = mais barato).
+- **Portfólio**: benefício = área + área×isolamento×proximidade de
+  fragmento; bônus de 10% para trechos adjacentes no mesmo rio; orçamento =
+  custo do top-20 individual; guloso + busca local, não ótimo global.
+- **Gate V17**: valida custo transparente, fontes/licenças, cobertura,
+  portfólio/orçamento, `access_v5`/`cost_v5`/`portfolio_v5`, ablação que troca
+  só `cost`, rank estável e V14/V15/V16 herdados.

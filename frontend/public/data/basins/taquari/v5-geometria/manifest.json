@@ -1,0 +1,267 @@
+{
+  "basin": "taquari",
+  "version": "v5-geometria",
+  "preview": true,
+  "built_at": "2026-11-29T18:00:16.503944+00:00",
+  "methods_version": "v5-geometria-2026-11",
+  "region": "Bacia do Taquari-Antas (ANA DMI 10943228)",
+  "buffer_m": 200.0,
+  "buffer_margin_m": 30.0,
+  "bbox_method": "buffer_bounds_plus_margin",
+  "mask_method": "variable_riparian_buffer_hand_masked",
+  "stats_relative_to": "restorable_buffer_pixels",
+  "baseline_window": [
+    "2023-06-01",
+    "2023-08-31"
+  ],
+  "windows": {
+    "baseline": [
+      "2023-06-01",
+      "2023-08-31"
+    ],
+    "pre": [
+      "2024-01-01",
+      "2024-03-31"
+    ],
+    "pos": [
+      "2024-06-01",
+      "2024-08-31"
+    ],
+    "regen_2025": [
+      "2025-06-01",
+      "2025-08-31"
+    ],
+    "regen": [
+      "2026-06-01",
+      "2026-08-31"
+    ]
+  },
+  "confidence": {
+    "method": "seeded_bootstrap",
+    "draws": 1000,
+    "quantiles": [
+      5.0,
+      95.0
+    ],
+    "seed_derivation": "sha256(build_seed:reach_id)",
+    "valid_fraction_window": "regen",
+    "score_windows": [
+      "baseline",
+      "pos",
+      "regen"
+    ],
+    "legacy_score_windows": [
+      "pre",
+      "pos",
+      "regen"
+    ],
+    "low": {
+      "n_cenas_min_lt": 3,
+      "valid_fraction_lt": 0.6,
+      "ci_width_gt": 0.1
+    },
+    "medium": {
+      "valid_fraction_lt": 0.75,
+      "ci_width_gt": 0.08
+    },
+    "high": "nenhum gatilho de low e fora da faixa limítrofe",
+    "seed": 42
+  },
+  "band_method": "percentile",
+  "band_cutoffs": {
+    "Urgente": 0.7418,
+    "Alta": 0.4903,
+    "Média": 0.2576,
+    "Baixa": 0.0
+  },
+  "reach_length_m": 500.0,
+  "cloud_max": 20,
+  "top_n": 3,
+  "pilot_bbox": [
+    -52.7,
+    -29.95,
+    -51.65,
+    -29.05
+  ],
+  "n_reaches": 78,
+  "synthetic": false,
+  "search_bbox": [
+    -52.573409,
+    -29.929812,
+    -51.718292,
+    -29.050781
+  ],
+  "geometry": {
+    "buffer_method": "variable_width_with_fixed_fallback",
+    "app_table": "Lei 12.651/2012, art. 4º, I (largura do leito)",
+    "fallback_m": 200.0,
+    "width_sources": [
+      "osm_water_polygon",
+      "osm_width",
+      "fallback"
+    ],
+    "hand": {
+      "method": "euclidean_nearest_drainage",
+      "threshold_m": 5.0,
+      "sensitivity_thresholds_m": [
+        2.0,
+        5.0,
+        10.0
+      ],
+      "source": "Copernicus DEM GLO-30 Public (2024_1)",
+      "license": "COPERNICUS DEM GLO-30 (© DLR/Airbus, atribuição)",
+      "resolution_m": 30.0,
+      "margin_m": 2000.0,
+      "sensitivity": {
+        "n_finite": 12435080,
+        "by_threshold": {
+          "2m": 0.25327846704645246,
+          "5m": 0.3105322201385114,
+          "10m": 0.3818486089353667
+        }
+      }
+    },
+    "masks": {
+      "sources": [
+        "water",
+        "urban",
+        "road",
+        "infrastructure"
+      ],
+      "mapbiomas": {
+        "available": false,
+        "status": "not_used_public_cog_unavailable",
+        "classes": {
+          "water": [
+            33
+          ],
+          "urban": [
+            24
+          ],
+          "mining": [
+            30
+          ],
+          "aquaculture": [
+            31
+          ]
+        }
+      }
+    },
+    "ana": {
+      "scale": "1:250.000",
+      "product": "BHO 2017 v2.3",
+      "role": "hidrografia primária; OSM como fallback/comparação"
+    },
+    "osm": {
+      "license": "ODbL 1.0 © OpenStreetMap contributors",
+      "role": "largura, máscaras e completude; não é verdade ecológica"
+    },
+    "coverage": {
+      "basin_area_km2": 27151.837,
+      "ana_network_length_km": 15313.88,
+      "n_ana_trechos": 4174,
+      "pilot_area_km2": 10152.098,
+      "pilot_fraction_of_basin": 0.3739,
+      "n_reaches": 104,
+      "n_reaches_scored": 78,
+      "scored_fraction": 0.75,
+      "n_reaches_with_width": 45,
+      "n_reaches_with_hand": 78,
+      "n_reaches_with_osm_match": 45,
+      "legal_app_fraction_mean": 0.9805,
+      "mask_fractions": {
+        "water": 0.6447,
+        "urban": 0.0025,
+        "road": 0.0381,
+        "infrastructure": 0.0028
+      }
+    },
+    "limitations": [
+      "piloto de pontuação no baixo Taquari + afluentes; a bacia inteira entra na cobertura da rede ANA, não no HAND/score por trecho",
+      "ANA/BHO é unifilar e não traz largura; a largura medida no OSM cobre só trechos com polígono d'água",
+      "HAND euclidiano (sem roteamento de fluxo), DEM GLO-30 (DSM) inclui dossel/edificações; limiar publicado e sensibilidade 2/5/10 m",
+      "máscaras OSM/ANA; MapBiomas não entrou nesta build (COG público indisponível sem credencial), declarado no manifest",
+      "sem verdade de campo: cobertura e ablação não são acurácia",
+      "janelas sem pixel válido publicam NDVI null + valid_status=no_valid_pixels; o score usa a ausência como sem sinal e a confiança cai para low"
+    ],
+    "buffer_methods": {
+      "fixed_fallback": 33,
+      "variable_width": 45
+    },
+    "n_reaches": 78
+  },
+  "coverage": {
+    "basin_area_km2": 27151.837,
+    "ana_network_length_km": 15313.88,
+    "n_ana_trechos": 4174,
+    "pilot_area_km2": 10152.098,
+    "pilot_fraction_of_basin": 0.3739,
+    "n_reaches": 104,
+    "n_reaches_scored": 78,
+    "scored_fraction": 0.75,
+    "n_reaches_with_width": 45,
+    "n_reaches_with_hand": 78,
+    "n_reaches_with_osm_match": 45,
+    "legal_app_fraction_mean": 0.9805,
+    "mask_fractions": {
+      "water": 0.6447,
+      "urban": 0.0025,
+      "road": 0.0381,
+      "infrastructure": 0.0028
+    }
+  },
+  "ablation": {
+    "method": "paired_v4_v5_geometry",
+    "n_pairs": 78,
+    "score": {
+      "mean_v4": 0.3761,
+      "mean_v5": 0.4032,
+      "mean_delta": 0.0271,
+      "median_delta": 0.0012,
+      "min_delta": -0.3768,
+      "max_delta": 0.4866,
+      "n_v5_higher": 41,
+      "n_v5_lower": 37,
+      "n_equal": 0
+    },
+    "band_migration": {
+      "Alta->Alta": 3,
+      "Alta->Baixa": 3,
+      "Alta->Média": 7,
+      "Alta->Urgente": 6,
+      "Baixa->Alta": 3,
+      "Baixa->Baixa": 13,
+      "Baixa->Média": 2,
+      "Baixa->Urgente": 1,
+      "Média->Alta": 4,
+      "Média->Baixa": 8,
+      "Média->Média": 15,
+      "Média->Urgente": 5,
+      "Urgente->Alta": 2,
+      "Urgente->Urgente": 6
+    },
+    "band_counts": {
+      "improved": 21,
+      "worsened": 20,
+      "same": 37
+    },
+    "rank": {
+      "n": 78,
+      "spearman": 0.48764788130042863,
+      "kendall_tau": 0.3703335185001389,
+      "top_k": 20,
+      "top_k_overlap": 0.55
+    },
+    "top_k": 20,
+    "top_k_overlap": 11,
+    "top_k_overlap_frac": 0.55
+  },
+  "files": [
+    "reaches.geojson",
+    "summary.json",
+    "methods.json",
+    "manifest.json",
+    "coverage.json",
+    "ablation.json"
+  ]
+}

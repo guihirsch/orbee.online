@@ -278,8 +278,10 @@ def test_basins_json_abre_v4_por_padrao():
     taquari = next(b for b in doc if b["basin"] == "taquari")
     assert "v4" in taquari["versions"]
     assert taquari["latest"] == "v4"
-    # v4 não é mais preview: o seletor abre nela sem o sufixo "(preview)".
-    assert not taquari.get("preview")
+    # As quatro versões v5 são previews; a v4 continua abrindo como latest.
+    assert taquari.get("preview") == "v5-portfolio"
+    assert set(taquari.get("previews") or []) >= {
+        "v5-geometria", "v5-sinal", "v5-conectividade", "v5-portfolio"}
 
 
 def test_validacao_v4_publicada_separa_consistencia_do_crosscheck():

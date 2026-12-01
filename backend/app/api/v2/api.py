@@ -39,14 +39,89 @@ def _basin_dir(basin: str, version: Optional[str]) -> Path:
     if not bdir.is_dir():
         raise HTTPException(status_code=404, detail=f"Bacia desconhecida: {basin}")
     if version is None:
-        versions = sorted(p.name for p in bdir.iterdir() if p.is_dir())
-        if not versions:
+        version = _latest_version(bdir)
+        if version is None:
             raise HTTPException(status_code=404, detail=f"Bacia sem versões: {basin}")
-        version = versions[-1]
     vdir = bdir / version
     if not vdir.is_dir():
         raise HTTPException(status_code=404, detail=f"Versão inexistente: {basin}/{version}")
     return vdir
+
+
+def _version_state(bdir: Path) -> Dict[str, Any]:
+    """Lê cada manifest uma vez e deriva preview/frozen/latest da bacia.
+
+    Antes, ``list_basins`` chamava quatro helpers e cada um relia os mesmos
+    manifest 5–6×. Aqui a varredura é única; ``built_at`` e o nome desempatam
+    a versão mais recente de cada categoria.
+    """
+    versions: List[str] = []
+    records: Dict[str, Dict[str, Any]] = {}
+    if bdir.is_dir():
+        for vdir in sorted(p for p in bdir.iterdir() if p.is_dir()):
+            versions.append(vdir.name)
+            try:
+                doc = json.loads((vdir / "manifest.json").read_text())
+            except (OSError, json.JSONDecodeError):
+                continue
+            records[vdir.name] = {
+                "version": vdir.name,
+                "built_at": str(doc.get("built_at") or ""),
+                "preview": doc.get("preview") is True,
+                "frozen": (doc.get("frozen") is True
+                           or doc.get("candidate") is True),
+            }
+    previews = [v for v in versions
+                if records.get(v, {}).get("preview")]
+    frozen = [v for v in versions
+              if records.get(v, {}).get("frozen")]
+
+    def newest(names: List[str]) -> Optional[str]:
+        if not names:
+            return None
+        return max(names, key=lambda name: (
+            records.get(name, {}).get("built_at", ""), name))
+
+    excluded = set(previews) | set(frozen)
+    stable = [v for v in versions if v not in excluded]
+    return {
+        "versions": versions,
+        "previews": previews,
+        "frozen": frozen,
+        "preview": newest(previews),
+        "candidate": newest(frozen),
+        "latest": ((stable or versions)[-1] if versions else None),
+    }
+
+
+def _preview_versions(bdir: Path) -> List[str]:
+    """Todas as versões marcadas com ``preview: true`` no manifest (v5+)."""
+    return _version_state(bdir)["previews"]
+
+
+def _frozen_versions(bdir: Path) -> List[str]:
+    """Versões congeladas/candidatas: não são preview e não viram latest."""
+    return _version_state(bdir)["frozen"]
+
+
+def _frozen_version(bdir: Path) -> Optional[str]:
+    """Candidata congelada mais recente (v5), se houver."""
+    return _version_state(bdir)["candidate"]
+
+
+def _preview_version(bdir: Path) -> Optional[str]:
+    """Preview mais recente (``built_at``; nome é só desempate)."""
+    return _version_state(bdir)["preview"]
+
+
+def _latest_version(bdir: Path) -> Optional[str]:
+    """Versão estável mais recente; previews e candidatas nunca viram latest.
+
+    Pode haver mais de uma preview (v5-geometria, v5-sinal, ...) e uma
+    candidata congelada (v5). Todas ficam fora do ``latest``; a v4 continua
+    sendo a última versão estável até a promoção explícita.
+    """
+    return _version_state(bdir)["latest"]
 
 
 def _read_json(path: Path) -> Any:
@@ -71,11 +146,15 @@ async def list_basins() -> JSONResponse:
         for bdir in sorted(root.iterdir()):
             if not bdir.is_dir():
                 continue
-            versions = sorted(p.name for p in bdir.iterdir() if p.is_dir())
+            state = _version_state(bdir)
             out.append({
                 "basin": bdir.name,
-                "versions": versions,
-                "latest": versions[-1] if versions else None,
+                "versions": state["versions"],
+                "latest": state["latest"],
+                "preview": state["preview"],
+                "previews": state["previews"],
+                "frozen": state["frozen"],
+                "candidate": state["candidate"],
             })
     return _ok(out)
 
@@ -166,6 +245,32 @@ async def get_field(
     """
     vdir = _basin_dir(basin, version)
     return _ok(_read_json(vdir / "field.json"))
+
+
+@router.get("/portfolio")
+async def get_portfolio(
+    basin: str = Query("pardo"),
+    version: Optional[str] = Query(None),
+) -> JSONResponse:
+    """Portfólio top-20 da v5-portfolio (custo/acesso e comparação).
+
+    404 em versões sem o artefato; o portal cai no payload antigo.
+    """
+    vdir = _basin_dir(basin, version)
+    return _ok(_read_json(vdir / "portfolio.json"))
+
+
+@router.get("/uncertainty")
+async def get_uncertainty(
+    basin: str = Query("pardo"),
+    version: Optional[str] = Query(None),
+) -> JSONResponse:
+    """Incerteza/robustez da v5 congelada (ticket #25).
+
+    404 em versões sem o artefato; o portal cai no payload antigo.
+    """
+    vdir = _basin_dir(basin, version)
+    return _ok(_read_json(vdir / "uncertainty.json"))
 
 
 def _sr_summary(vdir: Path) -> Optional[Dict[str, Any]]:

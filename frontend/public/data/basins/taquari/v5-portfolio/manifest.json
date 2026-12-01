@@ -1,0 +1,987 @@
+{
+  "basin": "taquari",
+  "version": "v5-portfolio",
+  "preview": true,
+  "built_at": "2026-11-30T20:05:10.291955+00:00",
+  "methods_version": "v5-portfolio-2026-11",
+  "region": "Bacia do Taquari-Antas (ANA DMI 10943228)",
+  "buffer_m": 200.0,
+  "buffer_margin_m": 30.0,
+  "bbox_method": "buffer_bounds_plus_margin",
+  "mask_method": "variable_riparian_buffer_hand_masked",
+  "stats_relative_to": "restorable_buffer_pixels",
+  "baseline_window": [
+    "2023-06-01",
+    "2023-08-31"
+  ],
+  "windows": {
+    "baseline": [
+      "2023-06-01",
+      "2023-08-31"
+    ],
+    "pre": [
+      "2024-01-01",
+      "2024-03-31"
+    ],
+    "pos": [
+      "2024-06-01",
+      "2024-08-31"
+    ],
+    "regen_2025": [
+      "2025-06-01",
+      "2025-08-31"
+    ],
+    "regen": [
+      "2026-06-01",
+      "2026-08-31"
+    ]
+  },
+  "confidence": {
+    "method": "seeded_bootstrap",
+    "draws": 1000,
+    "quantiles": [
+      5.0,
+      95.0
+    ],
+    "seed_derivation": "sha256(build_seed:reach_id)",
+    "valid_fraction_window": "regen",
+    "score_windows": [
+      "baseline",
+      "pos",
+      "regen"
+    ],
+    "legacy_score_windows": [
+      "pre",
+      "pos",
+      "regen"
+    ],
+    "low": {
+      "n_cenas_min_lt": 3,
+      "valid_fraction_lt": 0.6,
+      "ci_width_gt": 0.1
+    },
+    "medium": {
+      "valid_fraction_lt": 0.75,
+      "ci_width_gt": 0.08
+    },
+    "high": "nenhum gatilho de low e fora da faixa limítrofe",
+    "seed": 42,
+    "n_cenas_semantics": "cenas ópticas S2 + Landsat com pixel válido"
+  },
+  "band_method": "percentile",
+  "band_cutoffs": {
+    "Urgente": 0.629,
+    "Alta": 0.4285,
+    "Média": 0.2177,
+    "Baixa": 0.0
+  },
+  "reach_length_m": 500.0,
+  "cloud_max": 20,
+  "top_n": 3,
+  "pilot_bbox": [
+    -52.7,
+    -29.95,
+    -51.65,
+    -29.05
+  ],
+  "n_reaches": 78,
+  "synthetic": false,
+  "search_bbox": [
+    -52.573409,
+    -29.929812,
+    -51.718292,
+    -29.050781
+  ],
+  "geometry": {
+    "buffer_method": "variable_width_with_fixed_fallback",
+    "app_table": "Lei 12.651/2012, art. 4º, I (largura do leito)",
+    "fallback_m": 200.0,
+    "width_sources": [
+      "osm_water_polygon",
+      "osm_width",
+      "fallback"
+    ],
+    "hand": {
+      "method": "euclidean_nearest_drainage",
+      "threshold_m": 5.0,
+      "sensitivity_thresholds_m": [
+        2.0,
+        5.0,
+        10.0
+      ],
+      "source": "Copernicus DEM GLO-30 Public (2024_1)",
+      "license": "COPERNICUS DEM GLO-30 (© DLR/Airbus, atribuição)",
+      "resolution_m": 30.0,
+      "margin_m": 2000.0,
+      "sensitivity": {
+        "n_finite": 12435080,
+        "by_threshold": {
+          "2m": 0.25327846704645246,
+          "5m": 0.3105322201385114,
+          "10m": 0.3818486089353667
+        }
+      }
+    },
+    "masks": {
+      "sources": [
+        "water",
+        "urban",
+        "road",
+        "infrastructure"
+      ],
+      "mapbiomas": {
+        "available": false,
+        "status": "not_used_public_cog_unavailable",
+        "classes": {
+          "water": [
+            33
+          ],
+          "urban": [
+            24
+          ],
+          "mining": [
+            30
+          ],
+          "aquaculture": [
+            31
+          ]
+        }
+      }
+    },
+    "ana": {
+      "scale": "1:250.000",
+      "product": "BHO 2017 v2.3",
+      "role": "hidrografia primária; OSM como fallback/comparação"
+    },
+    "osm": {
+      "license": "ODbL 1.0 © OpenStreetMap contributors",
+      "role": "largura, máscaras e completude; não é verdade ecológica"
+    },
+    "coverage": {
+      "basin_area_km2": 27151.837,
+      "ana_network_length_km": 15313.88,
+      "n_ana_trechos": 4174,
+      "pilot_area_km2": 10152.098,
+      "pilot_fraction_of_basin": 0.3739,
+      "n_reaches": 104,
+      "n_reaches_scored": 78,
+      "scored_fraction": 0.75,
+      "n_reaches_with_width": 45,
+      "n_reaches_with_hand": 78,
+      "n_reaches_with_osm_match": 45,
+      "legal_app_fraction_mean": 0.9805,
+      "mask_fractions": {
+        "water": 0.6447,
+        "urban": 0.0025,
+        "road": 0.0381,
+        "infrastructure": 0.0028
+      }
+    },
+    "limitations": [
+      "piloto de pontuação no baixo Taquari + afluentes; a bacia inteira entra na cobertura da rede ANA, não no HAND/score por trecho",
+      "ANA/BHO é unifilar e não traz largura; a largura medida no OSM cobre só trechos com polígono d'água",
+      "HAND euclidiano (sem roteamento de fluxo), DEM GLO-30 (DSM) inclui dossel/edificações; limiar publicado e sensibilidade 2/5/10 m",
+      "máscaras OSM/ANA; MapBiomas não entrou nesta build (COG público indisponível sem credencial), declarado no manifest",
+      "sem verdade de campo: cobertura e ablação não são acurácia",
+      "janelas sem pixel válido publicam NDVI null + valid_status=no_valid_pixels; o score usa a ausência como sem sinal e a confiança cai para low"
+    ],
+    "buffer_methods": {
+      "fixed_fallback": 33,
+      "variable_width": 45
+    },
+    "n_reaches": 78
+  },
+  "coverage": {
+    "basin_area_km2": 27151.837,
+    "ana_network_length_km": 15313.88,
+    "n_ana_trechos": 4174,
+    "pilot_area_km2": 10152.098,
+    "pilot_fraction_of_basin": 0.3739,
+    "n_reaches": 104,
+    "n_reaches_scored": 78,
+    "scored_fraction": 0.75,
+    "n_reaches_with_width": 45,
+    "n_reaches_with_hand": 78,
+    "n_reaches_with_osm_match": 45,
+    "legal_app_fraction_mean": 0.9805,
+    "mask_fractions": {
+      "water": 0.6447,
+      "urban": 0.0025,
+      "road": 0.0381,
+      "infrastructure": 0.0028
+    }
+  },
+  "ablation": {
+    "method": "paired_v5_sinal_v5_connectivity",
+    "n_pairs": 78,
+    "score": {
+      "mean_v5_sinal": 0.4085,
+      "mean_v5_conectividade": 0.3579,
+      "mean_delta": -0.0506,
+      "median_delta": -0.0336,
+      "min_delta": -0.1918,
+      "max_delta": 0.0448,
+      "n_v5_conectividade_higher": 18,
+      "n_v5_conectividade_lower": 60,
+      "n_equal": 0
+    },
+    "connectivity": {
+      "mean_v5_sinal": 0.6648,
+      "mean_v5_conectividade": 0.4119,
+      "mean_delta": -0.2529,
+      "median_delta": -0.1676,
+      "min_delta": -0.9593,
+      "max_delta": 0.2241,
+      "n_v5_conectividade_higher": 18,
+      "n_v5_conectividade_lower": 60,
+      "n_equal": 0,
+      "spearman": 0.087394,
+      "kendall_tau": 0.054063
+    },
+    "components_delta": {
+      "connectivity": -0.2529,
+      "cost": 0.0,
+      "no_regen": 0.0,
+      "risk": 0.0,
+      "severity": 0.0
+    },
+    "band_migration": {
+      "Alta->Alta": 13,
+      "Alta->Média": 1,
+      "Alta->Urgente": 3,
+      "Baixa->Baixa": 18,
+      "Baixa->Média": 2,
+      "Média->Alta": 1,
+      "Média->Baixa": 2,
+      "Média->Média": 30,
+      "Urgente->Alta": 3,
+      "Urgente->Urgente": 5
+    },
+    "band_counts": {
+      "improved": 6,
+      "worsened": 6,
+      "same": 66
+    },
+    "rank": {
+      "n": 78,
+      "spearman": 0.955892,
+      "kendall_tau": 0.821512,
+      "top_k": 20,
+      "top_k_overlap": 0.95
+    },
+    "top_k": 20,
+    "top_k_overlap": 19,
+    "top_k_overlap_frac": 0.95,
+    "confidence": {
+      "n_low_sinal": 4,
+      "n_low_conectividade": 4,
+      "n_low_reduced": 0,
+      "n_low_increased": 0,
+      "n_changed": 0,
+      "counts_sinal": {
+        "low": 4,
+        "medium": 1,
+        "high": 73
+      },
+      "counts_conectividade": {
+        "low": 4,
+        "medium": 1,
+        "high": 73
+      },
+      "migration": {
+        "high->high": 73,
+        "low->low": 4,
+        "medium->medium": 1
+      }
+    },
+    "note": "mesmos trechos e janelas de escore; a v5-conectividade troca somente o componente connectivity (vizinho-de-rio → paisagem). Delta é sensibilidade, não acurácia."
+  },
+  "files": [
+    "reaches.geojson",
+    "summary.json",
+    "methods.json",
+    "manifest.json",
+    "coverage.json",
+    "ablation.json",
+    "portfolio.json",
+    "portfolio_ablation.json"
+  ],
+  "series": {
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "months": [
+      6,
+      7,
+      8
+    ],
+    "window": {
+      "start": "06-01",
+      "end": "08-31"
+    }
+  },
+  "signal": {
+    "method": "optical_multi_index_s1_annual",
+    "version": "v5-sinal-2026-11",
+    "optical": {
+      "indices": [
+        "ndvi",
+        "ndmi",
+        "evi",
+        "savi"
+      ],
+      "scale": "reflectância de superfície 0..1",
+      "s2": {
+        "collection": "sentinel-2-l2a",
+        "bands": {
+          "blue": "B02",
+          "red": "B04",
+          "nir": "B08",
+          "swir1": "B11"
+        },
+        "valid_scl": [
+          4,
+          5
+        ],
+        "resolution_m": 10,
+        "cloud_max": 20,
+        "top_n": 5,
+        "processing_baseline_offset": "baseline >= 04.00: subtrai 1000 DN antes de /10000; baseline < 04.00: sem offset"
+      },
+      "landsat": {
+        "collection": "landsat-c2-l2",
+        "platforms": [
+          "landsat-8",
+          "landsat-9"
+        ],
+        "bands": {
+          "blue": "blue",
+          "red": "red",
+          "nir": "nir08",
+          "swir1": "swir16"
+        },
+        "qa": "qa_pixel",
+        "resolution_m": 30,
+        "resampled_to_m": 10,
+        "cloud_max": 40,
+        "top_n": 3
+      },
+      "formulas": {
+        "ndvi": "(NIR - RED) / (NIR + RED)",
+        "ndmi": "(NIR - SWIR1) / (NIR + SWIR1)",
+        "evi": "2.5*(NIR-RED)/(NIR+6*RED-7.5*BLUE+1)",
+        "savi": "((NIR-RED)/(NIR+RED+0.5))*1.5"
+      },
+      "thresholds": {
+        "ndvi_critical": 0.2,
+        "ndvi_moderate": 0.5,
+        "ndmi_negative": 0.0
+      }
+    },
+    "sar": {
+      "collection": "sentinel-1-rtc",
+      "assets": [
+        "vv",
+        "vh"
+      ],
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "unit": "potência linear (gamma0 RTC)",
+      "indices": [
+        "rvi",
+        "vh_vv_ratio",
+        "vv_db",
+        "vh_db"
+      ],
+      "formula_rvi": "4*VH/(VV+VH)",
+      "angle_normalization": "not_applied_rtc_terrain_corrected",
+      "resolution_m": 10,
+      "top_n": 3,
+      "limitations": [
+        "RTC é corrigido por terreno, mas o STAC não publica ângulo de incidência; não há normalização por ângulo nesta build",
+        "C-band satura em dossel muito denso; SAR é complemento ao óptico, não substituto"
+      ]
+    },
+    "series": {
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "window": {
+        "start": "06-01",
+        "end": "08-31"
+      },
+      "trend": "theil_sen_slope_ols_r2",
+      "break": "descriptive_step_median",
+      "min_observations": 3,
+      "min_segment": 2,
+      "min_effect": 0.05
+    },
+    "gap_fill": {
+      "order": [
+        "sentinel-2",
+        "landsat-c2-l2",
+        "linear_interpolation"
+      ],
+      "max_interpolated_years": 2,
+      "interpolation": "linear_between_adjacent_observed_years",
+      "counts_as_observation": [
+        "sentinel-2",
+        "landsat-c2-l2"
+      ],
+      "does_not_count_as_observation": [
+        "linear_interpolation"
+      ],
+      "rule": "S2 quando completo; Landsat só onde S2 não tem observação; interpolação só em lacuna interna curta. Nunca zero."
+    },
+    "confidence": {
+      "n_cenas_semantics": "cenas ópticas (S2 + Landsat) com ao menos um pixel válido na máscara restaurável",
+      "low": {
+        "n_cenas_min_lt": 3,
+        "valid_fraction_lt": 0.6,
+        "ci_width_gt": 0.1
+      },
+      "medium": {
+        "valid_fraction_lt": 0.75,
+        "ci_width_gt": 0.08
+      },
+      "high": "nenhum gatilho de low e fora da faixa limítrofe",
+      "note": "a contagem inclui Landsat para reduzir a saturação de confiança; a série longa não entra no n_cenas_min"
+    },
+    "score": {
+      "formula": "v4_weights_unchanged",
+      "weights": {
+        "severity": 0.35,
+        "no_regen": 0.25,
+        "connectivity": 0.2,
+        "risk": 0.15,
+        "cost": 0.05
+      },
+      "ndvi_calibration": "v4_compatible_uncorrected_s2_plus_landsat",
+      "signal_ndvi_calibration": "processing_baseline_offset_corrected",
+      "note": "o escore usa NDVI na calibração v4 (S2 sem offset + gap-fill Landsat) e mantém a fórmula/limiares; as camadas NDMI/EVI/SAVI, a série e o SAR usam reflectância corrigida. Recalibrar o índice fica para a Fase 4."
+    },
+    "ablation": {
+      "method": "paired_v5_geometria_v5_sinal",
+      "rank_stable_spearman_min": 0.8,
+      "top_k": 20,
+      "top_k_overlap_min": 10
+    },
+    "limitations": [
+      "piloto de 78 trechos; não extrapolar para a bacia",
+      "sem campo: validade convergente/robustez, não acurácia",
+      "Landsat 30 m reamostrado para 10 m",
+      "interpolação não é observação",
+      "SAR sem normalização por ângulo nesta build"
+    ]
+  },
+  "signal_coverage": {
+    "n_reaches": 78,
+    "n_windows_expected": 390,
+    "n_windows_observed": 390,
+    "frac_windows_observed": 1.0,
+    "frac_valid_mean": 0.9985,
+    "frac_landsat_fill_mean": 0.0165,
+    "n_series_observations": 624,
+    "n_series_filled": 0,
+    "n_series_missing": 0,
+    "frac_series_filled": 0.0,
+    "n_reaches_with_s1": 78,
+    "frac_reaches_with_s1": 1.0,
+    "n_trend_sufficient": 78,
+    "n_break_detected": 52,
+    "confidence_counts": {
+      "low": 4,
+      "medium": 1,
+      "high": 73
+    },
+    "corrected_ndvi_delta_mean": 0.2378
+  },
+  "dropped_reaches": [],
+  "source_version": "v5-conectividade",
+  "band_shares": {
+    "Urgente": 0.1,
+    "Alta": 0.25,
+    "Média": 0.4,
+    "Baixa": 0.25
+  },
+  "band_method_absolute": "absolute",
+  "band_cutoffs_absolute": {
+    "Urgente": 0.66,
+    "Alta": 0.4,
+    "Média": 0.2,
+    "Baixa": 0.0
+  },
+  "connectivity": {
+    "method": "mapbiomas_landscape_patch_graph",
+    "version": "v5-conectividade-2026-11",
+    "source": {
+      "collection": 11,
+      "year": 2025,
+      "product": "MapBiomas Collection 11 (imagem pública renderizada)",
+      "legend": "coverage-bypu14",
+      "license": "CC BY 4.0",
+      "forest_colors": [
+        "#1F8D49",
+        "#007785",
+        "#7DC975",
+        "#228C70",
+        "#04381D",
+        "#02D659"
+      ],
+      "image_size": [
+        2800,
+        2778
+      ],
+      "pixel_size_m": [
+        39.07,
+        34.17
+      ],
+      "source_status": "ok",
+      "note": "a imagem pública é renderizada; a resolução efetiva é declarada no coverage.json"
+    },
+    "radii_m": [
+      1000,
+      5000
+    ],
+    "fragments": {
+      "min_fragment_ha": 1.0,
+      "connectivity": 8,
+      "rule": "mancha florestal 8-conectada >= área mínima; pixels isolados não são fragmento"
+    },
+    "graph": {
+      "edge_max_gap_m": 500.0,
+      "metric": "area_weighted_largest_component_share",
+      "rule": "aresta quando o vão mínimo entre manchas é <= limite; vão estimado na fronteira de Voronoi (erro <= 1 pixel)"
+    },
+    "normalization": {
+      "component_semantics": "0 = conectado, 1 = isolado",
+      "weights": {
+        "forest_1km": 0.4,
+        "forest_5km": 0.3,
+        "distance": 0.2,
+        "graph": 0.1
+      },
+      "references": {
+        "forest_1km": 0.5,
+        "forest_5km": 0.6,
+        "distance_m": 500.0,
+        "graph_max": 1.0
+      },
+      "formula": "connectivity = 1 - (0.40*min(1,f1/0.50) + 0.30*min(1,f5/0.60) + 0.20*(1-min(1,d/500)) + 0.10*graph)",
+      "note": "referências heurísticas declaradas; não são limiares legais ou ecológicos validados em campo"
+    },
+    "score": {
+      "formula": "v4_weights_connectivity_replaced",
+      "weights": {
+        "severity": 0.35,
+        "no_regen": 0.25,
+        "connectivity": 0.2,
+        "risk": 0.15,
+        "cost": 0.05
+      },
+      "connectivity_weight": 0.2,
+      "ndvi_calibration": "v5_sinal_score_unchanged",
+      "ci": "v5_sinal_ci_shifted_by_connectivity_delta",
+      "note": "todos os pesos e os outros componentes v4 são preservados; só o valor de connectivity é substituído. O CI herdado da v5-sinal é deslocado pelo delta determinístico do componente; a conectividade de paisagem não tem incerteza de pixel no bootstrap."
+    },
+    "ablation": {
+      "method": "paired_v5_sinal_v5_connectivity",
+      "rank_stable_spearman_min": 0.8,
+      "top_k": 20,
+      "top_k_overlap_min": 10
+    },
+    "limitations": [
+      "piloto de 78 trechos; não extrapolar para a bacia",
+      "sem campo: validade de contexto, não acurácia",
+      "MapBiomas renderizado, não COG 30 m",
+      "grafo de manchas com vão estimado no raster",
+      "CI herdado da v5-sinal e deslocado; a incerteza da conectividade não é propagada pelo bootstrap"
+    ]
+  },
+  "connectivity_coverage": {
+    "n_reaches": 78,
+    "n_reaches_with_fragment_5km": 78,
+    "frac_reaches_with_fragment_5km": 1.0,
+    "n_reaches_beyond_5km": 0,
+    "forest_1km_mean": 0.271,
+    "forest_5km_mean": 0.3238,
+    "distance_m_mean": 128.9981,
+    "n_fragments_1km_mean": 6.8846,
+    "n_fragments_5km_mean": 98.0385,
+    "n_edges_5km_mean": 158.6026,
+    "n_components_5km_mean": 5.8718,
+    "largest_component_share_mean": 0.8458,
+    "component_mean": 0.4119,
+    "n_fragments_1km_total": 537,
+    "n_fragments_5km_total": 7647,
+    "n_edges_5km_total": 12371
+  },
+  "signal_ablation": {
+    "method": "paired_v5_geometria_v5_sinal",
+    "n_pairs": 78,
+    "score": {
+      "mean_v5_geometria": 0.4412,
+      "mean_v5_sinal": 0.4085,
+      "mean_delta": -0.0327,
+      "median_delta": -0.0013,
+      "min_delta": -0.5042,
+      "max_delta": 0.0891,
+      "n_v5_sinal_higher": 38,
+      "n_v5_sinal_lower": 40,
+      "n_equal": 0
+    },
+    "components_delta": {
+      "connectivity": -0.025,
+      "cost": 0.038,
+      "no_regen": -0.1047,
+      "risk": 0.0789,
+      "severity": -0.0437
+    },
+    "band_migration": {
+      "Alta->Alta": 12,
+      "Alta->Média": 3,
+      "Alta->Urgente": 4,
+      "Baixa->Baixa": 17,
+      "Baixa->Média": 3,
+      "Média->Alta": 3,
+      "Média->Baixa": 3,
+      "Média->Média": 25,
+      "Urgente->Alta": 2,
+      "Urgente->Média": 2,
+      "Urgente->Urgente": 4
+    },
+    "band_counts": {
+      "improved": 10,
+      "worsened": 10,
+      "same": 58
+    },
+    "rank": {
+      "n": 78,
+      "spearman": 0.91181,
+      "kendall_tau": 0.780886,
+      "top_k": 20,
+      "top_k_overlap": 0.7
+    },
+    "top_k": 20,
+    "top_k_overlap": 14,
+    "top_k_overlap_frac": 0.7,
+    "confidence": {
+      "n_low_geometria": 31,
+      "n_low_sinal": 4,
+      "n_low_reduced": 27,
+      "n_low_increased": 0,
+      "n_changed": 36,
+      "counts_geometria": {
+        "low": 31,
+        "medium": 4,
+        "high": 43
+      },
+      "counts_sinal": {
+        "low": 4,
+        "medium": 1,
+        "high": 73
+      },
+      "migration": {
+        "high->high": 40,
+        "high->low": 2,
+        "high->medium": 1,
+        "low->high": 29,
+        "low->low": 2,
+        "medium->high": 4
+      }
+    },
+    "note": "mesmos trechos e janelas de escore; o sinal muda as observações (mais cenas S2, Landsat e série longa), não os pesos. Delta é sensibilidade, não acurácia."
+  },
+  "portfolio": {
+    "method": "osm_dem_access_cost_portfolio",
+    "version": "v5-portfolio-2026-11",
+    "source_version": "v5-conectividade",
+    "cost": {
+      "method": "relative_effort_units",
+      "formula": "cost_units = restore_ha * (1 + 0.75*min(d,5000)/5000) * (1 + 0.50*min(slope,30)/30); cost = 1 - min(1, cost_units/reference)",
+      "restore_ha": "severity * area_ha (buffer restaurável)",
+      "access": {
+        "highway_classes": [
+          "track",
+          "unclassified",
+          "service",
+          "residential"
+        ],
+        "primary_classes": [
+          "track",
+          "unclassified",
+          "service"
+        ],
+        "max_search_m": 20000.0,
+        "distance_definition": "menor distância entre a linha do trecho e a linha da via OSM; ponto de acesso = par mais próximo",
+        "missing_rule": "sem via no raio: distance_m=null e fator de acesso no pior caso (1.75)"
+      },
+      "slope": {
+        "source": "DEM ~30 m (Mapzen Terrarium/SRTM)",
+        "definition": "maior declive mediano entre o trecho e o caminho de acesso",
+        "reference_pct": 30.0,
+        "missing_rule": "sem DEM: fator de declive neutro (1.0) e flag no custo"
+      },
+      "reference_units": 11.498846,
+      "reference_rule": "p90 de cost_units entre os trechos com área restaurável > 0; heurística declarada",
+      "component_formula": "cost = 1 - min(1, cost_units / reference_units); maior = mais barato (mesma semântica do componente v4)",
+      "currency": null,
+      "real_table": false,
+      "note": "não há tabela de custo real no repositório; o proxy de acesso/declive/área é transparente e declarado. Não é R$ nem orçamento executável."
+    },
+    "portfolio": {
+      "method": "greedy_connectivity_area_per_budget",
+      "top_n": 20,
+      "max_items": 20,
+      "budget_rule": "cost_units of the individual top-N by score",
+      "benefit_formula": "benefit_ha = restore_ha + connectivity_component * proximity * restore_ha; proximity = 1 até 500 m e decai até 0 em 5 km; value = sum(benefit_ha) + 0.10 * sum(benefit_ha de trechos adjacentes no mesmo rio)",
+      "adjacency_bonus": 0.1,
+      "optimizer": "deterministic greedy with local swap/add search",
+      "not_global_optimum": true
+    },
+    "score": {
+      "formula": "v4_weights_cost_replaced",
+      "weights": {
+        "severity": 0.35,
+        "no_regen": 0.25,
+        "connectivity": 0.2,
+        "risk": 0.15,
+        "cost": 0.05
+      },
+      "cost_weight": 0.05,
+      "ci": "v5_conectividade_ci_shifted_by_cost_delta",
+      "note": "todos os pesos e os outros componentes da v5-conectividade são preservados; só o componente cost é substituído. O CI herdado é deslocado pelo delta determinístico de 0.05 × (novo − antigo); a incerteza do custo não é propagada."
+    },
+    "sources": {
+      "osm": {
+        "product": "OpenStreetMap (Overpass, out geom)",
+        "license": "ODbL 1.0",
+        "attribution": "© OpenStreetMap contributors (ODbL 1.0)",
+        "classes": [
+          "track",
+          "unclassified",
+          "service",
+          "residential"
+        ]
+      },
+      "dem": {
+        "product": "Mapzen Terrain Tiles (Terrarium) / SRTM",
+        "license": "CC-BY 4.0",
+        "attribution": "Mapzen Terrain Tiles / SRTM (~30 m) — CC-BY 4.0",
+        "resolution_m": 30.0
+      }
+    },
+    "ablation": {
+      "method": "paired_v5_conectividade_v5_portfolio",
+      "rank_stable_spearman_min": 0.8,
+      "top_k": 20,
+      "top_k_overlap_min": 10
+    },
+    "limitations": [
+      "piloto da v5-conectividade; não extrapolar para a bacia",
+      "OSM esparso/desatualizado no rural; acesso é aproximação",
+      "DEM ~30 m inclui dossel/edificações; declive é indicativo",
+      "custo em unidades relativas, sem tabela real nem moeda",
+      "orçamento = custo do top-20 individual, referência interna",
+      "portfólio heurístico; não é ótimo global",
+      "CI herdado e deslocado; incerteza de custo não propagada",
+      "sem campo: planejamento, não acurácia"
+    ]
+  },
+  "portfolio_coverage": {
+    "n_reaches": 78,
+    "n_with_access": 78,
+    "n_without_access": 0,
+    "frac_with_access": 1.0,
+    "n_with_slope": 78,
+    "n_without_slope": 0,
+    "frac_with_slope": 1.0,
+    "access_distance_m_mean": 244.724359,
+    "access_distance_m_median": 144.4,
+    "access_distance_m_p90": 547.52,
+    "cost_units_mean": 4.022616,
+    "cost_units_median": 1.167946,
+    "cost_units_sum": 313.764042,
+    "restore_ha_sum": 267.21418,
+    "budget_units": 171.825615,
+    "n_selected": 20,
+    "selected_cost_units": 171.648515,
+    "selected_restore_ha": 147.548107,
+    "selected_value": 271.580174,
+    "individual_cost_units": 171.825615,
+    "individual_restore_ha": 144.390496,
+    "individual_value": 248.482891,
+    "value_gain_abs": 23.097283,
+    "value_gain_frac": 0.092953,
+    "restore_ha_gain_frac": 0.021869,
+    "top20_overlap": 9
+  },
+  "connectivity_ablation": {
+    "method": "paired_v5_sinal_v5_connectivity",
+    "n_pairs": 78,
+    "score": {
+      "mean_v5_sinal": 0.4085,
+      "mean_v5_conectividade": 0.3579,
+      "mean_delta": -0.0506,
+      "median_delta": -0.0336,
+      "min_delta": -0.1918,
+      "max_delta": 0.0448,
+      "n_v5_conectividade_higher": 18,
+      "n_v5_conectividade_lower": 60,
+      "n_equal": 0
+    },
+    "connectivity": {
+      "mean_v5_sinal": 0.6648,
+      "mean_v5_conectividade": 0.4119,
+      "mean_delta": -0.2529,
+      "median_delta": -0.1676,
+      "min_delta": -0.9593,
+      "max_delta": 0.2241,
+      "n_v5_conectividade_higher": 18,
+      "n_v5_conectividade_lower": 60,
+      "n_equal": 0,
+      "spearman": 0.087394,
+      "kendall_tau": 0.054063
+    },
+    "components_delta": {
+      "connectivity": -0.2529,
+      "cost": 0.0,
+      "no_regen": 0.0,
+      "risk": 0.0,
+      "severity": 0.0
+    },
+    "band_migration": {
+      "Alta->Alta": 13,
+      "Alta->Média": 1,
+      "Alta->Urgente": 3,
+      "Baixa->Baixa": 18,
+      "Baixa->Média": 2,
+      "Média->Alta": 1,
+      "Média->Baixa": 2,
+      "Média->Média": 30,
+      "Urgente->Alta": 3,
+      "Urgente->Urgente": 5
+    },
+    "band_counts": {
+      "improved": 6,
+      "worsened": 6,
+      "same": 66
+    },
+    "rank": {
+      "n": 78,
+      "spearman": 0.955892,
+      "kendall_tau": 0.821512,
+      "top_k": 20,
+      "top_k_overlap": 0.95
+    },
+    "top_k": 20,
+    "top_k_overlap": 19,
+    "top_k_overlap_frac": 0.95,
+    "confidence": {
+      "n_low_sinal": 4,
+      "n_low_conectividade": 4,
+      "n_low_reduced": 0,
+      "n_low_increased": 0,
+      "n_changed": 0,
+      "counts_sinal": {
+        "low": 4,
+        "medium": 1,
+        "high": 73
+      },
+      "counts_conectividade": {
+        "low": 4,
+        "medium": 1,
+        "high": 73
+      },
+      "migration": {
+        "high->high": 73,
+        "low->low": 4,
+        "medium->medium": 1
+      }
+    },
+    "note": "mesmos trechos e janelas de escore; a v5-conectividade troca somente o componente connectivity (vizinho-de-rio → paisagem). Delta é sensibilidade, não acurácia."
+  },
+  "portfolio_ablation": {
+    "method": "paired_v5_conectividade_v5_portfolio",
+    "n_pairs": 78,
+    "score": {
+      "mean_v5_conectividade": 0.3579,
+      "mean_v5_portfolio": 0.3513,
+      "mean_delta": -0.0066,
+      "median_delta": -0.0027,
+      "min_delta": -0.0283,
+      "max_delta": 0.0,
+      "n_portfolio_higher": 0,
+      "n_portfolio_lower": 73,
+      "n_equal": 5
+    },
+    "components_delta": {
+      "connectivity": 0.0,
+      "cost": -0.131297,
+      "no_regen": 0.0,
+      "risk": 0.0,
+      "severity": 0.0
+    },
+    "band_migration": {
+      "Alta->Alta": 16,
+      "Alta->Média": 1,
+      "Baixa->Baixa": 19,
+      "Baixa->Média": 1,
+      "Média->Baixa": 1,
+      "Média->Média": 32,
+      "Urgente->Urgente": 8
+    },
+    "band_counts": {
+      "improved": 1,
+      "worsened": 2,
+      "same": 75
+    },
+    "rank": {
+      "spearman": 0.998609,
+      "kendall_tau": 0.979354
+    },
+    "top_k": 20,
+    "top_k_overlap": 18,
+    "top_k_overlap_frac": 0.9,
+    "confidence": {
+      "counts_conectividade": {
+        "low": 4,
+        "medium": 1,
+        "high": 73
+      },
+      "counts_portfolio": {
+        "low": 4,
+        "medium": 1,
+        "high": 73
+      },
+      "n_changed": 0,
+      "migration": {
+        "high->high": 73,
+        "low->low": 4,
+        "medium->medium": 1
+      }
+    },
+    "note": "mesmos trechos e janelas; a v5-portfolio troca somente o componente cost (heurística de área → custo de acesso/declive). Delta é sensibilidade, não acurácia."
+  }
+}

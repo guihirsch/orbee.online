@@ -2,18 +2,23 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import BasinMap from "../components/basin/BasinMap";
 import ReachPanel from "../components/basin/ReachPanel";
 import FieldKit from "../components/basin/FieldKit";
+import PortfolioPanel from "../components/basin/PortfolioPanel";
+import UncertaintyPanel from "../components/basin/UncertaintyPanel";
 import AuthModal from "../components/AuthModal";
 import useAuth from "../hooks/useAuth";
+import { num, pct } from "../lib/format";
 import {
    BAND_COLORS,
    V2_STATIC,
    getField,
    getManifest,
    getMethods,
+   getPortfolio,
    getReach,
    getReaches,
    getSrSummary,
    getTilejson,
+   getUncertainty,
    getValidation,
    listBasins,
 } from "../lib/apiV2";
@@ -40,7 +45,7 @@ function windowLabel([ini, fim]) {
 }
 
 function formatCutoff(value) {
-   return typeof value === "number" ? value.toFixed(3) : "—";
+   return num(value, 3);
 }
 
 const ROBUST_LABELS = {
@@ -49,8 +54,117 @@ const ROBUST_LABELS = {
    fragile: "frágil",
 };
 
-const pct = (value) =>
-   typeof value === "number" ? `${Math.round(value * 100)}%` : "—";
+/* Relatórios versionados: links estáveis na main, nunca no branch de
+ * integração (que some depois do merge). */
+const REPO_BLOB = "https://github.com/guihirsch/orbee.online/blob/main";
+const reportHref = (path) => `${REPO_BLOB}/${path}`;
+
+const FROZEN_FEATURES = {
+   v5: {
+      title: "v5 congelada (candidata):",
+      body: (
+         <>
+            a v5 final parte da v5-portfolio e publica a incerteza de pesos,
+            insumos (confiança/sinal) e geometria (buffer/HAND), com intervalo
+            p5–p95 e rank stability por trecho. O escore, as bandas, os
+            componentes e o portfólio são os da v5-portfolio — só campos
+            aditivos. A <strong>v4 continua latest</strong>; a promoção é
+            decidida pelo campo, sem reajustar o alvo. Nenhum peso ou corte
+            muda depois do congelamento; ajuste exige v6.
+         </>
+      ),
+      report: {
+         path: "v2_validation/relatorio_v5_final.md",
+         label: "Relatório de incerteza e congelamento",
+      },
+   },
+};
+
+const PREVIEW_FEATURES = {
+   "v5-portfolio": {
+      title: "Preview v5-portfolio:",
+      body: (
+         <>
+            custo/acesso por trecho (distância à via OSM + declive DEM) e
+            portfólio top-20 otimizado por conectividade/área sob o orçamento
+            do top-20 individual. O componente <code>cost</code> deixa a
+            heurística de área e passa a ser o custo transparente em unidades
+            relativas (sem tabela real nem moeda); os demais componentes e
+            pesos ficam iguais. A v4 continua <em>latest</em>.
+         </>
+      ),
+      report: {
+         path: "v2_validation/relatorio_v4_v5_portfolio.md",
+         label: "Relatório de custo/acesso e portfólio",
+      },
+   },
+   "v5-conectividade": {
+      title: "Preview v5-conectividade:",
+      body: (
+         <>
+            conectividade de paisagem MapBiomas (floresta em 1/5 km, distância
+            ao fragmento e grafo de manchas) substituindo o vizinho-de-rio no
+            componente <code>connectivity</code>. Os pesos v4 e os demais
+            componentes ficam iguais; a v4 continua <em>latest</em>.
+         </>
+      ),
+      report: {
+         path: "v2_validation/relatorio_v4_v5_conectividade.md",
+         label: "Relatório de conectividade e ablação",
+      },
+   },
+   "v5-sinal": {
+      title: "Preview v5-sinal:",
+      body: (
+         <>
+            Sentinel-1 RTC (VV/VH), NDMI/EVI/SAVI, série 2019–2026 e
+            preenchimento de lacunas (S2 → Landsat → interpolação curta). O
+            escore v4 não muda de pesos; o sinal muda as observações. A
+            cobertura é um piloto declarado; a v4 continua <em>latest</em>.
+         </>
+      ),
+      report: {
+         path: "v2_validation/relatorio_v4_v5_sinal.md",
+         label: "Relatório de sinal e ablação",
+      },
+   },
+   "v5-geometria": {
+      title: "Preview v5-geometria:",
+      body: (
+         <>
+            buffer ripário variável pela largura do leito, HAND do Copernicus
+            DEM GLO-30 e máscaras de água/urbano/estrada/infraestrutura. A
+            cobertura é um piloto declarado no relatório; a v4 continua
+            publicada como <em>latest</em>.
+         </>
+      ),
+      report: {
+         path: "v2_validation/relatorio_v4_v5_geometria.md",
+         label: "Relatório de cobertura e ablação",
+      },
+   },
+};
+
+function FeatureBanner({ feature, frozen = false }) {
+   if (!feature) return null;
+   const tone = frozen
+      ? "border-emerald-300 bg-emerald-50 text-emerald-950"
+      : "border-amber-200 bg-amber-50 text-amber-900";
+   return (
+      <div className={`rounded-xl border p-3 text-sm leading-relaxed ${tone}`}>
+         <strong>{feature.title}</strong> {feature.body}{" "}
+         <a
+            className="underline"
+            href={reportHref(feature.report.path)}
+            target="_blank"
+            rel="noreferrer"
+         >
+            {feature.report.label}
+         </a>
+         .
+      </div>
+   );
+}
 
 /* Janelas do manifest na ordem metodológica. Payloads v1–v3 não declaram
  * janelas; nesse caso não há o que renderizar (sem fallback hard-coded). */
@@ -123,6 +237,8 @@ export default function Bacias() {
    const [basin, setBasin] = useState("pardo");
    const [version, setVersion] = useState("");
    const [versions, setVersions] = useState([]);
+   const [previewVersions, setPreviewVersions] = useState([]);
+   const [frozenVersions, setFrozenVersions] = useState([]);
    const [bandFilter, setBandFilter] = useState("");
    const [reaches, setReaches] = useState(null);
    const [selectedId, setSelectedId] = useState(null);
@@ -136,6 +252,9 @@ export default function Bacias() {
    const [srInfo, setSrInfo] = useState(null);
    const [validation, setValidation] = useState(null);
    const [field, setField] = useState(null);
+   const [portfolio, setPortfolio] = useState(null);
+   const [portfolioOn, setPortfolioOn] = useState(true);
+   const [uncertainty, setUncertainty] = useState(null);
    const [kitFeature, setKitFeature] = useState(null);
    const [showMethods, setShowMethods] = useState(false);
    const [error, setError] = useState("");
@@ -153,6 +272,12 @@ export default function Bacias() {
             if (b) {
                setBasin(b.basin);
                setVersions(b.versions || []);
+               setPreviewVersions(
+                  b.previews || (b.preview ? [b.preview] : [])
+               );
+               setFrozenVersions(
+                  b.frozen || (b.candidate ? [b.candidate] : [])
+               );
                setVersion(b.latest || "");
             }
             setLoading(false);
@@ -192,6 +317,43 @@ export default function Bacias() {
          })
          .catch(() => {
             if (alive) setField(null);
+         });
+      return () => {
+         alive = false;
+      };
+   }, [basin, version]);
+
+   /* Portfólio top-20 (ticket #24): artefato aditivo por versão. Sem o
+    * arquivo, o painel e a camada do mapa não aparecem. */
+   useEffect(() => {
+      if (!basin || !version) return undefined;
+      let alive = true;
+      setPortfolio(null);
+      getPortfolio({ basin, version })
+         .then((doc) => {
+            if (alive) setPortfolio(doc);
+         })
+         .catch(() => {
+            if (alive) setPortfolio(null);
+         });
+      return () => {
+         alive = false;
+      };
+   }, [basin, version]);
+
+   /* Incerteza/robustez da v5 congelada (ticket #25): artefato aditivo.
+    * Versões antigas não têm `uncertainty.json` e simplesmente não mostram
+    * o painel. */
+   useEffect(() => {
+      if (!basin || !version) return undefined;
+      let alive = true;
+      setUncertainty(null);
+      getUncertainty({ basin, version })
+         .then((doc) => {
+            if (alive) setUncertainty(doc);
+         })
+         .catch(() => {
+            if (alive) setUncertainty(null);
          });
       return () => {
          alive = false;
@@ -338,6 +500,11 @@ export default function Bacias() {
    const hasConfidence = Boolean(
       manifest?.confidence || methods?.confidence
    );
+   const versionSuffix = (name) => {
+      if (frozenVersions.includes(name)) return " (congelada)";
+      if (previewVersions.includes(name)) return " (preview)";
+      return "";
+   };
 
    return (
       <div className="bg-gradient-to-b from-white via-[#f4f7f2] to-white">
@@ -370,6 +537,13 @@ export default function Bacias() {
                   {notice}
                </div>
             )}
+            {version && frozenVersions.includes(version) && (
+               <FeatureBanner feature={FROZEN_FEATURES[version]} frozen />
+            )}
+
+            {version && previewVersions.includes(version) && (
+               <FeatureBanner feature={PREVIEW_FEATURES[version]} />
+            )}
 
             {/* Barra de controles — 2 colunas no mobile, pill no desktop */}
             <div className="grid grid-cols-2 gap-2 rounded-2xl border border-gray-200 bg-white/80 p-3 shadow-sm backdrop-blur sm:flex sm:flex-wrap sm:items-center sm:rounded-full sm:px-3 sm:py-2">
@@ -401,6 +575,7 @@ export default function Bacias() {
                      {versions.map((v) => (
                         <option key={v} value={v}>
                            {v}
+                           {versionSuffix(v)}
                         </option>
                      ))}
                   </select>
@@ -453,6 +628,9 @@ export default function Bacias() {
                         baseLayer={baseLayer}
                         onBaseLayer={setBaseLayer}
                         field={field}
+                        portfolio={portfolio}
+                        portfolioOn={portfolioOn}
+                        onPortfolioToggle={setPortfolioOn}
                      />
                   )}
                   {/* Legenda flutuante (inferior-esquerda: o attribution do
@@ -492,6 +670,18 @@ export default function Bacias() {
                </div>
             </div>
 
+            <PortfolioPanel
+               portfolio={portfolio}
+               onSelect={selectReach}
+               frozen={frozenVersions.includes(version)}
+            />
+
+            <UncertaintyPanel
+               uncertainty={uncertainty}
+               frozen={frozenVersions.includes(version)}
+               onSelect={selectReach}
+            />
+
             {showMethods && (
                <div
                   className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 sm:p-4"
@@ -516,6 +706,24 @@ export default function Bacias() {
                               .map(([k, v]) => `${k} ${Math.round(v * 100)}%`)
                               .join(" · ")}
                         </p>
+                     )}
+                     {version === "v4" && (
+                        <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Validade convergente não é acurácia
+                           </p>
+                           <p className="mt-1">
+                              A v4 foi confrontada com MapBiomas, alertas de
+                              desmatamento, Hansen/GFW, CAR agregado e OSM
+                              (contexto). Concordar com mapas independentes
+                              não mede acerto: cada referência tem seus
+                              próprios erros, datas e vieses. Acurácia
+                              (precisão/recall contra verdade) só depois do
+                              protocolo de campo. O relatório de convergência
+                              fica em{" "}
+                              <code>docs/v5/06-convergencia-v4.md</code>.
+                           </p>
+                        </div>
                      )}
                      {methods && methods.band_method === "percentile" && (
                         <div className="mt-4 rounded-2xl border border-[#2f4538]/15 bg-[#2f4538]/5 p-4 text-sm leading-relaxed text-gray-700">
@@ -617,6 +825,153 @@ export default function Bacias() {
                            </p>
                         </div>
                      )}
+                     {manifest?.uncertainty && (
+                        <div className="mt-4 rounded-2xl border border-emerald-300 bg-emerald-50/70 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Incerteza e congelamento da v5
+                           </p>
+                           <p className="mt-1">
+                              Monte Carlo de{" "}
+                              {manifest.uncertainty.draws?.toLocaleString?.(
+                                 "pt-BR"
+                              ) || "—"}{" "}
+                              sorteios (seed {manifest.uncertainty.seed}) sobre
+                              pesos, insumos (confiança/sinal) e geometria
+                              (buffer/HAND). O top-20 combinado manteve{" "}
+                              {pct(
+                                 manifest.uncertainty.combined
+                                    ?.top20_overlap_mean
+                              )}{" "}
+                              dos trechos, com Kendall tau{" "}
+                              {formatCutoff(
+                                 manifest.uncertainty.combined?.kendall_tau_mean
+                              )}
+                              ;{" "}
+                              {manifest.uncertainty.combined?.n_rank_unstable ??
+                                 "—"}{" "}
+                              trecho(s) do top-20 foram sinalizados como
+                              instáveis. A v5 é candidata congelada (v4
+                              continua latest) e nenhum peso/corte muda sem
+                              v6.
+                           </p>
+                        </div>
+                     )}
+                     {manifest?.geometry && (
+                        <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Geometria v5: buffer variável, HAND e máscaras
+                           </p>
+                           <p className="mt-1">
+                              Faixa marginal do art. 4º, I (30/50/100/200/500 m)
+                              medida da margem; buffer = largura/2 + faixa, com
+                              fallback fixo de{" "}
+                              {manifest.geometry.fallback_m ?? 200} m quando a
+                              largura não foi medida. HAND do{" "}
+                              {manifest.geometry.hand?.source ||
+                                 "Copernicus DEM GLO-30"}{" "}
+                              a{" "}
+                              {manifest.geometry.hand?.resolution_m ?? 30} m,
+                              limiar de{" "}
+                              {manifest.geometry.hand?.threshold_m ?? 5} m.
+                              Máscaras removem água, urbano, estrada e
+                              infraestrutura do buffer restaurável.
+                           </p>
+                           {manifest.coverage && (
+                              <p className="mt-1 text-xs text-gray-600">
+                                 Cobertura: bacia{" "}
+                                 {manifest.coverage.basin_area_km2?.toLocaleString(
+                                    "pt-BR"
+                                 )}{" "}
+                                 km²; piloto{" "}
+                                 {pct(
+                                    manifest.coverage.pilot_fraction_of_basin
+                                 )}{" "}
+                                 da bacia;{" "}
+                                 {pct(
+                                    manifest.coverage.legal_app_fraction_mean
+                                 )}{" "}
+                                 do buffer de 200 m cai na APP legal medida.
+                                 Ablação v4×v5 e limitações no relatório.
+                              </p>
+                           )}
+                        </div>
+                     )}
+                     {manifest?.signal && (
+                        <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Sinal v5: Sentinel-1, NDMI/EVI/SAVI e série
+                              2019–2026
+                           </p>
+                           <p className="mt-1">
+                              Sentinel-2 L2A (B02/B04/B08/B11, SCL 4/5) para
+                              NDVI, NDMI, EVI e SAVI; Sentinel-1 RTC VV/VH
+                              para RVI, razão e dB. Série anual na estação
+                              seca (jun–ago), com gap-fill S2 → Landsat 30 m
+                              → interpolação só em lacuna interna curta. A
+                              interpolação não conta como cena e não é
+                              observação. Pesos do escore v4 preservados.
+                           </p>
+                           {manifest.signal_coverage && (
+                              <p className="mt-1 text-xs text-gray-600">
+                                 Cobertura do sinal:{" "}
+                                 {pct(
+                                    manifest.signal_coverage
+                                       .frac_windows_observed
+                                 )}{" "}
+                                 das janelas observadas;{" "}
+                                 {pct(
+                                    manifest.signal_coverage
+                                       .frac_valid_mean
+                                 )}{" "}
+                                 de pixels válidos em média;{" "}
+                                 {manifest.signal_coverage
+                                    .n_reaches_with_s1 ?? "—"}{" "}
+                                 trechos com S1;{" "}
+                                 {manifest.signal_coverage
+                                    .n_series_filled ?? "—"}{" "}
+                                 anos interpolados. Ablação e limitações no
+                                 relatório.
+                              </p>
+                           )}
+                        </div>
+                     )}
+                     {manifest?.portfolio && (
+                        <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm leading-relaxed text-gray-700">
+                           <p className="font-medium text-[#2f4538]">
+                              Custo/acesso e portfólio: OSM + DEM
+                           </p>
+                           <p className="mt-1">
+                              Acesso pela via OSM mais próxima
+                              (track/unclassified/service/residential) e
+                              declive do trecho/caminho no DEM ~30 m. Custo em
+                              unidades relativas de esforço (área restaurável ×
+                              acesso × declive), sem tabela real e sem moeda;
+                              o componente <code>cost</code> substitui a
+                              heurística de área e a referência é o p90 da
+                              versão. O portfólio top-20 maximiza área
+                              ponderada por conectividade e adjacência de rio
+                              sob o orçamento do top-20 individual.
+                           </p>
+                           {manifest.portfolio_coverage && (
+                              <p className="mt-1 text-xs text-gray-600">
+                                 Cobertura:{" "}
+                                 {manifest.portfolio_coverage.n_with_access ?? "—"}/
+                                 {manifest.portfolio_coverage.n_reaches ?? "—"}{" "}
+                                 trechos com acesso e{" "}
+                                 {manifest.portfolio_coverage.n_with_slope ?? "—"}{" "}
+                                 com declive; portfólio de{" "}
+                                 {manifest.portfolio_coverage.n_selected ?? "—"}{" "}
+                                 trechos com{" "}
+                                 {pct(
+                                    manifest.portfolio_coverage
+                                       .value_gain_frac
+                                 )}{" "}
+                                 de ganho de valor. Heurística, não ótimo
+                                 global; sem campo, é planejamento.
+                              </p>
+                           )}
+                        </div>
+                     )}
                      <h3
                         className="mt-6 text-lg text-[#2f4538]"
                         style={{ fontFamily: '"Fraunces", serif' }}
@@ -652,9 +1007,12 @@ export default function Bacias() {
                            </li>
                         )}
                         <li>
-                           Rios do OpenStreetMap, trechos de ~500 m
+                           {manifest?.geometry
+                              ? "Hidrografia ANA/BHO 2017 1:250.000 como base; OpenStreetMap como fallback, largura e completude"
+                              : "Rios do OpenStreetMap"}
+                           , trechos de ~500 m
                            {manifest?.buffer_m != null &&
-                              ` (faixa ${manifest.buffer_m} m)`}
+                              ` (fallback de faixa ${manifest.buffer_m} m)`}
                            {manifest?.region != null && ` · ${manifest.region}`}
                            .
                         </li>
@@ -740,7 +1098,7 @@ export default function Bacias() {
                         >
                            v2_validation/evidencias no GitHub
                         </a>{" "}
-                        (notebook Fase 0, relatórios V1–V12, figuras, jobs de
+                        (notebook Fase 0, relatórios V1–V18, figuras, jobs de
                         build). Impacto v3→v4:{" "}
                         <a
                            className="font-medium text-[#2f4538] underline"

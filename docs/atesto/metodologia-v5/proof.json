@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "013f761317e2e6d5148f9ed19ddbe0d67dd5feb8",
+  "tree_sha256": "bfb38e62807a3e59308b0ced28f7044bbb5b0ea4bb4fb8d99dfeabb7b1771d5b",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "bash",
+    "-lc",
+    "set -euo pipefail; export PYTHONDONTWRITEBYTECODE=1; /tmp/atesto-v5-venv/bin/python -m pytest backend/tests -q -p no:cacheprovider; /tmp/atesto-v5-venv/bin/python backend/jobs/convergence_harness.py --fixture backend/tests/fixtures/convergence/synthetic_v4.json --out /tmp/atesto-v5fix-convergence.json"
+  ],
+  "started_at": "2026-12-01T00:04:05.166643+00:00",
+  "finished_at": "2026-12-01T00:04:34.391372+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 6892,
+    "sha256": "c95e67c08b61e4adb51509889afeb27215f2decc180d9d7c940a0df4f76a9b3b",
+    "truncated": false
+  }
+}

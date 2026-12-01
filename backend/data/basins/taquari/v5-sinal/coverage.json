@@ -1,0 +1,523 @@
+{
+  "synthetic": false,
+  "basin": {
+    "name": "taquari_antas",
+    "area_km2": 27151.837,
+    "source": "ANA/SNIRH — Micro Região Hidrográfica Taquari/Antas (DMI 10943228)",
+    "ana_version": "BHO bho_250k_v_02_03 de 2020-03-05"
+  },
+  "ana": {
+    "scale": "1:250.000",
+    "product": "BHO 2017 v2.3 (geoft_bho_trecho_drenagem)",
+    "n_trechos": 4174,
+    "network_length_km": 15313.88,
+    "by_order": [
+      {
+        "name": "5",
+        "n": 1,
+        "length_km": 5800.392
+      },
+      {
+        "name": "6",
+        "n": 1,
+        "length_km": 3989.266
+      },
+      {
+        "name": "4",
+        "n": 1,
+        "length_km": 3476.495
+      },
+      {
+        "name": "7",
+        "n": 1,
+        "length_km": 1114.257
+      },
+      {
+        "name": "3",
+        "n": 1,
+        "length_km": 714.324
+      },
+      {
+        "name": "8",
+        "n": 1,
+        "length_km": 198.304
+      },
+      {
+        "name": "9",
+        "n": 1,
+        "length_km": 15.097
+      },
+      {
+        "name": "2",
+        "n": 1,
+        "length_km": 5.745
+      }
+    ],
+    "by_river": [
+      {
+        "name": "Rio das Antas",
+        "n": 1,
+        "length_km": 380.875
+      },
+      {
+        "name": "Rio Carreiro",
+        "n": 1,
+        "length_km": 206.781
+      },
+      {
+        "name": "Rio Taquari",
+        "n": 1,
+        "length_km": 176.588
+      },
+      {
+        "name": "Rio Forqueta",
+        "n": 1,
+        "length_km": 162.386
+      },
+      {
+        "name": "Rio Turvo",
+        "n": 1,
+        "length_km": 156.692
+      },
+      {
+        "name": "Rio Tainhas",
+        "n": 1,
+        "length_km": 123.584
+      },
+      {
+        "name": "Rio Ituim",
+        "n": 1,
+        "length_km": 122.468
+      },
+      {
+        "name": "Rio Capingui",
+        "n": 1,
+        "length_km": 122.115
+      },
+      {
+        "name": "Rio Guaporé",
+        "n": 1,
+        "length_km": 112.293
+      },
+      {
+        "name": "Rio Santa Rita",
+        "n": 1,
+        "length_km": 107.767
+      },
+      {
+        "name": "Rio da Prata",
+        "n": 1,
+        "length_km": 96.602
+      },
+      {
+        "name": "Arroio Castelhano",
+        "n": 1,
+        "length_km": 95.749
+      },
+      {
+        "name": "Arroio Taquari-Mirim",
+        "n": 1,
+        "length_km": 89.151
+      },
+      {
+        "name": "Rio Quebra-dentes",
+        "n": 1,
+        "length_km": 77.525
+      },
+      {
+        "name": "Rio Fão",
+        "n": 1,
+        "length_km": 75.631
+      },
+      {
+        "name": "Rio Camisas",
+        "n": 1,
+        "length_km": 74.073
+      },
+      {
+        "name": "Rio São Domingos",
+        "n": 1,
+        "length_km": 72.243
+      },
+      {
+        "name": "Arroio São Tomé",
+        "n": 1,
+        "length_km": 70.085
+      },
+      {
+        "name": "Arroio Sampaio",
+        "n": 1,
+        "length_km": 69.372
+      },
+      {
+        "name": "Arroio Poço-d'antas",
+        "n": 1,
+        "length_km": 69.364
+      },
+      {
+        "name": "Arroio Forquetinha",
+        "n": 1,
+        "length_km": 66.763
+      },
+      {
+        "name": "Lajeado Grande",
+        "n": 1,
+        "length_km": 61.459
+      },
+      {
+        "name": "Arroio Maraú",
+        "n": 1,
+        "length_km": 60.915
+      },
+      {
+        "name": "Arroio Grande",
+        "n": 1,
+        "length_km": 55.474
+      },
+      {
+        "name": "Rio da Telha",
+        "n": 1,
+        "length_km": 52.912
+      },
+      {
+        "name": "Arroio Não Sabia",
+        "n": 1,
+        "length_km": 51.516
+      },
+      {
+        "name": "Arroio Jacaré",
+        "n": 1,
+        "length_km": 50.603
+      },
+      {
+        "name": "Arroio Quatipi",
+        "n": 1,
+        "length_km": 47.02
+      },
+      {
+        "name": "Arroio Retiro",
+        "n": 1,
+        "length_km": 44.406
+      },
+      {
+        "name": "Rio Bururi",
+        "n": 1,
+        "length_km": 44.356
+      }
+    ]
+  },
+  "pilot": {
+    "bbox": [
+      -52.7,
+      -29.95,
+      -51.65,
+      -29.05
+    ],
+    "area_km2": 10152.098,
+    "fraction_of_basin": 0.3739,
+    "n_ana_trechos": 777,
+    "ana_length_km": 3580.911
+  },
+  "reaches": {
+    "n_reaches": 104,
+    "n_reaches_scored": 78,
+    "scored_fraction": 0.75,
+    "n_dropped_no_scenes": 0,
+    "n_dropped_small_mask": 26,
+    "n_reaches_with_width": 45,
+    "n_reaches_with_hand": 78,
+    "n_reaches_with_osm_match": 45,
+    "n_reaches_osm_fallback": 0
+  },
+  "buffer": {
+    "method": "variable_width_with_fixed_fallback",
+    "fallback_m": 200.0,
+    "n_width_measured": 45,
+    "width_m": {
+      "n": 45,
+      "min": 55.97,
+      "median": 456.51,
+      "max": 1397.99
+    },
+    "legal_app": {
+      "n_measured": 45,
+      "mean_frac": 0.9805,
+      "median_frac": 1.0,
+      "min_frac": 0.5518,
+      "max_frac": 1.0,
+      "weighted_frac": 0.9797
+    },
+    "buffer_method": "variable_width_with_fixed_fallback",
+    "buffer_methods": {
+      "fixed_fallback": 33,
+      "variable_width": 45
+    },
+    "n_reaches": 78
+  },
+  "masks": {
+    "pixels_buffer": 835207,
+    "pixels_restorable": 121709,
+    "pixels_excluded": 554875,
+    "frac_restorable": 0.1457,
+    "frac_excluded": 0.6644,
+    "by_source": {
+      "water": 538492,
+      "urban": 2102,
+      "road": 31812,
+      "infrastructure": 2368
+    },
+    "frac_by_source": {
+      "water": 0.6447,
+      "urban": 0.0025,
+      "road": 0.0381,
+      "infrastructure": 0.0028
+    },
+    "mapbiomas": {
+      "available": false,
+      "status": "not_used_public_cog_unavailable",
+      "note": "as máscaras usam OSM/ANA; o bloco MapBiomas fica declarado e pode ser ativado com --mapbiomas"
+    },
+    "pixels_hand": 542348,
+    "pixels_outside_hand": 292859,
+    "frac_hand": 0.6494
+  },
+  "hand": {
+    "applied": true,
+    "threshold_m": 5.0,
+    "source": "Copernicus DEM GLO-30 Public (2024_1)",
+    "license": "COPERNICUS DEM GLO-30 (© DLR/Airbus, atribuição)",
+    "resolution_m": 30.0,
+    "margin_m": 2000.0,
+    "tiles": [
+      "Copernicus_DSM_COG_10_S30_00_W053_00_DEM.tif",
+      "Copernicus_DSM_COG_10_S30_00_W052_00_DEM.tif"
+    ],
+    "sensitivity": {
+      "n_finite": 12435080,
+      "by_threshold": {
+        "2m": 0.25327846704645246,
+        "5m": 0.3105322201385114,
+        "10m": 0.3818486089353667
+      }
+    }
+  },
+  "osm": {
+    "water_polygons": 5119,
+    "water_lines": 3760,
+    "roads": 53025,
+    "urban_polygons": 446,
+    "infrastructure": 421
+  },
+  "osm_completeness": {
+    "ana_length_km_checked": 3579.227,
+    "n_ana_segments_checked": 777,
+    "ana_length_with_osm_line_km": 1492.216,
+    "n_ana_with_osm_line": 300,
+    "frac_with_osm_line": 0.4169,
+    "ana_length_with_width_km": 803.361,
+    "n_ana_with_width": 155,
+    "frac_with_width": 0.2245,
+    "threshold_m": 50.0,
+    "method": "distância do centroide ANA à linha OSM mais próxima; largura por área/comprimento de polígono d'água"
+  },
+  "summary": {
+    "basin_area_km2": 27151.837,
+    "ana_network_length_km": 15313.88,
+    "n_ana_trechos": 4174,
+    "pilot_area_km2": 10152.098,
+    "pilot_fraction_of_basin": 0.3739,
+    "n_reaches": 104,
+    "n_reaches_scored": 78,
+    "scored_fraction": 0.75,
+    "n_reaches_with_width": 45,
+    "n_reaches_with_hand": 78,
+    "n_reaches_with_osm_match": 45,
+    "legal_app_fraction_mean": 0.9805,
+    "mask_fractions": {
+      "water": 0.6447,
+      "urban": 0.0025,
+      "road": 0.0381,
+      "infrastructure": 0.0028
+    }
+  },
+  "limitations": [
+    "piloto de pontuação no baixo Taquari + afluentes; a bacia inteira entra na cobertura da rede ANA, não no HAND/score por trecho",
+    "ANA/BHO é unifilar e não traz largura; a largura medida no OSM cobre só trechos com polígono d'água",
+    "HAND euclidiano (sem roteamento de fluxo), DEM GLO-30 (DSM) inclui dossel/edificações; limiar publicado e sensibilidade 2/5/10 m",
+    "máscaras OSM/ANA; MapBiomas não entrou nesta build (COG público indisponível sem credencial), declarado no manifest",
+    "sem verdade de campo: cobertura e ablação não são acurácia",
+    "janelas sem pixel válido (ex.: pos de reach_ec0fa7ec87) publicam NDVI null + valid_status=no_valid_pixels; o escore trata a ausência como sem sinal e a confiança cai para low",
+    "piloto de 78 trechos do baixo Taquari + afluentes; não extrapolar para a bacia inteira",
+    "Landsat C2 L2 (30 m) reamostrado para a grade de 10 m; não é uma segunda cena de 10 m e carrega incerteza de mistura de pixel",
+    "interpolação linear só em lacunas internas curtas; não é observação e não entra na contagem de cenas",
+    "Sentinel-1 RTC não publica ângulo de incidência no STAC; a normalização por ângulo do prefactor não é aplicada nesta build",
+    "sem verdade de campo: cobertura, tendência e ablação não são acurácia"
+  ],
+  "no_valid_windows": [
+    {
+      "id": "reach_ec0fa7ec87",
+      "window": "pos"
+    }
+  ],
+  "signal": {
+    "method": "optical_multi_index_s1_annual",
+    "n_reaches": 78,
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "windows": [
+      "baseline",
+      "pre",
+      "pos",
+      "regen_2025",
+      "regen"
+    ],
+    "summary": {
+      "n_reaches": 78,
+      "n_windows_expected": 390,
+      "n_windows_observed": 390,
+      "frac_windows_observed": 1.0,
+      "frac_valid_mean": 0.9985,
+      "frac_landsat_fill_mean": 0.0165,
+      "n_series_observations": 624,
+      "n_series_filled": 0,
+      "n_series_missing": 0,
+      "frac_series_filled": 0.0,
+      "n_reaches_with_s1": 78,
+      "frac_reaches_with_s1": 1.0,
+      "n_trend_sufficient": 78,
+      "n_break_detected": 52,
+      "confidence_counts": {
+        "low": 4,
+        "medium": 1,
+        "high": 73
+      },
+      "corrected_ndvi_delta_mean": 0.2378
+    },
+    "by_window": {
+      "baseline": {
+        "n_reaches": 78,
+        "n_s2": 390,
+        "n_landsat": 119,
+        "n_s1": 0,
+        "n_valid": 121602,
+        "n_no_valid": 0,
+        "frac_valid_mean": 0.9978,
+        "frac_landsat_fill_mean": 0.0
+      },
+      "pre": {
+        "n_reaches": 78,
+        "n_s2": 390,
+        "n_landsat": 144,
+        "n_s1": 0,
+        "n_valid": 121565,
+        "n_no_valid": 0,
+        "frac_valid_mean": 0.9977,
+        "frac_landsat_fill_mean": 0.0248
+      },
+      "pos": {
+        "n_reaches": 78,
+        "n_s2": 266,
+        "n_landsat": 152,
+        "n_s1": 110,
+        "n_valid": 121651,
+        "n_no_valid": 0,
+        "frac_valid_mean": 0.9993,
+        "frac_landsat_fill_mean": 0.0217
+      },
+      "regen_2025": {
+        "n_reaches": 78,
+        "n_s2": 382,
+        "n_landsat": 140,
+        "n_s1": 234,
+        "n_valid": 121606,
+        "n_no_valid": 0,
+        "frac_valid_mean": 0.998,
+        "frac_landsat_fill_mean": 0.0118
+      },
+      "regen": {
+        "n_reaches": 78,
+        "n_s2": 331,
+        "n_landsat": 147,
+        "n_s1": 234,
+        "n_valid": 121694,
+        "n_no_valid": 0,
+        "frac_valid_mean": 0.9998,
+        "frac_landsat_fill_mean": 0.0243
+      }
+    },
+    "series": {
+      "n_years": 8,
+      "n_reaches": 78,
+      "n_observed": 624,
+      "n_filled": 0,
+      "n_missing": 0,
+      "frac_observed": 1.0,
+      "by_year": {
+        "2019": {
+          "n_reaches_observed": 78,
+          "n_optical": 537,
+          "n_s1": 232
+        },
+        "2020": {
+          "n_reaches_observed": 78,
+          "n_optical": 556,
+          "n_s1": 232
+        },
+        "2021": {
+          "n_reaches_observed": 78,
+          "n_optical": 476,
+          "n_s1": 232
+        },
+        "2022": {
+          "n_reaches_observed": 78,
+          "n_optical": 525,
+          "n_s1": 0
+        },
+        "2023": {
+          "n_reaches_observed": 78,
+          "n_optical": 509,
+          "n_s1": 0
+        },
+        "2024": {
+          "n_reaches_observed": 78,
+          "n_optical": 418,
+          "n_s1": 110
+        },
+        "2025": {
+          "n_reaches_observed": 78,
+          "n_optical": 522,
+          "n_s1": 234
+        },
+        "2026": {
+          "n_reaches_observed": 78,
+          "n_optical": 478,
+          "n_s1": 234
+        }
+      },
+      "n_s1_scenes": 1274
+    },
+    "sar": {
+      "n_windows": 3,
+      "n_series_windows": 468,
+      "n_s1_scenes": 578,
+      "n_reaches_with_s1": 78
+    },
+    "no_valid_windows": [],
+    "limitations": [
+      "piloto de 78 trechos do baixo Taquari + afluentes; não extrapolar para a bacia inteira",
+      "Landsat C2 L2 (30 m) reamostrado para a grade de 10 m; não é uma segunda cena de 10 m e carrega incerteza de mistura de pixel",
+      "interpolação linear só em lacunas internas curtas; não é observação e não entra na contagem de cenas",
+      "Sentinel-1 RTC não publica ângulo de incidência no STAC; a normalização por ângulo do prefactor não é aplicada nesta build",
+      "sem verdade de campo: cobertura, tendência e ablação não são acurácia"
+    ],
+    "dropped_reaches": []
+  }
+}

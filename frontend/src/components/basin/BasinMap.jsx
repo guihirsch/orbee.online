@@ -10,7 +10,8 @@ import { API_V2_BASE, BAND_COLORS } from "../../lib/apiV2";
  *
  * Props: reaches, selectedId, onSelect(id), srTiles, srVisible, srOpacity,
  *        onSrToggle(bool), onSrOpacity(number), baseLayer, onBaseLayer(name),
- *        field (doc field.json opcional).
+ *        field (doc field.json opcional), portfolio (doc portfolio.json
+ *        opcional), portfolioOn, onPortfolioToggle.
  */
 export default function BasinMap({
    reaches,
@@ -24,6 +25,9 @@ export default function BasinMap({
    baseLayer,
    onBaseLayer,
    field,
+   portfolio,
+   portfolioOn = true,
+   onPortfolioToggle,
 }) {
    const containerRef = useRef(null);
    const mapRef = useRef(null);
@@ -174,6 +178,18 @@ export default function BasinMap({
             },
          });
          map.addLayer({
+            id: "reaches-portfolio",
+            type: "line",
+            source: "reaches",
+            paint: {
+               "line-width": 9,
+               "line-color": "#F59E0B",
+               "line-opacity": 0.55,
+               "line-blur": 2,
+            },
+            filter: ["==", ["get", "portfolio_selected"], true],
+         });
+         map.addLayer({
             id: "reaches-selected-casing",
             type: "line",
             source: "reaches",
@@ -233,6 +249,18 @@ export default function BasinMap({
       map.setFilter("reaches-selected", flt);
       map.setFilter("reaches-selected-casing", flt);
    }, [loaded, selectedId, reaches]);
+
+   /* Destaque do portfólio top-20: halo âmbar nos trechos selecionados. */
+   useEffect(() => {
+      const map = mapRef.current;
+      if (!map || !loaded) return;
+      if (!map.getLayer("reaches-portfolio")) return;
+      map.setLayoutProperty(
+         "reaches-portfolio",
+         "visibility",
+         portfolio && portfolioOn ? "visible" : "none"
+      );
+   }, [loaded, portfolio, portfolioOn, reaches]);
 
    /* Camada de acesso do modo campo: ponto na via mais próxima + caminhada
     * reta até o trecho. Só existe quando o field.json da versão foi carregado;
@@ -401,7 +429,7 @@ export default function BasinMap({
                </button>
             ))}
          </div>
-         {(field || srTiles) && (
+         {(field || portfolio || srTiles) && (
             <div className="absolute left-3 top-16 z-10 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-black/55 px-3 py-1.5 shadow-lg backdrop-blur-md sm:top-14 sm:rounded-full">
                {field && (
                   <label className="flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-medium text-white sm:min-h-0">
@@ -418,6 +446,23 @@ export default function BasinMap({
                         style={{ backgroundColor: "#F59E0B" }}
                      />
                      Acesso
+                  </label>
+               )}
+               {portfolio && (
+                  <label className="flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-medium text-white sm:min-h-0">
+                     <input
+                        id="portfolio-toggle"
+                        name="portfolio-toggle"
+                        type="checkbox"
+                        checked={portfolioOn}
+                        onChange={(e) => onPortfolioToggle?.(e.target.checked)}
+                        className="h-4 w-4 rounded accent-[#F59E0B]"
+                     />
+                     <span
+                        className="inline-block h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: "#B45309" }}
+                     />
+                     Portfólio
                   </label>
                )}
                {srTiles && (

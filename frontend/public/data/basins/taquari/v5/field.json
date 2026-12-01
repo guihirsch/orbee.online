@@ -1,0 +1,7449 @@
+{
+  "schema_version": 1,
+  "kind": "orbee-field-mode",
+  "basin": "taquari",
+  "version": "v5-portfolio",
+  "methods_version": "f2-2026-11",
+  "generated_at": "2026-11-30T19:58:33.083211+00:00",
+  "sources": {
+    "osm": {
+      "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "queried_at": "2026-11-30T19:58:33.083211+00:00",
+      "timestamp_osm_base": "2026-11-30T19:56:30Z",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors (ODbL 1.0)",
+      "classes": [
+        "track",
+        "unclassified",
+        "service",
+        "residential"
+      ],
+      "place_types": [
+        "city",
+        "town",
+        "village",
+        "hamlet",
+        "locality",
+        "isolated_dwelling"
+      ],
+      "protected_categories": [
+        "protected_area",
+        "nature_reserve"
+      ]
+    },
+    "dem": {
+      "name": "Mapzen Terrain Tiles (Terrarium)",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "attribution": "Mapzen Terrain Tiles / SRTM (~30 m) — CC-BY 4.0",
+      "license": "CC-BY 4.0 (SRTM e outras fontes públicas)",
+      "zoom": 13,
+      "status": "ok",
+      "pending_ticket": null
+    }
+  },
+  "methods": {
+    "access": {
+      "highway_classes": [
+        "track",
+        "unclassified",
+        "service",
+        "residential"
+      ],
+      "distance_definition": "caminhada do ponto da via mais próxima do centroide até o ponto correspondente do trecho; min_distance_m é a menor distância entre as linhas",
+      "max_search_m": 20000.0
+    },
+    "place": {
+      "types": [
+        "city",
+        "town",
+        "village",
+        "hamlet",
+        "locality",
+        "isolated_dwelling"
+      ],
+      "distance_definition": "haversine do centroide ao nó place"
+    },
+    "protected_areas": {
+      "categories": [
+        "protected_area",
+        "nature_reserve"
+      ],
+      "max_distance_m": 2000.0,
+      "definition": "contém o trecho (inside=true) ou borda a até 2000 m"
+    },
+    "slope": {
+      "source": "DEM ~30 m (Mapzen Terrarium/SRTM)",
+      "step_m": 25,
+      "mean_definition": "mediana de |Δz|/Δd ao longo do trecho (declive dominante); média e pico bruto também publicados",
+      "classes": {
+        "plano": "< 3%",
+        "suave": "3–8%",
+        "ingreme": "≥ 8%"
+      },
+      "fallback": "sem DEM, slope.status=unavailable e pending_ticket=24"
+    },
+    "exports": {
+      "gpx": "GPX 1.1 com waypoints início/meio/fim/centroide/acesso",
+      "geojson": "FeatureCollection com a geometria do trecho e apenas os campos de campo (sem score/banda)"
+    }
+  },
+  "counts": {
+    "reaches": 78,
+    "with_access": 78,
+    "with_place": 78,
+    "with_protected_area": 2,
+    "with_slope": 78
+  },
+  "attribution": "© OpenStreetMap contributors (ODbL 1.0); DEM: Mapzen Terrain Tiles / SRTM (~30 m) — CC-BY 4.0",
+  "reaches": {
+    "reach_0178da30d1": {
+      "coords": {
+        "start": [
+          -52.004681,
+          -29.729674
+        ],
+        "middle": [
+          -52.002448,
+          -29.729159
+        ],
+        "end": [
+          -51.999884,
+          -29.729176
+        ],
+        "centroid": [
+          -52.002511,
+          -29.729243
+        ]
+      },
+      "access": {
+        "distance_m": 398.5,
+        "centroid_distance_m": 513.3,
+        "min_distance_m": 398.5,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1288117708,
+        "point": [
+          -52.005189,
+          -29.73323
+        ],
+        "snap": [
+          -52.004681,
+          -29.729674
+        ],
+        "walk_geometry": [
+          [
+            -52.004681,
+            -29.729674
+          ],
+          [
+            -52.005189,
+            -29.73323
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 0.0,
+          "mean_pct": 2.8,
+          "max_pct": 16.1,
+          "class": "plano",
+          "length_m": 398.4,
+          "elevation_start_m": 18.0,
+          "elevation_end_m": 17.0
+        }
+      },
+      "place": {
+        "name": "Vila Mariante",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 4604.6,
+        "point": [
+          -51.969426,
+          -29.699425
+        ],
+        "osm_id": 416646963
+      },
+      "municipality": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 15129.4,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 2.1,
+        "mean_pct": 3.0,
+        "max_pct": 9.9,
+        "class": "plano",
+        "elevation_start_m": 18.0,
+        "elevation_end_m": 13.0,
+        "elevation_min_m": 13.0,
+        "elevation_max_m": 18.0,
+        "n_samples": 25,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_04454e0bd3": {
+      "coords": {
+        "start": [
+          -52.318741,
+          -29.440095
+        ],
+        "middle": [
+          -52.317061,
+          -29.441756
+        ],
+        "end": [
+          -52.315378,
+          -29.44333
+        ],
+        "centroid": [
+          -52.31693,
+          -29.441834
+        ]
+      },
+      "access": {
+        "distance_m": 96.1,
+        "centroid_distance_m": 288.1,
+        "min_distance_m": 96.1,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1497462814,
+        "point": [
+          -52.318083,
+          -29.439446
+        ],
+        "snap": [
+          -52.318688,
+          -29.44013
+        ],
+        "walk_geometry": [
+          [
+            -52.318688,
+            -29.44013
+          ],
+          [
+            -52.318083,
+            -29.439446
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 33.3,
+          "mean_pct": 31.2,
+          "max_pct": 41.7,
+          "class": "ingreme",
+          "length_m": 96.0,
+          "elevation_start_m": 571.0,
+          "elevation_end_m": 601.0
+        }
+      },
+      "place": {
+        "name": "Linha Cachoeira",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1972.4,
+        "point": [
+          -52.319268,
+          -29.424213
+        ],
+        "osm_id": 7626233455
+      },
+      "municipality": {
+        "name": "Venâncio Aires",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 22609.8,
+        "point": [
+          -52.193159,
+          -29.614306
+        ],
+        "osm_id": 415523786
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 20.8,
+        "mean_pct": 27.9,
+        "max_pct": 95.9,
+        "class": "ingreme",
+        "elevation_start_m": 571.0,
+        "elevation_end_m": 512.0,
+        "elevation_min_m": 491.0,
+        "elevation_max_m": 571.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_54c78c4c37": {
+      "coords": {
+        "start": [
+          -52.04197,
+          -29.59759
+        ],
+        "middle": [
+          -52.043209,
+          -29.59943
+        ],
+        "end": [
+          -52.04382,
+          -29.60157
+        ],
+        "centroid": [
+          -52.042952,
+          -29.599245
+        ]
+      },
+      "access": {
+        "distance_m": 9.9,
+        "centroid_distance_m": 115.0,
+        "min_distance_m": 9.9,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1303334783,
+        "point": [
+          -52.043754,
+          -29.601038
+        ],
+        "snap": [
+          -52.043655,
+          -29.601062
+        ],
+        "walk_geometry": [
+          [
+            -52.043655,
+            -29.601062
+          ],
+          [
+            -52.043754,
+            -29.601038
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 0.0,
+          "mean_pct": 0.0,
+          "max_pct": 0.0,
+          "class": "plano",
+          "length_m": 9.9,
+          "elevation_start_m": 67.0,
+          "elevation_end_m": 67.0
+        }
+      },
+      "place": {
+        "name": "Maravalha",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1787.7,
+        "point": [
+          -52.028011,
+          -29.589775
+        ],
+        "osm_id": 6152214418
+      },
+      "municipality": {
+        "name": "Bom Retiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 10348.2,
+        "point": [
+          -51.935924,
+          -29.600001
+        ],
+        "osm_id": 415523792
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 12.2,
+        "mean_pct": 11.0,
+        "max_pct": 37.4,
+        "class": "ingreme",
+        "elevation_start_m": 46.0,
+        "elevation_end_m": 54.0,
+        "elevation_min_m": 36.0,
+        "elevation_max_m": 67.0,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_059816bd3c": {
+      "coords": {
+        "start": [
+          -52.436069,
+          -29.468105
+        ],
+        "middle": [
+          -52.435301,
+          -29.470238
+        ],
+        "end": [
+          -52.433676,
+          -29.47188
+        ],
+        "centroid": [
+          -52.434799,
+          -29.470483
+        ]
+      },
+      "access": {
+        "distance_m": 148.7,
+        "centroid_distance_m": 439.1,
+        "min_distance_m": 148.7,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 704354616,
+        "point": [
+          -52.43693,
+          -29.466997
+        ],
+        "snap": [
+          -52.436069,
+          -29.468105
+        ],
+        "walk_geometry": [
+          [
+            -52.436069,
+            -29.468105
+          ],
+          [
+            -52.43693,
+            -29.466997
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 8.1,
+          "mean_pct": 7.4,
+          "max_pct": 16.1,
+          "class": "ingreme",
+          "length_m": 148.8,
+          "elevation_start_m": 536.0,
+          "elevation_end_m": 533.0
+        }
+      },
+      "place": {
+        "name": "Linha Paredão",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 2433.5,
+        "point": [
+          -52.428297,
+          -29.449343
+        ],
+        "osm_id": 11916023453
+      },
+      "municipality": {
+        "name": "Santa Cruz do Sul",
+        "type": "city",
+        "type_label": "cidade",
+        "distance_m": 27107.8,
+        "point": [
+          -52.428581,
+          -29.714209
+        ],
+        "osm_id": 341313007
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 19.3,
+        "mean_pct": 20.3,
+        "max_pct": 54.0,
+        "class": "ingreme",
+        "elevation_start_m": 536.0,
+        "elevation_end_m": 473.0,
+        "elevation_min_m": 473.0,
+        "elevation_max_m": 536.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_49c0819492": {
+      "coords": {
+        "start": [
+          -52.35631,
+          -29.641644
+        ],
+        "middle": [
+          -52.353929,
+          -29.64218
+        ],
+        "end": [
+          -52.351834,
+          -29.643352
+        ],
+        "centroid": [
+          -52.354158,
+          -29.642353
+        ]
+      },
+      "access": {
+        "distance_m": 135.6,
+        "centroid_distance_m": 358.1,
+        "min_distance_m": 135.6,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1329181818,
+        "point": [
+          -52.357627,
+          -29.64122
+        ],
+        "snap": [
+          -52.35631,
+          -29.641644
+        ],
+        "walk_geometry": [
+          [
+            -52.35631,
+            -29.641644
+          ],
+          [
+            -52.357627,
+            -29.64122
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.4,
+          "mean_pct": 5.2,
+          "max_pct": 13.3,
+          "class": "suave",
+          "length_m": 135.7,
+          "elevation_start_m": 65.0,
+          "elevation_end_m": 58.0
+        }
+      },
+      "place": {
+        "name": "Linha Nova",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1370.8,
+        "point": [
+          -52.365384,
+          -29.649889
+        ],
+        "osm_id": 7800769068
+      },
+      "municipality": {
+        "name": "Santa Cruz do Sul",
+        "type": "city",
+        "type_label": "cidade",
+        "distance_m": 10748.7,
+        "point": [
+          -52.428581,
+          -29.714209
+        ],
+        "osm_id": 341313007
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.3,
+        "mean_pct": 3.4,
+        "max_pct": 13.8,
+        "class": "suave",
+        "elevation_start_m": 65.0,
+        "elevation_end_m": 59.0,
+        "elevation_min_m": 58.0,
+        "elevation_max_m": 66.0,
+        "n_samples": 25,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_be0de17e95": {
+      "coords": {
+        "start": [
+          -52.253374,
+          -29.697153
+        ],
+        "middle": [
+          -52.250876,
+          -29.697575
+        ],
+        "end": [
+          -52.248421,
+          -29.697125
+        ],
+        "centroid": [
+          -52.25084,
+          -29.697336
+        ]
+      },
+      "access": {
+        "distance_m": 288.7,
+        "centroid_distance_m": 512.1,
+        "min_distance_m": 288.7,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1287679648,
+        "point": [
+          -52.255729,
+          -29.695555
+        ],
+        "snap": [
+          -52.253374,
+          -29.697153
+        ],
+        "walk_geometry": [
+          [
+            -52.253374,
+            -29.697153
+          ],
+          [
+            -52.255729,
+            -29.695555
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.2,
+          "mean_pct": 3.1,
+          "max_pct": 8.3,
+          "class": "suave",
+          "length_m": 288.6,
+          "elevation_start_m": 44.0,
+          "elevation_end_m": 41.0
+        }
+      },
+      "place": {
+        "name": "Britadeira",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 3844.9,
+        "point": [
+          -52.255092,
+          -29.662956
+        ],
+        "osm_id": 416766849
+      },
+      "municipality": {
+        "name": "Venâncio Aires",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 10784.5,
+        "point": [
+          -52.193159,
+          -29.614306
+        ],
+        "osm_id": 415523786
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.0,
+        "mean_pct": 2.6,
+        "max_pct": 12.5,
+        "class": "plano",
+        "elevation_start_m": 44.0,
+        "elevation_end_m": 39.0,
+        "elevation_min_m": 39.0,
+        "elevation_max_m": 45.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_6d90e649ad": {
+      "coords": {
+        "start": [
+          -51.985114,
+          -29.726588
+        ],
+        "middle": [
+          -51.985334,
+          -29.728265
+        ],
+        "end": [
+          -51.986001,
+          -29.730076
+        ],
+        "centroid": [
+          -51.985301,
+          -29.7281
+        ]
+      },
+      "access": {
+        "distance_m": 264.3,
+        "centroid_distance_m": 419.8,
+        "min_distance_m": 264.3,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1288117707,
+        "point": [
+          -51.983517,
+          -29.724657
+        ],
+        "snap": [
+          -51.985114,
+          -29.726588
+        ],
+        "walk_geometry": [
+          [
+            -51.985114,
+            -29.726588
+          ],
+          [
+            -51.983517,
+            -29.724657
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.2,
+          "mean_pct": 4.9,
+          "max_pct": 8.3,
+          "class": "suave",
+          "length_m": 264.4,
+          "elevation_start_m": 14.0,
+          "elevation_end_m": 13.0
+        }
+      },
+      "place": {
+        "name": "Vila Mariante",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 3537.9,
+        "point": [
+          -51.969426,
+          -29.699425
+        ],
+        "osm_id": 416646963
+      },
+      "municipality": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 13760.3,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.5,
+        "mean_pct": 3.5,
+        "max_pct": 9.9,
+        "class": "suave",
+        "elevation_start_m": 14.0,
+        "elevation_end_m": 17.0,
+        "elevation_min_m": 13.0,
+        "elevation_max_m": 17.0,
+        "n_samples": 21,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_79ca3747b4": {
+      "coords": {
+        "start": [
+          -51.735249,
+          -29.136468
+        ],
+        "middle": [
+          -51.737216,
+          -29.136669
+        ],
+        "end": [
+          -51.739198,
+          -29.136733
+        ],
+        "centroid": [
+          -51.736992,
+          -29.136609
+        ]
+      },
+      "access": {
+        "distance_m": 99.4,
+        "centroid_distance_m": 163.2,
+        "min_distance_m": 99.4,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 106497226,
+        "point": [
+          -51.735402,
+          -29.135584
+        ],
+        "snap": [
+          -51.735249,
+          -29.136468
+        ],
+        "walk_geometry": [
+          [
+            -51.735249,
+            -29.136468
+          ],
+          [
+            -51.735402,
+            -29.135584
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 20.1,
+          "mean_pct": 16.1,
+          "max_pct": 24.1,
+          "class": "ingreme",
+          "length_m": 99.4,
+          "elevation_start_m": 73.0,
+          "elevation_end_m": 89.0
+        }
+      },
+      "place": {
+        "name": "Linha Luiz F de Natal",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 456.1,
+        "point": [
+          -51.740799,
+          -29.134207
+        ],
+        "osm_id": 11904507648
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 17562.9,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.0,
+        "mean_pct": 5.0,
+        "max_pct": 22.6,
+        "class": "suave",
+        "elevation_start_m": 73.0,
+        "elevation_end_m": 62.0,
+        "elevation_min_m": 62.0,
+        "elevation_max_m": 78.0,
+        "n_samples": 19,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_98f4f6a484": {
+      "coords": {
+        "start": [
+          -51.857936,
+          -29.147629
+        ],
+        "middle": [
+          -51.855894,
+          -29.148995
+        ],
+        "end": [
+          -51.854464,
+          -29.150746
+        ],
+        "centroid": [
+          -51.856089,
+          -29.14904
+        ]
+      },
+      "access": {
+        "distance_m": 88.7,
+        "centroid_distance_m": 216.7,
+        "min_distance_m": 88.7,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1206529206,
+        "point": [
+          -51.855325,
+          -29.151013
+        ],
+        "snap": [
+          -51.854464,
+          -29.150746
+        ],
+        "walk_geometry": [
+          [
+            -51.854464,
+            -29.150746
+          ],
+          [
+            -51.855325,
+            -29.151013
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 6.8,
+          "mean_pct": 9.0,
+          "max_pct": 18.0,
+          "class": "suave",
+          "length_m": 88.7,
+          "elevation_start_m": 43.0,
+          "elevation_end_m": 47.0
+        }
+      },
+      "place": {
+        "name": "Santo André",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 572.0,
+        "point": [
+          -51.850233,
+          -29.148488
+        ],
+        "osm_id": 10720300028
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 10190.9,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.5,
+        "mean_pct": 4.8,
+        "max_pct": 18.8,
+        "class": "suave",
+        "elevation_start_m": 43.0,
+        "elevation_end_m": 43.0,
+        "elevation_min_m": 40.0,
+        "elevation_max_m": 46.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_6af9be0817": {
+      "coords": {
+        "start": [
+          -51.853665,
+          -29.155197
+        ],
+        "middle": [
+          -51.854046,
+          -29.157392
+        ],
+        "end": [
+          -51.855574,
+          -29.159191
+        ],
+        "centroid": [
+          -51.854319,
+          -29.157216
+        ]
+      },
+      "access": {
+        "distance_m": 52.9,
+        "centroid_distance_m": 104.6,
+        "min_distance_m": 52.9,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1287803010,
+        "point": [
+          -51.85504,
+          -29.157915
+        ],
+        "snap": [
+          -51.854574,
+          -29.15816
+        ],
+        "walk_geometry": [
+          [
+            -51.854574,
+            -29.15816
+          ],
+          [
+            -51.85504,
+            -29.157915
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 5.7,
+          "mean_pct": 3.8,
+          "max_pct": 5.7,
+          "class": "suave",
+          "length_m": 52.8,
+          "elevation_start_m": 48.0,
+          "elevation_end_m": 50.0
+        }
+      },
+      "place": {
+        "name": "Santo André",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1048.5,
+        "point": [
+          -51.850233,
+          -29.148488
+        ],
+        "osm_id": 10720300028
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 9331.7,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 8.6,
+        "mean_pct": 10.5,
+        "max_pct": 28.8,
+        "class": "ingreme",
+        "elevation_start_m": 59.0,
+        "elevation_end_m": 54.0,
+        "elevation_min_m": 43.0,
+        "elevation_max_m": 63.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_908b5ba0f2": {
+      "coords": {
+        "start": [
+          -51.860528,
+          -29.224192
+        ],
+        "middle": [
+          -51.857971,
+          -29.224186
+        ],
+        "end": [
+          -51.85543,
+          -29.224533
+        ],
+        "centroid": [
+          -51.857877,
+          -29.224287
+        ]
+      },
+      "access": {
+        "distance_m": 124.1,
+        "centroid_distance_m": 127.1,
+        "min_distance_m": 124.1,
+        "highway": "residential",
+        "highway_label": "rua residencial",
+        "name": "Avenida Beira Rio",
+        "osm_id": 205493375,
+        "point": [
+          -51.857009,
+          -29.225443
+        ],
+        "snap": [
+          -51.856816,
+          -29.22434
+        ],
+        "walk_geometry": [
+          [
+            -51.856816,
+            -29.22434
+          ],
+          [
+            -51.857009,
+            -29.225443
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 8.1,
+          "mean_pct": 7.3,
+          "max_pct": 12.1,
+          "class": "ingreme",
+          "length_m": 124.1,
+          "elevation_start_m": 43.0,
+          "elevation_end_m": 42.0
+        }
+      },
+      "place": {
+        "name": "Linha Marquez do Herval",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 922.1,
+        "point": [
+          -51.848602,
+          -29.222486
+        ],
+        "osm_id": 416766807
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 2317.8,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.5,
+        "mean_pct": 6.1,
+        "max_pct": 21.3,
+        "class": "suave",
+        "elevation_start_m": 35.0,
+        "elevation_end_m": 46.0,
+        "elevation_min_m": 35.0,
+        "elevation_max_m": 48.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_6cc31ecf7e": {
+      "coords": {
+        "start": [
+          -51.865404,
+          -29.251861
+        ],
+        "middle": [
+          -51.866251,
+          -29.253991
+        ],
+        "end": [
+          -51.866824,
+          -29.256178
+        ],
+        "centroid": [
+          -51.866156,
+          -29.253944
+        ]
+      },
+      "access": {
+        "distance_m": 163.4,
+        "centroid_distance_m": 157.2,
+        "min_distance_m": 163.4,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 1209991466,
+        "point": [
+          -51.86459,
+          -29.254308
+        ],
+        "snap": [
+          -51.866169,
+          -29.253797
+        ],
+        "walk_geometry": [
+          [
+            -51.866169,
+            -29.253797
+          ],
+          [
+            -51.86459,
+            -29.254308
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.3,
+          "mean_pct": 7.9,
+          "max_pct": 21.4,
+          "class": "suave",
+          "length_m": 163.4,
+          "elevation_start_m": 37.1,
+          "elevation_end_m": 48.0
+        }
+      },
+      "place": {
+        "name": "Linha Bento Gonçalves",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1321.5,
+        "point": [
+          -51.852958,
+          -29.251003
+        ],
+        "osm_id": 10720300033
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 1820.5,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 1.4,
+        "mean_pct": 4.4,
+        "max_pct": 37.4,
+        "class": "plano",
+        "elevation_start_m": 33.7,
+        "elevation_end_m": 35.7,
+        "elevation_min_m": 33.0,
+        "elevation_max_m": 42.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_55356c6855": {
+      "coords": {
+        "start": [
+          -51.867973,
+          -29.27897
+        ],
+        "middle": [
+          -51.869202,
+          -29.280936
+        ],
+        "end": [
+          -51.870763,
+          -29.28273
+        ],
+        "centroid": [
+          -51.869364,
+          -29.280954
+        ]
+      },
+      "access": {
+        "distance_m": 140.1,
+        "centroid_distance_m": 170.0,
+        "min_distance_m": 140.1,
+        "highway": "residential",
+        "highway_label": "rua residencial",
+        "name": "Rua João Spies",
+        "osm_id": 240952960,
+        "point": [
+          -51.868582,
+          -29.282322
+        ],
+        "snap": [
+          -51.869725,
+          -29.281551
+        ],
+        "walk_geometry": [
+          [
+            -51.869725,
+            -29.281551
+          ],
+          [
+            -51.868582,
+            -29.282322
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 12.3,
+          "mean_pct": 17.7,
+          "max_pct": 51.5,
+          "class": "ingreme",
+          "length_m": 140.1,
+          "elevation_start_m": 36.2,
+          "elevation_end_m": 61.0
+        }
+      },
+      "place": {
+        "name": "Roca Sales",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 761.2,
+        "point": [
+          -51.872432,
+          -29.287256
+        ],
+        "osm_id": 415523917
+      },
+      "municipality": {
+        "name": "Roca Sales",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 761.2,
+        "point": [
+          -51.872432,
+          -29.287256
+        ],
+        "osm_id": 415523917
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 2.2,
+        "mean_pct": 2.5,
+        "max_pct": 8.2,
+        "class": "plano",
+        "elevation_start_m": 33.1,
+        "elevation_end_m": 33.4,
+        "elevation_min_m": 33.0,
+        "elevation_max_m": 38.1,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_0a58bb69d9": {
+      "coords": {
+        "start": [
+          -51.895775,
+          -29.284005
+        ],
+        "middle": [
+          -51.897406,
+          -29.285751
+        ],
+        "end": [
+          -51.89897,
+          -29.287542
+        ],
+        "centroid": [
+          -51.897101,
+          -29.285455
+        ]
+      },
+      "access": {
+        "distance_m": 85.0,
+        "centroid_distance_m": 154.5,
+        "min_distance_m": 85.0,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1286927138,
+        "point": [
+          -51.895169,
+          -29.284568
+        ],
+        "snap": [
+          -51.895856,
+          -29.284094
+        ],
+        "walk_geometry": [
+          [
+            -51.895856,
+            -29.284094
+          ],
+          [
+            -51.895169,
+            -29.284568
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 6.5,
+          "mean_pct": 8.2,
+          "max_pct": 18.2,
+          "class": "suave",
+          "length_m": 85.0,
+          "elevation_start_m": 32.8,
+          "elevation_end_m": 32.0
+        }
+      },
+      "place": {
+        "name": "Roca Sales",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 2400.8,
+        "point": [
+          -51.872432,
+          -29.287256
+        ],
+        "osm_id": 415523917
+      },
+      "municipality": {
+        "name": "Roca Sales",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 2400.8,
+        "point": [
+          -51.872432,
+          -29.287256
+        ],
+        "osm_id": 415523917
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 1.7,
+        "mean_pct": 1.5,
+        "max_pct": 2.8,
+        "class": "plano",
+        "elevation_start_m": 32.6,
+        "elevation_end_m": 31.0,
+        "elevation_min_m": 31.0,
+        "elevation_max_m": 33.8,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_601e5d6fca": {
+      "coords": {
+        "start": [
+          -51.894237,
+          -29.311421
+        ],
+        "middle": [
+          -51.894436,
+          -29.313647
+        ],
+        "end": [
+          -51.895139,
+          -29.315815
+        ],
+        "centroid": [
+          -51.894649,
+          -29.313919
+        ]
+      },
+      "access": {
+        "distance_m": 109.9,
+        "centroid_distance_m": 198.5,
+        "min_distance_m": 109.9,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1286162156,
+        "point": [
+          -51.896077,
+          -29.315197
+        ],
+        "snap": [
+          -51.894982,
+          -29.31545
+        ],
+        "walk_geometry": [
+          [
+            -51.894982,
+            -29.31545
+          ],
+          [
+            -51.896077,
+            -29.315197
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 2.2,
+          "mean_pct": 5.9,
+          "max_pct": 23.6,
+          "class": "plano",
+          "length_m": 109.8,
+          "elevation_start_m": 27.5,
+          "elevation_end_m": 34.0
+        }
+      },
+      "place": {
+        "name": "Bicudo",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 385.9,
+        "point": [
+          -51.891904,
+          -29.316432
+        ],
+        "osm_id": 10720300041
+      },
+      "municipality": {
+        "name": "Roca Sales",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 3664.9,
+        "point": [
+          -51.872432,
+          -29.287256
+        ],
+        "osm_id": 415523917
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.4,
+        "mean_pct": 0.7,
+        "max_pct": 1.9,
+        "class": "plano",
+        "elevation_start_m": 28.5,
+        "elevation_end_m": 28.0,
+        "elevation_min_m": 26.9,
+        "elevation_max_m": 28.6,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_ec0fa7ec87": {
+      "coords": {
+        "start": [
+          -51.883339,
+          -29.371238
+        ],
+        "middle": [
+          -51.881614,
+          -29.372913
+        ],
+        "end": [
+          -51.879743,
+          -29.374461
+        ],
+        "centroid": [
+          -51.881544,
+          -29.372913
+        ]
+      },
+      "access": {
+        "distance_m": 320.8,
+        "centroid_distance_m": 476.0,
+        "min_distance_m": 320.8,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 423456459,
+        "point": [
+          -51.876664,
+          -29.373402
+        ],
+        "snap": [
+          -51.879743,
+          -29.374461
+        ],
+        "walk_geometry": [
+          [
+            -51.879743,
+            -29.374461
+          ],
+          [
+            -51.876664,
+            -29.373402
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.1,
+          "mean_pct": 4.1,
+          "max_pct": 12.2,
+          "class": "suave",
+          "length_m": 320.8,
+          "elevation_start_m": 25.8,
+          "elevation_end_m": 35.0
+        }
+      },
+      "place": {
+        "name": "Colinas",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 1901.0,
+        "point": [
+          -51.869791,
+          -29.386602
+        ],
+        "osm_id": 415523808
+      },
+      "municipality": {
+        "name": "Arroio do Meio",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 6906.0,
+        "point": [
+          -51.944499,
+          -29.402039
+        ],
+        "osm_id": 415523787
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 1.4,
+        "mean_pct": 1.4,
+        "max_pct": 2.4,
+        "class": "plano",
+        "elevation_start_m": 28.0,
+        "elevation_end_m": 25.8,
+        "elevation_min_m": 25.8,
+        "elevation_max_m": 29.2,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_372622d46a": {
+      "coords": {
+        "start": [
+          -51.879862,
+          -29.39288
+        ],
+        "middle": [
+          -51.882399,
+          -29.393196
+        ],
+        "end": [
+          -51.884876,
+          -29.393812
+        ],
+        "centroid": [
+          -51.882463,
+          -29.393289
+        ]
+      },
+      "access": {
+        "distance_m": 81.1,
+        "centroid_distance_m": 119.3,
+        "min_distance_m": 81.1,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1285668949,
+        "point": [
+          -51.881281,
+          -29.392205
+        ],
+        "snap": [
+          -51.881234,
+          -29.392933
+        ],
+        "walk_geometry": [
+          [
+            -51.881234,
+            -29.392933
+          ],
+          [
+            -51.881281,
+            -29.392205
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.9,
+          "mean_pct": 4.0,
+          "max_pct": 5.4,
+          "class": "suave",
+          "length_m": 81.1,
+          "elevation_start_m": 25.0,
+          "elevation_end_m": 28.0
+        }
+      },
+      "place": {
+        "name": "Colinas",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 1435.3,
+        "point": [
+          -51.869791,
+          -29.386602
+        ],
+        "osm_id": 415523808
+      },
+      "municipality": {
+        "name": "Arroio do Meio",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 6088.1,
+        "point": [
+          -51.944499,
+          -29.402039
+        ],
+        "osm_id": 415523787
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.8,
+        "mean_pct": 3.5,
+        "max_pct": 23.6,
+        "class": "plano",
+        "elevation_start_m": 24.2,
+        "elevation_end_m": 25.4,
+        "elevation_min_m": 21.0,
+        "elevation_max_m": 27.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_db6bc93a1c": {
+      "coords": {
+        "start": [
+          -51.931021,
+          -29.399448
+        ],
+        "middle": [
+          -51.931691,
+          -29.399551
+        ],
+        "end": [
+          -51.932346,
+          -29.399718
+        ],
+        "centroid": [
+          -51.931645,
+          -29.399562
+        ]
+      },
+      "access": {
+        "distance_m": 69.9,
+        "centroid_distance_m": 72.7,
+        "min_distance_m": 69.9,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1287173631,
+        "point": [
+          -51.931936,
+          -29.398959
+        ],
+        "snap": [
+          -51.931733,
+          -29.399562
+        ],
+        "walk_geometry": [
+          [
+            -51.931733,
+            -29.399562
+          ],
+          [
+            -51.931936,
+            -29.398959
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.3,
+          "mean_pct": 9.0,
+          "max_pct": 22.8,
+          "class": "suave",
+          "length_m": 69.9,
+          "elevation_start_m": 25.7,
+          "elevation_end_m": 32.0
+        }
+      },
+      "place": {
+        "name": "Arroio do Meio",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 1275.3,
+        "point": [
+          -51.944499,
+          -29.402039
+        ],
+        "osm_id": 415523787
+      },
+      "municipality": {
+        "name": "Arroio do Meio",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 1275.3,
+        "point": [
+          -51.944499,
+          -29.402039
+        ],
+        "osm_id": 415523787
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 5.6,
+        "mean_pct": 6.5,
+        "max_pct": 22.0,
+        "class": "suave",
+        "elevation_start_m": 27.0,
+        "elevation_end_m": 25.0,
+        "elevation_min_m": 25.0,
+        "elevation_max_m": 30.0,
+        "n_samples": 8,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_6f26590440": {
+      "coords": {
+        "start": [
+          -51.934832,
+          -29.431792
+        ],
+        "middle": [
+          -51.932624,
+          -29.432956
+        ],
+        "end": [
+          -51.930482,
+          -29.434208
+        ],
+        "centroid": [
+          -51.932746,
+          -29.43294
+        ]
+      },
+      "access": {
+        "distance_m": 286.9,
+        "centroid_distance_m": 329.1,
+        "min_distance_m": 286.9,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1092347753,
+        "point": [
+          -51.929747,
+          -29.431548
+        ],
+        "snap": [
+          -51.931426,
+          -29.433674
+        ],
+        "walk_geometry": [
+          [
+            -51.931426,
+            -29.433674
+          ],
+          [
+            -51.929747,
+            -29.431548
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 3.7,
+          "mean_pct": 5.5,
+          "max_pct": 16.7,
+          "class": "suave",
+          "length_m": 286.9,
+          "elevation_start_m": 18.4,
+          "elevation_end_m": 33.0
+        }
+      },
+      "place": {
+        "name": "Costão",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1896.7,
+        "point": [
+          -51.913483,
+          -29.436026
+        ],
+        "osm_id": 416646998
+      },
+      "municipality": {
+        "name": "Arroio do Meio",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 3619.7,
+        "point": [
+          -51.944499,
+          -29.402039
+        ],
+        "osm_id": 415523787
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.6,
+        "mean_pct": 0.7,
+        "max_pct": 2.1,
+        "class": "plano",
+        "elevation_start_m": 18.2,
+        "elevation_end_m": 19.0,
+        "elevation_min_m": 16.8,
+        "elevation_max_m": 19.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_718c0796c4": {
+      "coords": {
+        "start": [
+          -51.944077,
+          -29.461212
+        ],
+        "middle": [
+          -51.945522,
+          -29.46308
+        ],
+        "end": [
+          -51.946881,
+          -29.464997
+        ],
+        "centroid": [
+          -51.945816,
+          -29.46353
+        ]
+      },
+      "access": {
+        "distance_m": 169.5,
+        "centroid_distance_m": 178.0,
+        "min_distance_m": 169.5,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 933704469,
+        "point": [
+          -51.947573,
+          -29.463058
+        ],
+        "snap": [
+          -51.946089,
+          -29.463866
+        ],
+        "walk_geometry": [
+          [
+            -51.946089,
+            -29.463866
+          ],
+          [
+            -51.947573,
+            -29.463058
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 1.7,
+          "mean_pct": 11.4,
+          "max_pct": 49.6,
+          "class": "plano",
+          "length_m": 169.5,
+          "elevation_start_m": 16.9,
+          "elevation_end_m": 29.0
+        }
+      },
+      "place": {
+        "name": "Lajeado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 1655.7,
+        "point": [
+          -51.962405,
+          -29.467152
+        ],
+        "osm_id": 415523794
+      },
+      "municipality": {
+        "name": "Lajeado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 1655.7,
+        "point": [
+          -51.962405,
+          -29.467152
+        ],
+        "osm_id": 415523794
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 1.2,
+        "mean_pct": 1.3,
+        "max_pct": 3.1,
+        "class": "plano",
+        "elevation_start_m": 15.2,
+        "elevation_end_m": 14.7,
+        "elevation_min_m": 14.0,
+        "elevation_max_m": 17.0,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_d723cdc553": {
+      "coords": {
+        "start": [
+          -51.969831,
+          -29.496434
+        ],
+        "middle": [
+          -51.969567,
+          -29.496789
+        ],
+        "end": [
+          -51.969304,
+          -29.497144
+        ],
+        "centroid": [
+          -51.969567,
+          -29.496789
+        ]
+      },
+      "access": {
+        "distance_m": 182.4,
+        "centroid_distance_m": 217.0,
+        "min_distance_m": 182.4,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1289017341,
+        "point": [
+          -51.969353,
+          -29.494847
+        ],
+        "snap": [
+          -51.969831,
+          -29.496434
+        ],
+        "walk_geometry": [
+          [
+            -51.969831,
+            -29.496434
+          ],
+          [
+            -51.969353,
+            -29.494847
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 3.8,
+          "mean_pct": 5.9,
+          "max_pct": 20.5,
+          "class": "suave",
+          "length_m": 182.4,
+          "elevation_start_m": 12.3,
+          "elevation_end_m": 21.0
+        }
+      },
+      "place": {
+        "name": "Estrela",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 854.2,
+        "point": [
+          -51.962226,
+          -29.501054
+        ],
+        "osm_id": 415523793
+      },
+      "municipality": {
+        "name": "Estrela",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 854.2,
+        "point": [
+          -51.962226,
+          -29.501054
+        ],
+        "osm_id": 415523793
+      },
+      "protected_areas": [
+        {
+          "osm_type": "way",
+          "osm_id": 230137440,
+          "name": null,
+          "label": "Reserva natural",
+          "category": "nature_reserve",
+          "protect_class": null,
+          "inside": false,
+          "distance_m": 1279.6
+        }
+      ],
+      "slope": {
+        "status": "ok",
+        "median_pct": 2.5,
+        "mean_pct": 2.1,
+        "max_pct": 2.9,
+        "class": "plano",
+        "elevation_start_m": 12.3,
+        "elevation_end_m": 10.3,
+        "elevation_min_m": 10.3,
+        "elevation_max_m": 12.3,
+        "n_samples": 5,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_774cce1624": {
+      "coords": {
+        "start": [
+          -51.97833,
+          -29.519504
+        ],
+        "middle": [
+          -51.97753,
+          -29.521645
+        ],
+        "end": [
+          -51.976637,
+          -29.523762
+        ],
+        "centroid": [
+          -51.977461,
+          -29.521708
+        ]
+      },
+      "access": {
+        "distance_m": 119.5,
+        "centroid_distance_m": 157.1,
+        "min_distance_m": 119.5,
+        "highway": "residential",
+        "highway_label": "rua residencial",
+        "name": "Estrada Municipal Antônio Barth",
+        "osm_id": 669420034,
+        "point": [
+          -51.977191,
+          -29.519089
+        ],
+        "snap": [
+          -51.97833,
+          -29.519504
+        ],
+        "walk_geometry": [
+          [
+            -51.97833,
+            -29.519504
+          ],
+          [
+            -51.977191,
+            -29.519089
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 3.8,
+          "mean_pct": 5.2,
+          "max_pct": 12.1,
+          "class": "suave",
+          "length_m": 119.5,
+          "elevation_start_m": 14.8,
+          "elevation_end_m": 21.0
+        }
+      },
+      "place": {
+        "name": "Cruzeiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 1624.7,
+        "point": [
+          -51.991707,
+          -29.513974
+        ],
+        "osm_id": 415523791
+      },
+      "municipality": {
+        "name": "Cruzeiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 1624.7,
+        "point": [
+          -51.991707,
+          -29.513974
+        ],
+        "osm_id": 415523791
+      },
+      "protected_areas": [
+        {
+          "osm_type": "way",
+          "osm_id": 1227360316,
+          "name": null,
+          "label": "Reserva natural",
+          "category": "nature_reserve",
+          "protect_class": null,
+          "inside": false,
+          "distance_m": 1873.7
+        },
+        {
+          "osm_type": "way",
+          "osm_id": 230137440,
+          "name": null,
+          "label": "Reserva natural",
+          "category": "nature_reserve",
+          "protect_class": null,
+          "inside": false,
+          "distance_m": 1897.3
+        }
+      ],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.9,
+        "mean_pct": 0.9,
+        "max_pct": 2.2,
+        "class": "plano",
+        "elevation_start_m": 14.8,
+        "elevation_end_m": 15.8,
+        "elevation_min_m": 13.7,
+        "elevation_max_m": 15.9,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_37b1a1dd67": {
+      "coords": {
+        "start": [
+          -51.977079,
+          -29.542637
+        ],
+        "middle": [
+          -51.977941,
+          -29.544764
+        ],
+        "end": [
+          -51.978754,
+          -29.546904
+        ],
+        "centroid": [
+          -51.977883,
+          -29.544644
+        ]
+      },
+      "access": {
+        "distance_m": 171.6,
+        "centroid_distance_m": 216.7,
+        "min_distance_m": 171.6,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 1284738468,
+        "point": [
+          -51.98001,
+          -29.545255
+        ],
+        "snap": [
+          -51.978335,
+          -29.545764
+        ],
+        "walk_geometry": [
+          [
+            -51.978335,
+            -29.545764
+          ],
+          [
+            -51.98001,
+            -29.545255
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 3.9,
+          "mean_pct": 10.7,
+          "max_pct": 51.7,
+          "class": "suave",
+          "length_m": 171.6,
+          "elevation_start_m": 10.7,
+          "elevation_end_m": 23.0
+        }
+      },
+      "place": {
+        "name": "Bom Fim",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1212.7,
+        "point": [
+          -51.989157,
+          -29.539877
+        ],
+        "osm_id": 6152214414
+      },
+      "municipality": {
+        "name": "Cruzeiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 3663.2,
+        "point": [
+          -51.991707,
+          -29.513974
+        ],
+        "osm_id": 415523791
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.4,
+        "mean_pct": 0.8,
+        "max_pct": 3.5,
+        "class": "plano",
+        "elevation_start_m": 11.8,
+        "elevation_end_m": 12.4,
+        "elevation_min_m": 10.5,
+        "elevation_max_m": 12.4,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_cb24bec152": {
+      "coords": {
+        "start": [
+          -51.954438,
+          -29.608916
+        ],
+        "middle": [
+          -51.951883,
+          -29.609243
+        ],
+        "end": [
+          -51.949337,
+          -29.609608
+        ],
+        "centroid": [
+          -51.951803,
+          -29.609263
+        ]
+      },
+      "access": {
+        "distance_m": 95.6,
+        "centroid_distance_m": 162.8,
+        "min_distance_m": 95.6,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 272839994,
+        "point": [
+          -51.950579,
+          -29.610269
+        ],
+        "snap": [
+          -51.950443,
+          -29.609417
+        ],
+        "walk_geometry": [
+          [
+            -51.950443,
+            -29.609417
+          ],
+          [
+            -51.950579,
+            -29.610269
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 2.4,
+          "mean_pct": 2.6,
+          "max_pct": 4.2,
+          "class": "plano",
+          "length_m": 95.6,
+          "elevation_start_m": 10.6,
+          "elevation_end_m": 13.0
+        }
+      },
+      "place": {
+        "name": "Desterro",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 596.0,
+        "point": [
+          -51.94705,
+          -29.612678
+        ],
+        "osm_id": 14382406016
+      },
+      "municipality": {
+        "name": "Bom Retiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 1848.6,
+        "point": [
+          -51.935924,
+          -29.600001
+        ],
+        "osm_id": 415523792
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 1.2,
+        "mean_pct": 1.1,
+        "max_pct": 2.3,
+        "class": "plano",
+        "elevation_start_m": 14.3,
+        "elevation_end_m": 8.9,
+        "elevation_min_m": 8.9,
+        "elevation_max_m": 14.3,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_26fc753071": {
+      "coords": {
+        "start": [
+          -51.94376,
+          -29.624044
+        ],
+        "middle": [
+          -51.94544,
+          -29.623911
+        ],
+        "end": [
+          -51.947118,
+          -29.62375
+        ],
+        "centroid": [
+          -51.945195,
+          -29.623924
+        ]
+      },
+      "access": {
+        "distance_m": 116.6,
+        "centroid_distance_m": 138.5,
+        "min_distance_m": 116.6,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1284264183,
+        "point": [
+          -51.944027,
+          -29.622974
+        ],
+        "snap": [
+          -51.944141,
+          -29.624018
+        ],
+        "walk_geometry": [
+          [
+            -51.944141,
+            -29.624018
+          ],
+          [
+            -51.944027,
+            -29.622974
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 8.6,
+          "mean_pct": 7.4,
+          "max_pct": 12.9,
+          "class": "ingreme",
+          "length_m": 116.6,
+          "elevation_start_m": 7.2,
+          "elevation_end_m": 15.0
+        }
+      },
+      "place": {
+        "name": "Cascalheira",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 249.7,
+        "point": [
+          -51.944228,
+          -29.621841
+        ],
+        "osm_id": 14382406001
+      },
+      "municipality": {
+        "name": "Bom Retiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 2807.1,
+        "point": [
+          -51.935924,
+          -29.600001
+        ],
+        "osm_id": 415523792
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.6,
+        "mean_pct": 4.9,
+        "max_pct": 64.5,
+        "class": "plano",
+        "elevation_start_m": 6.9,
+        "elevation_end_m": 22.0,
+        "elevation_min_m": 6.9,
+        "elevation_max_m": 22.0,
+        "n_samples": 16,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_25065be2e4": {
+      "coords": {
+        "start": [
+          -51.972476,
+          -29.637378
+        ],
+        "middle": [
+          -51.97367,
+          -29.639369
+        ],
+        "end": [
+          -51.974906,
+          -29.64135
+        ],
+        "centroid": [
+          -51.973484,
+          -29.638997
+        ]
+      },
+      "access": {
+        "distance_m": 166.3,
+        "centroid_distance_m": 326.7,
+        "min_distance_m": 166.3,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1361539688,
+        "point": [
+          -51.973298,
+          -29.636063
+        ],
+        "snap": [
+          -51.972476,
+          -29.637378
+        ],
+        "walk_geometry": [
+          [
+            -51.972476,
+            -29.637378
+          ],
+          [
+            -51.973298,
+            -29.636063
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 0.6,
+          "mean_pct": 4.7,
+          "max_pct": 20.6,
+          "class": "plano",
+          "length_m": 166.4,
+          "elevation_start_m": 8.2,
+          "elevation_end_m": 16.0
+        }
+      },
+      "place": {
+        "name": "Santarém",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 2433.7,
+        "point": [
+          -51.958723,
+          -29.621266
+        ],
+        "osm_id": 6152214416
+      },
+      "municipality": {
+        "name": "Bom Retiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 5655.5,
+        "point": [
+          -51.935924,
+          -29.600001
+        ],
+        "osm_id": 415523792
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 1.2,
+        "mean_pct": 1.2,
+        "max_pct": 2.8,
+        "class": "plano",
+        "elevation_start_m": 8.2,
+        "elevation_end_m": 8.7,
+        "elevation_min_m": 6.4,
+        "elevation_max_m": 9.1,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_870d157baf": {
+      "coords": {
+        "start": [
+          -51.981025,
+          -29.663264
+        ],
+        "middle": [
+          -51.980012,
+          -29.665335
+        ],
+        "end": [
+          -51.97892,
+          -29.66738
+        ],
+        "centroid": [
+          -51.980174,
+          -29.664983
+        ]
+      },
+      "access": {
+        "distance_m": 225.2,
+        "centroid_distance_m": 303.9,
+        "min_distance_m": 225.2,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1298114295,
+        "point": [
+          -51.983163,
+          -29.664134
+        ],
+        "snap": [
+          -51.980921,
+          -29.663581
+        ],
+        "walk_geometry": [
+          [
+            -51.980921,
+            -29.663581
+          ],
+          [
+            -51.983163,
+            -29.664134
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.4,
+          "mean_pct": 7.7,
+          "max_pct": 17.8,
+          "class": "suave",
+          "length_m": 225.2,
+          "elevation_start_m": 7.5,
+          "elevation_end_m": 18.0
+        }
+      },
+      "place": {
+        "name": "Vila Mariante",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 3968.1,
+        "point": [
+          -51.969426,
+          -29.699425
+        ],
+        "osm_id": 416646963
+      },
+      "municipality": {
+        "name": "Bom Retiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 8396.6,
+        "point": [
+          -51.935924,
+          -29.600001
+        ],
+        "osm_id": 415523792
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 1.0,
+        "mean_pct": 1.2,
+        "max_pct": 2.8,
+        "class": "plano",
+        "elevation_start_m": 8.4,
+        "elevation_end_m": 6.8,
+        "elevation_min_m": 6.0,
+        "elevation_max_m": 8.4,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_8ecbf9b2e8": {
+      "coords": {
+        "start": [
+          -51.969953,
+          -29.68834
+        ],
+        "middle": [
+          -51.969342,
+          -29.690524
+        ],
+        "end": [
+          -51.968557,
+          -29.692674
+        ],
+        "centroid": [
+          -51.969299,
+          -29.690515
+        ]
+      },
+      "access": {
+        "distance_m": 176.2,
+        "centroid_distance_m": 390.5,
+        "min_distance_m": 176.2,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 957048240,
+        "point": [
+          -51.96895,
+          -29.687016
+        ],
+        "snap": [
+          -51.969953,
+          -29.68834
+        ],
+        "walk_geometry": [
+          [
+            -51.969953,
+            -29.68834
+          ],
+          [
+            -51.96895,
+            -29.687016
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 3.1,
+          "mean_pct": 4.4,
+          "max_pct": 15.4,
+          "class": "suave",
+          "length_m": 176.2,
+          "elevation_start_m": 6.3,
+          "elevation_end_m": 14.0
+        }
+      },
+      "place": {
+        "name": "Vila Mariante",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 990.8,
+        "point": [
+          -51.969426,
+          -29.699425
+        ],
+        "osm_id": 416646963
+      },
+      "municipality": {
+        "name": "Bom Retiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 10568.9,
+        "point": [
+          -51.935924,
+          -29.600001
+        ],
+        "osm_id": 415523792
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.8,
+        "mean_pct": 0.8,
+        "max_pct": 1.8,
+        "class": "plano",
+        "elevation_start_m": 6.3,
+        "elevation_end_m": 7.6,
+        "elevation_min_m": 6.1,
+        "elevation_max_m": 8.7,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_f732e3c36c": {
+      "coords": {
+        "start": [
+          -51.957024,
+          -29.709204
+        ],
+        "middle": [
+          -51.955508,
+          -29.71103
+        ],
+        "end": [
+          -51.954045,
+          -29.71289
+        ],
+        "centroid": [
+          -51.955408,
+          -29.711182
+        ]
+      },
+      "access": {
+        "distance_m": 150.5,
+        "centroid_distance_m": 196.7,
+        "min_distance_m": 150.5,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": "Estrada da Beira do Rio",
+        "osm_id": 527126469,
+        "point": [
+          -51.952719,
+          -29.712179
+        ],
+        "snap": [
+          -51.954045,
+          -29.71289
+        ],
+        "walk_geometry": [
+          [
+            -51.954045,
+            -29.71289
+          ],
+          [
+            -51.952719,
+            -29.712179
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 3.5,
+          "mean_pct": 5.0,
+          "max_pct": 9.4,
+          "class": "suave",
+          "length_m": 150.5,
+          "elevation_start_m": 6.7,
+          "elevation_end_m": 14.0
+        }
+      },
+      "place": {
+        "name": "Vila Mariante",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 1882.0,
+        "point": [
+          -51.969426,
+          -29.699425
+        ],
+        "osm_id": 416646963
+      },
+      "municipality": {
+        "name": "Bom Retiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 12505.3,
+        "point": [
+          -51.935924,
+          -29.600001
+        ],
+        "osm_id": 415523792
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.7,
+        "mean_pct": 0.9,
+        "max_pct": 2.1,
+        "class": "plano",
+        "elevation_start_m": 6.8,
+        "elevation_end_m": 6.7,
+        "elevation_min_m": 5.9,
+        "elevation_max_m": 8.1,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_bb7c5b039f": {
+      "coords": {
+        "start": [
+          -51.943876,
+          -29.738217
+        ],
+        "middle": [
+          -51.943791,
+          -29.74047
+        ],
+        "end": [
+          -51.943928,
+          -29.742722
+        ],
+        "centroid": [
+          -51.943852,
+          -29.740139
+        ]
+      },
+      "access": {
+        "distance_m": 121.0,
+        "centroid_distance_m": 224.6,
+        "min_distance_m": 121.0,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 512958516,
+        "point": [
+          -51.942597,
+          -29.738438
+        ],
+        "snap": [
+          -51.943846,
+          -29.73853
+        ],
+        "walk_geometry": [
+          [
+            -51.943846,
+            -29.73853
+          ],
+          [
+            -51.942597,
+            -29.738438
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 16.5,
+          "mean_pct": 18.0,
+          "max_pct": 37.2,
+          "class": "ingreme",
+          "length_m": 121.0,
+          "elevation_start_m": 9.5,
+          "elevation_end_m": 17.0
+        }
+      },
+      "place": {
+        "name": "Vila Mariante",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 5157.0,
+        "point": [
+          -51.969426,
+          -29.699425
+        ],
+        "osm_id": 416646963
+      },
+      "municipality": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 9714.8,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.6,
+        "mean_pct": 0.7,
+        "max_pct": 1.7,
+        "class": "plano",
+        "elevation_start_m": 9.1,
+        "elevation_end_m": 9.2,
+        "elevation_min_m": 7.9,
+        "elevation_max_m": 9.5,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_835bab3b9c": {
+      "coords": {
+        "start": [
+          -51.937495,
+          -29.760281
+        ],
+        "middle": [
+          -51.934914,
+          -29.76041
+        ],
+        "end": [
+          -51.932333,
+          -29.760509
+        ],
+        "centroid": [
+          -51.934509,
+          -29.760412
+        ]
+      },
+      "access": {
+        "distance_m": 111.5,
+        "centroid_distance_m": 121.5,
+        "min_distance_m": 111.5,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 510298541,
+        "point": [
+          -51.935018,
+          -29.761411
+        ],
+        "snap": [
+          -51.934986,
+          -29.760409
+        ],
+        "walk_geometry": [
+          [
+            -51.934986,
+            -29.760409
+          ],
+          [
+            -51.935018,
+            -29.761411
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 9.0,
+          "mean_pct": 9.0,
+          "max_pct": 13.5,
+          "class": "ingreme",
+          "length_m": 111.5,
+          "elevation_start_m": 9.0,
+          "elevation_end_m": 16.0
+        }
+      },
+      "place": {
+        "name": "Boca da Picada",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 6726.5,
+        "point": [
+          -51.925253,
+          -29.820369
+        ],
+        "osm_id": 11990095271
+      },
+      "municipality": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 7706.6,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.3,
+        "mean_pct": 0.5,
+        "max_pct": 1.7,
+        "class": "plano",
+        "elevation_start_m": 9.0,
+        "elevation_end_m": 8.7,
+        "elevation_min_m": 8.3,
+        "elevation_max_m": 9.6,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_6796a0d2d4": {
+      "coords": {
+        "start": [
+          -51.907361,
+          -29.770658
+        ],
+        "middle": [
+          -51.907738,
+          -29.772887
+        ],
+        "end": [
+          -51.90852,
+          -29.77502
+        ],
+        "centroid": [
+          -51.907816,
+          -29.772799
+        ]
+      },
+      "access": {
+        "distance_m": 93.8,
+        "centroid_distance_m": 123.7,
+        "min_distance_m": 93.8,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 954579957,
+        "point": [
+          -51.90719,
+          -29.774585
+        ],
+        "snap": [
+          -51.908064,
+          -29.774216
+        ],
+        "walk_geometry": [
+          [
+            -51.908064,
+            -29.774216
+          ],
+          [
+            -51.90719,
+            -29.774585
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.3,
+          "mean_pct": 6.4,
+          "max_pct": 16.8,
+          "class": "suave",
+          "length_m": 93.8,
+          "elevation_start_m": 8.0,
+          "elevation_end_m": 12.0
+        }
+      },
+      "place": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 4785.9,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "municipality": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 4785.9,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.9,
+        "mean_pct": 0.9,
+        "max_pct": 2.6,
+        "class": "plano",
+        "elevation_start_m": 4.0,
+        "elevation_end_m": 7.4,
+        "elevation_min_m": 4.0,
+        "elevation_max_m": 8.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_81d12b27ef": {
+      "coords": {
+        "start": [
+          -51.920936,
+          -29.791183
+        ],
+        "middle": [
+          -51.920408,
+          -29.79339
+        ],
+        "end": [
+          -51.919627,
+          -29.79554
+        ],
+        "centroid": [
+          -51.920307,
+          -29.793412
+        ]
+      },
+      "access": {
+        "distance_m": 169.0,
+        "centroid_distance_m": 374.1,
+        "min_distance_m": 169.0,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 953691833,
+        "point": [
+          -51.920669,
+          -29.796762
+        ],
+        "snap": [
+          -51.919627,
+          -29.79554
+        ],
+        "walk_geometry": [
+          [
+            -51.919627,
+            -29.79554
+          ],
+          [
+            -51.920669,
+            -29.796762
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 1.0,
+          "mean_pct": 14.2,
+          "max_pct": 51.2,
+          "class": "plano",
+          "length_m": 169.0,
+          "elevation_start_m": 6.1,
+          "elevation_end_m": 14.0
+        }
+      },
+      "place": {
+        "name": "Boca da Picada",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 3035.2,
+        "point": [
+          -51.925253,
+          -29.820369
+        ],
+        "osm_id": 11990095271
+      },
+      "municipality": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 5357.1,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.3,
+        "mean_pct": 0.7,
+        "max_pct": 3.6,
+        "class": "plano",
+        "elevation_start_m": 5.9,
+        "elevation_end_m": 6.1,
+        "elevation_min_m": 4.5,
+        "elevation_max_m": 6.1,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_a9d594464b": {
+      "coords": {
+        "start": [
+          -51.916222,
+          -29.804237
+        ],
+        "middle": [
+          -51.915212,
+          -29.806311
+        ],
+        "end": [
+          -51.913637,
+          -29.808076
+        ],
+        "centroid": [
+          -51.914836,
+          -29.806517
+        ]
+      },
+      "access": {
+        "distance_m": 131.9,
+        "centroid_distance_m": 164.9,
+        "min_distance_m": 131.9,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1380698985,
+        "point": [
+          -51.915947,
+          -29.807644
+        ],
+        "snap": [
+          -51.914902,
+          -29.806879
+        ],
+        "walk_geometry": [
+          [
+            -51.914902,
+            -29.806879
+          ],
+          [
+            -51.915947,
+            -29.807644
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 1.5,
+          "mean_pct": 4.6,
+          "max_pct": 18.4,
+          "class": "plano",
+          "length_m": 131.9,
+          "elevation_start_m": 5.9,
+          "elevation_end_m": 10.0
+        }
+      },
+      "place": {
+        "name": "Boca da Picada",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1839.1,
+        "point": [
+          -51.925253,
+          -29.820369
+        ],
+        "osm_id": 11990095271
+      },
+      "municipality": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 5018.2,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.6,
+        "mean_pct": 0.6,
+        "max_pct": 1.5,
+        "class": "plano",
+        "elevation_start_m": 5.4,
+        "elevation_end_m": 5.1,
+        "elevation_min_m": 5.0,
+        "elevation_max_m": 5.9,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_69865b71bf": {
+      "coords": {
+        "start": [
+          -51.876495,
+          -29.812487
+        ],
+        "middle": [
+          -51.874468,
+          -29.813886
+        ],
+        "end": [
+          -51.872318,
+          -29.815141
+        ],
+        "centroid": [
+          -51.874475,
+          -29.813818
+        ]
+      },
+      "access": {
+        "distance_m": 607.3,
+        "centroid_distance_m": 851.9,
+        "min_distance_m": 607.3,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 273703331,
+        "point": [
+          -51.881653,
+          -29.809356
+        ],
+        "snap": [
+          -51.876495,
+          -29.812487
+        ],
+        "walk_geometry": [
+          [
+            -51.876495,
+            -29.812487
+          ],
+          [
+            -51.881653,
+            -29.809356
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 0.3,
+          "mean_pct": 0.4,
+          "max_pct": 2.0,
+          "class": "plano",
+          "length_m": 607.3,
+          "elevation_start_m": 4.9,
+          "elevation_end_m": 5.0
+        }
+      },
+      "place": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 2371.4,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "municipality": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 2371.4,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.6,
+        "mean_pct": 0.6,
+        "max_pct": 1.7,
+        "class": "plano",
+        "elevation_start_m": 4.9,
+        "elevation_end_m": 5.6,
+        "elevation_min_m": 4.9,
+        "elevation_max_m": 6.8,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_843c516ccf": {
+      "coords": {
+        "start": [
+          -51.851142,
+          -29.821143
+        ],
+        "middle": [
+          -51.848642,
+          -29.821647
+        ],
+        "end": [
+          -51.846157,
+          -29.82218
+        ],
+        "centroid": [
+          -51.848629,
+          -29.821656
+        ]
+      },
+      "access": {
+        "distance_m": 391.0,
+        "centroid_distance_m": 390.5,
+        "min_distance_m": 391.0,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1294718353,
+        "point": [
+          -51.849221,
+          -29.82513
+        ],
+        "snap": [
+          -51.848798,
+          -29.821633
+        ],
+        "walk_geometry": [
+          [
+            -51.848798,
+            -29.821633
+          ],
+          [
+            -51.849221,
+            -29.82513
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 2.5,
+          "mean_pct": 3.5,
+          "max_pct": 16.4,
+          "class": "plano",
+          "length_m": 391.0,
+          "elevation_start_m": 3.4,
+          "elevation_end_m": 11.0
+        }
+      },
+      "place": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 3427.2,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "municipality": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 3427.2,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.1,
+        "mean_pct": 0.6,
+        "max_pct": 2.4,
+        "class": "plano",
+        "elevation_start_m": 1.3,
+        "elevation_end_m": 2.8,
+        "elevation_min_m": 1.3,
+        "elevation_max_m": 3.5,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_49f8e49636": {
+      "coords": {
+        "start": [
+          -51.82554,
+          -29.840933
+        ],
+        "middle": [
+          -51.823974,
+          -29.842728
+        ],
+        "end": [
+          -51.822361,
+          -29.844493
+        ],
+        "centroid": [
+          -51.823942,
+          -29.84274
+        ]
+      },
+      "access": {
+        "distance_m": 615.9,
+        "centroid_distance_m": 658.4,
+        "min_distance_m": 615.9,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1323543770,
+        "point": [
+          -51.817424,
+          -29.840979
+        ],
+        "snap": [
+          -51.822381,
+          -29.844471
+        ],
+        "walk_geometry": [
+          [
+            -51.822381,
+            -29.844471
+          ],
+          [
+            -51.817424,
+            -29.840979
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.1,
+          "mean_pct": 5.3,
+          "max_pct": 28.4,
+          "class": "suave",
+          "length_m": 615.9,
+          "elevation_start_m": 3.5,
+          "elevation_end_m": 8.0
+        }
+      },
+      "place": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 6682.2,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "municipality": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 6682.2,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.0,
+        "mean_pct": 0.1,
+        "max_pct": 0.7,
+        "class": "plano",
+        "elevation_start_m": 3.1,
+        "elevation_end_m": 3.5,
+        "elevation_min_m": 3.0,
+        "elevation_max_m": 3.5,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_9dd9de320b": {
+      "coords": {
+        "start": [
+          -51.735929,
+          -29.847227
+        ],
+        "middle": [
+          -51.733792,
+          -29.84753
+        ],
+        "end": [
+          -51.731661,
+          -29.847812
+        ],
+        "centroid": [
+          -51.734104,
+          -29.847485
+        ]
+      },
+      "access": {
+        "distance_m": 389.1,
+        "centroid_distance_m": 533.9,
+        "min_distance_m": 389.1,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 1317003717,
+        "point": [
+          -51.738406,
+          -29.844464
+        ],
+        "snap": [
+          -51.735929,
+          -29.847227
+        ],
+        "walk_geometry": [
+          [
+            -51.735929,
+            -29.847227
+          ],
+          [
+            -51.738406,
+            -29.844464
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 1.2,
+          "mean_pct": 3.2,
+          "max_pct": 15.7,
+          "class": "plano",
+          "length_m": 389.2,
+          "elevation_start_m": 1.0,
+          "elevation_end_m": 4.0
+        }
+      },
+      "place": {
+        "name": "Barreto",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 3357.8,
+        "point": [
+          -51.711101,
+          -29.870155
+        ],
+        "osm_id": 5308872831
+      },
+      "municipality": {
+        "name": "Triunfo",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 10475.0,
+        "point": [
+          -51.719186,
+          -29.940797
+        ],
+        "osm_id": 415523800
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.0,
+        "mean_pct": 0.1,
+        "max_pct": 0.7,
+        "class": "plano",
+        "elevation_start_m": 1.0,
+        "elevation_end_m": 1.6,
+        "elevation_min_m": 1.0,
+        "elevation_max_m": 1.6,
+        "n_samples": 21,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_62c87854ff": {
+      "coords": {
+        "start": [
+          -51.72198,
+          -29.850766
+        ],
+        "middle": [
+          -51.719946,
+          -29.852141
+        ],
+        "end": [
+          -51.718292,
+          -29.853857
+        ],
+        "centroid": [
+          -51.719999,
+          -29.852262
+        ]
+      },
+      "access": {
+        "distance_m": 882.8,
+        "centroid_distance_m": 1116.3,
+        "min_distance_m": 882.8,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1285019348,
+        "point": [
+          -51.710361,
+          -29.857822
+        ],
+        "snap": [
+          -51.718292,
+          -29.853857
+        ],
+        "walk_geometry": [
+          [
+            -51.718292,
+            -29.853857
+          ],
+          [
+            -51.710361,
+            -29.857822
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.1,
+          "mean_pct": 4.8,
+          "max_pct": 34.2,
+          "class": "suave",
+          "length_m": 882.8,
+          "elevation_start_m": 0.9,
+          "elevation_end_m": 7.0
+        }
+      },
+      "place": {
+        "name": "Barreto",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 2166.7,
+        "point": [
+          -51.711101,
+          -29.870155
+        ],
+        "osm_id": 5308872831
+      },
+      "municipality": {
+        "name": "Triunfo",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 9845.0,
+        "point": [
+          -51.719186,
+          -29.940797
+        ],
+        "osm_id": 415523800
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.5,
+        "mean_pct": 0.6,
+        "max_pct": 1.7,
+        "class": "plano",
+        "elevation_start_m": 0.3,
+        "elevation_end_m": 0.9,
+        "elevation_min_m": 0.3,
+        "elevation_max_m": 2.1,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_40870c3d3d": {
+      "coords": {
+        "start": [
+          -51.780866,
+          -29.859496
+        ],
+        "middle": [
+          -51.778855,
+          -29.858133
+        ],
+        "end": [
+          -51.777107,
+          -29.856475
+        ],
+        "centroid": [
+          -51.779072,
+          -29.85821
+        ]
+      },
+      "access": {
+        "distance_m": 1087.3,
+        "centroid_distance_m": 1140.1,
+        "min_distance_m": 1087.3,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1316996444,
+        "point": [
+          -51.768495,
+          -29.86279
+        ],
+        "snap": [
+          -51.777252,
+          -29.85663
+        ],
+        "walk_geometry": [
+          [
+            -51.777252,
+            -29.85663
+          ],
+          [
+            -51.768495,
+            -29.86279
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 3.6,
+          "mean_pct": 5.0,
+          "max_pct": 24.3,
+          "class": "suave",
+          "length_m": 1087.3,
+          "elevation_start_m": 0.6,
+          "elevation_end_m": 16.0
+        }
+      },
+      "place": {
+        "name": "General Câmara",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 5541.5,
+        "point": [
+          -51.76262,
+          -29.905961
+        ],
+        "osm_id": 415523799
+      },
+      "municipality": {
+        "name": "Triunfo",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 10847.0,
+        "point": [
+          -51.719186,
+          -29.940797
+        ],
+        "osm_id": 415523800
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.0,
+        "mean_pct": 0.2,
+        "max_pct": 0.6,
+        "class": "plano",
+        "elevation_start_m": 1.2,
+        "elevation_end_m": 0.6,
+        "elevation_min_m": 0.6,
+        "elevation_max_m": 1.3,
+        "n_samples": 24,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_a780993b2f": {
+      "coords": {
+        "start": [
+          -51.806322,
+          -29.86147
+        ],
+        "middle": [
+          -51.803858,
+          -29.862105
+        ],
+        "end": [
+          -51.801275,
+          -29.862248
+        ],
+        "centroid": [
+          -51.804011,
+          -29.86193
+        ]
+      },
+      "access": {
+        "distance_m": 1814.5,
+        "centroid_distance_m": 1976.5,
+        "min_distance_m": 1814.5,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 950005792,
+        "point": [
+          -51.792855,
+          -29.876841
+        ],
+        "snap": [
+          -51.801275,
+          -29.862248
+        ],
+        "walk_geometry": [
+          [
+            -51.801275,
+            -29.862248
+          ],
+          [
+            -51.792855,
+            -29.876841
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.0,
+          "mean_pct": 7.8,
+          "max_pct": 36.2,
+          "class": "suave",
+          "length_m": 1814.4,
+          "elevation_start_m": 1.3,
+          "elevation_end_m": 38.0
+        }
+      },
+      "place": {
+        "name": "General Câmara",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 6316.3,
+        "point": [
+          -51.76262,
+          -29.905961
+        ],
+        "osm_id": 415523799
+      },
+      "municipality": {
+        "name": "Taquari",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 9543.7,
+        "point": [
+          -51.864799,
+          -29.794214
+        ],
+        "osm_id": 415523796
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.6,
+        "mean_pct": 0.6,
+        "max_pct": 1.2,
+        "class": "plano",
+        "elevation_start_m": 2.1,
+        "elevation_end_m": 1.3,
+        "elevation_min_m": 1.3,
+        "elevation_max_m": 3.1,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_8fd97d2dda": {
+      "coords": {
+        "start": [
+          -51.733871,
+          -29.877659
+        ],
+        "middle": [
+          -51.736285,
+          -29.878458
+        ],
+        "end": [
+          -51.738656,
+          -29.879354
+        ],
+        "centroid": [
+          -51.736009,
+          -29.878406
+        ]
+      },
+      "access": {
+        "distance_m": 442.1,
+        "centroid_distance_m": 610.2,
+        "min_distance_m": 442.1,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1317003715,
+        "point": [
+          -51.732077,
+          -29.874
+        ],
+        "snap": [
+          -51.733871,
+          -29.877659
+        ],
+        "walk_geometry": [
+          [
+            -51.733871,
+            -29.877659
+          ],
+          [
+            -51.732077,
+            -29.874
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 1.0,
+          "mean_pct": 5.5,
+          "max_pct": 24.4,
+          "class": "plano",
+          "length_m": 442.1,
+          "elevation_start_m": 1.1,
+          "elevation_end_m": 1.0
+        }
+      },
+      "place": {
+        "name": "Barreto",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 2570.9,
+        "point": [
+          -51.711101,
+          -29.870155
+        ],
+        "osm_id": 5308872831
+      },
+      "municipality": {
+        "name": "Triunfo",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 7124.6,
+        "point": [
+          -51.719186,
+          -29.940797
+        ],
+        "osm_id": 415523800
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.5,
+        "mean_pct": 0.7,
+        "max_pct": 2.1,
+        "class": "plano",
+        "elevation_start_m": 1.1,
+        "elevation_end_m": 0.5,
+        "elevation_min_m": 0.0,
+        "elevation_max_m": 1.1,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_4cecebf8ea": {
+      "coords": {
+        "start": [
+          -51.750892,
+          -29.897055
+        ],
+        "middle": [
+          -51.750454,
+          -29.899278
+        ],
+        "end": [
+          -51.749729,
+          -29.901442
+        ],
+        "centroid": [
+          -51.750336,
+          -29.89937
+        ]
+      },
+      "access": {
+        "distance_m": 312.4,
+        "centroid_distance_m": 462.1,
+        "min_distance_m": 312.4,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 510290749,
+        "point": [
+          -51.752287,
+          -29.903166
+        ],
+        "snap": [
+          -51.749729,
+          -29.901442
+        ],
+        "walk_geometry": [
+          [
+            -51.749729,
+            -29.901442
+          ],
+          [
+            -51.752287,
+            -29.903166
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 2.5,
+          "mean_pct": 4.9,
+          "max_pct": 23.2,
+          "class": "plano",
+          "length_m": 312.3,
+          "elevation_start_m": 0.2,
+          "elevation_end_m": 5.0
+        }
+      },
+      "place": {
+        "name": "General Câmara",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 1392.5,
+        "point": [
+          -51.76262,
+          -29.905961
+        ],
+        "osm_id": 415523799
+      },
+      "municipality": {
+        "name": "Triunfo",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 5498.4,
+        "point": [
+          -51.719186,
+          -29.940797
+        ],
+        "osm_id": 415523800
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.5,
+        "mean_pct": 0.6,
+        "max_pct": 2.0,
+        "class": "plano",
+        "elevation_start_m": 1.0,
+        "elevation_end_m": 0.2,
+        "elevation_min_m": -0.9,
+        "elevation_max_m": 1.0,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_faf5d88dc2": {
+      "coords": {
+        "start": [
+          -51.735474,
+          -29.925339
+        ],
+        "middle": [
+          -51.735064,
+          -29.927565
+        ],
+        "end": [
+          -51.734841,
+          -29.929812
+        ],
+        "centroid": [
+          -51.735092,
+          -29.927766
+        ]
+      },
+      "access": {
+        "distance_m": 366.7,
+        "centroid_distance_m": 449.3,
+        "min_distance_m": 366.7,
+        "highway": "residential",
+        "highway_label": "rua residencial",
+        "name": "Rua Aloísio Brixiner",
+        "osm_id": 96082242,
+        "point": [
+          -51.731036,
+          -29.929775
+        ],
+        "snap": [
+          -51.734841,
+          -29.929812
+        ],
+        "walk_geometry": [
+          [
+            -51.734841,
+            -29.929812
+          ],
+          [
+            -51.731036,
+            -29.929775
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 0.0,
+          "mean_pct": 1.4,
+          "max_pct": 5.8,
+          "class": "plano",
+          "length_m": 366.7,
+          "elevation_start_m": 1.0,
+          "elevation_end_m": 6.0
+        }
+      },
+      "place": {
+        "name": "Triunfo",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 2109.2,
+        "point": [
+          -51.719186,
+          -29.940797
+        ],
+        "osm_id": 415523800
+      },
+      "municipality": {
+        "name": "Triunfo",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 2109.2,
+        "point": [
+          -51.719186,
+          -29.940797
+        ],
+        "osm_id": 415523800
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.0,
+        "mean_pct": 0.0,
+        "max_pct": 0.0,
+        "class": "plano",
+        "elevation_start_m": 1.0,
+        "elevation_end_m": 1.0,
+        "elevation_min_m": 1.0,
+        "elevation_max_m": 1.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_65ebf1c9f5": {
+      "coords": {
+        "start": [
+          -52.412109,
+          -29.248377
+        ],
+        "middle": [
+          -52.40987,
+          -29.24814
+        ],
+        "end": [
+          -52.4081,
+          -29.247214
+        ],
+        "centroid": [
+          -52.409939,
+          -29.247889
+        ]
+      },
+      "access": {
+        "distance_m": 220.1,
+        "centroid_distance_m": 263.6,
+        "min_distance_m": 220.1,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 412550866,
+        "point": [
+          -52.41053,
+          -29.245503
+        ],
+        "snap": [
+          -52.409534,
+          -29.247282
+        ],
+        "walk_geometry": [
+          [
+            -52.409534,
+            -29.247282
+          ],
+          [
+            -52.41053,
+            -29.245503
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 20.4,
+          "mean_pct": 23.2,
+          "max_pct": 65.4,
+          "class": "ingreme",
+          "length_m": 220.2,
+          "elevation_start_m": 550.0,
+          "elevation_end_m": 501.0
+        }
+      },
+      "place": {
+        "name": "São Luiz",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1659.3,
+        "point": [
+          -52.418233,
+          -29.234839
+        ],
+        "osm_id": 4110038936
+      },
+      "municipality": {
+        "name": "Venâncio Aires",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 45834.5,
+        "point": [
+          -52.193159,
+          -29.614306
+        ],
+        "osm_id": 415523786
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 21.3,
+        "mean_pct": 21.2,
+        "max_pct": 45.3,
+        "class": "ingreme",
+        "elevation_start_m": 523.0,
+        "elevation_end_m": 514.0,
+        "elevation_min_m": 514.0,
+        "elevation_max_m": 558.0,
+        "n_samples": 24,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_20f93efaab": {
+      "coords": {
+        "start": [
+          -52.244585,
+          -29.312683
+        ],
+        "middle": [
+          -52.24256,
+          -29.313724
+        ],
+        "end": [
+          -52.242768,
+          -29.315896
+        ],
+        "centroid": [
+          -52.243219,
+          -29.313885
+        ]
+      },
+      "access": {
+        "distance_m": 4.8,
+        "centroid_distance_m": 84.3,
+        "min_distance_m": 4.8,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": "Rua José Paulo Kober",
+        "osm_id": 1117878765,
+        "point": [
+          -52.242572,
+          -29.315522
+        ],
+        "snap": [
+          -52.242621,
+          -29.315514
+        ],
+        "walk_geometry": [
+          [
+            -52.242621,
+            -29.315514
+          ],
+          [
+            -52.242572,
+            -29.315522
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 0.0,
+          "mean_pct": 0.0,
+          "max_pct": 0.0,
+          "class": "plano",
+          "length_m": 4.8,
+          "elevation_start_m": 129.0,
+          "elevation_end_m": 129.0
+        }
+      },
+      "place": {
+        "name": "Canudos do Vale",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 1390.7,
+        "point": [
+          -52.234849,
+          -29.324042
+        ],
+        "osm_id": 416647154
+      },
+      "municipality": {
+        "name": "Arroio do Meio",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 30564.8,
+        "point": [
+          -51.944499,
+          -29.402039
+        ],
+        "osm_id": 415523787
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 8.0,
+        "mean_pct": 8.5,
+        "max_pct": 19.1,
+        "class": "ingreme",
+        "elevation_start_m": 129.0,
+        "elevation_end_m": 127.0,
+        "elevation_min_m": 127.0,
+        "elevation_max_m": 138.0,
+        "n_samples": 24,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_5b2fa1da89": {
+      "coords": {
+        "start": [
+          -52.043834,
+          -29.412209
+        ],
+        "middle": [
+          -52.04161,
+          -29.41153
+        ],
+        "end": [
+          -52.039903,
+          -29.409851
+        ],
+        "centroid": [
+          -52.041849,
+          -29.411391
+        ]
+      },
+      "access": {
+        "distance_m": 87.3,
+        "centroid_distance_m": 158.4,
+        "min_distance_m": 87.3,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 309142690,
+        "point": [
+          -52.041682,
+          -29.412808
+        ],
+        "snap": [
+          -52.041998,
+          -29.412073
+        ],
+        "walk_geometry": [
+          [
+            -52.041998,
+            -29.412073
+          ],
+          [
+            -52.041682,
+            -29.412808
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 2.3,
+          "mean_pct": 6.9,
+          "max_pct": 22.9,
+          "class": "plano",
+          "length_m": 87.3,
+          "elevation_start_m": 41.0,
+          "elevation_end_m": 45.0
+        }
+      },
+      "place": {
+        "name": "Vila Born",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 825.9,
+        "point": [
+          -52.038074,
+          -29.404731
+        ],
+        "osm_id": 10908426783
+      },
+      "municipality": {
+        "name": "Arroio do Meio",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 9487.3,
+        "point": [
+          -51.944499,
+          -29.402039
+        ],
+        "osm_id": 415523787
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.0,
+        "mean_pct": 4.7,
+        "max_pct": 21.7,
+        "class": "plano",
+        "elevation_start_m": 35.0,
+        "elevation_end_m": 35.0,
+        "elevation_min_m": 35.0,
+        "elevation_max_m": 46.0,
+        "n_samples": 24,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_3d2260e92f": {
+      "coords": {
+        "start": [
+          -51.719122,
+          -29.446121
+        ],
+        "middle": [
+          -51.721306,
+          -29.445025
+        ],
+        "end": [
+          -51.723021,
+          -29.445177
+        ],
+        "centroid": [
+          -51.721121,
+          -29.445245
+        ]
+      },
+      "access": {
+        "distance_m": 619.5,
+        "centroid_distance_m": 704.4,
+        "min_distance_m": 619.5,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 39263446,
+        "point": [
+          -51.71911,
+          -29.451692
+        ],
+        "snap": [
+          -51.719122,
+          -29.446121
+        ],
+        "walk_geometry": [
+          [
+            -51.719122,
+            -29.446121
+          ],
+          [
+            -51.71911,
+            -29.451692
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.0,
+          "mean_pct": 4.7,
+          "max_pct": 24.2,
+          "class": "suave",
+          "length_m": 619.5,
+          "elevation_start_m": 87.0,
+          "elevation_end_m": 82.0
+        }
+      },
+      "place": {
+        "name": "Linha Clara",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 540.9,
+        "point": [
+          -51.71697,
+          -29.441989
+        ],
+        "osm_id": 2178693119
+      },
+      "municipality": {
+        "name": "Teutônia",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 9839.6,
+        "point": [
+          -51.813752,
+          -29.481657
+        ],
+        "osm_id": 415523807
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 8.2,
+        "mean_pct": 8.3,
+        "max_pct": 23.5,
+        "class": "ingreme",
+        "elevation_start_m": 87.0,
+        "elevation_end_m": 79.0,
+        "elevation_min_m": 74.0,
+        "elevation_max_m": 89.0,
+        "n_samples": 26,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_25f8425f2f": {
+      "coords": {
+        "start": [
+          -51.923029,
+          -29.484192
+        ],
+        "middle": [
+          -51.924231,
+          -29.485888
+        ],
+        "end": [
+          -51.926263,
+          -29.485001
+        ],
+        "centroid": [
+          -51.924341,
+          -29.485005
+        ]
+      },
+      "access": {
+        "distance_m": 52.7,
+        "centroid_distance_m": 138.3,
+        "min_distance_m": 52.7,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1289104817,
+        "point": [
+          -51.923556,
+          -29.486097
+        ],
+        "snap": [
+          -51.924012,
+          -29.485838
+        ],
+        "walk_geometry": [
+          [
+            -51.924012,
+            -29.485838
+          ],
+          [
+            -51.923556,
+            -29.486097
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 5.7,
+          "mean_pct": 3.8,
+          "max_pct": 5.7,
+          "class": "suave",
+          "length_m": 52.7,
+          "elevation_start_m": 22.0,
+          "elevation_end_m": 22.0
+        }
+      },
+      "place": {
+        "name": "Novo Paraíso",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1655.1,
+        "point": [
+          -51.915485,
+          -29.497739
+        ],
+        "osm_id": 2225647118
+      },
+      "municipality": {
+        "name": "Estrela",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 4078.0,
+        "point": [
+          -51.962226,
+          -29.501054
+        ],
+        "osm_id": 415523793
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 5.0,
+        "mean_pct": 6.7,
+        "max_pct": 26.1,
+        "class": "suave",
+        "elevation_start_m": 27.0,
+        "elevation_end_m": 24.0,
+        "elevation_min_m": 22.0,
+        "elevation_max_m": 38.0,
+        "n_samples": 25,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_2605fe1667": {
+      "coords": {
+        "start": [
+          -52.142062,
+          -29.051023
+        ],
+        "middle": [
+          -52.142813,
+          -29.052809
+        ],
+        "end": [
+          -52.14179,
+          -29.054797
+        ],
+        "centroid": [
+          -52.142452,
+          -29.052718
+        ]
+      },
+      "access": {
+        "distance_m": 354.2,
+        "centroid_distance_m": 565.9,
+        "min_distance_m": 354.2,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 762443076,
+        "point": [
+          -52.139686,
+          -29.057398
+        ],
+        "snap": [
+          -52.14179,
+          -29.054797
+        ],
+        "walk_geometry": [
+          [
+            -52.14179,
+            -29.054797
+          ],
+          [
+            -52.139686,
+            -29.057398
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.2,
+          "mean_pct": 6.5,
+          "max_pct": 21.2,
+          "class": "suave",
+          "length_m": 354.2,
+          "elevation_start_m": 560.0,
+          "elevation_end_m": 547.0
+        }
+      },
+      "place": {
+        "name": "São Marcos",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1279.8,
+        "point": [
+          -52.147905,
+          -29.042242
+        ],
+        "osm_id": 6536027193
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 33280.0,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 8.6,
+        "mean_pct": 13.4,
+        "max_pct": 65.2,
+        "class": "ingreme",
+        "elevation_start_m": 612.0,
+        "elevation_end_m": 560.0,
+        "elevation_min_m": 560.0,
+        "elevation_max_m": 612.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_7e9a2cc9d5": {
+      "coords": {
+        "start": [
+          -51.883265,
+          -29.214057
+        ],
+        "middle": [
+          -51.881201,
+          -29.215363
+        ],
+        "end": [
+          -51.878964,
+          -29.216024
+        ],
+        "centroid": [
+          -51.881108,
+          -29.215325
+        ]
+      },
+      "access": {
+        "distance_m": 152.1,
+        "centroid_distance_m": 372.4,
+        "min_distance_m": 152.1,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1287726520,
+        "point": [
+          -51.877634,
+          -29.216748
+        ],
+        "snap": [
+          -51.878964,
+          -29.216024
+        ],
+        "walk_geometry": [
+          [
+            -51.878964,
+            -29.216024
+          ],
+          [
+            -51.877634,
+            -29.216748
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 13.8,
+          "mean_pct": 21.7,
+          "max_pct": 59.8,
+          "class": "ingreme",
+          "length_m": 152.1,
+          "elevation_start_m": 50.0,
+          "elevation_end_m": 67.0
+        }
+      },
+      "place": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 2739.3,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 2739.3,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.0,
+        "mean_pct": 2.6,
+        "max_pct": 9.1,
+        "class": "plano",
+        "elevation_start_m": 45.0,
+        "elevation_end_m": 50.0,
+        "elevation_min_m": 41.0,
+        "elevation_max_m": 50.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_7bdb4699aa": {
+      "coords": {
+        "start": [
+          -52.219229,
+          -29.052999
+        ],
+        "middle": [
+          -52.21686,
+          -29.052744
+        ],
+        "end": [
+          -52.215299,
+          -29.051021
+        ],
+        "centroid": [
+          -52.216897,
+          -29.05224
+        ]
+      },
+      "access": {
+        "distance_m": 326.5,
+        "centroid_distance_m": 508.4,
+        "min_distance_m": 326.5,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 483786409,
+        "point": [
+          -52.214533,
+          -29.048162
+        ],
+        "snap": [
+          -52.215299,
+          -29.051021
+        ],
+        "walk_geometry": [
+          [
+            -52.215299,
+            -29.051021
+          ],
+          [
+            -52.214533,
+            -29.048162
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 21.4,
+          "mean_pct": 22.1,
+          "max_pct": 51.5,
+          "class": "ingreme",
+          "length_m": 326.5,
+          "elevation_start_m": 244.0,
+          "elevation_end_m": 308.0
+        }
+      },
+      "place": {
+        "name": "Picada Palestrini",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 6352.2,
+        "point": [
+          -52.281631,
+          -29.060074
+        ],
+        "osm_id": 11915984858
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 39221.7,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 8.6,
+        "mean_pct": 9.1,
+        "max_pct": 34.4,
+        "class": "ingreme",
+        "elevation_start_m": 257.0,
+        "elevation_end_m": 244.0,
+        "elevation_min_m": 238.0,
+        "elevation_max_m": 260.0,
+        "n_samples": 24,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_4347af2d1c": {
+      "coords": {
+        "start": [
+          -52.169221,
+          -29.171814
+        ],
+        "middle": [
+          -52.167379,
+          -29.173373
+        ],
+        "end": [
+          -52.167372,
+          -29.175538
+        ],
+        "centroid": [
+          -52.168015,
+          -29.173264
+        ]
+      },
+      "access": {
+        "distance_m": 283.7,
+        "centroid_distance_m": 375.1,
+        "min_distance_m": 283.7,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 848045310,
+        "point": [
+          -52.171957,
+          -29.172711
+        ],
+        "snap": [
+          -52.169221,
+          -29.171814
+        ],
+        "walk_geometry": [
+          [
+            -52.169221,
+            -29.171814
+          ],
+          [
+            -52.171957,
+            -29.172711
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 23.3,
+          "mean_pct": 28.2,
+          "max_pct": 71.9,
+          "class": "ingreme",
+          "length_m": 283.7,
+          "elevation_start_m": 108.0,
+          "elevation_end_m": 184.0
+        }
+      },
+      "place": {
+        "name": "Arroio da Laje",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1884.6,
+        "point": [
+          -52.1508,
+          -29.181095
+        ],
+        "osm_id": 4725127224
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 29420.2,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.7,
+        "mean_pct": 7.7,
+        "max_pct": 32.7,
+        "class": "suave",
+        "elevation_start_m": 108.0,
+        "elevation_end_m": 106.0,
+        "elevation_min_m": 103.0,
+        "elevation_max_m": 117.0,
+        "n_samples": 25,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_ba4368dcfb": {
+      "coords": {
+        "start": [
+          -52.091954,
+          -29.309779
+        ],
+        "middle": [
+          -52.093266,
+          -29.311693
+        ],
+        "end": [
+          -52.095206,
+          -29.313169
+        ],
+        "centroid": [
+          -52.093299,
+          -29.311452
+        ]
+      },
+      "access": {
+        "distance_m": 402.5,
+        "centroid_distance_m": 569.5,
+        "min_distance_m": 402.5,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1532020112,
+        "point": [
+          -52.087807,
+          -29.309637
+        ],
+        "snap": [
+          -52.091954,
+          -29.309779
+        ],
+        "walk_geometry": [
+          [
+            -52.091954,
+            -29.309779
+          ],
+          [
+            -52.087807,
+            -29.309637
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.2,
+          "mean_pct": 3.2,
+          "max_pct": 12.7,
+          "class": "suave",
+          "length_m": 402.4,
+          "elevation_start_m": 48.0,
+          "elevation_end_m": 61.0
+        }
+      },
+      "place": {
+        "name": "Marques de Souza",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 1813.2,
+        "point": [
+          -52.09618,
+          -29.327564
+        ],
+        "osm_id": 415523902
+      },
+      "municipality": {
+        "name": "Arroio do Meio",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 17590.6,
+        "point": [
+          -51.944499,
+          -29.402039
+        ],
+        "osm_id": 415523787
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.5,
+        "mean_pct": 3.0,
+        "max_pct": 8.8,
+        "class": "suave",
+        "elevation_start_m": 48.0,
+        "elevation_end_m": 49.0,
+        "elevation_min_m": 48.0,
+        "elevation_max_m": 54.0,
+        "n_samples": 25,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_2cbe6aa932": {
+      "coords": {
+        "start": [
+          -51.978977,
+          -29.422247
+        ],
+        "middle": [
+          -51.976495,
+          -29.422839
+        ],
+        "end": [
+          -51.973943,
+          -29.422929
+        ],
+        "centroid": [
+          -51.976078,
+          -29.422763
+        ]
+      },
+      "access": {
+        "distance_m": 87.3,
+        "centroid_distance_m": 72.6,
+        "min_distance_m": 87.3,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 576142266,
+        "point": [
+          -51.976094,
+          -29.42211
+        ],
+        "snap": [
+          -51.976276,
+          -29.422878
+        ],
+        "walk_geometry": [
+          [
+            -51.976276,
+            -29.422878
+          ],
+          [
+            -51.976094,
+            -29.42211
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.6,
+          "mean_pct": 3.4,
+          "max_pct": 4.6,
+          "class": "suave",
+          "length_m": 87.2,
+          "elevation_start_m": 25.0,
+          "elevation_end_m": 28.0
+        }
+      },
+      "place": {
+        "name": "Arroio do Meio",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 3829.7,
+        "point": [
+          -51.944499,
+          -29.402039
+        ],
+        "osm_id": 415523787
+      },
+      "municipality": {
+        "name": "Arroio do Meio",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 3829.7,
+        "point": [
+          -51.944499,
+          -29.402039
+        ],
+        "osm_id": 415523787
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.0,
+        "mean_pct": 2.0,
+        "max_pct": 4.7,
+        "class": "plano",
+        "elevation_start_m": 26.0,
+        "elevation_end_m": 24.0,
+        "elevation_min_m": 24.0,
+        "elevation_max_m": 27.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_2d6e1f8493": {
+      "coords": {
+        "start": [
+          -51.729339,
+          -29.083876
+        ],
+        "middle": [
+          -51.729672,
+          -29.0861
+        ],
+        "end": [
+          -51.729629,
+          -29.088352
+        ],
+        "centroid": [
+          -51.729558,
+          -29.085724
+        ]
+      },
+      "access": {
+        "distance_m": 171.3,
+        "centroid_distance_m": 234.4,
+        "min_distance_m": 171.3,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 106497226,
+        "point": [
+          -51.730721,
+          -29.08292
+        ],
+        "snap": [
+          -51.729339,
+          -29.083876
+        ],
+        "walk_geometry": [
+          [
+            -51.729339,
+            -29.083876
+          ],
+          [
+            -51.730721,
+            -29.08292
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 16.3,
+          "mean_pct": 24.5,
+          "max_pct": 53.1,
+          "class": "ingreme",
+          "length_m": 171.3,
+          "elevation_start_m": 77.0,
+          "elevation_end_m": 119.0
+        }
+      },
+      "place": {
+        "name": "Linha José Júlio",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 894.5,
+        "point": [
+          -51.722581,
+          -29.080476
+        ],
+        "osm_id": 11899436676
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 22125.5,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 9.3,
+        "mean_pct": 13.0,
+        "max_pct": 59.1,
+        "class": "ingreme",
+        "elevation_start_m": 77.0,
+        "elevation_end_m": 70.0,
+        "elevation_min_m": 62.0,
+        "elevation_max_m": 87.0,
+        "n_samples": 25,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_32a4658c2e": {
+      "coords": {
+        "start": [
+          -52.059888,
+          -29.050977
+        ],
+        "middle": [
+          -52.060604,
+          -29.053069
+        ],
+        "end": [
+          -52.058834,
+          -29.053128
+        ],
+        "centroid": [
+          -52.059846,
+          -29.05248
+        ]
+      },
+      "access": {
+        "distance_m": 150.2,
+        "centroid_distance_m": 304.5,
+        "min_distance_m": 150.2,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 548897815,
+        "point": [
+          -52.060668,
+          -29.049811
+        ],
+        "snap": [
+          -52.059888,
+          -29.050977
+        ],
+        "walk_geometry": [
+          [
+            -52.059888,
+            -29.050977
+          ],
+          [
+            -52.060668,
+            -29.049811
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.7,
+          "mean_pct": 10.0,
+          "max_pct": 28.0,
+          "class": "suave",
+          "length_m": 150.2,
+          "elevation_start_m": 293.0,
+          "elevation_end_m": 284.0
+        }
+      },
+      "place": {
+        "name": "Linha Sobra",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1605.7,
+        "point": [
+          -52.061902,
+          -29.038152
+        ],
+        "osm_id": 5303361776
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 27485.8,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.2,
+        "mean_pct": 5.9,
+        "max_pct": 26.9,
+        "class": "suave",
+        "elevation_start_m": 293.0,
+        "elevation_end_m": 290.0,
+        "elevation_min_m": 284.0,
+        "elevation_max_m": 293.0,
+        "n_samples": 24,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_ae3a1e4913": {
+      "coords": {
+        "start": [
+          -52.531183,
+          -29.243503
+        ],
+        "middle": [
+          -52.53326,
+          -29.244832
+        ],
+        "end": [
+          -52.533067,
+          -29.246604
+        ],
+        "centroid": [
+          -52.532819,
+          -29.245252
+        ]
+      },
+      "access": {
+        "distance_m": 929.3,
+        "centroid_distance_m": 1073.0,
+        "min_distance_m": 929.3,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 712900281,
+        "point": [
+          -52.531144,
+          -29.254791
+        ],
+        "snap": [
+          -52.533067,
+          -29.246604
+        ],
+        "walk_geometry": [
+          [
+            -52.533067,
+            -29.246604
+          ],
+          [
+            -52.531144,
+            -29.254791
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 8.2,
+          "mean_pct": 8.4,
+          "max_pct": 32.7,
+          "class": "ingreme",
+          "length_m": 929.3,
+          "elevation_start_m": 619.0,
+          "elevation_end_m": 595.0
+        }
+      },
+      "place": {
+        "name": "Planalto",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 2030.6,
+        "point": [
+          -52.514812,
+          -29.235946
+        ],
+        "osm_id": 11916123790
+      },
+      "municipality": {
+        "name": "Vera Cruz",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 52406.2,
+        "point": [
+          -52.50074,
+          -29.715723
+        ],
+        "osm_id": 415523759
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.3,
+        "mean_pct": 5.8,
+        "max_pct": 20.2,
+        "class": "suave",
+        "elevation_start_m": 626.0,
+        "elevation_end_m": 619.0,
+        "elevation_min_m": 618.0,
+        "elevation_max_m": 631.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_a5287a522a": {
+      "coords": {
+        "start": [
+          -52.555538,
+          -29.438358
+        ],
+        "middle": [
+          -52.552971,
+          -29.438559
+        ],
+        "end": [
+          -52.550461,
+          -29.438921
+        ],
+        "centroid": [
+          -52.553199,
+          -29.438558
+        ]
+      },
+      "access": {
+        "distance_m": 82.0,
+        "centroid_distance_m": 113.7,
+        "min_distance_m": 82.0,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 1050689266,
+        "point": [
+          -52.555967,
+          -29.438993
+        ],
+        "snap": [
+          -52.555538,
+          -29.438358
+        ],
+        "walk_geometry": [
+          [
+            -52.555538,
+            -29.438358
+          ],
+          [
+            -52.555967,
+            -29.438993
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 36.6,
+          "mean_pct": 36.6,
+          "max_pct": 58.6,
+          "class": "ingreme",
+          "length_m": 81.9,
+          "elevation_start_m": 143.0,
+          "elevation_end_m": 173.0
+        }
+      },
+      "place": {
+        "name": "Linha Pintado",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1871.1,
+        "point": [
+          -52.553852,
+          -29.421741
+        ],
+        "osm_id": 12108146430
+      },
+      "municipality": {
+        "name": "Vera Cruz",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 31234.2,
+        "point": [
+          -52.50074,
+          -29.715723
+        ],
+        "osm_id": 415523759
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.6,
+        "mean_pct": 7.5,
+        "max_pct": 22.8,
+        "class": "suave",
+        "elevation_start_m": 143.0,
+        "elevation_end_m": 162.0,
+        "elevation_min_m": 141.0,
+        "elevation_max_m": 162.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_448329db44": {
+      "coords": {
+        "start": [
+          -52.491973,
+          -29.542509
+        ],
+        "middle": [
+          -52.491371,
+          -29.544637
+        ],
+        "end": [
+          -52.491195,
+          -29.546881
+        ],
+        "centroid": [
+          -52.49155,
+          -29.544426
+        ]
+      },
+      "access": {
+        "distance_m": 0.0,
+        "centroid_distance_m": 7.8,
+        "min_distance_m": 0.0,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": "Linha Verão",
+        "osm_id": 930567667,
+        "point": [
+          -52.491976,
+          -29.542516
+        ],
+        "snap": [
+          -52.491976,
+          -29.542516
+        ],
+        "walk_geometry": [
+          [
+            -52.491976,
+            -29.542516
+          ],
+          [
+            -52.491976,
+            -29.542516
+          ]
+        ],
+        "slope": {
+          "status": "unavailable",
+          "reason": "zero_length",
+          "pending_ticket": 24
+        }
+      },
+      "place": {
+        "name": "Linha Verão",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1334.0,
+        "point": [
+          -52.488685,
+          -29.532691
+        ],
+        "osm_id": 12108146412
+      },
+      "municipality": {
+        "name": "Vera Cruz",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 19068.1,
+        "point": [
+          -52.50074,
+          -29.715723
+        ],
+        "osm_id": 415523759
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 9.4,
+        "mean_pct": 14.5,
+        "max_pct": 41.4,
+        "class": "ingreme",
+        "elevation_start_m": 68.0,
+        "elevation_end_m": 65.0,
+        "elevation_min_m": 60.0,
+        "elevation_max_m": 94.0,
+        "n_samples": 24,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_b648109f2a": {
+      "coords": {
+        "start": [
+          -52.46494,
+          -29.717962
+        ],
+        "middle": [
+          -52.464862,
+          -29.720027
+        ],
+        "end": [
+          -52.465376,
+          -29.721999
+        ],
+        "centroid": [
+          -52.465026,
+          -29.719929
+        ]
+      },
+      "access": {
+        "distance_m": 452.4,
+        "centroid_distance_m": 679.0,
+        "min_distance_m": 452.4,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1156136673,
+        "point": [
+          -52.464741,
+          -29.72603
+        ],
+        "snap": [
+          -52.465376,
+          -29.721999
+        ],
+        "walk_geometry": [
+          [
+            -52.465376,
+            -29.721999
+          ],
+          [
+            -52.464741,
+            -29.72603
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 0.0,
+          "mean_pct": 2.2,
+          "max_pct": 8.4,
+          "class": "plano",
+          "length_m": 452.4,
+          "elevation_start_m": 32.0,
+          "elevation_end_m": 30.0
+        }
+      },
+      "place": {
+        "name": "Bom Jesus",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1506.8,
+        "point": [
+          -52.480617,
+          -29.720483
+        ],
+        "osm_id": 10751943778
+      },
+      "municipality": {
+        "name": "Vera Cruz",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 3480.5,
+        "point": [
+          -52.50074,
+          -29.715723
+        ],
+        "osm_id": 415523759
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 0.0,
+        "mean_pct": 2.0,
+        "max_pct": 6.7,
+        "class": "plano",
+        "elevation_start_m": 32.0,
+        "elevation_end_m": 32.0,
+        "elevation_min_m": 30.0,
+        "elevation_max_m": 34.0,
+        "n_samples": 30,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_7bb44282bf": {
+      "coords": {
+        "start": [
+          -52.477699,
+          -29.873312
+        ],
+        "middle": [
+          -52.477773,
+          -29.874075
+        ],
+        "end": [
+          -52.478287,
+          -29.874633
+        ],
+        "centroid": [
+          -52.477852,
+          -29.873895
+        ]
+      },
+      "access": {
+        "distance_m": 1202.1,
+        "centroid_distance_m": 1238.6,
+        "min_distance_m": 1202.1,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 950001938,
+        "point": [
+          -52.465923,
+          -29.869761
+        ],
+        "snap": [
+          -52.477699,
+          -29.873312
+        ],
+        "walk_geometry": [
+          [
+            -52.477699,
+            -29.873312
+          ],
+          [
+            -52.465923,
+            -29.869761
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 0.0,
+          "mean_pct": 2.2,
+          "max_pct": 8.2,
+          "class": "plano",
+          "length_m": 1202.2,
+          "elevation_start_m": 22.0,
+          "elevation_end_m": 24.0
+        }
+      },
+      "place": {
+        "name": "Entre-Rios",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 2852.3,
+        "point": [
+          -52.489575,
+          -29.850344
+        ],
+        "osm_id": 416766847
+      },
+      "municipality": {
+        "name": "Vera Cruz",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 17726.0,
+        "point": [
+          -52.50074,
+          -29.715723
+        ],
+        "osm_id": 415523759
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 5.4,
+        "mean_pct": 4.4,
+        "max_pct": 11.4,
+        "class": "suave",
+        "elevation_start_m": 22.0,
+        "elevation_end_m": 18.0,
+        "elevation_min_m": 16.0,
+        "elevation_max_m": 22.0,
+        "n_samples": 11,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_5c820360da": {
+      "coords": {
+        "start": [
+          -52.380179,
+          -29.383209
+        ],
+        "middle": [
+          -52.378062,
+          -29.384429
+        ],
+        "end": [
+          -52.378344,
+          -29.386379
+        ],
+        "centroid": [
+          -52.378613,
+          -29.384666
+        ]
+      },
+      "access": {
+        "distance_m": 103.6,
+        "centroid_distance_m": 198.7,
+        "min_distance_m": 103.6,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 967386928,
+        "point": [
+          -52.37663,
+          -29.385447
+        ],
+        "snap": [
+          -52.377699,
+          -29.385475
+        ],
+        "walk_geometry": [
+          [
+            -52.377699,
+            -29.385475
+          ],
+          [
+            -52.37663,
+            -29.385447
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 24.1,
+          "mean_pct": 32.8,
+          "max_pct": 57.9,
+          "class": "ingreme",
+          "length_m": 103.6,
+          "elevation_start_m": 501.0,
+          "elevation_end_m": 535.0
+        }
+      },
+      "place": {
+        "name": "Paredao",
+        "type": "locality",
+        "type_label": "localidade",
+        "distance_m": 2756.6,
+        "point": [
+          -52.394518,
+          -29.364112
+        ],
+        "osm_id": 5302456223
+      },
+      "municipality": {
+        "name": "Venâncio Aires",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 31211.6,
+        "point": [
+          -52.193159,
+          -29.614306
+        ],
+        "osm_id": 415523786
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 17.0,
+        "mean_pct": 18.3,
+        "max_pct": 52.0,
+        "class": "ingreme",
+        "elevation_start_m": 502.0,
+        "elevation_end_m": 485.0,
+        "elevation_min_m": 485.0,
+        "elevation_max_m": 520.0,
+        "n_samples": 24,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_7ccd2cb609": {
+      "coords": {
+        "start": [
+          -52.324563,
+          -29.566023
+        ],
+        "middle": [
+          -52.323139,
+          -29.567589
+        ],
+        "end": [
+          -52.322743,
+          -29.569471
+        ],
+        "centroid": [
+          -52.323314,
+          -29.567781
+        ]
+      },
+      "access": {
+        "distance_m": 136.4,
+        "centroid_distance_m": 308.2,
+        "min_distance_m": 136.4,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 959029366,
+        "point": [
+          -52.324048,
+          -29.564881
+        ],
+        "snap": [
+          -52.324563,
+          -29.566023
+        ],
+        "walk_geometry": [
+          [
+            -52.324563,
+            -29.566023
+          ],
+          [
+            -52.324048,
+            -29.564881
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.4,
+          "mean_pct": 3.7,
+          "max_pct": 8.8,
+          "class": "suave",
+          "length_m": 136.4,
+          "elevation_start_m": 61.0,
+          "elevation_end_m": 58.0
+        }
+      },
+      "place": {
+        "name": "Monte Alverne",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 1236.8,
+        "point": [
+          -52.336049,
+          -29.56677
+        ],
+        "osm_id": 416646954
+      },
+      "municipality": {
+        "name": "Venâncio Aires",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 13606.8,
+        "point": [
+          -52.193159,
+          -29.614306
+        ],
+        "osm_id": 415523786
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.3,
+        "mean_pct": 3.7,
+        "max_pct": 12.8,
+        "class": "suave",
+        "elevation_start_m": 61.0,
+        "elevation_end_m": 62.0,
+        "elevation_min_m": 56.0,
+        "elevation_max_m": 62.0,
+        "n_samples": 25,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_cdef2218ca": {
+      "coords": {
+        "start": [
+          -52.046464,
+          -29.605052
+        ],
+        "middle": [
+          -52.046566,
+          -29.602807
+        ],
+        "end": [
+          -52.04515,
+          -29.601111
+        ],
+        "centroid": [
+          -52.046188,
+          -29.602936
+        ]
+      },
+      "access": {
+        "distance_m": 0.0,
+        "centroid_distance_m": 6.8,
+        "min_distance_m": 0.0,
+        "highway": "track",
+        "highway_label": "trilha/estrada vicinal",
+        "name": null,
+        "osm_id": 1303669390,
+        "point": [
+          -52.046478,
+          -29.604762
+        ],
+        "snap": [
+          -52.046478,
+          -29.604762
+        ],
+        "walk_geometry": [
+          [
+            -52.046478,
+            -29.604762
+          ],
+          [
+            -52.046478,
+            -29.604762
+          ]
+        ],
+        "slope": {
+          "status": "unavailable",
+          "reason": "zero_length",
+          "pending_ticket": 24
+        }
+      },
+      "place": {
+        "name": "Maravalha",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 2287.0,
+        "point": [
+          -52.028011,
+          -29.589775
+        ],
+        "osm_id": 6152214418
+      },
+      "municipality": {
+        "name": "Bom Retiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 10665.5,
+        "point": [
+          -51.935924,
+          -29.600001
+        ],
+        "osm_id": 415523792
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 8.7,
+        "mean_pct": 11.6,
+        "max_pct": 48.7,
+        "class": "ingreme",
+        "elevation_start_m": 19.0,
+        "elevation_end_m": 63.0,
+        "elevation_min_m": 18.0,
+        "elevation_max_m": 63.0,
+        "n_samples": 25,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_ff27f5ada1": {
+      "coords": {
+        "start": [
+          -51.972963,
+          -29.632969
+        ],
+        "middle": [
+          -51.971207,
+          -29.632479
+        ],
+        "end": [
+          -51.969536,
+          -29.633681
+        ],
+        "centroid": [
+          -51.971425,
+          -29.632794
+        ]
+      },
+      "access": {
+        "distance_m": 59.2,
+        "centroid_distance_m": 37.5,
+        "min_distance_m": 59.2,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1499974766,
+        "point": [
+          -51.972137,
+          -29.632892
+        ],
+        "snap": [
+          -51.972383,
+          -29.632404
+        ],
+        "walk_geometry": [
+          [
+            -51.972383,
+            -29.632404
+          ],
+          [
+            -51.972137,
+            -29.632892
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 10.1,
+          "mean_pct": 10.1,
+          "max_pct": 15.2,
+          "class": "ingreme",
+          "length_m": 59.2,
+          "elevation_start_m": 20.0,
+          "elevation_end_m": 22.0
+        }
+      },
+      "place": {
+        "name": "Santarém",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1775.0,
+        "point": [
+          -51.958723,
+          -29.621266
+        ],
+        "osm_id": 6152214416
+      },
+      "municipality": {
+        "name": "Bom Retiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 5007.4,
+        "point": [
+          -51.935924,
+          -29.600001
+        ],
+        "osm_id": 415523792
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.7,
+        "mean_pct": 5.9,
+        "max_pct": 21.1,
+        "class": "suave",
+        "elevation_start_m": 16.0,
+        "elevation_end_m": 7.5,
+        "elevation_min_m": 7.5,
+        "elevation_max_m": 25.0,
+        "n_samples": 22,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_68086afb11": {
+      "coords": {
+        "start": [
+          -52.57093,
+          -29.094914
+        ],
+        "middle": [
+          -52.572066,
+          -29.096795
+        ],
+        "end": [
+          -52.573409,
+          -29.098692
+        ],
+        "centroid": [
+          -52.572169,
+          -29.096983
+        ]
+      },
+      "access": {
+        "distance_m": 81.6,
+        "centroid_distance_m": 329.6,
+        "min_distance_m": 81.6,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 527395058,
+        "point": [
+          -52.570891,
+          -29.094181
+        ],
+        "snap": [
+          -52.57093,
+          -29.094914
+        ],
+        "walk_geometry": [
+          [
+            -52.57093,
+            -29.094914
+          ],
+          [
+            -52.570891,
+            -29.094181
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.9,
+          "mean_pct": 6.1,
+          "max_pct": 9.8,
+          "class": "suave",
+          "length_m": 81.6,
+          "elevation_start_m": 579.0,
+          "elevation_end_m": 576.0
+        }
+      },
+      "place": {
+        "name": "Barros Cassal",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 1099.1,
+        "point": [
+          -52.583237,
+          -29.094938
+        ],
+        "osm_id": 415523897
+      },
+      "municipality": {
+        "name": "Venâncio Aires",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 68251.3,
+        "point": [
+          -52.193159,
+          -29.614306
+        ],
+        "osm_id": 415523786
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 10.4,
+        "mean_pct": 12.5,
+        "max_pct": 35.4,
+        "class": "ingreme",
+        "elevation_start_m": 579.0,
+        "elevation_end_m": 566.0,
+        "elevation_min_m": 564.0,
+        "elevation_max_m": 583.0,
+        "n_samples": 24,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_687aaadbe5": {
+      "coords": {
+        "start": [
+          -52.491331,
+          -29.051636
+        ],
+        "middle": [
+          -52.489504,
+          -29.05117
+        ],
+        "end": [
+          -52.487781,
+          -29.052766
+        ],
+        "centroid": [
+          -52.489761,
+          -29.05159
+        ]
+      },
+      "access": {
+        "distance_m": 192.8,
+        "centroid_distance_m": 214.7,
+        "min_distance_m": 192.8,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 1227253271,
+        "point": [
+          -52.489571,
+          -29.053514
+        ],
+        "snap": [
+          -52.487796,
+          -29.052739
+        ],
+        "walk_geometry": [
+          [
+            -52.487796,
+            -29.052739
+          ],
+          [
+            -52.489571,
+            -29.053514
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 20.7,
+          "mean_pct": 25.4,
+          "max_pct": 53.9,
+          "class": "ingreme",
+          "length_m": 192.9,
+          "elevation_start_m": 312.0,
+          "elevation_end_m": 333.0
+        }
+      },
+      "place": {
+        "name": "Barra do Fãozinho",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1418.0,
+        "point": [
+          -52.489995,
+          -29.064341
+        ],
+        "osm_id": 11916023431
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 63293.0,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 9.1,
+        "mean_pct": 11.9,
+        "max_pct": 35.8,
+        "class": "ingreme",
+        "elevation_start_m": 307.0,
+        "elevation_end_m": 312.0,
+        "elevation_min_m": 298.0,
+        "elevation_max_m": 312.0,
+        "n_samples": 24,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_fd6180b11b": {
+      "coords": {
+        "start": [
+          -52.437637,
+          -29.149228
+        ],
+        "middle": [
+          -52.437525,
+          -29.147852
+        ],
+        "end": [
+          -52.436697,
+          -29.146631
+        ],
+        "centroid": [
+          -52.437291,
+          -29.148093
+        ]
+      },
+      "access": {
+        "distance_m": 86.1,
+        "centroid_distance_m": 95.7,
+        "min_distance_m": 86.1,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 408941541,
+        "point": [
+          -52.43621,
+          -29.147632
+        ],
+        "snap": [
+          -52.43703,
+          -29.147338
+        ],
+        "walk_geometry": [
+          [
+            -52.43703,
+            -29.147338
+          ],
+          [
+            -52.43621,
+            -29.147632
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 13.9,
+          "mean_pct": 13.9,
+          "max_pct": 18.6,
+          "class": "ingreme",
+          "length_m": 86.1,
+          "elevation_start_m": 216.0,
+          "elevation_end_m": 228.0
+        }
+      },
+      "place": {
+        "name": "Barra do Braz",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 365.5,
+        "point": [
+          -52.437316,
+          -29.15138
+        ],
+        "osm_id": 11915984863
+      },
+      "municipality": {
+        "name": "Arroio do Meio",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 55515.4,
+        "point": [
+          -51.944499,
+          -29.402039
+        ],
+        "osm_id": 415523787
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.4,
+        "mean_pct": 4.3,
+        "max_pct": 10.0,
+        "class": "suave",
+        "elevation_start_m": 217.0,
+        "elevation_end_m": 219.0,
+        "elevation_min_m": 214.0,
+        "elevation_max_m": 219.0,
+        "n_samples": 16,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_dca6f90c3b": {
+      "coords": {
+        "start": [
+          -52.171665,
+          -29.229242
+        ],
+        "middle": [
+          -52.169148,
+          -29.229041
+        ],
+        "end": [
+          -52.167145,
+          -29.227661
+        ],
+        "centroid": [
+          -52.168917,
+          -29.228529
+        ]
+      },
+      "access": {
+        "distance_m": 521.9,
+        "centroid_distance_m": 693.8,
+        "min_distance_m": 521.9,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 730275498,
+        "point": [
+          -52.164589,
+          -29.223531
+        ],
+        "snap": [
+          -52.167145,
+          -29.227661
+        ],
+        "walk_geometry": [
+          [
+            -52.167145,
+            -29.227661
+          ],
+          [
+            -52.164589,
+            -29.223531
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 4.0,
+          "mean_pct": 4.0,
+          "max_pct": 16.1,
+          "class": "suave",
+          "length_m": 521.9,
+          "elevation_start_m": 72.0,
+          "elevation_end_m": 85.0
+        }
+      },
+      "place": {
+        "name": "Barra do Fão",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1153.0,
+        "point": [
+          -52.162944,
+          -29.219565
+        ],
+        "osm_id": 8952581370
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 28594.8,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.1,
+        "mean_pct": 4.1,
+        "max_pct": 12.5,
+        "class": "suave",
+        "elevation_start_m": 78.0,
+        "elevation_end_m": 72.0,
+        "elevation_min_m": 70.0,
+        "elevation_max_m": 78.0,
+        "n_samples": 23,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_ef177531aa": {
+      "coords": {
+        "start": [
+          -52.352377,
+          -29.360147
+        ],
+        "middle": [
+          -52.353215,
+          -29.362117
+        ],
+        "end": [
+          -52.351269,
+          -29.363438
+        ],
+        "centroid": [
+          -52.352535,
+          -29.362092
+        ]
+      },
+      "access": {
+        "distance_m": 6.5,
+        "centroid_distance_m": 35.4,
+        "min_distance_m": 6.5,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1160312014,
+        "point": [
+          -52.352319,
+          -29.360177
+        ],
+        "snap": [
+          -52.352377,
+          -29.360147
+        ],
+        "walk_geometry": [
+          [
+            -52.352377,
+            -29.360147
+          ],
+          [
+            -52.352319,
+            -29.360177
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 0.0,
+          "mean_pct": 0.0,
+          "max_pct": 0.0,
+          "class": "plano",
+          "length_m": 6.5,
+          "elevation_start_m": 562.0,
+          "elevation_end_m": 562.0
+        }
+      },
+      "place": {
+        "name": "Linha Data",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1688.5,
+        "point": [
+          -52.336398,
+          -29.356366
+        ],
+        "osm_id": 11928780872
+      },
+      "municipality": {
+        "name": "Venâncio Aires",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 32007.5,
+        "point": [
+          -52.193159,
+          -29.614306
+        ],
+        "osm_id": 415523786
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 10.6,
+        "mean_pct": 11.7,
+        "max_pct": 31.7,
+        "class": "ingreme",
+        "elevation_start_m": 562.0,
+        "elevation_end_m": 524.0,
+        "elevation_min_m": 521.0,
+        "elevation_max_m": 562.0,
+        "n_samples": 25,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_846ada6145": {
+      "coords": {
+        "start": [
+          -52.164277,
+          -29.474968
+        ],
+        "middle": [
+          -52.162164,
+          -29.474102
+        ],
+        "end": [
+          -52.159894,
+          -29.474567
+        ],
+        "centroid": [
+          -52.161812,
+          -29.474479
+        ]
+      },
+      "access": {
+        "distance_m": 60.9,
+        "centroid_distance_m": 171.4,
+        "min_distance_m": 60.9,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 947059353,
+        "point": [
+          -52.159597,
+          -29.474084
+        ],
+        "snap": [
+          -52.159894,
+          -29.474567
+        ],
+        "walk_geometry": [
+          [
+            -52.159894,
+            -29.474567
+          ],
+          [
+            -52.159597,
+            -29.474084
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 24.6,
+          "mean_pct": 23.0,
+          "max_pct": 29.5,
+          "class": "ingreme",
+          "length_m": 60.9,
+          "elevation_start_m": 82.0,
+          "elevation_end_m": 96.0
+        }
+      },
+      "place": {
+        "name": "Vila Teresinha",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 1158.9,
+        "point": [
+          -52.172664,
+          -29.478882
+        ],
+        "osm_id": 416646978
+      },
+      "municipality": {
+        "name": "Venâncio Aires",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 15841.0,
+        "point": [
+          -52.193159,
+          -29.614306
+        ],
+        "osm_id": 415523786
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.6,
+        "mean_pct": 5.2,
+        "max_pct": 18.2,
+        "class": "suave",
+        "elevation_start_m": 78.0,
+        "elevation_end_m": 82.0,
+        "elevation_min_m": 78.0,
+        "elevation_max_m": 88.0,
+        "n_samples": 25,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_c69a44c01c": {
+      "coords": {
+        "start": [
+          -51.980099,
+          -29.53313
+        ],
+        "middle": [
+          -51.977519,
+          -29.533081
+        ],
+        "end": [
+          -51.975089,
+          -29.53372
+        ],
+        "centroid": [
+          -51.977329,
+          -29.533283
+        ]
+      },
+      "access": {
+        "distance_m": 62.9,
+        "centroid_distance_m": 51.2,
+        "min_distance_m": 62.9,
+        "highway": "residential",
+        "highway_label": "rua residencial",
+        "name": null,
+        "osm_id": 964888399,
+        "point": [
+          -51.977069,
+          -29.533685
+        ],
+        "snap": [
+          -51.976993,
+          -29.533123
+        ],
+        "walk_geometry": [
+          [
+            -51.976993,
+            -29.533123
+          ],
+          [
+            -51.977069,
+            -29.533685
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 9.5,
+          "mean_pct": 11.1,
+          "max_pct": 19.1,
+          "class": "ingreme",
+          "length_m": 62.9,
+          "elevation_start_m": 22.0,
+          "elevation_end_m": 21.0
+        }
+      },
+      "place": {
+        "name": "Bom Fim",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 1359.1,
+        "point": [
+          -51.989157,
+          -29.539877
+        ],
+        "osm_id": 6152214414
+      },
+      "municipality": {
+        "name": "Cruzeiro do Sul",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 2558.3,
+        "point": [
+          -51.991707,
+          -29.513974
+        ],
+        "osm_id": 415523791
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.1,
+        "mean_pct": 4.0,
+        "max_pct": 12.1,
+        "class": "suave",
+        "elevation_start_m": 22.0,
+        "elevation_end_m": 14.9,
+        "elevation_min_m": 14.9,
+        "elevation_max_m": 24.0,
+        "n_samples": 24,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_95cf0d04b3": {
+      "coords": {
+        "start": [
+          -51.73559,
+          -29.168971
+        ],
+        "middle": [
+          -51.7358,
+          -29.166732
+        ],
+        "end": [
+          -51.738211,
+          -29.167109
+        ],
+        "centroid": [
+          -51.736281,
+          -29.167379
+        ]
+      },
+      "access": {
+        "distance_m": 7.3,
+        "centroid_distance_m": 20.5,
+        "min_distance_m": 7.3,
+        "highway": "residential",
+        "highway_label": "rua residencial",
+        "name": "Rua Ricardo Vicari",
+        "osm_id": 88968343,
+        "point": [
+          -51.735777,
+          -29.167561
+        ],
+        "snap": [
+          -51.735702,
+          -29.167558
+        ],
+        "walk_geometry": [
+          [
+            -51.735702,
+            -29.167558
+          ],
+          [
+            -51.735777,
+            -29.167561
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 0.0,
+          "mean_pct": 0.0,
+          "max_pct": 0.0,
+          "class": "plano",
+          "length_m": 7.3,
+          "elevation_start_m": 68.0,
+          "elevation_end_m": 68.0
+        }
+      },
+      "place": {
+        "name": "Santa Tereza",
+        "type": "village",
+        "type_label": "vila",
+        "distance_m": 267.1,
+        "point": [
+          -51.736316,
+          -29.169781
+        ],
+        "osm_id": 415523945
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 15615.4,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.8,
+        "mean_pct": 5.3,
+        "max_pct": 20.5,
+        "class": "suave",
+        "elevation_start_m": 69.0,
+        "elevation_end_m": 65.0,
+        "elevation_min_m": 63.0,
+        "elevation_max_m": 73.0,
+        "n_samples": 26,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_9ae61973a6": {
+      "coords": {
+        "start": [
+          -52.43209,
+          -29.265996
+        ],
+        "middle": [
+          -52.431463,
+          -29.268121
+        ],
+        "end": [
+          -52.431386,
+          -29.270374
+        ],
+        "centroid": [
+          -52.431548,
+          -29.268301
+        ]
+      },
+      "access": {
+        "distance_m": 25.5,
+        "centroid_distance_m": 50.0,
+        "min_distance_m": 25.5,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 943834549,
+        "point": [
+          -52.432305,
+          -29.265864
+        ],
+        "snap": [
+          -52.43209,
+          -29.265996
+        ],
+        "walk_geometry": [
+          [
+            -52.43209,
+            -29.265996
+          ],
+          [
+            -52.432305,
+            -29.265864
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 35.3,
+          "mean_pct": 35.3,
+          "max_pct": 70.6,
+          "class": "ingreme",
+          "length_m": 25.5,
+          "elevation_start_m": 532.0,
+          "elevation_end_m": 523.0
+        }
+      },
+      "place": {
+        "name": "Matão",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 2069.4,
+        "point": [
+          -52.450356,
+          -29.277087
+        ],
+        "osm_id": 11929638215
+      },
+      "municipality": {
+        "name": "Venâncio Aires",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 44868.1,
+        "point": [
+          -52.193159,
+          -29.614306
+        ],
+        "osm_id": 415523786
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 16.1,
+        "mean_pct": 16.5,
+        "max_pct": 62.1,
+        "class": "ingreme",
+        "elevation_start_m": 532.0,
+        "elevation_end_m": 564.0,
+        "elevation_min_m": 530.0,
+        "elevation_max_m": 564.0,
+        "n_samples": 29,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_c4cfb8dfe6": {
+      "coords": {
+        "start": [
+          -52.35217,
+          -29.766282
+        ],
+        "middle": [
+          -52.353716,
+          -29.768058
+        ],
+        "end": [
+          -52.355306,
+          -29.769795
+        ],
+        "centroid": [
+          -52.353861,
+          -29.768213
+        ]
+      },
+      "access": {
+        "distance_m": 0.0,
+        "centroid_distance_m": 34.5,
+        "min_distance_m": 0.0,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 572834481,
+        "point": [
+          -52.353544,
+          -29.767964
+        ],
+        "snap": [
+          -52.353544,
+          -29.767964
+        ],
+        "walk_geometry": [
+          [
+            -52.353544,
+            -29.767964
+          ],
+          [
+            -52.353544,
+            -29.767964
+          ]
+        ],
+        "slope": {
+          "status": "unavailable",
+          "reason": "zero_length",
+          "pending_ticket": 24
+        }
+      },
+      "place": {
+        "name": "Malhada",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 329.1,
+        "point": [
+          -52.351399,
+          -29.766165
+        ],
+        "osm_id": 11917773214
+      },
+      "municipality": {
+        "name": "Santa Cruz do Sul",
+        "type": "city",
+        "type_label": "cidade",
+        "distance_m": 9386.3,
+        "point": [
+          -52.428581,
+          -29.714209
+        ],
+        "osm_id": 341313007
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 5.8,
+        "mean_pct": 7.4,
+        "max_pct": 23.0,
+        "class": "suave",
+        "elevation_start_m": 235.0,
+        "elevation_end_m": 216.0,
+        "elevation_min_m": 216.0,
+        "elevation_max_m": 235.0,
+        "n_samples": 29,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_c65a0f4801": {
+      "coords": {
+        "start": [
+          -51.914575,
+          -29.199908
+        ],
+        "middle": [
+          -51.912291,
+          -29.199121
+        ],
+        "end": [
+          -51.910028,
+          -29.199999
+        ],
+        "centroid": [
+          -51.911983,
+          -29.199572
+        ]
+      },
+      "access": {
+        "distance_m": 77.4,
+        "centroid_distance_m": 133.5,
+        "min_distance_m": 77.4,
+        "highway": "service",
+        "highway_label": "via de serviço",
+        "name": null,
+        "osm_id": 1283890822,
+        "point": [
+          -51.912414,
+          -29.198432
+        ],
+        "snap": [
+          -51.912346,
+          -29.199126
+        ],
+        "walk_geometry": [
+          [
+            -51.912346,
+            -29.199126
+          ],
+          [
+            -51.912414,
+            -29.198432
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 18.1,
+          "mean_pct": 16.8,
+          "max_pct": 20.7,
+          "class": "ingreme",
+          "length_m": 77.5,
+          "elevation_start_m": 62.0,
+          "elevation_end_m": 75.0
+        }
+      },
+      "place": {
+        "name": "Jacaré Alto",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 723.7,
+        "point": [
+          -51.916414,
+          -29.204806
+        ],
+        "osm_id": 11904528818
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 5721.2,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.4,
+        "mean_pct": 4.8,
+        "max_pct": 19.0,
+        "class": "suave",
+        "elevation_start_m": 58.0,
+        "elevation_end_m": 54.0,
+        "elevation_min_m": 54.0,
+        "elevation_max_m": 62.0,
+        "n_samples": 25,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    },
+    "reach_e7f0c9b870": {
+      "coords": {
+        "start": [
+          -51.917995,
+          -29.050781
+        ],
+        "middle": [
+          -51.917596,
+          -29.052964
+        ],
+        "end": [
+          -51.917993,
+          -29.055176
+        ],
+        "centroid": [
+          -51.917857,
+          -29.052916
+        ]
+      },
+      "access": {
+        "distance_m": 14.7,
+        "centroid_distance_m": 45.3,
+        "min_distance_m": 14.7,
+        "highway": "unclassified",
+        "highway_label": "estrada não classificada",
+        "name": null,
+        "osm_id": 1284538800,
+        "point": [
+          -51.917384,
+          -29.052771
+        ],
+        "snap": [
+          -51.917535,
+          -29.052766
+        ],
+        "walk_geometry": [
+          [
+            -51.917535,
+            -29.052766
+          ],
+          [
+            -51.917384,
+            -29.052771
+          ]
+        ],
+        "slope": {
+          "status": "ok",
+          "median_pct": 47.7,
+          "mean_pct": 47.7,
+          "max_pct": 47.7,
+          "class": "ingreme",
+          "length_m": 14.7,
+          "elevation_start_m": 79.0,
+          "elevation_end_m": 86.0
+        }
+      },
+      "place": {
+        "name": "Linha Barra do Zeferino",
+        "type": "hamlet",
+        "type_label": "povoado",
+        "distance_m": 4751.6,
+        "point": [
+          -51.929909,
+          -29.094329
+        ],
+        "osm_id": 4431368352
+      },
+      "municipality": {
+        "name": "Encantado",
+        "type": "town",
+        "type_label": "município",
+        "distance_m": 21145.7,
+        "point": [
+          -51.874482,
+          -29.239272
+        ],
+        "osm_id": 415523916
+      },
+      "protected_areas": [],
+      "slope": {
+        "status": "ok",
+        "median_pct": 4.5,
+        "mean_pct": 6.1,
+        "max_pct": 19.8,
+        "class": "suave",
+        "elevation_start_m": 76.0,
+        "elevation_end_m": 77.0,
+        "elevation_min_m": 72.0,
+        "elevation_max_m": 80.0,
+        "n_samples": 24,
+        "step_m": 25.0,
+        "source": "dem_30m"
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "basin": "taquari",
+  "version": "v5-sinal",
+  "n_reaches": 78,
+  "bands": {
+    "Urgente": 8,
+    "Alta": 17,
+    "Média": 33,
+    "Baixa": 20
+  },
+  "band_counts": {
+    "Urgente": 8,
+    "Alta": 17,
+    "Média": 33,
+    "Baixa": 20
+  },
+  "band_method": "percentile",
+  "confidence_counts": {
+    "low": 4,
+    "medium": 1,
+    "high": 73
+  },
+  "score_mean": 0.4085,
+  "frac_critical_reaches": 0.3205,
+  "signal": {
+    "n_reaches": 78,
+    "n_windows_expected": 390,
+    "n_windows_observed": 390,
+    "frac_windows_observed": 1.0,
+    "frac_valid_mean": 0.9985,
+    "frac_landsat_fill_mean": 0.0165,
+    "n_series_observations": 624,
+    "n_series_filled": 0,
+    "n_series_missing": 0,
+    "frac_series_filled": 0.0,
+    "n_reaches_with_s1": 78,
+    "frac_reaches_with_s1": 1.0,
+    "n_trend_sufficient": 78,
+    "n_break_detected": 52,
+    "confidence_counts": {
+      "low": 4,
+      "medium": 1,
+      "high": 73
+    },
+    "n_low_geometria": 31,
+    "n_low_sinal": 4,
+    "n_low_reduced": 27,
+    "n_low_increased": 0,
+    "corrected_ndvi_delta_mean": 0.2378,
+    "n_dropped": 0
+  },
+  "ablation": {
+    "n_pairs": 78,
+    "mean_delta": -0.0327,
+    "spearman": 0.91181,
+    "top_k_overlap": 14,
+    "n_low_reduced": 27
+  },
+  "coverage": {
+    "basin_area_km2": 27151.837,
+    "pilot_fraction_of_basin": 0.3739,
+    "scored_fraction": 0.75,
+    "frac_valid_mean": 0.9985,
+    "frac_landsat_fill_mean": 0.0165
+  }
+}

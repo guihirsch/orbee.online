@@ -1,0 +1,70 @@
+{
+  "basin": "taquari",
+  "version": "v5-conectividade",
+  "n_reaches": 78,
+  "bands": {
+    "Urgente": 8,
+    "Alta": 17,
+    "Média": 33,
+    "Baixa": 20
+  },
+  "band_counts": {
+    "Urgente": 8,
+    "Alta": 17,
+    "Média": 33,
+    "Baixa": 20
+  },
+  "band_method": "percentile",
+  "confidence_counts": {
+    "low": 4,
+    "medium": 1,
+    "high": 73
+  },
+  "score_mean": 0.3579,
+  "frac_critical_reaches": 0.3205,
+  "connectivity": {
+    "n_reaches": 78,
+    "n_reaches_with_fragment_5km": 78,
+    "frac_reaches_with_fragment_5km": 1.0,
+    "n_reaches_beyond_5km": 0,
+    "forest_1km_mean": 0.271,
+    "forest_5km_mean": 0.3238,
+    "distance_m_mean": 128.9981,
+    "n_fragments_1km_mean": 6.8846,
+    "n_fragments_5km_mean": 98.0385,
+    "n_edges_5km_mean": 158.6026,
+    "n_components_5km_mean": 5.8718,
+    "largest_component_share_mean": 0.8458,
+    "component_mean": 0.4119,
+    "n_fragments_1km_total": 537,
+    "n_fragments_5km_total": 7647,
+    "n_edges_5km_total": 12371,
+    "n_low_sinal": 4,
+    "n_low_conectividade": 4,
+    "n_low_reduced": 0,
+    "n_low_increased": 0,
+    "ablation": {
+      "n_pairs": 78,
+      "mean_delta": -0.0506,
+      "spearman": 0.955892,
+      "top_k_overlap": 19,
+      "connectivity_mean_delta": -0.2529,
+      "connectivity_spearman": 0.087394
+    }
+  },
+  "ablation": {
+    "n_pairs": 78,
+    "mean_delta": -0.0506,
+    "spearman": 0.955892,
+    "top_k_overlap": 19,
+    "connectivity_mean_delta": -0.2529,
+    "n_low_reduced": 0
+  },
+  "coverage": {
+    "basin_area_km2": 27151.837,
+    "pilot_fraction_of_basin": 0.3739,
+    "scored_fraction": 0.75,
+    "forest_1km_mean": 0.271,
+    "forest_5km_mean": 0.3238
+  }
+}

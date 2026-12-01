@@ -1,0 +1,62 @@
+{
+  "method": "paired_v5_conectividade_v5_portfolio",
+  "n_pairs": 78,
+  "score": {
+    "mean_v5_conectividade": 0.3579,
+    "mean_v5_portfolio": 0.3513,
+    "mean_delta": -0.0066,
+    "median_delta": -0.0027,
+    "min_delta": -0.0283,
+    "max_delta": 0.0,
+    "n_portfolio_higher": 0,
+    "n_portfolio_lower": 73,
+    "n_equal": 5
+  },
+  "components_delta": {
+    "connectivity": 0.0,
+    "cost": -0.131297,
+    "no_regen": 0.0,
+    "risk": 0.0,
+    "severity": 0.0
+  },
+  "band_migration": {
+    "Alta->Alta": 16,
+    "Alta->Média": 1,
+    "Baixa->Baixa": 19,
+    "Baixa->Média": 1,
+    "Média->Baixa": 1,
+    "Média->Média": 32,
+    "Urgente->Urgente": 8
+  },
+  "band_counts": {
+    "improved": 1,
+    "worsened": 2,
+    "same": 75
+  },
+  "rank": {
+    "spearman": 0.998609,
+    "kendall_tau": 0.979354
+  },
+  "top_k": 20,
+  "top_k_overlap": 18,
+  "top_k_overlap_frac": 0.9,
+  "confidence": {
+    "counts_conectividade": {
+      "low": 4,
+      "medium": 1,
+      "high": 73
+    },
+    "counts_portfolio": {
+      "low": 4,
+      "medium": 1,
+      "high": 73
+    },
+    "n_changed": 0,
+    "migration": {
+      "high->high": 73,
+      "low->low": 4,
+      "medium->medium": 1
+    }
+  },
+  "note": "mesmos trechos e janelas; a v5-portfolio troca somente o componente cost (heurística de área → custo de acesso/declive). Delta é sensibilidade, não acurácia."
+}
