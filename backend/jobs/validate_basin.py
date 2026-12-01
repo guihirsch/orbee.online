@@ -24,6 +24,12 @@ Bateria V1..V12 sobre os artefatos publicados por build_basin.py/build_sr.py:
      componentes publicados, resumo (overlap do top-20 / Kendall tau)
      reconciliado com o methods.json e `rank_stability` por trecho, com os
      trechos instáveis do top-20 sinalizados;
+  V13 convergência da v4 (v5, spec #15): lê
+     ``v2_validation/convergencia_v4.json``, confere schema, n, fontes,
+     limitações e, quando a v4 está no data-root, os hashes congelados;
+  V14 geometria e cobertura (v5-geometria, ticket #20): buffer variável e
+     fallback por trecho (método declarado e reconciliado), HAND, máscaras,
+     APP, cobertura e ablação;
   V15 sinal/ablação (v5-sinal): índices ópticos, SAR VV/VH, série 2019–2026,
      gap-fill declarado, coverage reconciliado, ablação pareada
      v5-geometria×v5-sinal (escore, rank estável e confiança menos saturada)
@@ -90,6 +96,20 @@ V4_SHA256 = {
     "field.json": "35ae7ad8a84ed6253db23898c924bc095a0b7eadf5c07a60aa9df6b661fdbb6b",
 }
 
+# Mapa público dos gates novos (V13–V18). O V7 continua separado e V1–V12
+# são herdados; a numeração segue o spec #15, com portfólio e incerteza
+# separados em V17/V18 quando a implementação dividiu o antigo V16.
+GATE_MAP = {
+    "V13": "convergência da v4 (schema, n, fontes, limitações e hashes)",
+    "V14": "geometria/cobertura (buffer variável ou fallback, HAND, máscaras)",
+    "V15": "sinal/ablação (S1, NDMI/EVI/SAVI, série, gap-fill, cobertura)",
+    "V16": "conectividade (MapBiomas, floresta 1/5 km, grafo de manchas)",
+    "V17": "custo/acesso e portfólio (OSM+DEM, orçamento, top-20)",
+    "V18": "incerteza e congelamento (Monte Carlo, hashes, v4 latest)",
+}
+
+CONVERGENCE_ARTIFACT = Path("v2_validation") / "convergencia_v4.json"
+
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description="Valida artefatos v2 (só leitura)")
@@ -117,6 +137,53 @@ def _same_dry_season(window) -> bool:
             and ini.month == SEASON_MONTHS[0]
             and fim.month == SEASON_MONTHS[-1]
             and ini < fim)
+
+
+def _check_v13_convergence(checks, *, basin: str, version: str,
+                           vdir: Path) -> bool:
+    """V13 — contrato do artefato de convergência da v4.
+
+    O gate é aplicável às versões v5 do Taquari (a v4 congelada é a base do
+    ranking). A v4 publicada mantém V1–V12 e o validation.json congelado.
+    """
+    if basin != "taquari" or not version.startswith("v5"):
+        return False
+    path = REPO_ROOT / CONVERGENCE_ARTIFACT
+    if not path.is_file():
+        check("FAIL", f"ausente: {CONVERGENCE_ARTIFACT.as_posix()}",
+              checks, "V13")
+        return True
+    try:
+        doc = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        check("FAIL", f"convergencia_v4.json ilegível: {exc}", checks, "V13")
+        return True
+    v4_dir = vdir.parent / "v4"
+    try:
+        from app.services.convergence_v4 import (
+            SCHEMA as CONVERGENCE_SCHEMA,
+            validate_artifact,
+        )
+
+        validate_artifact(doc, v4_dir=v4_dir if v4_dir.is_dir() else None)
+    except Exception as exc:  # noqa: BLE001
+        check("FAIL", f"convergencia_v4.json inválido: {exc}", checks, "V13")
+        return True
+    n = int(doc["v4"]["n_reaches"])
+    check("PASS", f"convergencia_v4.json schema {CONVERGENCE_SCHEMA}; "
+          f"n={n} trechos reconciliado com o design", checks, "V13")
+    sources = doc.get("sources") or []
+    check("PASS", f"convergencia_v4.json: {len(sources)} fontes e limitações "
+          f"declaradas para {len(doc.get('references') or {})} referências",
+          checks, "V13")
+    if v4_dir.is_dir():
+        n_hashes = len(doc["v4"].get("files_sha256") or {})
+        check("PASS", f"hashes SHA-256 de {n_hashes} artefatos da v4 conferem",
+              checks, "V13")
+    else:
+        check("WARN", "v4 ausente no data-root: hashes da convergência não "
+              "recomputados", checks, "V13")
+    return True
 
 
 def main(argv=None) -> int:
@@ -1014,6 +1081,10 @@ def main(argv=None) -> int:
                 check("FAIL", "kendall_tau_mean fora de [-1,1]: "
                       f"{sensitivity['kendall_tau_mean']}", checks, "V12")
 
+    # ---- V13: convergência da v4 (spec #15) ----
+    v13_applied = _check_v13_convergence(
+        checks, basin=args.basin, version=args.version, vdir=vdir)
+
     # ---- V14: geometria e cobertura (v5-geometria, ticket #20) ----
     coverage = None
     ablation = None
@@ -1022,15 +1093,43 @@ def main(argv=None) -> int:
         # gates publicada no validation.json antigo não muda.
         pass
     else:
-        from app.services.v5_geometry import assert_coverage_consistent
+        from app.services.v5_geometry import (
+            BUFFER_METHOD_METADATA_VALUES,
+            assert_coverage_consistent,
+            buffer_method_metadata,
+        )
 
-        if (geometry_meta.get("buffer_method") == "variable_width"
-                and float(geometry_meta.get("fallback_m") or 0) == 200.0):
-            check("PASS", "buffer variável com fallback fixo de 200 m declarado",
+        live_geo = None
+        try:
+            live_geo = buffer_method_metadata(
+                [f["properties"] for f in feats])
+        except ValueError as exc:
+            check("FAIL", f"buffer_method por trecho inválido: {exc}",
                   checks, "V14")
+        declared_method = geometry_meta.get("buffer_method")
+        if live_geo is None:
+            pass
+        elif (declared_method in BUFFER_METHOD_METADATA_VALUES
+              and declared_method == live_geo["buffer_method"]
+              and geometry_meta.get("buffer_methods")
+              == live_geo["buffer_methods"]
+              and int(geometry_meta.get("n_reaches") or 0)
+              == live_geo["n_reaches"]):
+            counts = live_geo["buffer_methods"]
+            check("PASS", "buffer por trecho reconciliado no manifest: "
+                  f"{counts.get('variable_width', 0)} variable_width + "
+                  f"{counts.get('fixed_fallback', 0)} fixed_fallback "
+                  f"({live_geo['buffer_method']})", checks, "V14")
         else:
-            check("FAIL", "buffer_method/fallback ausentes ou fora do contrato: "
-                  f"{geometry_meta.get('buffer_method')!r}/"
+            check("FAIL", "buffer_method do manifest não reconcilia com os "
+                  f"trechos: {declared_method!r}/"
+                  f"{geometry_meta.get('buffer_methods')!r} vs "
+                  f"{live_geo!r}", checks, "V14")
+        if float(geometry_meta.get("fallback_m") or 0) == 200.0:
+            check("PASS", "fallback fixo de 200 m declarado como método, "
+                  "não como faixa legal", checks, "V14")
+        else:
+            check("FAIL", "fallback_m ausente ou fora do contrato: "
                   f"{geometry_meta.get('fallback_m')!r}", checks, "V14")
         hand_meta = geometry_meta.get("hand") or {}
         try:
@@ -1075,6 +1174,22 @@ def main(argv=None) -> int:
                       checks, "V14")
             except Exception as exc:  # noqa: BLE001
                 check("FAIL", f"coverage inconsistente: {exc}", checks, "V14")
+            buf = coverage.get("buffer") or {}
+            if (live_geo is not None
+                    and buf.get("buffer_method") == live_geo["buffer_method"]
+                    and buf.get("buffer_methods")
+                    == live_geo["buffer_methods"]
+                    and int(buf.get("n_reaches") or 0)
+                    == live_geo["n_reaches"]
+                    and buf.get("method") == live_geo["buffer_method"]):
+                check("PASS", "coverage publica o método real do buffer por "
+                      f"trecho ({len(live_geo['buffer_methods'])} método(s), "
+                      f"{live_geo['n_reaches']} trechos)", checks, "V14")
+            else:
+                check("FAIL", "coverage.buffer não reconcilia o método por "
+                      f"trecho: {buf.get('method')!r}/"
+                      f"{buf.get('buffer_methods')!r} vs {live_geo!r}",
+                      checks, "V14")
             if (summary.get("n_reaches_scored") == len(feats)
                     and int(summary.get("n_reaches") or 0) >= len(feats)):
                 check("PASS", "coverage cobre todos os trechos publicados "
@@ -2537,6 +2652,8 @@ def main(argv=None) -> int:
     warns = sum(1 for c in checks if c["status"] == "WARN")
     gates = ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10",
              "V11", "V12"]
+    if v13_applied:
+        gates.append("V13")
     if geometry_meta:
         gates.append("V14")
     if signal_meta:
@@ -2565,6 +2682,7 @@ def main(argv=None) -> int:
         "basin": args.basin, "version": args.version,
         "validated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "gates": gates,
+        "gate_map": {g: GATE_MAP[g] for g in gates if g in GATE_MAP},
         "n_checks": len(checks), "n_fail": fails, "n_warn": warns,
         "verdict": "FAIL" if fails else ("PASS_WITH_WARNS" if warns else "PASS"),
         "verdicts": {

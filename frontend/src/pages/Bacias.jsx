@@ -6,6 +6,7 @@ import PortfolioPanel from "../components/basin/PortfolioPanel";
 import UncertaintyPanel from "../components/basin/UncertaintyPanel";
 import AuthModal from "../components/AuthModal";
 import useAuth from "../hooks/useAuth";
+import { num, pct } from "../lib/format";
 import {
    BAND_COLORS,
    V2_STATIC,
@@ -44,7 +45,7 @@ function windowLabel([ini, fim]) {
 }
 
 function formatCutoff(value) {
-   return typeof value === "number" ? value.toFixed(3) : "—";
+   return num(value, 3);
 }
 
 const ROBUST_LABELS = {
@@ -53,8 +54,117 @@ const ROBUST_LABELS = {
    fragile: "frágil",
 };
 
-const pct = (value) =>
-   typeof value === "number" ? `${Math.round(value * 100)}%` : "—";
+/* Relatórios versionados: links estáveis na main, nunca no branch de
+ * integração (que some depois do merge). */
+const REPO_BLOB = "https://github.com/guihirsch/orbee.online/blob/main";
+const reportHref = (path) => `${REPO_BLOB}/${path}`;
+
+const FROZEN_FEATURES = {
+   v5: {
+      title: "v5 congelada (candidata):",
+      body: (
+         <>
+            a v5 final parte da v5-portfolio e publica a incerteza de pesos,
+            insumos (confiança/sinal) e geometria (buffer/HAND), com intervalo
+            p5–p95 e rank stability por trecho. O escore, as bandas, os
+            componentes e o portfólio são os da v5-portfolio — só campos
+            aditivos. A <strong>v4 continua latest</strong>; a promoção é
+            decidida pelo campo, sem reajustar o alvo. Nenhum peso ou corte
+            muda depois do congelamento; ajuste exige v6.
+         </>
+      ),
+      report: {
+         path: "v2_validation/relatorio_v5_final.md",
+         label: "Relatório de incerteza e congelamento",
+      },
+   },
+};
+
+const PREVIEW_FEATURES = {
+   "v5-portfolio": {
+      title: "Preview v5-portfolio:",
+      body: (
+         <>
+            custo/acesso por trecho (distância à via OSM + declive DEM) e
+            portfólio top-20 otimizado por conectividade/área sob o orçamento
+            do top-20 individual. O componente <code>cost</code> deixa a
+            heurística de área e passa a ser o custo transparente em unidades
+            relativas (sem tabela real nem moeda); os demais componentes e
+            pesos ficam iguais. A v4 continua <em>latest</em>.
+         </>
+      ),
+      report: {
+         path: "v2_validation/relatorio_v4_v5_portfolio.md",
+         label: "Relatório de custo/acesso e portfólio",
+      },
+   },
+   "v5-conectividade": {
+      title: "Preview v5-conectividade:",
+      body: (
+         <>
+            conectividade de paisagem MapBiomas (floresta em 1/5 km, distância
+            ao fragmento e grafo de manchas) substituindo o vizinho-de-rio no
+            componente <code>connectivity</code>. Os pesos v4 e os demais
+            componentes ficam iguais; a v4 continua <em>latest</em>.
+         </>
+      ),
+      report: {
+         path: "v2_validation/relatorio_v4_v5_conectividade.md",
+         label: "Relatório de conectividade e ablação",
+      },
+   },
+   "v5-sinal": {
+      title: "Preview v5-sinal:",
+      body: (
+         <>
+            Sentinel-1 RTC (VV/VH), NDMI/EVI/SAVI, série 2019–2026 e
+            preenchimento de lacunas (S2 → Landsat → interpolação curta). O
+            escore v4 não muda de pesos; o sinal muda as observações. A
+            cobertura é um piloto declarado; a v4 continua <em>latest</em>.
+         </>
+      ),
+      report: {
+         path: "v2_validation/relatorio_v4_v5_sinal.md",
+         label: "Relatório de sinal e ablação",
+      },
+   },
+   "v5-geometria": {
+      title: "Preview v5-geometria:",
+      body: (
+         <>
+            buffer ripário variável pela largura do leito, HAND do Copernicus
+            DEM GLO-30 e máscaras de água/urbano/estrada/infraestrutura. A
+            cobertura é um piloto declarado no relatório; a v4 continua
+            publicada como <em>latest</em>.
+         </>
+      ),
+      report: {
+         path: "v2_validation/relatorio_v4_v5_geometria.md",
+         label: "Relatório de cobertura e ablação",
+      },
+   },
+};
+
+function FeatureBanner({ feature, frozen = false }) {
+   if (!feature) return null;
+   const tone = frozen
+      ? "border-emerald-300 bg-emerald-50 text-emerald-950"
+      : "border-amber-200 bg-amber-50 text-amber-900";
+   return (
+      <div className={`rounded-xl border p-3 text-sm leading-relaxed ${tone}`}>
+         <strong>{feature.title}</strong> {feature.body}{" "}
+         <a
+            className="underline"
+            href={reportHref(feature.report.path)}
+            target="_blank"
+            rel="noreferrer"
+         >
+            {feature.report.label}
+         </a>
+         .
+      </div>
+   );
+}
 
 /* Janelas do manifest na ordem metodológica. Payloads v1–v3 não declaram
  * janelas; nesse caso não há o que renderizar (sem fallback hard-coded). */
@@ -390,6 +500,11 @@ export default function Bacias() {
    const hasConfidence = Boolean(
       manifest?.confidence || methods?.confidence
    );
+   const versionSuffix = (name) => {
+      if (frozenVersions.includes(name)) return " (congelada)";
+      if (previewVersions.includes(name)) return " (preview)";
+      return "";
+   };
 
    return (
       <div className="bg-gradient-to-b from-white via-[#f4f7f2] to-white">
@@ -423,105 +538,11 @@ export default function Bacias() {
                </div>
             )}
             {version && frozenVersions.includes(version) && (
-               <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-sm leading-relaxed text-emerald-950">
-                  <strong>v5 congelada (candidata):</strong> a v5 final parte
-                  da v5-portfolio e publica a incerteza de pesos, insumos
-                  (confiança/sinal) e geometria (buffer/HAND), com intervalo
-                  p5–p95 e rank stability por trecho. O escore, as bandas, os
-                  componentes e o portfólio são os da v5-portfolio — só campos
-                  aditivos. A <strong>v4 continua latest</strong>; a promoção
-                  é decidida pelo campo, sem reajustar o alvo. Nenhum peso ou
-                  corte muda depois do congelamento; ajuste exige v6.{" "}
-                  <a
-                     className="underline"
-                     href="https://github.com/guihirsch/orbee.online/blob/feat/metodologia-v5/v2_validation/relatorio_v5_final.md"
-                     target="_blank"
-                     rel="noreferrer"
-                  >
-                     Relatório de incerteza e congelamento
-                  </a>
-                  .
-               </div>
+               <FeatureBanner feature={FROZEN_FEATURES[version]} frozen />
             )}
 
             {version && previewVersions.includes(version) && (
-               <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
-                  {version === "v5-portfolio" ? (
-                     <>
-                        <strong>Preview {version}:</strong> custo/acesso por
-                        trecho (distância à via OSM + declive DEM) e portfólio
-                        top-20 otimizado por conectividade/área sob o
-                        orçamento do top-20 individual. O componente{" "}
-                        <code>cost</code> deixa a heurística de área e passa a
-                        ser o custo transparente em unidades relativas (sem
-                        tabela real nem moeda); os demais componentes e pesos
-                        ficam iguais. A v4 continua <em>latest</em>.{" "}
-                        <a
-                           className="underline"
-                           href="https://github.com/guihirsch/orbee.online/blob/feat/metodologia-v5/v2_validation/relatorio_v4_v5_portfolio.md"
-                           target="_blank"
-                           rel="noreferrer"
-                        >
-                           Relatório de custo/acesso e portfólio
-                        </a>
-                        .
-                     </>
-                  ) : version === "v5-conectividade" ? (
-                     <>
-                        <strong>Preview {version}:</strong> conectividade de
-                        paisagem MapBiomas (floresta em 1/5 km, distância ao
-                        fragmento e grafo de manchas) substituindo o
-                        vizinho-de-rio no componente <code>connectivity</code>.
-                        Os pesos v4 e os demais componentes ficam iguais; a
-                        v4 continua <em>latest</em>.{" "}
-                        <a
-                           className="underline"
-                           href="https://github.com/guihirsch/orbee.online/blob/feat/metodologia-v5/v2_validation/relatorio_v4_v5_conectividade.md"
-                           target="_blank"
-                           rel="noreferrer"
-                        >
-                           Relatório de conectividade e ablação
-                        </a>
-                        .
-                     </>
-                  ) : version === "v5-sinal" ? (
-                     <>
-                        <strong>Preview {version}:</strong> Sentinel-1 RTC
-                        (VV/VH), NDMI/EVI/SAVI, série 2019–2026 e
-                        preenchimento de lacunas (S2 → Landsat →
-                        interpolação curta). O escore v4 não muda de pesos;
-                        o sinal muda as observações. A cobertura é um piloto
-                        declarado; a v4 continua <em>latest</em>.{" "}
-                        <a
-                           className="underline"
-                           href="https://github.com/guihirsch/orbee.online/blob/feat/metodologia-v5/v2_validation/relatorio_v4_v5_sinal.md"
-                           target="_blank"
-                           rel="noreferrer"
-                        >
-                           Relatório de sinal e ablação
-                        </a>
-                        .
-                     </>
-                  ) : (
-                     <>
-                        <strong>Preview {version}:</strong> buffer ripário
-                        variável pela largura do leito, HAND do Copernicus DEM
-                        GLO-30 e máscaras de
-                        água/urbano/estrada/infraestrutura. A cobertura é um
-                        piloto declarado no relatório; a v4 continua
-                        publicada como <em>latest</em>.{" "}
-                        <a
-                           className="underline"
-                           href="https://github.com/guihirsch/orbee.online/blob/feat/metodologia-v5/v2_validation/relatorio_v4_v5_geometria.md"
-                           target="_blank"
-                           rel="noreferrer"
-                        >
-                           Relatório de cobertura e ablação
-                        </a>
-                        .
-                     </>
-                  )}
-               </div>
+               <FeatureBanner feature={PREVIEW_FEATURES[version]} />
             )}
 
             {/* Barra de controles — 2 colunas no mobile, pill no desktop */}
@@ -554,11 +575,7 @@ export default function Bacias() {
                      {versions.map((v) => (
                         <option key={v} value={v}>
                            {v}
-                           {frozenVersions.includes(v)
-                              ? " (congelada)"
-                              : previewVersions.includes(v)
-                                ? " (preview)"
-                                : ""}
+                           {versionSuffix(v)}
                         </option>
                      ))}
                   </select>
@@ -1081,7 +1098,7 @@ export default function Bacias() {
                         >
                            v2_validation/evidencias no GitHub
                         </a>{" "}
-                        (notebook Fase 0, relatórios V1–V12, figuras, jobs de
+                        (notebook Fase 0, relatórios V1–V18, figuras, jobs de
                         build). Impacto v3→v4:{" "}
                         <a
                            className="font-medium text-[#2f4538] underline"

@@ -25,6 +25,8 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
+from app.services.common import json_safe, top_k_ids
+
 OPTICAL_INDICES = ("ndvi", "ndmi", "evi", "savi")
 SERIES_YEARS = tuple(range(2019, 2027))
 SERIES_MONTHS = (6, 7, 8)
@@ -580,11 +582,6 @@ def signal_features(
 # Ablação v5-geometria × v5-sinal
 
 
-def _top_k_ids(ids: Sequence[str], scores: Sequence[float], k: int) -> List[str]:
-    order = sorted(range(len(ids)), key=lambda i: (-float(scores[i]), str(ids[i])))
-    return [str(ids[i]) for i in order[: max(0, min(k, len(ids)))]]
-
-
 def signal_ablation_summary(
     pairs: Sequence[Mapping[str, Any]],
     *,
@@ -653,8 +650,8 @@ def signal_ablation_summary(
 
     n = len(pairs)
     rank = rank_agreement(cand_scores, ref_scores, top_k=top_k)
-    top_ref = _top_k_ids(ids, ref_scores, top_k)
-    top_cand = _top_k_ids(ids, cand_scores, top_k)
+    top_ref = top_k_ids(ids, ref_scores, top_k)
+    top_cand = top_k_ids(ids, cand_scores, top_k)
     overlap = len(set(top_ref) & set(top_cand))
     score = {
         "mean_v5_geometria": round(sum(ref_scores) / n, 4),
@@ -1046,26 +1043,5 @@ def signal_metadata(
 
 
 # ---------------------------------------------------------------------------
-# JSON seguro
-
-
-def json_safe(value: Any) -> Any:
-    """Converte numpy/NaN/Inf para tipos JSON; NaN vira ``null`` explícito."""
-    if value is None or isinstance(value, (str, bool, int)):
-        return value
-    if isinstance(value, float):
-        return value if math.isfinite(value) else None
-    if isinstance(value, np.bool_):
-        return bool(value)
-    if isinstance(value, np.integer):
-        return int(value)
-    if isinstance(value, np.floating):
-        out = float(value)
-        return out if math.isfinite(out) else None
-    if isinstance(value, np.ndarray):
-        return [json_safe(v) for v in value.tolist()]
-    if isinstance(value, Mapping):
-        return {str(k): json_safe(v) for k, v in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [json_safe(v) for v in value]
+# JSON seguro (implementação compartilhada em ``app.services.common``)
     return value

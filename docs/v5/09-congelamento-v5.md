@@ -1,6 +1,6 @@
 # Congelamento da v5 (candidata pré-campo)
 
-**Ticket:** #25 (Fase 4) · **Data do congelamento:** 2026-11-30T20:26:25.993939+00:00 · **Commit de referência:** `e77d070aeac1a396f91622eb86bd484972e94306` · **Método:** `v5-2026-11` · **Fonte:** `v5-portfolio`.
+**Ticket:** #25 (Fase 4) · **Data do congelamento:** 2026-11-30T23:55:30.309418+00:00 · **Commit de referência:** `7fe6fd2fa3a54ec246b2ac313182fffef9b3fbcd` · **Método:** `v5-2026-11` · **Fonte:** `v5-portfolio`.
 
 A v5 está **congelada como candidata**. A v4 continua `latest`;
 nenhum peso, corte, componente, geometria, insumo ou dado da v5 é
@@ -23,15 +23,15 @@ O relatório completo de incerteza, cenários e validação está em
 | Arquivo | SHA-256 |
 |---|---|
 | `ablation.json` | `6874e102401d5157f3de1be7e360486724b3a492fc821d5344deac816a9256e1` |
-| `coverage.json` | `f1e0e4b681f6c96711ccef4832765577c082eb8355c1f827f8cd10aa7d5d7be8` |
+| `coverage.json` | `12b48766229ee846b20a03244d57ae5d5ad935378a099f0f4c79c8bb5ecaddac` |
 | `field.json` | `eb55d9c4931f332ae5f9aefe28685bda24b4d9f9184c334a21e94214de029772` |
-| `manifest.json` | `c035e3067c5c15fdbccb164f65949f18f7635653a770756109f6376e0d42e3af` |
-| `methods.json` | `1310f030488df5aadc3f951665a8bd4caa8fbcee43ff5025831fc5213d0bda84` |
+| `manifest.json` | `4166d68f7d717cb4c584eed2d4ea5bc3e8e774e7326751f6a5168a55ad719203` |
+| `methods.json` | `4388ea699056919be5bd3ed4d8cba0267e4a9b0962d507d592573a9a43915b8a` |
 | `portfolio.json` | `d47676855e9f50802e0826bad08fbd0c2de3ced8da574bb9b844222a5cfcf1ef` |
 | `portfolio_ablation.json` | `fccca48c46190b499f194afef35630fa33a26a85c84da77a87b14adf352342fe` |
 | `reaches.geojson` | `e9f6b77c091ab5fd483a57ac5341deef1bbfedf9c654b6d1c62a1d6021a20028` |
-| `summary.json` | `97e476d57904c63031b964a9b95006f69e9ae4d64ce099385d22f2bf76b90afe` |
-| `uncertainty.json` | `dc4ac9a6f4bb13f64d43243ffaf6ed60c91a65484617947128db4e8ca91d3c57` |
+| `summary.json` | `7b974845fadacc4e4e42f33a39e4eaa73633bab882c90667aead983a37508c6c` |
+| `uncertainty.json` | `c7d6de5252423e69d9d94fcc16f2ca21bcfdbffb78372beaad829552756b8598` |
 
 A fonte v5-portfolio também tem hashes em `freeze.json`
 (`source_artifacts`). O V18 recomputa ambos e falha se qualquer
@@ -55,13 +55,12 @@ sha256sum backend/data/basins/taquari/v5/*
   --out backend/data/basins/taquari/v5/validation.json
 ```
 
-O `validation.json` deve publicar V1–V18 com 0 FAIL fora do V7 e
-`verdicts.consistency.verdict = PASS_WITH_WARNS` (ou PASS).
+O `validation.json` deve publicar V1–V18 (V13 convergência + V14–V18) com 0 FAIL fora do V7 e `verdicts.consistency.verdict = PASS_WITH_WARNS` (ou PASS).
 
 ## Assinatura
 
 | Papel | Nome | Data | SHA do commit |
 |---|---|---|---|
-| Responsável técnico | | 2026-11-30T20:26:25.993939+00:00 | `e77d070a` |
+| Responsável técnico | | 2026-11-30T23:55:30.309418+00:00 | `7fe6fd2f` |
 | Revisor | | | |
 | Coordenação | | | |

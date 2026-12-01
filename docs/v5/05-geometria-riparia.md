@@ -42,8 +42,10 @@ Exemplos: 20 m → 10 + 50 = **60 m**; 100 m → 50 + 100 = **150 m**; 600 m →
 Sem largura (`None`, NaN, zero ou negativa — inclusive `width` ausente ou
 ilegível no OSM) não há classe legal. O buffer cai em **200 m fixos a partir
 da linha** (`DEFAULT_BUFFER_M`), que é o buffer publicado da v4. O fallback é
-um parâmetro de método, **não** uma faixa legal de 200 m; o build deve
-publicá-lo no `methods.json` (`buffer_method="fixed_fallback"`).
+um parâmetro de método, **não** uma faixa legal de 200 m; o build publica o
+método real por trecho (`buffer_method="fixed_fallback"` ou
+`"variable_width"`) e o agregado em `manifest/methods/coverage`
+(`buffer_methods` com as duas contagens quando coexistem).
 
 ### Largura vinda do OSM
 

@@ -137,7 +137,7 @@ def main() -> int:
         f"  {num(rank.get('spearman'), 3)}, tau-b {num(rank.get('kendall_tau'), 3)},",
         f"  top-{ab.get('top_k')} overlap {ab.get('top_k_overlap')}.",
         f"- Gate V14: **{'FAIL' if v14_fail else 'PASS'}**"
-        f" ({len(v14)} checagens). Consistência V1–V12 sem FAIL:",
+        f" ({len(v14)} checagens). Consistência V1–V13 sem FAIL:",
         f"  **{consistency.get('n_fail', 'n/d')}** FAIL /",
         f"  {consistency.get('n_warn', 'n/d')} WARN.",
         f"- Bandas v5: {summary.get('bands')}; confiança:",

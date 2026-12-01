@@ -2,7 +2,7 @@
   "basin": "taquari",
   "version": "v5",
   "preview": false,
-  "built_at": "2026-11-30T20:26:25.993939+00:00",
+  "built_at": "2026-11-30T23:55:30.309418+00:00",
   "methods_version": "v5-2026-11",
   "region": "Bacia do Taquari-Antas (ANA DMI 10943228)",
   "buffer_m": 200.0,
@@ -93,7 +93,7 @@
     -29.050781
   ],
   "geometry": {
-    "buffer_method": "variable_width",
+    "buffer_method": "variable_width_with_fixed_fallback",
     "app_table": "Lei 12.651/2012, art. 4º, I (largura do leito)",
     "fallback_m": 200.0,
     "width_sources": [
@@ -184,7 +184,12 @@
       "máscaras OSM/ANA; MapBiomas não entrou nesta build (COG público indisponível sem credencial), declarado no manifest",
       "sem verdade de campo: cobertura e ablação não são acurácia",
       "janelas sem pixel válido publicam NDVI null + valid_status=no_valid_pixels; o score usa a ausência como sem sinal e a confiança cai para low"
-    ]
+    ],
+    "buffer_methods": {
+      "fixed_fallback": 33,
+      "variable_width": 45
+    },
+    "n_reaches": 78
   },
   "coverage": {
     "basin_area_km2": 27151.837,
@@ -986,7 +991,7 @@
   "candidate": true,
   "status": "frozen_candidate",
   "latest": "v4",
-  "frozen_at": "2026-11-30T20:26:25.993939+00:00",
+  "frozen_at": "2026-11-30T23:55:30.309418+00:00",
   "uncertainty": {
     "method": "scenario_monte_carlo",
     "version": "v5",
@@ -1033,7 +1038,7 @@
         },
         {
           "name": "buffer_200",
-          "description": "buffer fixo de 200 m (fallback do Código Florestal)"
+          "description": "buffer fixo de 200 m (fallback de método, não faixa legal)"
         },
         {
           "name": "hand_2m",
@@ -1159,7 +1164,7 @@
     "candidate": true,
     "latest": "v4",
     "version": "v5",
-    "frozen_at": "2026-11-30T20:26:25.993939+00:00",
+    "frozen_at": "2026-11-30T23:55:30.309418+00:00",
     "rules": [
       "v5 é congelada como candidata; a v4 continua latest até o campo.",
       "Nenhum peso, corte, componente, geometria, insumo ou dado da v5 é ajustado depois do congelamento.",

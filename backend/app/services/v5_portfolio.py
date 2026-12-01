@@ -39,6 +39,8 @@ import math
 from collections import Counter
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from app.services.common import json_safe, percentile, summary_stats
+
 VERSION = "v5-portfolio"
 METHODS_VERSION = "v5-portfolio-2026-11"
 SOURCE_VERSION = "v5-conectividade"
@@ -120,41 +122,12 @@ def _opt_num(value: Any) -> Optional[float]:
 
 
 def _percentile(values: Sequence[Any], q: float) -> Optional[float]:
-    vals = [
-        float(v) for v in values
-        if v is not None and math.isfinite(float(v))
-    ]
-    if not vals:
-        return None
-    vals.sort()
-    if len(vals) == 1:
-        return round(vals[0], 6)
-    pos = (len(vals) - 1) * (float(q) / 100.0)
-    lo = int(math.floor(pos))
-    hi = int(math.ceil(pos))
-    if lo == hi:
-        return round(vals[lo], 6)
-    frac = pos - lo
-    return round(vals[lo] * (1 - frac) + vals[hi] * frac, 6)
+    """Precisão publicada da v5-portfolio (6 casas) sobre o helper comum."""
+    return percentile(values, q, digits=6)
 
 
 def _summary_stats(values: Sequence[Any]) -> Dict[str, Optional[float]]:
-    vals = [
-        float(v) for v in values
-        if v is not None and math.isfinite(float(v))
-    ]
-    if not vals:
-        return {"n": 0, "mean": None, "median": None, "min": None,
-                "max": None, "p10": None, "p90": None}
-    return {
-        "n": len(vals),
-        "mean": round(sum(vals) / len(vals), 6),
-        "median": _percentile(vals, 50),
-        "min": round(min(vals), 6),
-        "max": round(max(vals), 6),
-        "p10": _percentile(vals, 10),
-        "p90": _percentile(vals, 90),
-    }
+    return summary_stats(values, digits=6)
 
 
 def _properties(reach: Mapping[str, Any]) -> Mapping[str, Any]:
@@ -1087,9 +1060,3 @@ def portfolio_metadata(
         ],
     }
 
-
-def json_safe(value: Any) -> Any:
-    """Converte numpy/NaN/Inf para JSON; NaN vira ``null`` explícito."""
-    from app.services.v5_signal import json_safe as _json_safe
-
-    return _json_safe(value)

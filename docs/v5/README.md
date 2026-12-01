@@ -107,7 +107,8 @@ Incerteza e congelamento da v5 (ticket #25):
 - `backend/app/services/v5_freeze.py` — Monte Carlo de pesos/insumos/
   geometria, intervalos, rank stability, cenários e hashes do freeze.
 - `backend/jobs/build_v5_freeze.py` — congela a v5-portfolio em `v5`,
-  valida V1–V18 e publica como candidata (v4 continua latest).
+  valida V1–V18 (V13 convergência + V14–V18) e publica como candidata
+  (v4 continua latest).
 - `backend/tests/test_v5_freeze.py` e
   `backend/tests/test_build_v5_freeze_contract.py` — funções puras, contrato,
   V18 e corrupção proposital.
@@ -124,6 +125,21 @@ python -m pytest tests/test_v5_portfolio.py \
   tests/test_build_v5_portfolio_contract.py -q
 python -m pytest tests -q
 ```
+
+## Mapa de gates (V13–V18)
+
+O spec #15 pedia V13–V16; a implementação separou conectividade, portfólio e
+incerteza em V16–V18. Os gates antigos (V1–V12 + V7 separado) não foram
+renumerados. O `validation.json` da v5 publica o mapa em `gate_map`.
+
+| Gate | Tema | Artefato principal |
+|---|---|---|
+| V13 | Convergência da v4: schema, n, fontes, limitações e hashes | `v2_validation/convergencia_v4.json` |
+| V14 | Geometria/cobertura: buffer variável ou fallback por trecho, HAND, máscaras, APP | `manifest.geometry`, `coverage.json`, `reaches.geojson` |
+| V15 | Sinal/ablação: S1, NDMI/EVI/SAVI, série, gap-fill | `manifest.signal`, `coverage.json` |
+| V16 | Conectividade: MapBiomas, floresta 1/5 km, grafo | `manifest.connectivity`, `connectivity_graph.json` |
+| V17 | Custo/acesso e portfólio top-20 sob orçamento | `manifest.portfolio`, `portfolio.json` |
+| V18 | Incerteza e congelamento: Monte Carlo, hashes, v4 `latest` | `uncertainty.json`, `freeze.json` |
 
 ## O que fica para as próximas fases
 
@@ -168,8 +184,10 @@ python -m pytest tests -q
 - **Campo (restante):** sorteio/selagem da amostra, campanha, data lock e
   análise pré-registrada. O campo valida a v5 congelada; não se ajusta o
   alvo depois.
-- **Fase 4 (restante):** potencial de regeneração, revisão interna/externa
-  do relatório e decisão de promoção. A v5 permanece candidata até lá.
+- **Fase 4 (restante):** revisão interna/externa do relatório e decisão de
+  promoção. Potencial de regeneração no escore, integração de S1/EVI no
+  escore e APP legal no crosscheck CAR ficam para a **v6** (mudam modelo ou
+  alvo; ver §6.6 do relatório técnico). A v5 permanece candidata até o campo.
 
 
 ## Decisões pendentes

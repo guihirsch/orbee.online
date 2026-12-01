@@ -17,8 +17,10 @@ Regras de ouro:
 
 from __future__ import annotations
 
+import hashlib
 import math
 from collections import Counter
+from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from app.services.convergence import (
@@ -855,7 +857,10 @@ def build_artifact(
         "spec": 15,
         "analysis_date": analysis_date,
         "score_unchanged": True,
-        "v4": dict(v4_meta),
+        "v4": {
+            **dict(v4_meta),
+            "n_reaches": int(dict(v4_meta).get("n_reaches", len(cleaned))),
+        },
         "design": {
             "unit": "reach",
             "buffer_m": 200.0,
@@ -918,8 +923,14 @@ def _source_for(name: str) -> str:
     return "unknown"
 
 
-def validate_artifact(artifact: Mapping[str, Any]) -> None:
-    """Contrato mínimo e privacidade do artefato publicado."""
+def validate_artifact(
+    artifact: Mapping[str, Any], *, v4_dir: Path | str | None = None
+) -> None:
+    """Contrato mínimo, contagens, fontes, limitações e privacidade.
+
+    Quando ``v4_dir`` é fornecida (build real), os SHA-256 declarados em
+    ``v4.files_sha256`` precisam conferir com os artefatos congelados da v4.
+    """
     if artifact.get("schema") != SCHEMA:
         raise ValueError(f"schema inesperado: {artifact.get('schema')!r}")
     if artifact.get("score_unchanged") is not True:
@@ -928,12 +939,60 @@ def validate_artifact(artifact: Mapping[str, Any]) -> None:
                 "limitations", "not_accuracy", "reproduction"):
         if key not in artifact:
             raise ValueError(f"artefato sem {key!r}")
-    if not artifact["sources"]:
+    v4 = artifact.get("v4") or {}
+    design = artifact.get("design") or {}
+    try:
+        n_v4 = int(v4.get("n_reaches"))
+        n_design = int(design.get("n_reaches"))
+    except (TypeError, ValueError):
+        raise ValueError("artefato sem n_reaches em v4/design")
+    if n_v4 <= 0 or n_v4 != n_design:
+        raise ValueError(
+            f"n_reaches inconsistente: v4={n_v4}, design={n_design}")
+    if not isinstance(artifact["sources"], (list, tuple)) or not artifact[
+            "sources"]:
         raise ValueError("artefato sem fontes")
+    allowed_status = {
+        "used", "used_aggregated", "context_only", "refused", "unavailable",
+    }
     for source in artifact["sources"]:
         for key in ("name", "status", "n", "limitations"):
             if key not in source:
                 raise ValueError(f"fonte {source.get('name')!r} sem {key!r}")
+        if source["status"] not in allowed_status:
+            raise ValueError(
+                f"fonte {source.get('name')!r} com status inválido: "
+                f"{source['status']!r}")
+        try:
+            if int(source["n"]) < 0:
+                raise ValueError
+        except (TypeError, ValueError):
+            raise ValueError(
+                f"fonte {source.get('name')!r} com n inválido: "
+                f"{source['n']!r}")
+        if not source["limitations"]:
+            raise ValueError(
+                f"fonte {source.get('name')!r} sem limitações")
+    if not artifact["limitations"]:
+        raise ValueError("artefato sem limitações")
+    if not str(artifact.get("not_accuracy") or "").strip():
+        raise ValueError("artefato sem a nota de não-acurácia")
+    hashes = v4.get("files_sha256")
+    if v4_dir is not None and not hashes:
+        raise ValueError("v4 sem files_sha256 para conferir")
+    if hashes is not None:
+        if not isinstance(hashes, Mapping) or not hashes:
+            raise ValueError("v4.files_sha256 inválido")
+        if v4_dir is not None:
+            base = Path(v4_dir)
+            for name, expected in hashes.items():
+                path = base / str(name)
+                if not path.is_file():
+                    raise ValueError(f"v4 hash: arquivo ausente {name}")
+                actual = hashlib.sha256(path.read_bytes()).hexdigest()
+                if actual != str(expected):
+                    raise ValueError(
+                        f"v4 hash divergente em {name}: {actual} != {expected}")
     for name, report in artifact["references"].items():
         if "n" not in report:
             raise ValueError(f"referencia {name!r} sem n")

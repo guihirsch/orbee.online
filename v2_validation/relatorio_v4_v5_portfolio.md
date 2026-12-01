@@ -15,7 +15,7 @@ da v5-conectividade; só o componente `cost` muda — sai a heurística
 - Custo relativo: mediana **1.17** e p90 **11.26** unidades de esforço; referência do componente **11.499**.
 - Portfólio top-20: **20** trechos, **147.5 ha** restauráveis, custo **171.65** de **171.83** unidades; valor **271.6** vs **248.5** do top-20 individual (**9.3%**).
 - Ganho de área **2.2%**, de benefício **8.6%**, de área ponderada por conectividade **19.7%**; custo **-0.1%**; top-20 overlap **9/20**.
-- Gate V17: **PASS_WITH_WARNS** (95 checagens, 0 FAIL, 9 WARN); V14/V15/V16 herdados sem FAIL; V7 declarado à parte. V1–V17: **0** FAIL / **8** WARN.
+- Gate V17: **PASS_WITH_WARNS** (100 checagens, 0 FAIL, 9 WARN); V13/V14/V15/V16 herdados sem FAIL; V7 declarado à parte. V1–V17: **0** FAIL / **8** WARN.
 
 ## Dados e recorte
 
@@ -173,7 +173,7 @@ tabela real, fontes/licenças, orçamento e benefício), a cobertura de
 acesso/declive, `portfolio.json` (seleção, orçamento, ganho e
 overlap), `access_v5`/`cost_v5`/`portfolio_v5` por trecho e a ablação
 que troca só `cost`. O V16 continua validando a conectividade
-herdada; V14/V15 seguem herdados da geometria/sinal.
+herdada; V13/V14/V15 seguem herdados da convergência/geometria/sinal.
 
 | Status | Checagem |
 |---|---|
@@ -196,7 +196,7 @@ herdada; V14/V15 seguem herdados da geometria/sinal.
 | PASS | rank estável: Spearman 0.998609 ≥ 0.8, overlap 18 ≥ 10 |
 | PASS | confiança da ablação do portfólio reconcilia os pares |
 
-FAILs em V14/V15/V16: 0/0/0; FAILs em V17: 0. Consistência V1–V17: 0 FAIL / 8 WARN.
+FAILs em V13/V14/V15/V16: 0/0/0/0; FAILs em V17: 0. Consistência V1–V17: 0 FAIL / 8 WARN.
 
 ## v4 / v5-geometria / v5-sinal / v5-conectividade intocadas
 

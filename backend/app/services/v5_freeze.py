@@ -34,6 +34,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
+from app.services.common import json_safe, percentile as _percentile
 from app.services.sensitivity import (
     _pair_signs,
     _tau_from_signs,
@@ -80,7 +81,7 @@ DEFAULT_HAND_SENSITIVITY = {"2m": 0.25327846704645246,
                             "10m": 0.3818486089353667}
 GEOMETRY_DESCRIPTIONS = {
     "geometry_base": "geometria publicada (buffer variável/HAND 5 m)",
-    "buffer_200": "buffer fixo de 200 m (fallback do Código Florestal)",
+    "buffer_200": "buffer fixo de 200 m (fallback de método, não faixa legal)",
     "hand_2m": "HAND 2 m (limiar mais restritivo)",
     "hand_10m": "HAND 10 m (limiar mais permissivo)",
 }
@@ -252,10 +253,6 @@ def _robust_verdict(overlap: float, tau: float) -> str:
     if overlap >= MODERATE_OVERLAP and tau >= MODERATE_TAU:
         return "moderate"
     return "fragile"
-
-
-def _percentile(values: np.ndarray, q: float) -> float:
-    return round(float(np.percentile(values, q)), 4)
 
 
 def _summarize(
@@ -731,9 +728,3 @@ def verify_freeze_hashes(
         if sha256_file(path) != str(expected):
             errors.append(str(name))
     return errors
-
-
-def json_safe(value: Any) -> Any:
-    from app.services.v5_signal import json_safe as _json_safe
-
-    return _json_safe(value)

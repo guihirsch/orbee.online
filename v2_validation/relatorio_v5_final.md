@@ -2,11 +2,6 @@
 
 **Ticket:** #25 (Fase 4) · **Spec:** #15 · **Base:** `feat/metodologia-v5` · **Fonte:** v5-portfolio · **Gerado de:** `backend/data/basins/taquari/v5/`.
 
-> Este é o relatório parcial de incerteza e congelamento. O relatório
-> técnico consolidado da v5 (ticket #26) é
-> [`docs/v5/10-relatorio-tecnico-v5.md`](../docs/v5/10-relatorio-tecnico-v5.md);
-> o pacote de reprodutibilidade é [`repro_v5/`](repro_v5/).
-
 A v5 final congela a v5-portfolio. O escore pontual, as bandas, os
 componentes, o custo e o portfólio **não** foram recalculados: a v5
 acrescenta incerteza (Monte Carlo de pesos, insumos e geometria),
@@ -19,7 +14,7 @@ hashes. A v4 continua `latest`; a v5 é uma candidata congelada.
 - Monte Carlo: **1000** sorteios, seed **42**, quatro eixos (pesos, insumos, geometria e combinado).
 - Top-20 combinado: overlap médio **90.5%**, Kendall tau médio **0.9084**, leitura **robust**; **6** trecho(s) do top-20 sinalizado(s) como instável(is).
 - Cenários: pesos 91.2%/0.921; insumos 96.7%/0.965; geometria 97.4%/0.986.
-- Validação V1–V18: **PASS_WITH_WARNS** (109 checagens, 0 FAIL, 9 WARN); V18 com **0 FAIL**; V7 declarado à parte (PASS_WITH_WARNS, 0 FAIL).
+- Validação V1–V18 (V13 convergência + V14–V18): **PASS_WITH_WARNS** (114 checagens, 0 FAIL, 9 WARN); V18 com **0 FAIL**; V7 declarado à parte (PASS_WITH_WARNS, 0 FAIL).
 - Congelamento: **10** artefatos com SHA-256 em `freeze.json`; `latest` = **v4**; `frozen` = **sim**; `candidate` = **sim**.
 
 ## O que está congelado
@@ -27,7 +22,7 @@ hashes. A v4 continua `latest`; a v5 é uma candidata congelada.
 - Versão `v5`; método `v5-2026-11`; fonte `v5-portfolio`.
 - Pesos: `severity 0.35 / no_regen 0.25 / connectivity 0.2 / risk 0.15 / cost 0.05`.
 - Cortes relativos: `Urgente ≥ 0.629 · Alta ≥ 0.4285 · Média ≥ 0.2177 · Baixa ≥ 0.0`.
-- Congelada em `2026-11-30T20:26:25.993939+00:00`; commit de referência `e77d070aeac1a396f91622eb86bd484972e94306`.
+- Congelada em `2026-11-30T23:55:30.309418+00:00`; commit de referência `7fe6fd2fa3a54ec246b2ac313182fffef9b3fbcd`.
 - Política: v5 congelada: qualquer mudança de pesos, cortes, componentes, geometria, sinal, custo, portfólio ou validação exige v6; a v5 não é editada.
 
 ## Método de incerteza
@@ -62,7 +57,7 @@ Cenários declarados, sem novo processamento de raster:
 | Cenário | Regra |
 |---|---|
 | `geometry_base` | geometria publicada (buffer variável/HAND 5 m) |
-| `buffer_200` | buffer fixo de 200.0 m nos trechos com largura medida; fallback já publicado nos demais |
+| `buffer_200` | buffer fixo de 200.0 m nos trechos com largura medida; fallback já publicado nos demais (método, não faixa legal) |
 | `hand_2m` | razão da sensibilidade HAND 2 m / 5 m = 0.253278 / 0.310532 |
 | `hand_10m` | razão da sensibilidade HAND 10 m / 5 m = 0.381849 / 0.310532 |
 
@@ -136,15 +131,15 @@ deve ser tratada como hipótese.
 | Arquivo | SHA-256 |
 |---|---|
 | `ablation.json` | `6874e102401d5157f3de1be7e360486724b3a492fc821d5344deac816a9256e1` |
-| `coverage.json` | `f1e0e4b681f6c96711ccef4832765577c082eb8355c1f827f8cd10aa7d5d7be8` |
+| `coverage.json` | `12b48766229ee846b20a03244d57ae5d5ad935378a099f0f4c79c8bb5ecaddac` |
 | `field.json` | `eb55d9c4931f332ae5f9aefe28685bda24b4d9f9184c334a21e94214de029772` |
-| `manifest.json` | `c035e3067c5c15fdbccb164f65949f18f7635653a770756109f6376e0d42e3af` |
-| `methods.json` | `1310f030488df5aadc3f951665a8bd4caa8fbcee43ff5025831fc5213d0bda84` |
+| `manifest.json` | `4166d68f7d717cb4c584eed2d4ea5bc3e8e774e7326751f6a5168a55ad719203` |
+| `methods.json` | `4388ea699056919be5bd3ed4d8cba0267e4a9b0962d507d592573a9a43915b8a` |
 | `portfolio.json` | `d47676855e9f50802e0826bad08fbd0c2de3ced8da574bb9b844222a5cfcf1ef` |
 | `portfolio_ablation.json` | `fccca48c46190b499f194afef35630fa33a26a85c84da77a87b14adf352342fe` |
 | `reaches.geojson` | `e9f6b77c091ab5fd483a57ac5341deef1bbfedf9c654b6d1c62a1d6021a20028` |
-| `summary.json` | `97e476d57904c63031b964a9b95006f69e9ae4d64ce099385d22f2bf76b90afe` |
-| `uncertainty.json` | `dc4ac9a6f4bb13f64d43243ffaf6ed60c91a65484617947128db4e8ca91d3c57` |
+| `summary.json` | `7b974845fadacc4e4e42f33a39e4eaa73633bab882c90667aead983a37508c6c` |
+| `uncertainty.json` | `c7d6de5252423e69d9d94fcc16f2ca21bcfdbffb78372beaad829552756b8598` |
 
 Hashes da fonte v5-portfolio ficam em `source_artifacts` no mesmo
 arquivo. O V18 recomputa os dois conjuntos e exige que o escore,
@@ -160,9 +155,23 @@ banda, componentes, CI e portfólio sejam idênticos à fonte.
 
 **Promoção:** candidata congelada; v4 latest. A promoção depende do campo e de decisão explícita, nunca de reajuste do alvo.
 
-## Validação V1–V18
+## Validação V1–V18 (V13–V18 explícitos)
 
-Veredito: **PASS_WITH_WARNS** — 109 checagens, 0 FAIL, 9 WARN. Consistência V1–V18 (fora V7): **PASS_WITH_WARNS** (0 FAIL / 8 WARN). V7 (CBERS) fica separado: **PASS_WITH_WARNS**, 0 FAIL, 1 WARN.
+O mapa de gates é: **V13** convergência da v4 (schema, n, fontes,
+limitações e hashes); **V14** geometria/cobertura; **V15** sinal;
+**V16** conectividade; **V17** portfólio; **V18** incerteza e
+congelamento. O spec #15 previa V13–V16; a implementação separou
+conectividade, portfólio e incerteza em V16–V18, sem renumerar os
+gates já publicados.
+
+Veredito: **PASS_WITH_WARNS** — 114 checagens, 0 FAIL, 9 WARN. Consistência V1–V18 (fora V7): **PASS_WITH_WARNS** (0 FAIL / 8 WARN). V7 (CBERS) fica separado: **PASS_WITH_WARNS**, 0 FAIL, 1 WARN.
+
+### V13 — convergência
+
+O V13 lê `v2_validation/convergencia_v4.json` e exige schema
+`convergencia_v4/v1`, `n=144` reconciliado com o design, fontes com
+status/n/limitações, e os 8 hashes da v4 congelada. Ausência,
+schema inválido ou hash divergente é FAIL.
 
 ### V18
 
@@ -225,13 +234,29 @@ no seletor, sem virar `latest`.
 - O top-20 é a lista por escore; o portfólio publicado é uma
   heurística separada e não é reotimizado em cada sorteio.
 
+## Pendências para a v6 (não implementadas nesta correção)
+
+- **Potencial de regeneração no escore:** entra como componente/insumo
+  novo, muda a fórmula e exige nova validação; não pode ser editado
+  dentro da v5 congelada.
+- **Integração de S1/EVI no escore:** hoje o sinal muda as observações,
+  não os pesos/componentes; incorporá-lo ao índice é mudança de modelo.
+- **APP legal no crosscheck CAR:** a camada pública usada é de imóveis,
+  não de APP declarada; usar APP legal exige outra fonte/contrato e
+  autorização, sem reescrever a v4.
+
+Justificativa: a v5 está congelada para o campo; qualquer mudança de
+modelo, peso ou alvo antes do campo quebraria o congelamento. Essas
+três frentes ficam para a v6, em pasta nova, com diff explícito e
+nova validação.
+
 ## Reprodutibilidade
 
 ```bash
 # 1) congelar a v5 a partir da v5-portfolio publicada (rede não usada)
 /tmp/atesto-v5-venv/bin/python backend/jobs/build_v5_freeze.py \
   --basin taquari --publish
-# 2) validação V1–V18 e relatório
+# 2) validação V1–V18 (V13 convergência; V14–V18 fases) e relatório
 /tmp/atesto-v5-venv/bin/python backend/jobs/validate_basin.py \
   --basin taquari --version v5 \
   --out backend/data/basins/taquari/v5/validation.json

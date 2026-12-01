@@ -161,7 +161,13 @@ segue o método v4 (`assign_bands`).
 O V14 só se aplica a manifests com bloco `geometry` (v5+); a v4 publicada
 continua com a lista V1–V12 e o `validation.json` congelado. Ele exige:
 
-- `buffer_method=variable_width` e fallback de 200 m declarados;
+- `buffer_method` por trecho em `{variable_width, fixed_fallback}`; quando os
+  dois coexistem, o agregado é `variable_width_with_fixed_fallback` com
+  `buffer_methods` contado no manifest e no `coverage.json`. O fallback de
+  200 m é declarado como método, nunca como faixa legal;
+- cada trecho reconcilia método e largura (`variable_width` exige largura
+  medida; `fixed_fallback` exige ausência de largura); mistura inconsistente
+  ou valor inválido é FAIL;
 - HAND com método, fonte, resolução e limiar > 0;
 - fontes de máscara de água/urbano/estrada/infraestrutura;
 - `coverage.json` reconciliado (área, rede, trechos, APP, OSM);
@@ -188,7 +194,7 @@ Insumos pesados (fora do repo; cache em `~/.cache/orbee-jobs/geometry` e
   --basin taquari --max-main 64 --max-trib 40 --workers 2 \
   --out backend/data/basins/taquari/v5-geometria
 
-# 3) validação V1–V12 + V14 e publicação estática
+# 3) validação V1–V14 (V13 convergência; V14 geometria) e publicação estática
 /tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
   --basin taquari --version v5-geometria \
   --out backend/data/basins/taquari/v5-geometria/validation.json

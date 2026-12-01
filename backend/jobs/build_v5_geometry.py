@@ -50,6 +50,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "backend"))
 
 METHODS_VERSION = "v5-geometria-2026-11"
+VERSION = "v5-geometria"
 FALLBACK_BUFFER_M = 200.0
 DEFAULT_HAND_M = 5.0
 DEM_RESOLUTION_M = 30.0
@@ -1013,9 +1014,11 @@ def run_synthetic(args, epsg: int = 32722):
 
 
 def _synthetic_coverage(n: int, reaches: list[dict]) -> dict:
-    from app.services.v5_geometry import summarize_pilot
+    from app.services.v5_geometry import (
+        buffer_method_metadata, summarize_pilot)
 
     n_width = sum(1 for r in reaches if r["width_m"])
+    buffer_meta = buffer_method_metadata(reaches)
     summary = summarize_pilot(
         basin_area_km2_value=27169.0,
         ana_length_km=5000.0,
@@ -1061,7 +1064,8 @@ def _synthetic_coverage(n: int, reaches: list[dict]) -> dict:
             "n_reaches_osm_fallback": 0,
         },
         "buffer": {
-            "method": "variable_width",
+            "method": buffer_meta["buffer_method"],
+            **buffer_meta,
             "fallback_m": FALLBACK_BUFFER_M,
             "n_width_measured": sum(1 for r in reaches if r["width_m"]),
             "width_m": {
@@ -1514,10 +1518,12 @@ def run_real(args, out: Path):
     coverage["summary"]["mask_fractions"] = coverage["masks"]["frac_by_source"]
     coverage["buffer"]["legal_app"] = _legal_app_coverage(scored_reaches)
     coverage["osm_completeness"] = _osm_completeness(ana_pilot, osm, epsg)
-    from app.services.v5_geometry import assert_coverage_consistent
+    from app.services.v5_geometry import (
+        assert_coverage_consistent, buffer_method_metadata)
 
     assert_coverage_consistent({**coverage["summary"],
                                 "mask_fractions": coverage["masks"]["frac_by_source"]})
+    buffer_meta = buffer_method_metadata(scored_reaches)
 
     summary = {
         "basin": args.basin,
@@ -1546,10 +1552,11 @@ def run_real(args, out: Path):
             "risk": 0.15, "cost": 0.05,
         },
         "text": _methods_text(v4_methods.get("text") or ""),
-        "geometry": _geometry_metadata(args, hand_meta, coverage),
+        "geometry": _geometry_metadata(args, hand_meta, coverage,
+                                        buffer_meta),
         "buffer": {
             "buffer_m": FALLBACK_BUFFER_M,
-            "buffer_method": "variable_width",
+            **buffer_meta,
             "fallback_m": FALLBACK_BUFFER_M,
             "bbox_margin_m": 30.0,
             "bbox_method": "buffer_bounds_plus_margin",
@@ -1643,9 +1650,11 @@ def _union_bbox(features):
 
 def _coverage_report(args, reaches, ana_basin, ana_pilot, osm, basin_km2,
                      hand_meta, epsg, dropped, dropped_small=None):
-    from app.services.v5_geometry import basin_area_km2, coverage_by, summarize_pilot
+    from app.services.v5_geometry import (
+        basin_area_km2, buffer_method_metadata, coverage_by, summarize_pilot)
 
     pilot_area = _project_bbox_area_km2(tuple(args.pilot_bbox), epsg)
+    buffer_meta = buffer_method_metadata(reaches)
     n_width = sum(1 for r in reaches if r.get("width_m"))
     n_hand = sum(1 for r in reaches if (r.get("geometry_v5") or {}).get("hand"))
     n_osm_fallback = sum(
@@ -1728,7 +1737,8 @@ def _coverage_report(args, reaches, ana_basin, ana_pilot, osm, basin_km2,
             "n_reaches_osm_fallback": n_osm_fallback,
         },
         "buffer": {
-            "method": "variable_width",
+            "method": buffer_meta["buffer_method"],
+            **buffer_meta,
             "fallback_m": FALLBACK_BUFFER_M,
             "n_width_measured": n_width,
             "width_m": _width_distribution(reaches),
@@ -1841,9 +1851,11 @@ def _mask_coverage(reaches):
     }
 
 
-def _geometry_metadata(args, hand_meta, coverage):
+def _geometry_metadata(args, hand_meta, coverage, buffer_meta):
     return {
-        "buffer_method": "variable_width",
+        "buffer_method": buffer_meta["buffer_method"],
+        "buffer_methods": buffer_meta["buffer_methods"],
+        "n_reaches": buffer_meta["n_reaches"],
         "app_table": "Lei 12.651/2012, art. 4º, I (largura do leito)",
         "fallback_m": FALLBACK_BUFFER_M,
         "width_sources": ["osm_water_polygon", "osm_width", "fallback"],
@@ -1927,23 +1939,9 @@ def _publish(args, out: Path, result: dict):
         if src.is_file():
             (pub_dir / name).write_text(src.read_text())
     basins_json = REPO_ROOT / "frontend" / "public" / "data" / "basins" / "basins.json"
-    if basins_json.is_file():
-        doc = json.loads(basins_json.read_text())
-        found = False
-        for b in doc:
-            if b.get("basin") == args.basin:
-                versions = list(b.get("versions") or [])
-                if "v5-geometria" not in versions:
-                    versions.append("v5-geometria")
-                b["versions"] = versions
-                b["latest"] = "v4"
-                b["preview"] = "v5-geometria"
-                found = True
-        if not found:
-            doc.append({"basin": args.basin,
-                        "versions": ["v1", "v2", "v3", "v4", "v5-geometria"],
-                        "latest": "v4", "preview": "v5-geometria"})
-        basins_json.write_text(json.dumps(doc, ensure_ascii=False) + "\n")
+    from app.services.basins_registry import register_version
+
+    register_version(basins_json, args.basin, VERSION, kind="preview")
     log(f"publicado: {pub_dir}", args.quiet)
 
 
@@ -1964,7 +1962,8 @@ def main(argv=None) -> int:
         from app.services.sensitivity import (
             annotate_rank_stability, sensitivity_metadata, sensitivity_report,
         )
-        from app.services.v5_geometry import ablation_summary
+        from app.services.v5_geometry import (
+            ablation_summary, buffer_method_metadata)
 
         scored = score_all(reaches, bootstrap_seed=args.seed)
         cutoffs = assign_bands(scored)
@@ -2030,9 +2029,10 @@ def main(argv=None) -> int:
                 "source": "synthetic", "license": "synthetic",
                 "resolution_m": DEM_RESOLUTION_M, "margin_m": 0.0,
                 "hand_sensitivity": {}, "tiles": [],
-            }, coverage),
+            }, coverage, buffer_method_metadata(reaches)),
             "buffer": {
-                "buffer_m": FALLBACK_BUFFER_M, "buffer_method": "variable_width",
+                "buffer_m": FALLBACK_BUFFER_M,
+                **buffer_method_metadata(reaches),
                 "fallback_m": FALLBACK_BUFFER_M, "bbox_margin_m": 30.0,
                 "bbox_method": "buffer_bounds_plus_margin",
                 "mask_method": "variable_riparian_buffer_hand_masked",

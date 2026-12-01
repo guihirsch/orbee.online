@@ -39,6 +39,13 @@ import math
 from collections import Counter
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from app.services.common import (
+    json_safe,
+    percentile as _percentile,
+    summary_stats as _summary_stats,
+    top_k_ids as _top_k_ids,
+)
+
 VERSION = "v5-conectividade"
 METHODS_VERSION = "v5-conectividade-2026-11"
 SOURCE_VERSION = "v5-sinal"
@@ -336,22 +343,6 @@ def patch_graph_summary(
         ),
         "components_top": comp_rows[: max(1, int(top_n))],
     }
-
-
-def _percentile(values: Sequence[float], q: float) -> Optional[float]:
-    vals = [float(v) for v in values if v is not None and math.isfinite(float(v))]
-    if not vals:
-        return None
-    vals.sort()
-    if len(vals) == 1:
-        return round(vals[0], 4)
-    pos = (len(vals) - 1) * (float(q) / 100.0)
-    lo = int(math.floor(pos))
-    hi = int(math.ceil(pos))
-    if lo == hi:
-        return round(vals[lo], 4)
-    frac = pos - lo
-    return round(vals[lo] * (1 - frac) + vals[hi] * frac, 4)
 
 
 def landscape_metrics(
@@ -754,27 +745,6 @@ def connectivity_ablation_summary(
     }
 
 
-def _top_k_ids(ids: Sequence[str], scores: Sequence[float], k: int) -> List[str]:
-    order = sorted(range(len(ids)), key=lambda i: (-float(scores[i]), str(ids[i])))
-    return [str(ids[i]) for i in order[: max(0, min(k, len(ids)))]]
-
-
-def _summary_stats(values: Sequence[Any]) -> Dict[str, Optional[float]]:
-    vals = [float(v) for v in values if v is not None and math.isfinite(float(v))]
-    if not vals:
-        return {"n": 0, "mean": None, "median": None, "min": None,
-                "max": None, "p10": None, "p90": None}
-    return {
-        "n": len(vals),
-        "mean": round(sum(vals) / len(vals), 4),
-        "median": _percentile(vals, 50),
-        "min": round(min(vals), 4),
-        "max": round(max(vals), 4),
-        "p10": _percentile(vals, 10),
-        "p90": _percentile(vals, 90),
-    }
-
-
 def connectivity_coverage(
     reaches: Sequence[Mapping[str, Any]],
     *,
@@ -1014,9 +984,3 @@ def connectivity_metadata(
         ],
     }
 
-
-def json_safe(value: Any) -> Any:
-    """Converte numpy/NaN/Inf para JSON; NaN vira ``null`` explícito."""
-    from app.services.v5_signal import json_safe as _json_safe
-
-    return _json_safe(value)

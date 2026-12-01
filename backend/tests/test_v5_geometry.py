@@ -319,6 +319,48 @@ def test_summarize_pilot_e_assert_coverage():
         g.assert_coverage_consistent(bad)
 
 
+def test_buffer_method_metadata_reconcilia_trecho_e_largura():
+    reaches = [
+        {"width_m": 20.0,
+         "geometry_v5": {"buffer_method": "variable_width"}},
+        {"width_m": None,
+         "geometry_v5": {"buffer_method": "fixed_fallback"}},
+        {"width_m": 35.0,
+         "geometry_v5": {"buffer_method": "variable_width"}},
+        {"width_m": None,
+         "geometry_v5": {"buffer_method": "fixed_fallback"}},
+    ]
+    out = g.buffer_method_metadata(reaches)
+    assert out["buffer_method"] == g.BUFFER_METHOD_MIXED
+    assert out["buffer_methods"] == {
+        "fixed_fallback": 2, "variable_width": 2}
+    assert out["n_reaches"] == 4
+
+    only_var = g.buffer_method_metadata([
+        {"width_m": 20.0, "geometry_v5": {"buffer_method": "variable_width"}},
+    ])
+    assert only_var["buffer_method"] == "variable_width"
+    only_fixed = g.buffer_method_metadata([
+        {"width_m": None, "geometry_v5": {"buffer_method": "fixed_fallback"}},
+    ])
+    assert only_fixed["buffer_method"] == "fixed_fallback"
+
+
+def test_buffer_method_metadata_rejeita_valor_e_mistura():
+    with pytest.raises(ValueError, match="buffer_method"):
+        g.buffer_method_metadata([
+            {"width_m": 20.0, "geometry_v5": {"buffer_method": "bogus"}},
+        ])
+    with pytest.raises(ValueError, match="buffer_method"):
+        g.buffer_method_metadata([
+            {"width_m": None, "geometry_v5": {"buffer_method": "variable_width"}},
+        ])
+    with pytest.raises(ValueError, match="buffer_method"):
+        g.buffer_method_metadata([
+            {"width_m": 20.0, "geometry_v5": {"buffer_method": "fixed_fallback"}},
+        ])
+
+
 def test_summarize_pilot_rejeita_piloto_maior_que_bacia():
     with pytest.raises(ValueError, match="piloto maior"):
         g.summarize_pilot(

@@ -45,7 +45,7 @@
       },
       {
         "name": "buffer_200",
-        "description": "buffer fixo de 200 m (fallback do Código Florestal)"
+        "description": "buffer fixo de 200 m (fallback de método, não faixa legal)"
       },
       {
         "name": "hand_2m",
@@ -13228,16 +13228,16 @@
     "frozen": true,
     "candidate": true,
     "latest": "v4",
-    "frozen_at": "2026-11-30T20:26:25.993939+00:00",
+    "frozen_at": "2026-11-30T23:55:30.309418+00:00",
     "change_policy": "v6 ou nada; a v5 não é editada"
   },
   "point_estimates_sha256": "d29997da7fed113b88e9a5be70e7908958eb6263c5d0add55136ad1df53de584",
   "source_artifacts": {
     "reaches.geojson": "e45f33e9b88955222e224688befdf5921de18000e88d3ffa02dd4e63c0d42a90",
     "summary.json": "7bb44e855f349f21fe539e5e9a4a1ce9d4639cf11aa0a70a91b73e6e9eda4094",
-    "methods.json": "0110546aec63f79a17d27f1c6598af00cebb5be7f9621f8d8b76204e78bd8867",
-    "manifest.json": "b477dcdbab741c544b238da378211cb1896b1ea24f1d1b50358a1b87f1e6328c",
-    "coverage.json": "0d8a6b4975468fe6624d2062382da19c327ecb5bec05a58fa844680183251dfd",
+    "methods.json": "d9964c2af5025452688732ca4631089ac8d178c76bc543aabbea31642744287a",
+    "manifest.json": "a0b292933e86ab8e4b4359d302cda1da60446b3e8ad6a558cf05e998a2e213e0",
+    "coverage.json": "fc4ecfa6f8240fcc890db2f57ec7249a56e474d709061d011251abbb54c42d17",
     "ablation.json": "6874e102401d5157f3de1be7e360486724b3a492fc821d5344deac816a9256e1",
     "portfolio_ablation.json": "fccca48c46190b499f194afef35630fa33a26a85c84da77a87b14adf352342fe",
     "portfolio.json": "d47676855e9f50802e0826bad08fbd0c2de3ced8da574bb9b844222a5cfcf1ef",

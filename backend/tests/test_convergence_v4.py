@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
 
@@ -284,6 +285,40 @@ def test_validate_artifact_rejeita_chave_de_imovel():
     artifact["per_block"][0]["cod_imovel"] = "RS-000"
     with pytest.raises(ValueError, match="proibida"):
         validate_artifact(artifact)
+
+
+def test_validate_artifact_rejeita_n_fontes_limites_e_hash(tmp_path):
+    path = REPO_ROOT / "v2_validation/convergencia_v4.json"
+    if not path.exists():
+        pytest.skip("artefato ainda não gerado")
+    artifact = json.loads(path.read_text(encoding="utf-8"))
+    validate_artifact(artifact)
+
+    bad = copy.deepcopy(artifact)
+    bad["v4"]["n_reaches"] = 0
+    with pytest.raises(ValueError, match="n_reaches"):
+        validate_artifact(bad)
+
+    bad = copy.deepcopy(artifact)
+    bad["design"]["n_reaches"] = artifact["v4"]["n_reaches"] + 1
+    with pytest.raises(ValueError, match="n_reaches"):
+        validate_artifact(bad)
+
+    bad = copy.deepcopy(artifact)
+    bad["sources"][0]["status"] = "trusted"
+    with pytest.raises(ValueError, match="status"):
+        validate_artifact(bad)
+
+    bad = copy.deepcopy(artifact)
+    bad["limitations"] = []
+    with pytest.raises(ValueError, match="limita"):
+        validate_artifact(bad)
+
+    v4dir = tmp_path / "v4"
+    v4dir.mkdir()
+    (v4dir / "manifest.json").write_text("{}\n")
+    with pytest.raises(ValueError, match="hash"):
+        validate_artifact(artifact, v4_dir=v4dir)
 
 
 def test_artefato_versionado_tem_contrato_e_sem_privacidade():

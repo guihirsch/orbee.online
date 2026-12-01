@@ -93,7 +93,7 @@
     -29.050781
   ],
   "geometry": {
-    "buffer_method": "variable_width",
+    "buffer_method": "variable_width_with_fixed_fallback",
     "app_table": "Lei 12.651/2012, art. 4º, I (largura do leito)",
     "fallback_m": 200.0,
     "width_sources": [
@@ -184,7 +184,12 @@
       "máscaras OSM/ANA; MapBiomas não entrou nesta build (COG público indisponível sem credencial), declarado no manifest",
       "sem verdade de campo: cobertura e ablação não são acurácia",
       "janelas sem pixel válido publicam NDVI null + valid_status=no_valid_pixels; o score usa a ausência como sem sinal e a confiança cai para low"
-    ]
+    ],
+    "buffer_methods": {
+      "fixed_fallback": 33,
+      "variable_width": 45
+    },
+    "n_reaches": 78
   },
   "coverage": {
     "basin_area_km2": 27151.837,

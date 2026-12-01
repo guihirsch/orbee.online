@@ -1,24 +1,7 @@
 import React from "react";
 
-const BAND_COLORS = {
-   Urgente: "#DC2626",
-   Alta: "#EA580C",
-   Média: "#CA8A04",
-   Baixa: "#16A34A",
-};
-
-const num = (value, digits = 2) =>
-   typeof value === "number" ? value.toFixed(digits) : "—";
-
-const pct = (value, digits = 1) =>
-   typeof value === "number" ? `${(value * 100).toFixed(digits)}%` : "—";
-
-const distance = (value) =>
-   typeof value === "number"
-      ? value >= 1000
-         ? `${(value / 1000).toFixed(1)} km`
-         : `${Math.round(value)} m`
-      : "—";
+import { BAND_COLORS } from "../../lib/apiV2";
+import { distance, num, pct } from "../../lib/format";
 
 /* Painel do portfólio top-20 (ticket #24). Mostra o portfólio otimizado
  * sob o orçamento do top-20 individual, a comparação de área/conectividade
@@ -100,7 +83,7 @@ export default function PortfolioPanel({ portfolio, onSelect, frozen }) {
                   Valor {num(individual.value, 1)} →{" "}
                   <strong>{num(selected.value, 1)}</strong> (
                   {positive(gain.value_frac) ? "+" : ""}
-                  {pct(gain.value_frac)}); área{" "}
+                  {pct(gain.value_frac, 1)}); área{" "}
                   {num(individual.restore_ha, 1)} →{" "}
                   {num(selected.restore_ha, 1)} ha; custo{" "}
                   {num(individual.cost_units, 2)} →{" "}
@@ -151,7 +134,7 @@ export default function PortfolioPanel({ portfolio, onSelect, frozen }) {
                            className="h-2.5 w-2.5 shrink-0 rounded-full"
                            style={{
                               backgroundColor:
-                                 BAND_COLORS[row.band] || "#6b7280",
+                                 BAND_COLORS[row.band] || BAND_COLORS.Baixa,
                            }}
                         />
                         <span className="min-w-0 flex-1 truncate text-gray-700">

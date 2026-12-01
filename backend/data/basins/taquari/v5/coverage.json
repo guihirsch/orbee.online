@@ -230,7 +230,7 @@
     "n_reaches_osm_fallback": 0
   },
   "buffer": {
-    "method": "variable_width",
+    "method": "variable_width_with_fixed_fallback",
     "fallback_m": 200.0,
     "n_width_measured": 45,
     "width_m": {
@@ -246,7 +246,13 @@
       "min_frac": 0.5518,
       "max_frac": 1.0,
       "weighted_frac": 0.9797
-    }
+    },
+    "buffer_method": "variable_width_with_fixed_fallback",
+    "buffer_methods": {
+      "fixed_fallback": 33,
+      "variable_width": 45
+    },
+    "n_reaches": 78
   },
   "masks": {
     "pixels_buffer": 835207,

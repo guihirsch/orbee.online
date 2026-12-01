@@ -45,7 +45,7 @@ não-restaurável — não o índice (pesos e bandas v4 preservados).
   0.0271; Spearman
   0.488, tau-b 0.370,
   top-20 overlap 11.
-- Gate V14: **PASS** (9 checagens). Consistência V1–V12 sem FAIL:
+- Gate V14: **PASS** (11 checagens). Consistência V1–V13 sem FAIL:
   **0** FAIL /
   39 WARN.
 - Bandas v5: {'Urgente': 8, 'Alta': 19, 'Média': 31, 'Baixa': 20}; confiança:
@@ -159,10 +159,12 @@ HAND com limiar/resolução/fonte, máscaras, `coverage.json`,
 
 | Status | Checagem |
 |---|---|
-| PASS | buffer variável com fallback fixo de 200 m declarado |
+| PASS | buffer por trecho reconciliado no manifest: 45 variable_width + 33 fixed_fallback (variable_width_with_fixed_fallback) |
+| PASS | fallback fixo de 200 m declarado como método, não como faixa legal |
 | PASS | HAND declarado: Copernicus DEM GLO-30 Public (2024_1) 30 m, limiar 5 m |
 | PASS | máscaras de água/urbano/estrada/infraestrutura declaradas |
 | PASS | coverage reconciliado: bacia 27151.837 km², 78/104 trechos pontuados |
+| PASS | coverage publica o método real do buffer por trecho (2 método(s), 78 trechos) |
 | PASS | coverage cobre todos os trechos publicados (78/78; 104 amostrados) |
 | PASS | completude OSM medida em 777 trechos ANA (linha 0.42, largura 0.22) |
 | PASS | APP legal medida: 45 trechos com largura, média 0.9805 |

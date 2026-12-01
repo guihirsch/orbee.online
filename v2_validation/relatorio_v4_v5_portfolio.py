@@ -86,6 +86,8 @@ def main() -> int:
                 if c.get("gate") == "V15" and c["status"] == "FAIL"]
     v14_fail = [c for c in validation.get("checks", [])
                 if c.get("gate") == "V14" and c["status"] == "FAIL"]
+    v13_fail = [c for c in validation.get("checks", [])
+                if c.get("gate") == "V13" and c["status"] == "FAIL"]
     consistency = validation.get("verdicts", {}).get("consistency", {})
     v4_consistency = v4_validation.get("verdicts", {}).get("consistency", {})
     bands = summary.get("bands") or {}
@@ -141,7 +143,7 @@ def main() -> int:
         f"- Gate V17: **{validation.get('verdict')}** "
         f"({validation.get('n_checks')} checagens, "
         f"{validation.get('n_fail')} FAIL, {validation.get('n_warn')} WARN); "
-        f"V14/V15/V16 herdados sem FAIL; V7 declarado à parte. "
+        f"V13/V14/V15/V16 herdados sem FAIL; V7 declarado à parte. "
         f"V1–V17: **{consistency.get('n_fail', 0)}** FAIL / "
         f"**{consistency.get('n_warn', 0)}** WARN.",
         "",
@@ -334,7 +336,7 @@ def main() -> int:
         "acesso/declive, `portfolio.json` (seleção, orçamento, ganho e",
         "overlap), `access_v5`/`cost_v5`/`portfolio_v5` por trecho e a ablação",
         "que troca só `cost`. O V16 continua validando a conectividade",
-        "herdada; V14/V15 seguem herdados da geometria/sinal.",
+        "herdada; V13/V14/V15 seguem herdados da convergência/geometria/sinal.",
         "",
         "| Status | Checagem |",
         "|---|---|",
@@ -343,8 +345,8 @@ def main() -> int:
         lines.append(f"| {check['status']} | {check['detail']} |")
     lines += [
         "",
-        f"FAILs em V14/V15/V16: {len(v14_fail)}/{len(v15_fail)}/"
-        f"{len(v16_fail)}; FAILs em V17: {len(v17_fail)}. "
+        f"FAILs em V13/V14/V15/V16: {len(v13_fail)}/{len(v14_fail)}/"
+        f"{len(v15_fail)}/{len(v16_fail)}; FAILs em V17: {len(v17_fail)}. "
         f"Consistência V1–V17: {consistency.get('n_fail', 0)} FAIL / "
         f"{consistency.get('n_warn', 0)} WARN.",
         "",

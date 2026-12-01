@@ -35,6 +35,8 @@ import math
 from collections import Counter
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from app.services.common import top_k_ids
+
 # Classes MapBiomas (Coleção 10) que não são superfície restaurável.
 # 24 = área urbanizada; 30 = mineração; 31 = aquicultura; 33 = rio/lago/oceano.
 MAPBIOMAS_NONRESTORABLE: Dict[str, Tuple[int, ...]] = {
@@ -56,6 +58,87 @@ DEFAULT_HAND_THRESHOLD_M = 5.0
 MASK_SOURCES: Tuple[str, ...] = (
     "water", "urban", "road", "infrastructure", "mapbiomas",
 )
+
+# Método do buffer por trecho. ``variable_width`` exige largura medida; sem
+# largura o trecho usa o fallback fixo de 200 m. O metadado agregado usa o
+# valor composto quando os dois métodos coexistem — um único valor nunca
+# esconde a mistura publicada.
+BUFFER_METHODS: Tuple[str, ...] = ("variable_width", "fixed_fallback")
+BUFFER_METHOD_MIXED = "variable_width_with_fixed_fallback"
+BUFFER_METHOD_METADATA_VALUES: Tuple[str, ...] = (
+    BUFFER_METHODS + (BUFFER_METHOD_MIXED,))
+
+
+def buffer_method_for(width_m: Any) -> str:
+    """Método real do buffer: largura medida → variável; senão fallback."""
+    try:
+        width = float(width_m)
+    except (TypeError, ValueError):
+        return "fixed_fallback"
+    return "variable_width" if math.isfinite(width) and width > 0 else (
+        "fixed_fallback")
+
+
+def buffer_method_metadata(
+    reaches: Sequence[Mapping[str, Any]],
+) -> Dict[str, Any]:
+    """Conta o método real por trecho e publica o agregado sem mistura oculta.
+
+    Cada trecho precisa declarar ``geometry_v5.buffer_method`` (ou
+    ``buffer_method``) coerente com a largura: ``variable_width`` só com
+    largura medida positiva; ``fixed_fallback`` só sem largura. Valores fora
+    do contrato ou mistura inconsistente falham alto.
+    """
+    counts: Counter = Counter()
+    for reach in reaches:
+        geo = reach.get("geometry_v5") or {}
+        method = geo.get("buffer_method", reach.get("buffer_method"))
+        width = reach.get("width_m", geo.get("width_m"))
+        if method is None:
+            method = buffer_method_for(width)
+        if method not in BUFFER_METHODS:
+            raise ValueError(
+                f"buffer_method inválido em {reach.get('id')!r}: {method!r}")
+        expected = buffer_method_for(width)
+        if method != expected:
+            raise ValueError(
+                f"buffer_method mistura largura e método em "
+                f"{reach.get('id')!r}: {method!r} com width_m={width!r}")
+        counts[str(method)] += 1
+    if not counts:
+        raise ValueError("buffer_method sem trechos")
+    method = (next(iter(counts)) if len(counts) == 1
+              else BUFFER_METHOD_MIXED)
+    return {
+        "buffer_method": method,
+        "buffer_methods": dict(sorted(counts.items())),
+        "n_reaches": sum(counts.values()),
+    }
+
+
+def apply_buffer_method_metadata(
+    manifest: Dict[str, Any],
+    methods: Dict[str, Any],
+    coverage: Optional[Dict[str, Any]],
+    reaches: Sequence[Mapping[str, Any]],
+) -> Dict[str, Any]:
+    """Atualiza manifest/methods/coverage com o método real do buffer.
+
+    Recalcula a partir dos trechos publicados, nunca do bloco herdado da
+    fonte, para que versões encadeadas não carreguem um metadado velho.
+    """
+    meta = buffer_method_metadata(reaches)
+    geometry = manifest.setdefault("geometry", {})
+    geometry.update(meta)
+    geometry_m = methods.setdefault("geometry", {})
+    geometry_m.update(meta)
+    buffer_m = methods.setdefault("buffer", {})
+    buffer_m.update(meta)
+    if isinstance(coverage, dict):
+        buffer_cov = coverage.setdefault("buffer", {})
+        buffer_cov["method"] = meta["buffer_method"]
+        buffer_cov.update(meta)
+    return meta
 
 
 def _as_bool_mask(mask: Any, name: str) -> Any:
@@ -352,11 +435,6 @@ def match_reaches_by_distance(
     return out
 
 
-def _top_k(ids: Sequence[str], scores: Sequence[float], k: int) -> List[str]:
-    order = sorted(range(len(ids)), key=lambda i: (-float(scores[i]), str(ids[i])))
-    return [str(ids[i]) for i in order[: max(0, min(k, len(ids)))]]
-
-
 def ablation_summary(
     pairs: Sequence[Mapping[str, Any]],
     *,
@@ -400,8 +478,8 @@ def ablation_summary(
     rank = rank_agreement(s4, s5)
     # O top-k é dos mesmos pares: usamos o id v4 como rótulo nos dois rankings
     # para que a sobreposição meça permanência no topo, não um id novo.
-    top4 = _top_k(ids_ref, s4, top_k)
-    top5 = _top_k(ids_ref, s5, top_k)
+    top4 = top_k_ids(ids_ref, s4, top_k)
+    top5 = top_k_ids(ids_ref, s5, top_k)
     common = set(top4) & set(top5)
     n = len(pairs)
     return {

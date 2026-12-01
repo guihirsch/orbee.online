@@ -1,10 +1,6 @@
 import React from "react";
 
-const pct = (value, digits = 0) =>
-   typeof value === "number" ? `${(value * 100).toFixed(digits)}%` : "—";
-
-const num = (value, digits = 2) =>
-   typeof value === "number" ? value.toFixed(digits) : "—";
+import { num, pct } from "../../lib/format";
 
 const ROBUST_LABELS = {
    robust: "robusto",

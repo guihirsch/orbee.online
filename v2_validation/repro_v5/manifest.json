@@ -6,8 +6,8 @@
   "generated_at": "2026-11-30",
   "base": {
     "branch": "feat/metodologia-v5",
-    "commit": "6d5dfa4f",
-    "frozen_commit": "e77d070aeac1a396f91622eb86bd484972e94306",
+    "commit": "7fe6fd2f",
+    "frozen_commit": "7fe6fd2fa3a54ec246b2ac313182fffef9b3fbcd",
     "report": "docs/v5/10-relatorio-tecnico-v5.md"
   },
   "status": {
@@ -30,7 +30,10 @@
     "v5_confidence": {
       "seed": 42,
       "draws": 1000,
-      "quantiles": [5.0, 95.0]
+      "quantiles": [
+        5.0,
+        95.0
+      ]
     },
     "uncertainty": {
       "seed": 42,
@@ -62,12 +65,30 @@
     "Baixa": 0.0
   },
   "windows": {
-    "baseline": ["2023-06-01", "2023-08-31"],
-    "pre": ["2024-01-01", "2024-03-31"],
-    "pos": ["2024-06-01", "2024-08-31"],
-    "regen_2025": ["2025-06-01", "2025-08-31"],
-    "regen": ["2026-06-01", "2026-08-31"],
-    "series": ["2019", "2026"]
+    "baseline": [
+      "2023-06-01",
+      "2023-08-31"
+    ],
+    "pre": [
+      "2024-01-01",
+      "2024-03-31"
+    ],
+    "pos": [
+      "2024-06-01",
+      "2024-08-31"
+    ],
+    "regen_2025": [
+      "2025-06-01",
+      "2025-08-31"
+    ],
+    "regen": [
+      "2026-06-01",
+      "2026-08-31"
+    ],
+    "series": [
+      "2019",
+      "2026"
+    ]
   },
   "environment": {
     "python": "3.12",

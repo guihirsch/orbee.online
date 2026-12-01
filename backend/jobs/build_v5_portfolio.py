@@ -544,6 +544,9 @@ def _score_and_publish(reaches, *, args, source_fc, source_methods,
                   "manifest.json", "coverage.json", "ablation.json",
                   "portfolio.json", "portfolio_ablation.json"],
     }
+    from app.services.v5_geometry import apply_buffer_method_metadata
+
+    apply_buffer_method_metadata(manifest, methods, coverage, scored)
     portfolio_doc = {
         "basin": args.basin,
         "version": VERSION,
@@ -652,25 +655,9 @@ def _publish(args, out: Path):
             (pub_dir / name).write_text(src.read_text())
     basins_json = (REPO_ROOT / "frontend" / "public" / "data" / "basins"
                    / "basins.json")
-    if basins_json.is_file():
-        doc = json.loads(basins_json.read_text())
-        found = False
-        for b in doc:
-            if b.get("basin") == args.basin:
-                versions = list(b.get("versions") or [])
-                if VERSION not in versions:
-                    versions.append(VERSION)
-                b["versions"] = versions
-                b["previews"] = [p for p in versions if p.startswith("v5-")]
-                b["preview"] = VERSION
-                b["latest"] = "v4"
-                found = True
-        if not found:
-            doc.append({"basin": args.basin,
-                        "versions": ["v1", "v2", "v3", "v4", VERSION],
-                        "latest": "v4", "preview": VERSION,
-                        "previews": [VERSION]})
-        basins_json.write_text(json.dumps(doc, ensure_ascii=False) + "\n")
+    from app.services.basins_registry import register_version
+
+    register_version(basins_json, args.basin, VERSION, kind="preview")
     log(f"publicado: {pub_dir}", args.quiet)
 
 

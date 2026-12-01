@@ -117,7 +117,8 @@ def main() -> int:
         f"/{num(scenarios.get('inputs', {}).get('kendall_tau_mean'), 3)}; "
         f"geometria {pct(scenarios.get('geometry', {}).get('top20_overlap_mean'))}"
         f"/{num(scenarios.get('geometry', {}).get('kendall_tau_mean'), 3)}.",
-        f"- Validação V1–V18: **{validation.get('verdict')}** "
+        f"- Validação V1–V18 (V13 convergência + V14–V18): "
+        f"**{validation.get('verdict')}** "
         f"({validation.get('n_checks')} checagens, "
         f"{validation.get('n_fail')} FAIL, {validation.get('n_warn')} WARN); "
         f"V18 com **{len(v18_fail)} FAIL**; V7 declarado à parte "
@@ -175,7 +176,7 @@ def main() -> int:
         "| Cenário | Regra |",
         "|---|---|",
         "| `geometry_base` | geometria publicada (buffer variável/HAND 5 m) |",
-        f"| `buffer_200` | buffer fixo de {uncertainty.get('geometry', {}).get('buffer_fallback_m', 200)} m nos trechos com largura medida; fallback já publicado nos demais |",
+        f"| `buffer_200` | buffer fixo de {uncertainty.get('geometry', {}).get('buffer_fallback_m', 200)} m nos trechos com largura medida; fallback já publicado nos demais (método, não faixa legal) |",
         f"| `hand_2m` | razão da sensibilidade HAND 2 m / 5 m = {num((uncertainty.get('geometry', {}).get('hand_sensitivity') or {}).get('2m'), 6)} / {num((uncertainty.get('geometry', {}).get('hand_sensitivity') or {}).get('5m'), 6)} |",
         f"| `hand_10m` | razão da sensibilidade HAND 10 m / 5 m = {num((uncertainty.get('geometry', {}).get('hand_sensitivity') or {}).get('10m'), 6)} / {num((uncertainty.get('geometry', {}).get('hand_sensitivity') or {}).get('5m'), 6)} |",
         "",
@@ -270,7 +271,14 @@ def main() -> int:
         "",
         f"**Promoção:** {freeze.get('promotion')}",
         "",
-        "## Validação V1–V18",
+        "## Validação V1–V18 (V13–V18 explícitos)",
+        "",
+        "O mapa de gates é: **V13** convergência da v4 (schema, n, fontes,",
+        "limitações e hashes); **V14** geometria/cobertura; **V15** sinal;",
+        "**V16** conectividade; **V17** portfólio; **V18** incerteza e",
+        "congelamento. O spec #15 previa V13–V16; a implementação separou",
+        "conectividade, portfólio e incerteza em V16–V18, sem renumerar os",
+        "gates já publicados.",
         "",
         f"Veredito: **{validation.get('verdict')}** — "
         f"{validation.get('n_checks')} checagens, "
@@ -281,6 +289,13 @@ def main() -> int:
         f"{consistency.get('n_warn')} WARN). V7 (CBERS) fica separado: "
         f"**{v7.get('verdict')}**, {v7.get('n_fail')} FAIL, "
         f"{v7.get('n_warn')} WARN.",
+        "",
+        "### V13 — convergência",
+        "",
+        "O V13 lê `v2_validation/convergencia_v4.json` e exige schema",
+        "`convergencia_v4/v1`, `n=144` reconciliado com o design, fontes com",
+        "status/n/limitações, e os 8 hashes da v4 congelada. Ausência,",
+        "schema inválido ou hash divergente é FAIL.",
         "",
         "### V18",
         "",
@@ -328,13 +343,29 @@ def main() -> int:
         "- O top-20 é a lista por escore; o portfólio publicado é uma",
         "  heurística separada e não é reotimizado em cada sorteio.",
         "",
+        "## Pendências para a v6 (não implementadas nesta correção)",
+        "",
+        "- **Potencial de regeneração no escore:** entra como componente/insumo",
+        "  novo, muda a fórmula e exige nova validação; não pode ser editado",
+        "  dentro da v5 congelada.",
+        "- **Integração de S1/EVI no escore:** hoje o sinal muda as observações,",
+        "  não os pesos/componentes; incorporá-lo ao índice é mudança de modelo.",
+        "- **APP legal no crosscheck CAR:** a camada pública usada é de imóveis,",
+        "  não de APP declarada; usar APP legal exige outra fonte/contrato e",
+        "  autorização, sem reescrever a v4.",
+        "",
+        "Justificativa: a v5 está congelada para o campo; qualquer mudança de",
+        "modelo, peso ou alvo antes do campo quebraria o congelamento. Essas",
+        "três frentes ficam para a v6, em pasta nova, com diff explícito e",
+        "nova validação.",
+        "",
         "## Reprodutibilidade",
         "",
         "```bash",
         "# 1) congelar a v5 a partir da v5-portfolio publicada (rede não usada)",
         "/tmp/atesto-v5-venv/bin/python backend/jobs/build_v5_freeze.py \\",
         "  --basin taquari --publish",
-        "# 2) validação V1–V18 e relatório",
+        "# 2) validação V1–V18 (V13 convergência; V14–V18 fases) e relatório",
         "/tmp/atesto-v5-venv/bin/python backend/jobs/validate_basin.py \\",
         "  --basin taquari --version v5 \\",
         "  --out backend/data/basins/taquari/v5/validation.json",
@@ -411,7 +442,8 @@ def main() -> int:
         "  --out backend/data/basins/taquari/v5/validation.json",
         "```",
         "",
-        "O `validation.json` deve publicar V1–V18 com 0 FAIL fora do V7 e",
+        "O `validation.json` deve publicar V1–V18 (V13 convergência + "
+        "V14–V18) com 0 FAIL fora do V7 e "
         "`verdicts.consistency.verdict = PASS_WITH_WARNS` (ou PASS).",
         "",
         "## Assinatura",

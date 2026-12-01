@@ -292,6 +292,10 @@ def _build_documents(source_dir: Path, args) -> dict:
         "limitations": report["limitations"],
     }
 
+    from app.services.v5_geometry import apply_buffer_method_metadata
+
+    apply_buffer_method_metadata(manifest, methods, coverage, props)
+
     return {
         "fc": source_fc,
         "summary": summary,
@@ -379,41 +383,9 @@ def _publish(args, out: Path) -> None:
             (pub_dir / name).write_text(src.read_text())
     basins_json = (REPO_ROOT / "frontend" / "public" / "data" / "basins"
                    / "basins.json")
-    doc = json.loads(basins_json.read_text()) if basins_json.is_file() else []
-    found = False
-    for b in doc:
-        if b.get("basin") != args.basin:
-            continue
-        versions = [v for v in (b.get("versions") or []) if v != VERSION]
-        if "v4" in versions:
-            versions.insert(versions.index("v4") + 1, VERSION)
-        else:
-            versions.append(VERSION)
-        previews = [p for p in (b.get("previews") or []) if p != VERSION]
-        frozen = [p for p in (b.get("frozen") or []) if p != VERSION]
-        frozen.append(VERSION)
-        b.update({
-            "versions": versions,
-            "previews": previews,
-            "frozen": frozen,
-            "candidate": VERSION,
-            "latest": "v4",
-        })
-        if b.get("preview") == VERSION:
-            b["preview"] = previews[-1] if previews else None
-        found = True
-    if not found:
-        doc.append({
-            "basin": args.basin,
-            "versions": ["v1", "v2", "v3", "v4", VERSION],
-            "latest": "v4",
-            "preview": None,
-            "previews": [],
-            "frozen": [VERSION],
-            "candidate": VERSION,
-        })
-    basins_json.parent.mkdir(parents=True, exist_ok=True)
-    basins_json.write_text(json.dumps(doc, ensure_ascii=False) + "\n")
+    from app.services.basins_registry import register_version
+
+    register_version(basins_json, args.basin, VERSION, kind="frozen")
     log(f"publicado: {pub_dir}", args.quiet)
 
 

@@ -76,7 +76,9 @@ def test_manifest_declara_geometria_e_preview(v5_dir):
     assert manifest["methods_version"] == "v5-geometria-2026-11"
     assert manifest["mask_method"] == "variable_riparian_buffer_hand_masked"
     geo = manifest["geometry"]
-    assert geo["buffer_method"] == "variable_width"
+    from app.services.v5_geometry import BUFFER_METHOD_MIXED
+    assert geo["buffer_method"] == BUFFER_METHOD_MIXED
+    assert set(geo["buffer_methods"]) == {"variable_width", "fixed_fallback"}
     assert geo["fallback_m"] == 200.0
     assert geo["hand"]["method"] == "euclidean_nearest_drainage"
     assert geo["hand"]["threshold_m"] == 5.0
@@ -88,8 +90,9 @@ def test_manifest_declara_geometria_e_preview(v5_dir):
 
 def test_methods_documentam_buffer_hand_mascaras_e_ablacao(v5_dir):
     methods = _load(v5_dir, "methods.json")
+    from app.services.v5_geometry import BUFFER_METHOD_MIXED
     assert methods["methods_version"] == "v5-geometria-2026-11"
-    assert methods["buffer"]["buffer_method"] == "variable_width"
+    assert methods["buffer"]["buffer_method"] == BUFFER_METHOD_MIXED
     assert methods["buffer"]["fallback_m"] == 200.0
     assert methods["geometry"]["hand"]["threshold_m"] == 5.0
     assert "geometria v5" in methods["text"].lower()
@@ -187,6 +190,70 @@ def test_gate_v14_rejeita_coverage_e_ablacao_inconsistentes(v5_dir, tmp_path):
     v14 = [c for c in report["checks"] if c["gate"] == "V14"]
     assert [c for c in v14 if c["status"] == "FAIL"], v14
     assert report["verdict"] == "FAIL"
+
+
+def test_manifest_e_coverage_publicam_metodo_por_trecho(v5_dir):
+    from collections import Counter
+
+    from app.services.v5_geometry import BUFFER_METHOD_MIXED, BUFFER_METHODS
+
+    fc = _load(v5_dir, "reaches.geojson")
+    counts = Counter(
+        f["properties"]["geometry_v5"]["buffer_method"]
+        for f in fc["features"])
+    assert set(counts) <= set(BUFFER_METHODS)
+    assert len(counts) > 1, "sintético precisa exercitar mistura real"
+    manifest = _load(v5_dir, "manifest.json")
+    geo = manifest["geometry"]
+    assert geo["buffer_method"] == BUFFER_METHOD_MIXED
+    assert geo["buffer_methods"] == dict(sorted(counts.items()))
+    assert geo["n_reaches"] == len(fc["features"])
+    coverage = _load(v5_dir, "coverage.json")
+    buf = coverage["buffer"]
+    assert buf["method"] == BUFFER_METHOD_MIXED
+    assert buf["buffer_method"] == BUFFER_METHOD_MIXED
+    assert buf["buffer_methods"] == dict(sorted(counts.items()))
+    assert buf["n_reaches"] == len(fc["features"])
+    methods = _load(v5_dir, "methods.json")
+    assert methods["buffer"]["buffer_method"] == BUFFER_METHOD_MIXED
+    assert methods["buffer"]["buffer_methods"] == dict(sorted(counts.items()))
+
+
+def test_gate_v14_rejeita_buffer_method_invalido_e_mistura(v5_dir, tmp_path):
+    import shutil
+
+    def copy(name):
+        bad = tmp_path / name / "taquari" / "v5-geometria"
+        bad.parent.mkdir(parents=True)
+        shutil.copytree(v5_dir, bad)
+        return bad
+
+    bad = copy("invalid")
+    fc = json.loads((bad / "reaches.geojson").read_text())
+    fc["features"][0]["properties"]["geometry_v5"]["buffer_method"] = "bogus"
+    (bad / "reaches.geojson").write_text(json.dumps(fc))
+    report = _validate(bad, tmp_path / "invalid_validation.json")
+    v14 = [c for c in report["checks"] if c["gate"] == "V14"]
+    assert any(c["status"] == "FAIL" and "buffer_method" in c["detail"]
+               for c in v14), v14
+
+    bad = copy("mixed")
+    manifest = json.loads((bad / "manifest.json").read_text())
+    manifest["geometry"]["buffer_method"] = "variable_width"
+    (bad / "manifest.json").write_text(json.dumps(manifest))
+    report = _validate(bad, tmp_path / "mixed_validation.json")
+    v14 = [c for c in report["checks"] if c["gate"] == "V14"]
+    assert any(c["status"] == "FAIL" and "buffer_method" in c["detail"]
+               for c in v14), v14
+
+    bad = copy("coverage")
+    coverage = json.loads((bad / "coverage.json").read_text())
+    coverage["buffer"]["buffer_methods"]["fixed_fallback"] += 1
+    (bad / "coverage.json").write_text(json.dumps(coverage))
+    report = _validate(bad, tmp_path / "coverage_validation.json")
+    v14 = [c for c in report["checks"] if c["gate"] == "V14"]
+    assert any(c["status"] == "FAIL" and "buffer_method" in c["detail"]
+               for c in v14), v14
 
 
 def test_gate_v2_aceita_janela_sem_pixel_valido_declarada(v5_dir, tmp_path):
@@ -294,7 +361,9 @@ def test_artefato_v5_publicado_tem_contrato_real():
     manifest = _load(vdir, "manifest.json")
     assert manifest["preview"] is True
     assert manifest["synthetic"] is False
-    assert manifest["geometry"]["buffer_method"] == "variable_width"
+    assert manifest["geometry"]["buffer_method"] == "variable_width_with_fixed_fallback"
+    assert manifest["geometry"]["buffer_methods"] == {
+        "fixed_fallback": 33, "variable_width": 45}
     coverage = _load(vdir, "coverage.json")
     assert coverage["synthetic"] is False
     assert coverage["summary"]["n_reaches"] > 0
@@ -303,6 +372,7 @@ def test_artefato_v5_publicado_tem_contrato_real():
     ablation = _load(vdir, "ablation.json")
     assert ablation["n_pairs"] > 0
     validation = _load(vdir, "validation.json")
+    assert "V13" in validation["gates"]
     assert "V14" in validation["gates"]
     v14 = [c for c in validation["checks"] if c["gate"] == "V14"]
     assert v14 and not [c for c in v14 if c["status"] == "FAIL"]

@@ -342,7 +342,7 @@ v5-geometria é `preview` (`latest` continua `v4`).
 # contrato sintético (sem rede/geo; usa o mesmo schema e o V14)
 python backend/jobs/build_v5_geometry.py --synthetic 12 --seed 7 --out /tmp/v5
 
-# validação (V1–V12 + V14) e publicação estática
+# validação (V1–V14; V13 convergência + V14 geometria) e publicação estática
 /tmp/orbee-jobs/bin/python backend/jobs/validate_basin.py \
   --basin taquari --version v5-geometria \
   --out backend/data/basins/taquari/v5-geometria/validation.json
@@ -366,8 +366,10 @@ cp backend/data/basins/taquari/v5-geometria/validation.json \
   máscaras, completude OSM, HAND e limitações; nada é extrapolado.
 - **Ablação**: `ablation.json` compara, no mesmo trecho/janela, buffer 200 m
   (v4) vs buffer variável ∩ HAND ∩ máscaras (v5).
-- **Gate V14**: valida o bloco `geometry`, `coverage.json`, `ablation.json` e
-  as contagens por trecho; a v4 mantém V1–V12 e não recebe V14.
+- **Gate V14**: valida o bloco `geometry` (método do buffer por trecho:
+  `variable_width` ou `fixed_fallback`, agregado sem mistura oculta),
+  `coverage.json`, `ablation.json` e as contagens por trecho; a v4 mantém
+  V1–V12 e não recebe V14.
 
 ## build_v5_signal.py
 

@@ -195,6 +195,17 @@ def test_uncertainty_json_reconcilia_cenarios_e_rank(v5_dir):
         assert "não é acurácia" in unc["limitations"][0] or unc["limitations"]
 
 
+def test_gate_v13_le_convergencia_da_v4(v5_dir, tmp_path):
+    report = _validate(v5_dir, tmp_path / "v13_validation.json")
+    assert "V13" in report["gates"]
+    v13 = [c for c in report["checks"] if c["gate"] == "V13"]
+    assert v13, report["gates"]
+    assert not [c for c in v13 if c["status"] == "FAIL"], v13
+    assert any("convergencia_v4.json" in c["detail"] for c in v13), v13
+    assert any("schema convergencia_v4/v1" in c["detail"] for c in v13), v13
+    assert any("fontes e limitações" in c["detail"] for c in v13), v13
+
+
 def test_gate_v18_passa_no_sintetico(v5_dir, tmp_path):
     report = _validate(v5_dir, tmp_path / "validation.json")
     assert report["n_fail"] == 0
@@ -337,8 +348,19 @@ def test_artefato_v5_real_publicado():
     assert manifest["preview"] is False
     assert manifest["latest"] == "v4"
     assert manifest["source_version"] == "v5-portfolio"
-    assert "V18" in _load(vdir, "validation.json")["gates"]
-    assert _load(vdir, "validation.json")["n_fail"] == 0
+    validation = _load(vdir, "validation.json")
+    assert "V13" in validation["gates"]
+    assert "V18" in validation["gates"]
+    assert validation["n_fail"] == 0
+    geo = manifest["geometry"]
+    assert geo["buffer_method"] == "variable_width_with_fixed_fallback"
+    assert geo["buffer_methods"] == {
+        "fixed_fallback": 33, "variable_width": 45}
+    unc = _load(vdir, "uncertainty.json")
+    scenario = next(s for s in unc["geometry"]["scenarios"]
+                    if s["name"] == "buffer_200")
+    assert "código florestal" not in scenario["description"].lower()
+    assert "fallback de método" in scenario["description"].lower()
     freeze = _load(vdir, "freeze.json")
     assert verify_freeze_hashes(vdir, freeze) == []
     assert freeze["synthetic"] is False

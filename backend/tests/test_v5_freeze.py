@@ -21,6 +21,7 @@ sys.path.insert(0, str(BACKEND))
 from app.services.sensitivity import sensitivity_report  # noqa: E402
 from app.services.v5_freeze import (  # noqa: E402
     DRAWS,
+    GEOMETRY_DESCRIPTIONS,
     GEOMETRY_SCENARIOS,
     METHOD,
     SEED,
@@ -197,6 +198,22 @@ def test_anota_uncertainty_sem_mudar_o_escore_publicado():
         assert isinstance(unc["rank_interval"], list)
         assert set(unc["scenarios"]) == {"weights", "inputs", "geometry"}
         assert "não é acurácia" in unc["note"]
+
+
+def test_cenario_buffer_200_e_fallback_de_metodo_nao_faixa_legal():
+    description = GEOMETRY_DESCRIPTIONS["buffer_200"].lower()
+    assert "código florestal" not in description
+    assert "fallback" in description
+    assert "método" in description or "metodo" in description
+    report = build_uncertainty(
+        _reaches(24), _manifest(), draws=120, seed=7)
+    scenarios = {s["name"]: s["description"].lower()
+                 for s in report["geometry"]["scenarios"]}
+    assert "código florestal" not in scenarios["buffer_200"]
+    assert "fallback de método" in scenarios["buffer_200"] or (
+        "fallback de metodo" in scenarios["buffer_200"])
+    assert "não faixa legal" in scenarios["buffer_200"] or (
+        "nao faixa legal" in scenarios["buffer_200"])
 
 
 def test_geometria_buffer_e_hand_alteram_area_e_custo():

@@ -1,7 +1,7 @@
 {
   "basin": "taquari",
   "version": "v5-conectividade",
-  "validated_at": "2026-11-30T19:30:58.232033+00:00",
+  "validated_at": "2026-11-30T23:55:21.761288+00:00",
   "gates": [
     "V1",
     "V2",
@@ -15,11 +15,18 @@
     "V10",
     "V11",
     "V12",
+    "V13",
     "V14",
     "V15",
     "V16"
   ],
-  "n_checks": 77,
+  "gate_map": {
+    "V13": "convergência da v4 (schema, n, fontes, limitações e hashes)",
+    "V14": "geometria/cobertura (buffer variável ou fallback, HAND, máscaras)",
+    "V15": "sinal/ablação (S1, NDMI/EVI/SAVI, série, gap-fill, cobertura)",
+    "V16": "conectividade (MapBiomas, floresta 1/5 km, grafo de manchas)"
+  },
+  "n_checks": 82,
   "n_fail": 0,
   "n_warn": 9,
   "verdict": "PASS_WITH_WARNS",
@@ -37,11 +44,12 @@
         "V10",
         "V11",
         "V12",
+        "V13",
         "V14",
         "V15",
         "V16"
       ],
-      "n_checks": 76,
+      "n_checks": 81,
       "n_fail": 0,
       "n_warn": 8,
       "verdict": "PASS_WITH_WARNS"
@@ -69,11 +77,12 @@
         "V10",
         "V11",
         "V12",
+        "V13",
         "V14",
         "V15",
         "V16"
       ],
-      "n_checks": 77,
+      "n_checks": 82,
       "n_fail": 0,
       "n_warn": 9,
       "verdict": "PASS_WITH_WARNS"
@@ -261,9 +270,29 @@
       "detail": "rank_stability reconciliado por trecho em 78 features; 4 do top-20 sinalizados"
     },
     {
+      "gate": "V13",
+      "status": "PASS",
+      "detail": "convergencia_v4.json schema convergencia_v4/v1; n=144 trechos reconciliado com o design"
+    },
+    {
+      "gate": "V13",
+      "status": "PASS",
+      "detail": "convergencia_v4.json: 7 fontes e limitações declaradas para 9 referências"
+    },
+    {
+      "gate": "V13",
+      "status": "PASS",
+      "detail": "hashes SHA-256 de 8 artefatos da v4 conferem"
+    },
+    {
       "gate": "V14",
       "status": "PASS",
-      "detail": "buffer variável com fallback fixo de 200 m declarado"
+      "detail": "buffer por trecho reconciliado no manifest: 45 variable_width + 33 fixed_fallback (variable_width_with_fixed_fallback)"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "fallback fixo de 200 m declarado como método, não como faixa legal"
     },
     {
       "gate": "V14",
@@ -279,6 +308,11 @@
       "gate": "V14",
       "status": "PASS",
       "detail": "coverage reconciliado: bacia 27151.837 km², 78/104 trechos pontuados"
+    },
+    {
+      "gate": "V14",
+      "status": "PASS",
+      "detail": "coverage publica o método real do buffer por trecho (2 método(s), 78 trechos)"
     },
     {
       "gate": "V14",

@@ -108,7 +108,7 @@ export const getUncertainty = async (params = {}) => {
       return null;
    }
 };
-/* Relatório de validação V1–V12 (só existe no payload estático; null se ausente). */
+/* Relatório de validação V1–V18 (só existe no payload estático; null se ausente). */
 export const getValidation = async (params = {}) => {
    if (!V2_STATIC) return null;
    try {

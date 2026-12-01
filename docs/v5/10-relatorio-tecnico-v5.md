@@ -48,9 +48,9 @@ relatórios parciais continuam sendo a fonte detalhada de cada fase.
 - **Incerteza:** Monte Carlo de **1000** sorteios, seed **42**, quatro eixos.
   Top-20 combinado: overlap **90,5%**, Kendall tau **0,9084**, leitura
   `robust`; **6** posições do top-20 são instáveis (14ª a 20ª).
-- **Validação:** V1–V18 com **109 checagens, 0 FAIL, 9 WARN**;
-  `PASS_WITH_WARNS`. V18 confere os **10** hashes do freeze e mantém v4
-  `latest`; V14/V15/V16/V17 passam sem FAIL.
+- **Validação:** V1–V18 com **114 checagens, 0 FAIL, 9 WARN**;
+  `PASS_WITH_WARNS`. V13 valida a convergência da v4; V18 confere os **10**
+  hashes do freeze e mantém v4 `latest`; V14/V15/V16/V17 passam sem FAIL.
 - **Campo:** protocolo pré-registrado pronto; **nenhum dado de campo foi
   coletado**. É o que separa a v5 de uma alegação de acurácia.
 
@@ -302,8 +302,10 @@ pode gastar menos.
 ### 3.9 Gates de validação
 
 - **V1–V12:** contrato e consistência da v4 (inclui V7 de crosscheck CBERS).
-- **V14:** geometria (buffer/fallback, HAND, máscaras, APP, cobertura,
-  ablação, coerência por trecho).
+- **V13:** convergência da v4 contra `v2_validation/convergencia_v4.json`
+  (schema, n, fontes, limitações e hashes congelados da v4).
+- **V14:** geometria (buffer variável/fallback declarado por trecho, HAND,
+  máscaras, APP, cobertura, ablação, coerência por trecho).
 - **V15:** sinal (índices, S1, série, gap-fill, cobertura, ablação, rank
   estável, confiança menos saturada).
 - **V16:** conectividade (método, MapBiomas, raios, fragmento, grafo,
@@ -312,6 +314,10 @@ pode gastar menos.
   benefício, seleção, ablação que troca só `cost`).
 - **V18:** congelamento (V1–V18, hashes, pesos/cortes, v4 `latest`, v5
   `frozen`/`candidate`, incerteza reconciliada, nenhum ajuste pós-freeze).
+
+O spec #15 previa V13–V16; a implementação separou conectividade, portfólio e
+incerteza em V16–V18. V13–V18 ficam publicados no `validation.json` com mapa
+explícito; V1–V12 e o V7 separado não foram renumerados.
 
 Os gates não medem acurácia ecológica; medem consistência, contrato e
 estabilidade interna.
@@ -526,10 +532,10 @@ portfólio não é reotimizado em cada sorteio.
 
 | Item | Resultado |
 |---|---|
-| V1–V18 | **109 checagens · 0 FAIL · 9 WARN** · `PASS_WITH_WARNS` |
-| Consistência V1–V18 (fora V7) | 108 checagens · 0 FAIL · 8 WARN |
+| V1–V18 | **114 checagens · 0 FAIL · 9 WARN** · `PASS_WITH_WARNS` |
+| Consistência V1–V18 (fora V7) | 113 checagens · 0 FAIL · 8 WARN |
 | V7 (crosscheck CBERS) na v5 | 1 checagem · 0 FAIL · 1 WARN (sem `crosscheck.json` nesta versão) |
-| V14 / V15 / V16 / V17 | 0 FAIL (com WARNs herdados) |
+| V13 / V14 / V15 / V16 / V17 | 0 FAIL (V13: convergência da v4; V14–V17 com WARNs herdados) |
 | V18 | **0 FAIL**; 10 hashes conferem; v4 `latest`; v5 `frozen`/`candidate` |
 | Freeze | 10 artefatos com SHA-256 em `freeze.json` |
 | v4 | 144 trechos, **V1–V12**: 456 checagens, 143 FAIL (todos V7), 266 WARN |
@@ -675,6 +681,26 @@ leitura, não para declarar “a v5 é melhor”.
   de proprietário ou geometria sensível.
 - A v4 tem V7 fraco (143 FAIL absolutos; Spearman 0,226) e confiança
   saturada (140 low). A v5 reduz a saturação, mas não valida o V7.
+
+### 6.6 Pendências v6 (fora desta correção)
+
+Estas três frentes mudam modelo, alvo ou escopo e **não** entram na v5
+congelada; ficam para a v6, em pasta nova, com diff explícito e nova
+validação:
+
+- **Potencial de regeneração no escore:** hoje é proxy de
+  proximidade/isolamento no portfólio, não componente do índice. Incorporá-lo
+  muda a fórmula e exige recalibrar pesos/cortes.
+- **Integração de S1/EVI no escore:** a v5 usa S1/NDMI/EVI/SAVI como
+  observação e ablação; o escore continua na ponte v4. Usar esses sinais no
+  índice é mudança de modelo, não de dado.
+- **APP legal no crosscheck CAR:** a camada pública do CAR é de imóveis, não
+  de APP declarada. Trocar a referência exige outra fonte/contrato,
+  autorização e validação própria.
+
+Justificativa: o congelamento é o que permite o campo validar um alvo fixo;
+qualquer ajuste de pesos, componentes ou referência antes do campo invalidaria
+a v5. A correção de review mantém escore, pesos e cortes intactos.
 
 ## 7. Protocolo de campo (pré-registrado)
 

@@ -8,6 +8,7 @@ import {
    ResponsiveContainer,
 } from "recharts";
 import { BAND_COLORS } from "../../lib/apiV2";
+import { num, pct } from "../../lib/format";
 import {
    accessLabel,
    downloadFieldGeoJSON,
@@ -79,9 +80,7 @@ const CONFIDENCE_STYLES = {
    },
 };
 
-const fmt3 = (v) => (typeof v === "number" ? v.toFixed(3) : "—");
-const pct = (v) =>
-   typeof v === "number" ? `${Math.round(v * 100)}%` : "—";
+const fmt3 = (v) => num(v, 3);
 
 /* Painel editorial do trecho (revisão R3 — identidade orbee).
  * Props: detail (Feature do /v2/reaches/{id}, com bloco `sr` opcional),
