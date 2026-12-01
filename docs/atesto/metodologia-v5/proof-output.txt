@@ -1,17 +1,17 @@
-........................................................................ [ 21%]
-........................................................................ [ 42%]
-........................................................................ [ 64%]
-........................................................................ [ 85%]
-................................................                         [100%]
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 62%]
+........................................................................ [ 83%]
+..........................................................               [100%]
 =============================== warnings summary ===============================
 backend/tests/test_buffer_geometry.py: 7 warnings
 backend/tests/test_s2_buffer.py: 3 warnings
-  /tmp/atesto-v5merge/backend/app/services/buffer_geometry.py:61: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  /tmp/atesto-v5fix/backend/app/services/buffer_geometry.py:61: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
     line_utm = shp_transform(fwd.transform, geom)
 
 backend/tests/test_buffer_geometry.py: 7 warnings
 backend/tests/test_s2_buffer.py: 3 warnings
-  /tmp/atesto-v5merge/backend/app/services/buffer_geometry.py:67: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  /tmp/atesto-v5fix/backend/app/services/buffer_geometry.py:67: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
     buf_wgs = shp_transform(inv.transform, buf_utm)
 
 backend/tests/test_buffer_geometry.py::test_mascara_rasterizada_na_grade_do_ndvi_exclui_fora_do_buffer
@@ -21,7 +21,7 @@ backend/tests/test_s2_buffer.py::test_stats_do_buffer_ignoram_pixels_criticos_fo
 backend/tests/test_s2_buffer.py::test_frac_validos_do_buffer_usa_so_pixels_do_buffer_no_denominador
 backend/tests/test_s2_buffer.py::test_frac_validos_do_buffer_usa_so_pixels_do_buffer_no_denominador
 backend/tests/test_s2_buffer.py::test_buffer_fora_do_raster_falha_alto
-  /tmp/atesto-v5merge/backend/app/services/buffer_geometry.py:150: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  /tmp/atesto-v5fix/backend/app/services/buffer_geometry.py:150: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
     poly_utm = shp_transform(fwd.transform, polygon)
 
 backend/tests/test_field_mode.py::test_api_serves_field_artifact
@@ -41,34 +41,34 @@ backend/tests/test_riparian_geometry.py::test_linha_parcialmente_fora_e_recortad
 backend/tests/test_riparian_geometry.py::test_all_touched_inclui_todos_os_pixels_do_buffer
 backend/tests/test_riparian_geometry.py::test_all_touched_inclui_todos_os_pixels_do_buffer
 backend/tests/test_riparian_geometry.py::test_mascara_de_drenagem_marca_a_linha_na_grade
-  /tmp/atesto-v5merge/backend/app/services/riparian_geometry.py:326: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  /tmp/atesto-v5fix/backend/app/services/riparian_geometry.py:326: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
     line = shp_transform(transformer.transform, line)
 
 backend/tests/test_s2_buffer.py::test_stats_do_buffer_ignoram_pixels_criticos_fora_da_mascara
 backend/tests/test_s2_buffer.py::test_stats_do_buffer_ignoram_pixels_criticos_fora_da_mascara
 backend/tests/test_s2_buffer.py::test_frac_validos_do_buffer_usa_so_pixels_do_buffer_no_denominador
 backend/tests/test_s2_buffer.py::test_frac_validos_do_buffer_usa_so_pixels_do_buffer_no_denominador
-  /tmp/atesto-v5merge/backend/app/services/s2_service.py:209: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  /tmp/atesto-v5fix/backend/app/services/s2_service.py:209: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
     return float(shp_transform(fwd.transform, polygon).area)
 
 backend/tests/test_v5_geometry.py::test_fracao_do_buffer_na_app_legal
-  /tmp/atesto-v5merge/backend/app/services/v5_geometry.py:193: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  /tmp/atesto-v5fix/backend/app/services/v5_geometry.py:276: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
     buf_m = shp_transform(fwd.transform, buf)
 
 backend/tests/test_v5_geometry.py::test_fracao_do_buffer_na_app_legal
-  /tmp/atesto-v5merge/backend/app/services/v5_geometry.py:194: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  /tmp/atesto-v5fix/backend/app/services/v5_geometry.py:277: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
     legal_m = shp_transform(fwd.transform, legal)
 
 backend/tests/test_v5_geometry.py::test_largura_medida_pelo_poligono_de_agua
 backend/tests/test_v5_geometry.py::test_largura_sem_poligono_cai_no_fallback
 backend/tests/test_v5_geometry.py::test_largura_implausivel_nao_vira_numero
-  /tmp/atesto-v5merge/backend/app/services/v5_geometry.py:233: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  /tmp/atesto-v5fix/backend/app/services/v5_geometry.py:316: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
     line_m = shp_transform(fwd.transform, line)
 
 backend/tests/test_v5_geometry.py::test_area_da_bacia_em_km2
-  /tmp/atesto-v5merge/backend/app/services/v5_geometry.py:468: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  /tmp/atesto-v5fix/backend/app/services/v5_geometry.py:546: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
     return round(float(shp_transform(fwd.transform, geom).area) / 1e6, 3)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-336 passed, 51 warnings in 38.84s
-convergencia: 12 trechos, 3 blocos, 3 referências -> /tmp/atesto-v5merge-convergence.json
+346 passed, 51 warnings in 28.29s
+convergencia: 12 trechos, 3 blocos, 3 referências -> /tmp/atesto-v5fix-convergence.json

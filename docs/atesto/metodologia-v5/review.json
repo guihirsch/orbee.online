@@ -4,9 +4,9 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "8222b4523cea4358bfcfbec9282dc0d96375edc0",
-  "tree_sha256": "bf0ebb27ac221e1b9097301e3d175cd2751c7bf75ba7a5073d02848cc134bd5f",
-  "intent": "v5 integrada ap\u00f3s merge da main (#30 modo campo/caveat): 336 testes + harness; v4 latest, v5 candidata congelada. Evid\u00eancia atualizada.",
+  "head": "013f761317e2e6d5148f9ed19ddbe0d67dd5feb8",
+  "tree_sha256": "bfb38e62807a3e59308b0ced28f7044bbb5b0ea4bb4fb8d99dfeabb7b1771d5b",
+  "intent": "v5 ap\u00f3s review: V13 converg\u00eancia, buffer_method por trecho, helpers/UI unificados; 346 testes; score/pesos congelados, v4 latest. Pend\u00eancias de escopo ficam para v6.",
   "verdict": "APPROVED",
   "reviewers": [
     "Orbee Bot"
