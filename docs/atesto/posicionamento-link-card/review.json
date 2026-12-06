@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "8900aeee88dcbd2ebc2f0c6aafbbccee6804a8fc",
+  "tree_sha256": "fc78a78d173ab4566ea944180dc828b7c651701760c4c0c0591f7d29cd8f23d8",
+  "intent": "Publica o posicionamento v1.0 em docs/posicionamento.md sem reescrita e atualiza o cart\u00e3o do link em frontend/index.html: lang pt-BR, title, meta description, Open Graph e Twitter Card conforme a spec, com twitter:card=summary e sem imagem. Mant\u00e9m \u00edcones, fontes e script; n\u00e3o altera dados, backend, workflow, DNS nem o basename do BrowserRouter. A rota /bacias j\u00e1 usa o fallback dist/404.html no deploy e o redirect do BrowserRouter, verificado no build est\u00e1tico do Pages.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "Orbee Bot"
+  ],
+  "findings": []
+}

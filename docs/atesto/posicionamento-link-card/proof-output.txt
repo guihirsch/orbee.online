@@ -1,0 +1,33 @@
+
+> orbee-online@0.0.0 build
+> vite build --base=/orbee.online/
+
+vite v5.4.19 building for production...
+transforming...
+/*! 🌼 daisyUI 5.1.8 */
+✓ 2174 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     2.67 kB │ gzip:   0.80 kB
+dist/assets/index-B7Pnp6Wj.css    130.74 kB │ gzip:  21.53 kB
+dist/assets/index-DduXiXVz.js   1,431.95 kB │ gzip: 401.77 kB
+✓ built in 5.09s
+OK: dist/404.html existe
+<html lang="pt-BR">
+      <title>OrBee — ver a bacia, provar a recuperação</title>
+         property="og:title"
+         property="og:description"
+      <meta property="og:type" content="website" />
+         property="og:url"
+      <meta property="og:locale" content="pt_BR" />
+      <meta name="twitter:card" content="summary" />
+         name="twitter:title"
+         name="twitter:description"
+Browserslist: browsers data (caniuse-lite) is 16 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
