@@ -5,12 +5,9 @@ import ReachPanel from "../components/basin/ReachPanel";
 import FieldKit from "../components/basin/FieldKit";
 import PortfolioPanel from "../components/basin/PortfolioPanel";
 import UncertaintyPanel from "../components/basin/UncertaintyPanel";
-import AuthModal from "../components/AuthModal";
-import useAuth from "../hooks/useAuth";
 import { num, pct } from "../lib/format";
 import {
    BAND_COLORS,
-   V2_STATIC,
    getField,
    getManifest,
    getMethods,
@@ -229,11 +226,11 @@ function splitValidationVerdicts(validation) {
    };
 }
 
-/* Portal comunitário de bacias — revisão R4 (identidade orbee).
- * Leitura PÚBLICA (sem login); login só ao "adotar um trecho".
+/* Portal público de bacias — revisão R4 (identidade orbee).
+ * Leitura e dados abertos, sem login. A adoção de trechos fica para o
+ * portal completo; por enquanto a ação só mostra um aviso neutro.
  */
 export default function Bacias() {
-   const { isAuthenticated, apiRequest } = useAuth();
    const [basins, setBasins] = useState([]);
    const [basin, setBasin] = useState("");
    const [version, setVersion] = useState("");
@@ -260,9 +257,7 @@ export default function Bacias() {
    const [showMethods, setShowMethods] = useState(false);
    const [error, setError] = useState("");
    const [loading, setLoading] = useState(true);
-   const [showAuth, setShowAuth] = useState(false);
    const [notice, setNotice] = useState("");
-   const pendingAdopt = useRef(null);
    const panelRef = useRef(null);
 
    useEffect(() => {
@@ -395,60 +390,13 @@ export default function Bacias() {
       }
    }, [detail]);
 
-   const doAdopt = useCallback(
-      async (feature) => {
-         const p = feature.properties || {};
-         const [lon, lat] = (() => {
-            try {
-               const flat = [];
-               const walk = (c) =>
-                  typeof c[0] === "number" ? flat.push(c) : c.forEach(walk);
-               walk(feature.geometry.coordinates);
-               const n = flat.length || 1;
-               return [
-                  flat.reduce((a, c) => a + c[0], 0) / n,
-                  flat.reduce((a, c) => a + c[1], 0) / n,
-               ];
-            } catch {
-               return [null, null];
-            }
-         })();
-         try {
-            await apiRequest("/observations/", {
-               method: "POST",
-               body: JSON.stringify({
-                  location: `Trecho ${p.id} — bacia ${basin} (prioridade ${p.band}, score ${p.score})`,
-                  description: `Quero adotar o trecho ${p.id} (rio ${p.river}, banda ${p.band}, score ${p.score}). Técnica sugerida e metodologia em /bacias.`,
-                  observation_type: "vegetation",
-                  latitude: lat,
-                  longitude: lon,
-               }),
-            });
-            setNotice("Trecho adotado! Sua intenção foi registrada como observação.");
-         } catch (e) {
-            setNotice(`Não foi possível registrar: ${e.message}`);
-         }
-      },
-      [apiRequest, basin]
-   );
-
-   const adopt = useCallback(
-      (feature) => {
-         if (V2_STATIC) {
-            setNotice(
-               "Versão demonstrativa (dados abertos, sem login): a adoção de trechos entra no ar com o portal completo."
-            );
-            return;
-         }
-         if (!isAuthenticated) {
-            pendingAdopt.current = feature;
-            setShowAuth(true);
-            return;
-         }
-         doAdopt(feature);
-      },
-      [isAuthenticated, doAdopt]
-   );
+   /* Ação que antes exigia conta: o site público é só leitura e não
+    * oferece login. Mostra um aviso neutro e mantém o mapa/dados abertos. */
+   const adopt = useCallback(() => {
+      setNotice(
+         "A adoção de trechos estará disponível no portal completo. Por enquanto, explore o mapa e baixe o GeoJSON do trecho."
+      );
+   }, []);
 
    const downloadReach = useCallback((feature) => {
       const blob = new Blob([JSON.stringify(feature, null, 2)], {
@@ -1132,19 +1080,6 @@ export default function Bacias() {
                   onClose={() => setKitFeature(null)}
                />
             )}
-
-            <AuthModal
-               isOpen={showAuth}
-               onClose={() => setShowAuth(false)}
-               initialMode="login"
-               onSuccessRedirect={() => {
-                  setShowAuth(false);
-                  if (pendingAdopt.current) {
-                     doAdopt(pendingAdopt.current);
-                     pendingAdopt.current = null;
-                  }
-               }}
-            />
          </div>
       </div>
    );
