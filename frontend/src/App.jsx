@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { useEffect } from "react";
 import { AuthProvider } from "./components/contexts/AuthContext";
 import Layout from "./components/Layout";
@@ -20,7 +20,8 @@ function App() {
       <AuthProvider>
          <Layout>
             <Routes>
-               <Route path="/" element={<Home />} />
+               <Route path="/" element={<Navigate to="/bacias" replace />} />
+               <Route path="/sobre" element={<Home />} />
 
                <Route
                   path="/profile"

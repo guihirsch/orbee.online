@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "d3b1ce6dd7acbe569a0016469bd6931a200734c5",
+  "tree_sha256": "fd63cbbb9094aa5f6705cd77144e758c63b73e6ded5edfb0e379a5ddeab26475",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "bash",
+    "-lc",
+    "set -euo pipefail; cd frontend; VITE_V2_STATIC=1 npm run build -- --base=/orbee.online/; cd ..; git restore -- frontend/node_modules; git clean -fdq frontend/node_modules/.vite; test -z \"$(git status --porcelain)\""
+  ],
+  "started_at": "2026-12-06T10:41:15.972297+00:00",
+  "finished_at": "2026-12-06T10:41:34.575930+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 1591,
+    "sha256": "c2a55f565bbc8e788359f489fb1070d3b05d1b4aed702b004feb1379720d8ef7",
+    "truncated": false
+  }
+}

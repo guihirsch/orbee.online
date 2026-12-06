@@ -35,47 +35,20 @@ const Header = () => {
    };
 
    const navItems = [
-      { name: "Home", href: "#hero" },
       { name: "Bacias", href: "/bacias" },
-      { name: "Problem", href: "#problem" },
-      { name: "Solution", href: "#solution" },
-      { name: "How it works", href: "#how-it-works" },
-      { name: "Future", href: "#future" },
+      { name: "Sobre", href: "/sobre" },
    ];
-
-   const handleScroll = (e, href) => {
-      if (href.startsWith("#")) {
-         e.preventDefault();
-         const targetId = href.substring(1);
-
-         if (href === "#features") {
-            if (window.location.hash !== "#features") {
-               window.location.hash = "#features";
-            }
-            setTimeout(() => {
-               const element = document.getElementById("features");
-               if (element) {
-                  element.scrollIntoView({ behavior: "smooth" });
-               }
-            }, 60);
-            return;
-         }
-
-         const targetElement = document.getElementById(targetId);
-         if (targetElement) {
-            targetElement.scrollIntoView({ behavior: "smooth" });
-         } else {
-            window.location.hash = href;
-         }
-      }
-   };
 
    return (
       <>
          <header className="w-full px-6 py-4 backdrop-blur-sm bg-white border-b border-gray-200/50">
             <div className="mx-auto flex max-w-7xl items-center justify-between">
                <div className="flex items-center gap-6">
-                  <div className="flex items-center gap-1">
+                  <Link
+                     to="/bacias"
+                     className="flex items-center gap-1"
+                     aria-label="OrBee — página de bacias"
+                  >
                      <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="30"
@@ -110,28 +83,17 @@ const Header = () => {
                      >
                         orbee
                      </span>{" "}
-                  </div>
+                  </Link>
                   <nav className="hidden items-center gap-2 md:flex">
-                     {navItems.map((item) =>
-                        item.href.startsWith("/") ? (
-                           <Link
-                              key={item.name}
-                              to={item.href}
-                              className="rounded-full px-4 py-2 font-medium text-gray-600 transition-colors hover:text-[#2f4538]"
-                           >
-                              {item.name}
-                           </Link>
-                        ) : (
-                           <a
-                              key={item.name}
-                              href={item.href}
-                              onClick={(e) => handleScroll(e, item.href)}
-                              className="cursor-pointer rounded-full px-4 py-2 font-medium text-gray-600 transition-colors hover:text-[#2f4538]"
-                           >
-                              {item.name}
-                           </a>
-                        )
-                     )}
+                     {navItems.map((item) => (
+                        <Link
+                           key={item.name}
+                           to={item.href}
+                           className="rounded-full px-4 py-2 font-medium text-gray-600 transition-colors hover:text-[#2f4538]"
+                        >
+                           {item.name}
+                        </Link>
+                     ))}
                   </nav>
                </div>
                <div className="flex items-center gap-4">
@@ -188,30 +150,16 @@ const Header = () => {
             {isMenuOpen && (
                <div className="mt-4 pb-4 md:hidden">
                   <nav className="flex flex-col gap-2">
-                     {navItems.map((item) =>
-                        item.href.startsWith("/") ? (
-                           <Link
-                              key={item.name}
-                              to={item.href}
-                              className="px-4 py-2 text-lg text-gray-600 hover:text-[#2f4538]"
-                              onClick={() => setIsMenuOpen(false)}
-                           >
-                              {item.name}
-                           </Link>
-                        ) : (
-                           <a
-                              key={item.name}
-                              href={item.href}
-                              onClick={(e) => {
-                                 handleScroll(e, item.href);
-                                 setIsMenuOpen(false);
-                              }}
-                              className="cursor-pointer px-4 py-2 text-lg text-gray-600 hover:text-[#2f4538]"
-                           >
-                              {item.name}
-                           </a>
-                        )
-                     )}
+                     {navItems.map((item) => (
+                        <Link
+                           key={item.name}
+                           to={item.href}
+                           className="px-4 py-2 text-lg text-gray-600 hover:text-[#2f4538]"
+                           onClick={() => setIsMenuOpen(false)}
+                        >
+                           {item.name}
+                        </Link>
+                     ))}
                   </nav>
                   <Link
                      to="/aoi-viewer"
