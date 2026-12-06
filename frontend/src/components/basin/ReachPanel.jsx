@@ -938,6 +938,10 @@ export default function ReachPanel({
             >
                Adotar este trecho
             </button>
+            <p className="text-center text-xs leading-relaxed text-gray-500">
+               A adoção de trechos estará disponível no portal completo. O
+               mapa e os dados públicos continuam abertos.
+            </p>
             <button
                onClick={() => onDownload(detail)}
                className="min-h-[44px] rounded-full border border-[#2f4538]/30 px-6 py-3 text-sm font-medium text-[#2f4538] transition-colors hover:bg-[#2f4538]/10 sm:min-h-0 sm:py-2.5"

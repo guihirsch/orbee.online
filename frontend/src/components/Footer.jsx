@@ -6,28 +6,6 @@ const Footer = () => {
    const [footerRef, footerVisible] = useScrollAnimation();
    const currentYear = new Date().getFullYear();
 
-   const navigationLinks = [
-      { name: "Bacias", href: "/bacias" },
-      { name: "Sobre", href: "/sobre" },
-      { name: "Problem", href: "#problem" },
-      { name: "Solution", href: "#solution" },
-      { name: "How it works", href: "#how-it-works" },
-      { name: "Future", href: "#future" },
-   ];
-
-   const handleScroll = (e, href) => {
-      if (href.startsWith("#")) {
-         e.preventDefault();
-         const targetId = href.substring(1);
-         const targetElement = document.getElementById(targetId);
-         if (targetElement) {
-            targetElement.scrollIntoView({ behavior: "smooth" });
-         } else {
-            window.location.hash = href;
-         }
-      }
-   };
-
    return (
       <footer className="relative text-gray-900 overflow-hidden bg-white">
          <div
@@ -86,26 +64,14 @@ const Footer = () => {
                      Navigation
                   </h3>
                   <ul className="space-y-2">
-                     {navigationLinks.map((link, index) => (
-                        <li key={index}>
-                           {link.href.startsWith("/") ? (
-                              <Link
-                                 to={link.href}
-                                 className="text-gray-600 hover:text-[#2f4538] transition-colors"
-                              >
-                                 {link.name}
-                              </Link>
-                           ) : (
-                              <a
-                                 href={link.href}
-                                 onClick={(e) => handleScroll(e, link.href)}
-                                 className="cursor-pointer text-gray-600 hover:text-[#2f4538] transition-colors"
-                              >
-                                 {link.name}
-                              </a>
-                           )}
-                        </li>
-                     ))}
+                     <li>
+                        <Link
+                           to="/bacias"
+                           className="text-gray-600 hover:text-[#2f4538] transition-colors"
+                        >
+                           Bacias
+                        </Link>
+                     </li>
                   </ul>
                </div>
             </div>
