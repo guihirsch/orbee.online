@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "a643fab71f2f6d0f30ebb9dafcdb59e433080ea0",
+  "tree_sha256": "fdf1a195c0ec9edc86710234bc92207796068e5beb63bd6dec27be18af09c13c",
+  "intent": "Site p\u00fablico inicial somente com o portal de bacias: / e rotas antigas/desconhecidas caem em /bacias; /sobre, /aoi-viewer e /profile removidos; header sem Login/Platform/Sobre e sem AuthModal; footer s\u00f3 com Bacias e cr\u00e9ditos; ado\u00e7\u00e3o de trecho mostra aviso neutro sem login; landing e fluxo de auth antigos removidos. Sem mudan\u00e7a de dados, copy cient\u00edfica, pesos da v5 ou backend. Build padr\u00e3o e build est\u00e1tico do Pages (VITE_V2_STATIC=1) verificados.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "Orbee Bot"
+  ],
+  "findings": []
+}
