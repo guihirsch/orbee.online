@@ -7,7 +7,8 @@ const Footer = () => {
    const currentYear = new Date().getFullYear();
 
    const navigationLinks = [
-      { name: "Home", href: "#hero" },
+      { name: "Bacias", href: "/bacias" },
+      { name: "Sobre", href: "/sobre" },
       { name: "Problem", href: "#problem" },
       { name: "Solution", href: "#solution" },
       { name: "How it works", href: "#how-it-works" },
@@ -35,7 +36,11 @@ const Footer = () => {
          >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16 items-start mb-8">
                <div className="md:col-span-2">
-                  <div className="flex items-center gap-1 mb-4">
+                  <Link
+                     to="/bacias"
+                     className="flex items-center gap-1 mb-4"
+                     aria-label="OrBee — página de bacias"
+                  >
                      <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="30"
@@ -70,7 +75,7 @@ const Footer = () => {
                      >
                         orbee
                      </span>
-                  </div>
+                  </Link>
                   <p className="text-gray-600 max-w-xl leading-relaxed">
                      The Operating System for Environmental Recovery.
                   </p>

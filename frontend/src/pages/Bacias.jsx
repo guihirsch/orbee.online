@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import Header from "../components/Header";
 import BasinMap from "../components/basin/BasinMap";
 import ReachPanel from "../components/basin/ReachPanel";
 import FieldKit from "../components/basin/FieldKit";
@@ -234,7 +235,7 @@ function splitValidationVerdicts(validation) {
 export default function Bacias() {
    const { isAuthenticated, apiRequest } = useAuth();
    const [basins, setBasins] = useState([]);
-   const [basin, setBasin] = useState("pardo");
+   const [basin, setBasin] = useState("");
    const [version, setVersion] = useState("");
    const [versions, setVersions] = useState([]);
    const [previewVersions, setPreviewVersions] = useState([]);
@@ -508,11 +509,14 @@ export default function Bacias() {
 
    return (
       <div className="bg-gradient-to-b from-white via-[#f4f7f2] to-white">
+         <div className="sticky top-0 z-50">
+            <Header />
+         </div>
          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:gap-5 sm:px-6 sm:py-10">
             {/* Cabeçalho editorial */}
             <div className="max-w-3xl">
                 <span className="inline-block rounded-full bg-[#2f4538]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-[#2f4538] sm:px-4 sm:text-xs">
-                   Portal comunitário · {basin === "taquari" ? "Vale do Taquari" : `Bacia do ${basin}`}
+                   Plataforma de bacias{basin === "taquari" ? " · primeira bacia: Taquari" : ""}
                 </span>
                <h1
                   className="mt-3 text-3xl leading-tight text-[#2f4538] sm:text-4xl lg:text-5xl"
@@ -558,7 +562,7 @@ export default function Bacias() {
                   >
                      {basins.map((b) => (
                         <option key={b.basin} value={b.basin}>
-                           {b.basin}
+                           {b.basin === "taquari" ? "Taquari (primeira bacia)" : b.basin}
                         </option>
                      ))}
                   </select>

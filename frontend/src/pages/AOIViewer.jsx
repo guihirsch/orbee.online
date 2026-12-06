@@ -1485,7 +1485,7 @@ export default function AOIViewer() {
           {/* Logo + Botão Pontos Críticos */}
           <div className="flex items-center gap-2">
             <Link
-              to="/"
+              to="/bacias"
               className="flex h-10 items-center gap-1 rounded-lg border border-[#2f4538] bg-white p-2"
             >
               <svg
