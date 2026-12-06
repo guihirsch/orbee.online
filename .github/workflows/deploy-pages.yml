@@ -37,7 +37,10 @@ jobs:
         run: VITE_V2_STATIC=1 npm run build -- --base=/orbee.online/
         working-directory: frontend
       - name: Fallback SPA (/bacias)
-        run: cp dist/index.html dist/404.html
+        run: |
+          cp dist/index.html dist/404.html
+          mkdir -p dist/bacias
+          cp dist/index.html dist/bacias/index.html
         working-directory: frontend
       - uses: actions/upload-pages-artifact@v3
         with:

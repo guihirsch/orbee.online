@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "7919ed070e08456e9623d41f58ea4388280b29a8",
+  "tree_sha256": "0600bb0aca7938be9b47a76165bd49cdd37a230a8292e7c1e7fbcb4b1fe146ef",
+  "intent": "Publica o posicionamento v1.0 em docs/posicionamento.md sem reescrita e atualiza o cart\u00e3o do link em frontend/index.html com lang pt-BR, title, meta description, Open Graph e Twitter Card summary. O step Fallback SPA do deploy agora tamb\u00e9m cria dist/bacias/index.html a partir do index compilado, para /bacias responder 301 -> /bacias/ 200 no GitHub Pages, mantendo dist/404.html para rotas desconhecidas. Mant\u00e9m dados, backend, DNS, basename e atesto.json; build est\u00e1tico e ambos os fallbacks verificados.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "Orbee Bot"
+  ],
+  "findings": []
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "7919ed070e08456e9623d41f58ea4388280b29a8",
+  "tree_sha256": "0600bb0aca7938be9b47a76165bd49cdd37a230a8292e7c1e7fbcb4b1fe146ef",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "bash",
+    "-lc",
+    "set -euo pipefail; cd frontend; VITE_V2_STATIC=1 npm run build -- --base=/orbee.online/; cp dist/index.html dist/404.html; mkdir -p dist/bacias; cp dist/index.html dist/bacias/index.html; test -f dist/404.html && echo \"OK: dist/404.html existe\"; test -f dist/bacias/index.html && echo \"OK: dist/bacias/index.html existe\"; grep -q \"cp dist/index.html dist/bacias/index.html\" ../.github/workflows/deploy-pages.yml && echo \"OK: step do deploy cria dist/bacias/index.html\"; cmp -s dist/index.html dist/404.html && echo \"OK: 404.html == index\"; cmp -s dist/index.html dist/bacias/index.html && echo \"OK: bacias/index.html == index\"; grep -E \"<html|<title>|og:title|og:description|og:type|og:url|og:locale|twitter:card|twitter:title|twitter:description\" dist/index.html; cd ..; git restore -- frontend/node_modules; git clean -fdq frontend/node_modules/.vite; test -z \"$(git status --porcelain)\""
+  ],
+  "started_at": "2026-12-06T23:09:03.746692+00:00",
+  "finished_at": "2026-12-06T23:09:09.372199+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 1514,
+    "sha256": "af7a5ca6e729741e0535674c1ad748ac69ded3df2e20971aa466e646f8bb2a01",
+    "truncated": false
+  }
+}
