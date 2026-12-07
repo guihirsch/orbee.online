@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "cd4146dfda19ed4e6250951cbfb92bc1c40f148f",
+  "tree_sha256": "71033dd34c64b314bebdceaea7e1f2339cafa662f4fd4ab351da91c2e4ce1ca4",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "/tmp/opencode/poc-venv/bin/python",
+    "v2_validation/poc-geometria-bcrs25/verify_poc.py"
+  ],
+  "started_at": "2026-12-07T18:07:04.494346+00:00",
+  "finished_at": "2026-12-07T18:07:05.406040+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 378,
+    "sha256": "795f3d987576131ec6a3d7a91eb783bea6598b71ac582385e8cfa2125105c3ab",
+    "truncated": false
+  }
+}

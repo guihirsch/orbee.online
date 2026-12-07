@@ -1,0 +1,10 @@
+ok reaches              10 EPSG:31982
+ok channel              10 EPSG:31982
+ok buffer               10 EPSG:31982
+ok buffer_left          10 EPSG:31982
+ok buffer_right         10 EPSG:31982
+ok validation_points     4 EPSG:31982
+ok validation_profiles  38 EPSG:31982
+ok validação: R01/R04/R06 primários + R09 extra; máximos > 15 m
+ok classes: 5x100 m, 5x50 m, nenhum 30 m
+OK
