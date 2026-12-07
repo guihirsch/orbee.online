@@ -5,21 +5,21 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "7f936072f25639c37fe8feb0e0c6dcfb0958ec34",
-  "tree_sha256": "9c03ab95179066552025735b580e5ecc4c1d04316bccf511bbb2f40034d86edf",
+  "head": "2e0a6b5f03bc2d64a4025e52151cde7c814c22c4",
+  "tree_sha256": "bca24e5bc4bfcf4ccfa16a459b21e8638d2e8729d4ec996853fc3bd743a8893d",
   "dirty": false,
   "dirty_paths": [],
   "command": [
     "bash",
     "/tmp/opencode/proof.sh"
   ],
-  "started_at": "2026-12-07T00:47:00.676319+00:00",
-  "finished_at": "2026-12-07T00:47:05.762500+00:00",
+  "started_at": "2026-12-07T00:51:49.696111+00:00",
+  "finished_at": "2026-12-07T00:51:54.897649+00:00",
   "exit": 0,
   "output": {
     "path": "proof-output.txt",
     "bytes": 4192,
-    "sha256": "b3f874fe44d156f1a817c556d93ca3ef7a50cc66ff9421820839c65af5dc7d72",
+    "sha256": "9def22240065ea9db7abe7dd0f8e017543126fb4f5950a328b53d8c848f2501e",
     "truncated": false
   }
 }
