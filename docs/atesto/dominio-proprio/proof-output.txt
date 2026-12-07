@@ -1,0 +1,65 @@
+== head ==
+3b172ffc feat(deploy): prepara orbee.online na raiz
+== grep de referencias (frontend + workflows) ==
+frontend/src/pages/Bacias.jsx:57:const REPO_BLOB = "https://github.com/guihirsch/orbee.online/blob/main";
+frontend/src/pages/Bacias.jsx:1033:                                 href="https://github.com/guihirsch/orbee.online/blob/main/docs/convergencia-v4.md"
+frontend/src/pages/Bacias.jsx:1054:                           href="https://github.com/guihirsch/orbee.online/tree/main/v2_validation/evidencias"
+frontend/src/pages/Bacias.jsx:1064:                           href="https://github.com/guihirsch/orbee.online/blob/main/v2_validation/relatorio_v3_v4.md"
+frontend/src/components/basin/FieldKit.jsx:13:   "https://github.com/guihirsch/orbee.online/blob/main/docs/v5/01-protocolo-campo.md";
+frontend/src/components/basin/FieldKit.jsx:15:   "https://github.com/guihirsch/orbee.online/blob/main/docs/v5/02-kit-campo.md";
+frontend/index.html:41:         content="https://orbee.online/bacias/"
+frontend/index.html:46:         content="https://orbee.online/og-orbee.png"
+frontend/index.html:66:         content="https://orbee.online/og-orbee.png"
+== classificacao das referencias ==
+OK: nenhuma referencia a guihirsch.github.io/orbee.online
+OK: nenhuma base/caminho relativo /orbee.online/
+OK: 6 links do GitHub para código/docs preservados
+OK: og:url, og:image, twitter:image e metas preservadas
+OK: site.webmanifest usa caminhos absolutos na raiz: /android-chrome-192x192.png, /android-chrome-512x512.png
+== build estatico com base / ==
+
+> orbee-online@0.0.0 build
+> vite build --base=/
+
+vite v5.4.19 building for production...
+transforming...
+/*! 🌼 daisyUI 5.1.8 */
+✓ 2174 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     3.26 kB │ gzip:   0.90 kB
+dist/assets/index-LWaeNRu9.css    131.29 kB │ gzip:  21.59 kB
+dist/assets/index-Fq8sEC7D.js   1,432.28 kB │ gzip: 401.87 kB
+✓ built in 20.11s
+== fallbacks com base / ==
+OK: dist/404.html e dist/bacias/index.html identicos a dist/index.html
+== og-orbee.png ==
+OK: dist/og-orbee.png PNG 1200x630
+== metas e assets do dist/index.html ==
+OK: metas novas presentes
+OK: assets na raiz: /assets/index-Fq8sEC7D.js, /assets/index-LWaeNRu9.css
+== servidor estatico na raiz ==
+GET / -> 200
+GET /bacias -> 301 http://127.0.0.1:8127/bacias/
+GET /bacias/ -> 200
+GET /og-orbee.png -> PNG 1200x630
+GET /favicon.ico -> 200
+GET /favicon-32x32.png -> 200
+GET /favicon-16x16.png -> 200
+GET /apple-touch-icon.png -> 200
+GET /site.webmanifest -> 200
+GET /assets/index-Fq8sEC7D.js -> 200
+GET /assets/index-LWaeNRu9.css -> 200
+== app renderiza (Playwright desktop/mobile) ==
+OK desktop: url=http://127.0.0.1:8127/bacias canvas=826x788 h1="Onde cada real de restauração rende mais" dados_locais_200=3 404_opcionais=/data/basins/taquari/v4/portfolio.json,/data/basins/taquari/v4/uncertainty.json
+OK mobile: url=http://127.0.0.1:8127/bacias canvas=358x422 h1="Onde cada real de restauração rende mais" dados_locais_200=3 404_opcionais=/data/basins/taquari/v4/portfolio.json,/data/basins/taquari/v4/uncertainty.json
+== limpeza ==
+OK: arvore limpa
+Browserslist: browsers data (caniuse-lite) is 16 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
