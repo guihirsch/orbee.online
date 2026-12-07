@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "7f936072f25639c37fe8feb0e0c6dcfb0958ec34",
+  "tree_sha256": "9c03ab95179066552025735b580e5ecc4c1d04316bccf511bbb2f40034d86edf",
+  "intent": "Publica o posicionamento 2.0 sem reescrita (sha256 9a4b6ed2\u2026), atualiza title/description/Open Graph/Twitter Card para /bacias/ com og-orbee.png 1200x630, troca o badge e o hero para prospec\u00e7\u00e3o/prioriza\u00e7\u00e3o, adiciona a linha clic\u00e1vel de n\u00edvel de evid\u00eancia que abre a Metodologia aberta e ajusta o estado vazio do ReachPanel. Mant\u00e9m dados, m\u00e9todo, mapa, backend, DNS/TLS, atesto.json e o restante do layout intactos; build est\u00e1tico, imagem e metas verificados.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "Orbee Bot"
+  ],
+  "findings": []
+}

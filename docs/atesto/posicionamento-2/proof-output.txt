@@ -1,0 +1,84 @@
+== sha256 do posicionamento ==
+9a4b6ed2adeed700476ef4eb1493e6e1625eb3923f7c56108fa5964f304a8e97  /tmp/opencode/orbee-posicionamento-2.0.md
+9a4b6ed2adeed700476ef4eb1493e6e1625eb3923f7c56108fa5964f304a8e97  docs/posicionamento.md
+== build estatico ==
+
+> orbee-online@0.0.0 build
+> vite build --base=/orbee.online/
+
+vite v5.4.19 building for production...
+transforming...
+/*! 🌼 daisyUI 5.1.8 */
+✓ 2174 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     3.41 kB │ gzip:   0.92 kB
+dist/assets/index-LWaeNRu9.css    131.29 kB │ gzip:  21.59 kB
+dist/assets/index-BRU6p8F6.js   1,432.31 kB │ gzip: 401.88 kB
+✓ built in 4.56s
+== fallback /bacias/ ==
+== og-orbee.png ==
+OK: dist/og-orbee.png PNG 1200x630
+== metas do dist/index.html ==
+OK description: Plataforma aberta que mostra, trecho por trecho, onde a restauração da mata ciliar tem mais retorno — com método aberto, incerteza declarada e evidência reprodutível.
+OK og:title: OrBee — ver a bacia, priorizar a ação
+OK og:description: Plataforma aberta que mostra, trecho por trecho, onde a restauração da mata ciliar tem mais retorno — com método aberto, incerteza declarada e evidência reprodutível.
+OK og:url: https://guihirsch.github.io/orbee.online/bacias/
+OK og:image: https://guihirsch.github.io/orbee.online/og-orbee.png
+OK og:image:width: 1200
+OK og:image:height: 630
+OK og:image:type: image/png
+OK og:image:alt: Mapa de prioridade da mata ciliar no Taquari, com a frase Ver a bacia. Priorizar a ação.
+OK twitter:card: summary_large_image
+OK twitter:title: OrBee — ver a bacia, priorizar a ação
+OK twitter:description: Plataforma aberta que mostra, trecho por trecho, onde a restauração da mata ciliar tem mais retorno — com método aberto, incerteza declarada e evidência reprodutível.
+OK twitter:image: https://guihirsch.github.io/orbee.online/og-orbee.png
+OK twitter:image:alt: Mapa de prioridade da mata ciliar no Taquari, com a frase Ver a bacia. Priorizar a ação.
+== textos de priorizacao no bundle ==
+OK: textos de priorização no bundle
+== limpeza ==
+OK: árvore limpa
++ cd /home/ghirsch/Documentos/GitHub/orbee.online
++ echo '== sha256 do posicionamento =='
++ sha256sum /tmp/opencode/orbee-posicionamento-2.0.md docs/posicionamento.md
+++ sha256sum docs/posicionamento.md
+++ awk '{print $1}'
++ test 9a4b6ed2adeed700476ef4eb1493e6e1625eb3923f7c56108fa5964f304a8e97 = 9a4b6ed2adeed700476ef4eb1493e6e1625eb3923f7c56108fa5964f304a8e97
++ echo '== build estatico =='
++ cd frontend
++ VITE_V2_STATIC=1
++ npm run build -- --base=/orbee.online/
+Browserslist: browsers data (caniuse-lite) is 16 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
++ echo '== fallback /bacias/ =='
++ cp dist/index.html dist/404.html
++ mkdir -p dist/bacias
++ cp dist/index.html dist/bacias/index.html
++ test -f dist/404.html
++ test -f dist/bacias/index.html
++ cmp -s dist/index.html dist/404.html
++ cmp -s dist/index.html dist/bacias/index.html
++ echo '== og-orbee.png =='
++ python3 -
++ echo '== metas do dist/index.html =='
++ python3 -
++ echo '== textos de priorizacao no bundle =='
++ grep -q 'priorizados por satélite' dist/assets/index-BRU6p8F6.js
++ grep -q 'Nível de evidência: prospecção — satélite, sem validação de campo.' dist/assets/index-BRU6p8F6.js
++ grep -q 'ver a prioridade, a técnica sugerida e como agir' dist/assets/index-BRU6p8F6.js
++ grep -q 'Prospecção e priorização' dist/assets/index-BRU6p8F6.js
++ grep -q 'ver o diagnóstico, a técnica sugerida' dist/assets/index-BRU6p8F6.js
++ echo 'OK: textos de priorização no bundle'
++ echo '== limpeza =='
++ cd ..
++ git restore -- frontend/node_modules
++ git clean -fdq frontend/node_modules/.vite
+++ git status --porcelain
++ test -z ''
++ echo 'OK: árvore limpa'
