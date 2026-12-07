@@ -1,20 +1,27 @@
 # PoC — geometria do canal e classe de APP (BCRS25)
 
 Artefatos do PoC descrito em
-[`docs/v6/poc-geometria-bcrs25.md`](../../docs/v6/poc-geometria-bcrs25.md) e na
-spec v6 [`docs/v6/00-spec.md`](../../docs/v6/00-spec.md).
+[`docs/v6/poc-geometria-bcrs25.md`](../../docs/v6/poc-geometria-bcrs25.md), na
+spec v6 [`docs/v6/00-spec.md`](../../docs/v6/00-spec.md) e na decisão
+[`docs/v6/geometria.md`](../../docs/v6/geometria.md).
+
+**Decisão aplicada:** 5 rios principais com **classe 100 m**; 5 cursos
+pequenos **sem classe APP**, com buffer **25 m exploratório** (não legal).
+Nenhum 30 m ou 50 m legal. R10 (Estrela) não teve água detectada.
 
 ## Arquivos
 
 | Arquivo | Conteúdo |
 |---|---|
 | `reaches_input.gpkg` | 10 linhas de entrada (BCRS25), EPSG:31982; camada `reaches_input` |
-| `poc_geometria_bcrs25.gpkg` | saída: `reaches`, `channel`, `buffer`, `buffer_left`, `buffer_right`, `validation_points`, `validation_profiles` |
-| `poc_geometria_bcrs25.csv` | 10 trechos: largura medida, classe, datas, erro e status |
-| `poc_geometria_bcrs25.json` | método, fontes, cenas S2, resultados e limitações |
-| `figura_poc_geometria_bcrs25.png` | 10 painéis + 3 pontos de validação |
-| `build_poc.py` | pipeline S2 → canal → largura → classe → buffer → validação PAN |
+| `poc_geometria_bcrs25.gpkg` | `reaches`, `channel`, `buffer`, `buffer_left`, `buffer_right`, `validation_points`, `validation_profiles` |
+| `poc_geometria_bcrs25.csv` | 10 trechos: largura, classe (100 m ou vazio), buffer, status, validação do dono |
+| `poc_geometria_bcrs25_validacao_dono.csv` | teste 2 m independente: Taquari 2,0/20; Antas 2,0/35; Castelhano 107/123 |
+| `poc_geometria_bcrs25.json` | método, fontes, cenas, resultados, `validation_owner`, limitações |
+| `figura_poc_geometria_bcrs25.png` | 10 painéis; verde = 100 m legal, laranja tracejado = 25 m exploratório |
+| `build_poc.py` | pipeline S2 → canal → largura → classe/buffer → validação PAN |
 | `fetch_bcrs.py` | gera `reaches_input.gpkg` a partir do shapefile BCRS25 |
+| `verify_poc.py` | verificação read-only usada como prova Atesto |
 
 ## Dados externos (não versionados)
 
@@ -25,8 +32,8 @@ spec v6 [`docs/v6/00-spec.md`](../../docs/v6/00-spec.md).
 - **Sentinel-2 L2A** — 2026-08-01, Planetary Computer STAC (Copernicus).
 - **CBERS-4A/WPM PAN 2 m** — 2026-07-19, cena
   `CBERS_4A_WPM_20260719_207_150_L4`, INPE BDC STAC (CC BY 4.0).
-  As janelas PAN de 2 m usadas na validação são `pan_lajeado.npy`,
-  `pan_forqueta.npy`, `pan_jacare.npy` (não versionadas; ~2–3 MB cada).
+  As janelas PAN de 2 m usadas na validação do worker são `pan_lajeado.npy` e
+  `pan_forqueta.npy` (não versionadas; ~2–3 MB cada).
 
 ## Rodar
 
@@ -45,19 +52,25 @@ python fetch_bcrs.py --raw-dir /caminho/para/poc-geometria-bcrs25
 python build_poc.py \
   --raw-dir /caminho/para/poc-geometria-bcrs25 \
   --pan-dir /caminho/para/poc-geometria-bcrs25/work
+
+# 4) verificação e gate
+python verify_poc.py
+atesto check --slug poc-geometria-bcrs25
 ```
 
 Sem as janelas PAN, rode `--skip-validation` para gerar só as camadas e a
-figura; os números de validação do JSON/CSV não serão recalculados.
+figura; os números de validação do worker não serão recalculados. O teste 2 m
+do dono é incorporado como números fornecidos em `poc_geometria_bcrs25_validacao_dono.csv`.
 
 ## Leitura dos resultados
 
-- 5 principais: largura medida 72–189 m → classe **100 m**.
-- 5 pequenos: largura medida 28–40 m → classe **50 m**; R10 é parcial.
-- **Nenhum 30 m**; `larguraMed` não foi usado para classe.
-- Validação PAN 2 m: mediana 6,0 m (R01), 9,1 m (R04) e 15,1 m (R06); máximo
-  15,1 / 17,0 / 41,4 m. O aceite estrito no máximo não foi cumprido; ver a
-  decisão de fallback no relatório.
+- 5 principais: largura medida 72–189 m → **classe 100 m**.
+- 5 pequenos: 4 máscaras fragmentadas (0,23–1,23 ha) + 1 sem água → **sem
+  classe APP**; buffer 25 m exploratório.
+- **Nenhum 30 m ou 50 m legal**; `larguraMed` não foi usado para classe.
+- Teste do dono: Taquari 2,0/20 e Antas 2,0/35 aprovados; Castelhano
+  107/123 falhou.
+- Validação do worker: Taquari 6,0/15,1 m; Forqueta 9,1/17,0 m (mediana/máximo).
 
 ## Atesto
 
@@ -70,13 +83,13 @@ atesto proof poc-geometria-bcrs25 -- \
   /tmp/opencode/poc-venv/bin/python v2_validation/poc-geometria-bcrs25/verify_poc.py
 atesto review poc-geometria-bcrs25 --head HEAD --verdict APPROVED \
   --reviewer "DeepSeek V4.1 Flash (worker)" \
-  --intent "PoC BCRS25: 10 trechos, 3+1 validações PAN, fallback conservador"
+  --intent "PoC BCRS25: 5x100 m, 5 pequenos sem classe, buffer 25 m exploratório"
 atesto check --slug poc-geometria-bcrs25
 ```
 
-`verify_poc.py` é read-only: confere 10 reaches/channel/buffer/left/right,
-classes 5×100 m e 5×50 m (nenhum 30 m), 4 pontos de validação (3 primários +
-R09) e os números de erro. Não refaz a aquisição S2/PAN.
+`verify_poc.py` é read-only: confere 5×100 m + 5 sem classe, buffers 100/25 m,
+ausência de 30/50 m legais, 2 validações do worker e os 3 números do teste do
+dono. Não refaz a aquisição S2/PAN.
 
 ## Privacidade / licença
 

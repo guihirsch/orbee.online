@@ -1,20 +1,19 @@
-# Spec v6 — geometria do canal, APP legal e incerteza (candidata)
+# Spec v6 — geometria do canal, APP e incerteza (candidata)
 
-**Status:** rascunho para revisão (PoC concluído; não congelado).
-**Base:** branch `guihirsch/poc-geometria-bcrs25` · **PoC:**
-[`poc-geometria-bcrs25.md`](poc-geometria-bcrs25.md) · **Issue guarda-chuva:**
-#31 (v6 — regeneração, S1/EVI no escore e APP legal).
+**Status:** decisão técnica da Fase 1 aplicada ao PoC; v6 não congelada.
+**Base:** branch `guihirsch/poc-geometria-bcrs25` · **Decisão de geometria:**
+[`geometria.md`](geometria.md) (branch `docs/v6-geometria`, commit `ba8b1cb0`)
+· **PoC:** [`poc-geometria-bcrs25.md`](poc-geometria-bcrs25.md) · **Issue
+guarda-chuva:** #31.
 
-Esta spec cobre **apenas** a geometria do canal e a classe de APP. Ela não
-altera pesos, bandas, confiança, priorização, mapa público, frontend, deploy,
-DNS/TLS ou o método de priorização. O escopo da v6 continua o do #31; este
-documento é o componente de geometria/APP que o PoC testou.
+Esta spec cobre **apenas** a geometria do canal e a classe de APP. Não altera
+pesos, bandas, confiança, priorização, mapa público, frontend, deploy, DNS/TLS
+ou o método de priorização.
 
-## 1. Mudança de base
+## 1. Base de hidrografia
 
-A hidrografia primária passa a ser a **BCRS25** (Base Cartográfica do Estado
-do Rio Grande do Sul, 1:25.000, SEMA/FEPAM), substituindo a 1:50.000
-(UFRGS/DSG) na geometria. A BCRS25 é aberta para consulta e cobre o Estado.
+A hidrografia primária é a **BCRS25** (Base Cartográfica do Estado do Rio
+Grande do Sul, 1:25.000, SEMA/FEPAM), no lugar da 1:50.000 (UFRGS/DSG).
 
 | Item | BCRS25 |
 |---|---|
@@ -25,38 +24,58 @@ do Rio Grande do Sul, 1:25.000, SEMA/FEPAM), substituindo a 1:50.000
 | CRS | SIRGAS 2000, coordenadas geográficas |
 | Acurácia | PEC classe C; erro médio admitido de 20 m na escala |
 | Licença | Termo de Compromisso de Uso SEMA-RS: uso em projetos, vedada comercialização sem autorização, crédito obrigatório |
-| Limitação | linha pode seguir a margem, não o eixo; `larguraMed` não é calha |
+| Limitação | a linha pode seguir a margem, não o eixo; `larguraMed` não é calha |
 
-A BCRS25 fornece a **linha** (`Trecho_Drenagem`) e o nome do rio. Ela **não**
-fornece o polígono do canal nem a largura da calha. O polígono e a largura
-vêm de máscara de água em imagem (Sentinel-2 L2A 10 m; CBERS-4A como segunda
-opção) e o buffer é aplicado a partir do **polígono**, não da linha.
+A BCRS25 fornece a **linha** (`Trecho_Drenagem`) e o nome do rio. O polígono
+do canal, a largura e o buffer vêm da máscara de água em imagem (Sentinel-2
+L2A 10 m; CBERS-4A como segunda opção), não da linha e não do `larguraMed`.
 
-## 2. Máscara de água e polígono do canal
+## 2. Decisão de escopo (dono, 2026-12-07)
+
+1. **Só a classe de 100 m nos rios principais.** Os 5 trechos grandes medidos
+   têm 72–189 m de largura mediana (o documento de decisão cita 72–235 m
+   incluindo máximos locais), dentro da faixa 50–200 m do art. 4º, I.
+2. **Cursos pequenos (< 50 m) ficam sem classe APP.** A máscara de 10 m não
+   mede a largura de forma contínua: 4 pequenos produziram máscara
+   fragmentada (0,23–1,23 ha) e 1 não teve água detectada. **Não** se aplica
+   classe de 30 m nem de 50 m.
+3. **Buffer pequeno é exploratório.** Onde há polígono, aplica-se um buffer
+   de **25 m** apenas para visualização/exploração; ele **não é faixa legal**
+   e não entra em cálculo de APP. O valor 25 m foi escolhido por não
+   coincidir com nenhuma classe da tabela legal (30/50/100/200/500 m).
+4. **Gargalos** só são reportados acima de ~50 m; abaixo disso o erro de
+   geometria domina.
+5. **Incerteza declarada por trecho**, com a origem (máscara 10 m, 8 m ou
+   2 m).
+
+O documento [`geometria.md`](geometria.md) registra a decisão e o teste 2 m
+independente; esta spec e o PoC o aplicam.
+
+## 3. Máscara e polígono do canal
 
 Para cada trecho (2–4 km ao longo da linha BCRS25):
 
 1. **Sentinel-2 L2A** 10 m, estação seca (jun–ago), cena sem nuvem
-   (2024–2026). Máscara de nuvem/sombra pela `SCL` (válidos: 4, 5, 6, 7).
+   (2024–2026). Nuvem/sombra pela `SCL` (válidos: 4, 5, 6, 7).
 2. **MNDWI** = `(B03 − B11) / (B03 + B11)` e **NDWI** =
    `(B03 − B08) / (B03 + B08)`. Água = `MNDWI > 0` **ou** `NDWI > 0,05`
-   (limiar único, documentado; ver a sensibilidade no relatório do PoC).
+   (limiar único, documentado).
 3. Limpeza morfológica (fechamento/abertura de 1 pixel), remoção de
    componentes < 0,1 ha e seleção dos componentes que intersectam o corredor
-   do trecho (100 m para rio principal, 60 m para pequeno).
-4. Preenchimento de buracos, vetorização e recorte ao corredor do trecho
-   (350 m para principal, 150 m para pequeno). Um polígono (Polygon ou
-   MultiPolygon) por trecho; a linha BCRS25 não é usada como eixo.
+   do trecho (100 m principal, 60 m pequeno).
+4. Preenchimento de buracos, vetorização e recorte ao corredor (350 m
+   principal, 150 m pequeno). Um polígono por trecho; quando não há água, o
+   trecho fica com `status_geom="sem_agua"` e sem polígono.
 
 O polígono é a **calha detectada**, não a planície. Se a máscara incluir
-espelho d'água/lago conectado, o recorte e a mediana da largura devem
-declarar a cauda; o campo `status_geom` marca `cauda_longa`.
+espelho d'água/lago conectado, o recorte e a mediana da largura declaram a
+cauda (`cauda_longa`).
 
-## 3. Largura medida
+## 4. Largura medida
 
 A largura representativa é a **mediana de 2 × distância medial** no polígono
 da calha, amostrada no esqueleto (pixels de 10 m), excluindo 60 m nas
-extremidades. Também se calcula `área / comprimento` como conferência.
+extremidades. `área / comprimento` é a conferência.
 
 - Reportar mediana, média, p10, p90, mínimo, máximo e `n` de perfis.
 - **Não usar `larguraMed`** da BCRS25 para classe: no Taquari ele registra
@@ -64,38 +83,30 @@ extremidades. Também se calcula `área / comprimento` como conferência.
 - A linha BCRS25 pode correr sobre a margem; a largura e o buffer não podem
   ser derivados dela por `largura/2 + faixa`.
 
-## 4. Classe de APP (Lei 12.651/2012, art. 4º, I)
+## 5. Classe de APP (Lei 12.651/2012, art. 4º, I)
 
-A classe é aplicada pela **largura medida** (mediana), com limites
-semiabertos; no limite exato vale a classe de faixa maior:
+Tabela legal, mostrada para contexto:
 
 | Largura do leito (m) | Faixa mínima (m) |
 |---|---|
 | `< 10` | 30 |
 | `10 a < 50` | 50 |
-| `50 a < 200` | 100 |
+| `50 a < 200` | **100** |
 | `200 a < 600` | 200 |
 | `>= 600` | 500 |
 
-Regras:
+**No escopo desta decisão, só a linha de 100 m é usada** (5 principais,
+72–189 m). As classes de 30 m e 50 m não são aplicadas aos pequenos. Se um
+trecho principal medir fora de 50–200 m, ele sai do escopo de 100 m e a
+classe legal é recalculada/declarada; não se força 100 m.
 
-- Se a largura varia, a **mediana** define a classe; o range p10–p90 e a
-  incerteza ficam declarados. Se o range p10–p90 cruzar um limite, o
-  relatório registra a classe alternativa e o risco, mas o buffer usa a
-  classe da mediana; no limite exato (mediana = 10, 50, 200 ou 600 m), vale
-  a classe maior.
-- **30 m fixo está aposentado.** Nenhum trecho do PoC usou 30 m.
-- Em rio pequeno com polígono instável/cobertura baixa, **não prometer 30 m**:
-  usar a classe de 50 m e declarar a incerteza; se a largura medida for
-  < 10 m mas o polígono não for confiável, a classe fica indefinida e o
-  trecho sai do cálculo operacional até validação de campo.
-
-## 5. Buffer pelas duas margens
+## 6. Buffer pelas duas margens
 
 O buffer é calculado a partir do **polígono do canal**:
 
-```
-buffer = channel_polygon.buffer(classe_app_m)
+```text
+principal: buffer = channel_polygon.buffer(100 m)          # classe legal
+pequeno:   buffer = channel_polygon.buffer(25 m)           # exploratório, não legal
 buffer_left/right = buffer.difference(channel_polygon), dividido pela
                     linha de centro do polígono
 ```
@@ -103,12 +114,14 @@ buffer_left/right = buffer.difference(channel_polygon), dividido pela
 - Não usar buffer fixo de 30 m.
 - Não usar buffer de centroline (`largura/2 + faixa`) quando a linha não é o
   eixo.
+- No principal, `buffer` é a classe legal de 100 m. No pequeno, `buffer` é
+  **exploratório** e carrega `classe_app_m=NULL` e
+  `buffer_tipo="exploratorio_25m_nao_legal"`.
 - Entregar `buffer` (as duas margens, incluindo o canal) e, quando a divisão
-  for possível, `buffer_left` e `buffer_right` (a faixa fora do canal).
-- Se a divisão esquerda/direita falhar, manter `buffer` com `side="both"` e
-  declarar `split_status`.
+  for possível, `buffer_left` e `buffer_right`; se falhar, manter `buffer`
+  com `side="both"` e declarar `split_status`.
 
-## 6. Incerteza declarada
+## 7. Incerteza declarada
 
 | Fonte | Incerteza | Efeito |
 |---|---|---|
@@ -117,33 +130,40 @@ buffer_left/right = buffer.difference(channel_polygon), dividido pela
 | Composição/SCL | nuvem residual, sombra | falsos negativos em rio estreito |
 | Data S2 × data CBERS | 13 dias no PoC | nível do rio e posição da margem |
 | PAN 2 m (validação) | 2 m + Otsu | erro de margem medido |
-| BCRS25 `larguraMed` | não é calha | **não usar** |
+| Pequenos | máscara fragmentada/sem água | **sem classe APP**; buffer 25 m exploratório |
 
-O aceite do PoC é **erro de margem < 15 m**, reportado como mediana, média,
-p90 e máximo. O resultado medido (R01/R04/R06) e a decisão de fallback estão
-no [relatório do PoC](poc-geometria-bcrs25.md). A spec não declara o aceite
-como cumprido: o PoC mostra que ele vale para a mediana dos canais maiores,
-é marginal no Forqueta e falha no arroio pequeno.
+**Teste 2 m independente do dono** (documento de decisão):
 
-## 7. O que muda em relação à v5
+| Trecho | Largura aprox. | Mediana | p90 | Resultado |
+|---|---:|---:|---:|---|
+| Taquari | ~200 m | 2,0 m | 20 m | aprovado |
+| Antas | ~140 m | 2,0 m | 35 m | aprovado |
+| Castelhano | ~36 m | 107 m | 123 m | **falhou** |
+
+O teste confirma: a máscara de 10 m reproduz a margem nos rios largos e perde
+o canal nos pequenos. O PoC do worker tem uma validação própria (Taquari
+6,0 m de mediana/15,1 m de máximo; Forqueta 9,1/17,0 m), consistente com o
+teste do dono: mediana dentro de 15 m nos grandes, máximo marginal, pequenos
+fora.
+
+## 8. O que muda em relação à v5
 
 | v5 | v6 (esta spec) |
 |---|---|
 | buffer `largura/2 + faixa` a partir da linha central | buffer a partir do polígono do canal, por margem |
-| fallback fixo de 200 m sem largura | sem fallback fixo de 30/200 m; classe pela largura medida e incerteza |
+| fallback fixo de 200 m sem largura | sem fallback fixo; classe 100 m nos grandes, sem classe nos pequenos |
 | largura do OSM/`width` | largura medida em máscara S2/CBERS |
 | `larguraMed` da BCRS25 poderia entrar como largura | `larguraMed` aposentado para classe |
-| "30 m fixo" em trechos sem largura | 30 m só se a largura medida e o polígono forem confiáveis; no PoC, nunca |
+| "30 m fixo" em trechos sem largura | 30 m nunca usado; 50 m não usado como classe legal nos pequenos |
 
-## 8. Fora de escopo / pendências
+## 9. Fora de escopo / pendências
 
-- Integração no build publicado, mapa, frontend e deploy: **fora** desta
-  etapa; nada foi alterado ou publicado.
+- Integração no build publicado, mapa, frontend e deploy: **fora**; nada foi
+  alterado ou publicado.
 - Priorização, pesos, bandas, confiança e sensibilidade: **inalterados**.
-- Pequenos (< 50 m): o S2 10 m não resolve de forma contínua; a decisão
-  conservadora do PoC é declarar a limitação, usar 50 m onde há polígono e
-  não prometer 30 m. Validação de campo e/ou PAN sistemático continua
-  pendente.
+- Pequenos (< 50 m): sem classe APP; testar 2 m em uma amostra de 10 cursos
+  pequenos e/ou validação de campo. Resolver a faixa 40–60 m, onde 50↔100 m
+  muda a área em 2×.
 - Licença da BCRS25: Termo de Compromisso de Uso; verificar com o time antes
   de redistribuir a base ou derivados em produto público.
 - A spec v6 completa (regeneração, S1/EVI, APP legal no crosscheck CAR)

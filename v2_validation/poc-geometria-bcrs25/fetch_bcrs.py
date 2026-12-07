@@ -34,11 +34,11 @@ REACHES = [
     ("R03", "Rio das Antas", 431500, 6781500, 4.0, "principal", "Antas (âncora)"),
     ("R04", "Rio Forqueta", 402075, 6746355, 4.0, "principal", "Forqueta (âncora)"),
     ("R05", "Rio Taquari", 403259, 6726189, 4.0, "principal", "Taquari — Bom Retiro do Sul"),
-    ("R06", "Arroio Jacaré", 411851, 6770306, 2.0, "pequeno", "Arroio Jacaré — trecho 1"),
-    ("R07", "Arroio Forquetinha", 393287, 6749797, 2.0, "pequeno", "Arroio Forquetinha — trecho 1"),
-    ("R08", "Arroio Jacaré", 413519, 6768596, 2.0, "pequeno", "Arroio Jacaré — trecho 2"),
-    ("R09", "Arroio Forquetinha", 385191, 6754572, 2.0, "pequeno", "Arroio Forquetinha — trecho 2"),
-    ("R10", "Arroio Forquetinha", 399391, 6746292, 2.0, "pequeno", "Arroio Forquetinha — trecho 3 (parcial)"),
+    ("R06", "Arroio Boa Vista", 425670, 6740443, 2.0, "pequeno", "Arroio Boa Vista"),
+    ("R07", "Arroio Coqueiro", 403997, 6774386, 2.0, "pequeno", "Arroio Coqueiro"),
+    ("R08", "Arroio Castelhano", 390922, 6725505, 2.5, "pequeno", "Arroio Castelhano"),
+    ("R09", "Arroio da Seca", 423385, 6752672, 2.0, "pequeno", "Arroio da Seca"),
+    ("R10", "Arroio Estrela", 418412, 6735602, 2.0, "pequeno", "Arroio Estrela"),
 ]
 BBOX = (-52.4, -30.0, -51.4, -29.0)
 

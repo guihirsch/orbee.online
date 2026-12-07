@@ -9,12 +9,13 @@ Método (detalhado em docs/v6/poc-geometria-bcrs25.md):
      corredor do trecho, buracos preenchidos;
   3. polígono do canal = união dos componentes, recortada ao corredor;
   4. largura = 2 x distância medial no polígono (pixels de 10 m), mediana;
-  5. classe = art. 4º, I da Lei 12.651/2012 pela largura medida;
-  6. buffer = polígono do canal .buffer(classe), com buffer_left/right
-     separados pela linha de centro do polígono;
-  7. validação em 3 pontos com CBERS-4A/WPM PAN 2 m (2026-07-19):
-     máscara PAN por Otsu, recortada ao polígono S2 + 40 m; erro = diferença
-     das distâncias perpendicularmente à linha de centro, por margem.
+  5. classe: só 100 m nos 5 principais (largura 50-200 m); os 5 pequenos
+     ficam SEM classe APP (30/50 m não são mensuráveis em 10 m);
+  6. buffer: principal .buffer(100 m) legal; pequeno .buffer(25 m) apenas
+     exploratório, com buffer_left/right separados pela linha de centro;
+  7. validação: teste 2 m independente do dono (Taquari 2,0/20;
+     Antas 2,0/35; Castelhano 107/123) + validação local do worker com
+     CBERS-4A/WPM PAN 2 m (2026-07-19) em Taquari/Forqueta.
 
 Entradas externas (não versionadas; ver README):
   - BCRS25: http://ww2.fepam.rs.gov.br/bcrs25/Secao_1_Hidrografia.zip
@@ -62,6 +63,7 @@ S2_SCL_VALID = (4, 5, 6, 7)  # vegetação, solo exposto, água, não classifica
 THR_MNDWI = 0.0
 THR_NDWI = 0.05
 MIN_WATER_HA = 0.10
+EXPLORATORY_BUFFER_M = 25.0
 
 CBERS_SCENE = "CBERS_4A_WPM_20260719_207_150_L4"
 CBERS_DATE = "2026-07-19"
@@ -127,12 +129,20 @@ PAN_WINDOWS = {
              "val_point": (407958.0, 6745650.0)},
     "R04": {"path": "pan_forqueta.npy", "cx": 401800.0, "cy": 6746400.0, "size": 1000,
              "val_point": (401168.0, 6746452.0)},
-    "R06": {"path": "pan_jacare.npy", "cx": 412400.0, "cy": 6769500.0, "size": 1000,
-             "val_point": (411593.0, 6770444.0), "primary": True},
-    # teste extra (segundo pequeno), não faz parte dos 3 pontos principais
-    "R09": {"path": "pan_forquetinha2.npy", "cx": 385191.0, "cy": 6754572.0, "size": 1000,
-             "val_point": (384600.0, 6754900.0), "primary": False},
 }
+
+# Teste 2 m independente do dono (não reexecutado aqui; números fornecidos).
+VALIDATION_OWNER = [
+    {"id": "R01", "trecho": "Taquari (canal ~200 m)", "largura_aprox_m": 200,
+     "mediana_m": 2.0, "p90_m": 20.0, "resultado": "aprovado",
+     "fonte": "teste 2 m independente do dono"},
+    {"id": "R03", "trecho": "Antas (canal ~140 m)", "largura_aprox_m": 140,
+     "mediana_m": 2.0, "p90_m": 35.0, "resultado": "aprovado",
+     "fonte": "teste 2 m independente do dono"},
+    {"id": "R08", "trecho": "Castelhano (canal ~36 m)", "largura_aprox_m": 36,
+     "mediana_m": 107.0, "p90_m": 123.0, "resultado": "falhou",
+     "fonte": "teste 2 m independente do dono"},
+]
 
 
 # ---------------------------------------------------------------- helpers
@@ -434,6 +444,17 @@ def margin_errors(line, poly_s2, poly_pan, pan_bounds, step=50.0, half_len=600.0
     return rows
 
 
+def clean_json(obj):
+    """Troca NaN/Inf por null para JSON válido."""
+    if isinstance(obj, float) and not math.isfinite(obj):
+        return None
+    if isinstance(obj, dict):
+        return {k: clean_json(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [clean_json(v) for v in obj]
+    return obj
+
+
 def summarize_errors(rows):
     if not rows:
         return None
@@ -485,59 +506,86 @@ def main():
                              dtype="uint8", all_touched=True).astype(bool)
         mask = water_mask(arr, corridor, min_px=max(3, int(MIN_WATER_HA * 10000 / (pixel_m ** 2))))
         poly = mask_to_poly(mask, transform)
+        if poly is not None and not poly.is_empty:
+            poly = poly.intersection(line.buffer(350.0 if is_main else 150.0))
         if poly is None or poly.is_empty:
-            raise RuntimeError(f"{rid}: máscara vazia")
-        poly = poly.intersection(line.buffer(350.0 if is_main else 150.0))
-        if poly.is_empty:
-            raise RuntimeError(f"{rid}: polígono vazio após recorte")
-        # largura: rasteriza o polígono recortado na grade S2
-        mask2 = rasterize([(poly, 1)], out_shape=arr.shape[1:], transform=transform,
-                          fill=0, dtype="uint8").astype(bool)
-        ws = width_stats(mask2, transform, line, pixel_m)
-        if ws is None:
-            raise RuntimeError(f"{rid}: sem perfis de largura")
-        coverage = reach_coverage(line, poly)
-        area_over_len = float(poly.area / line.length)
-        stability = []
-        if coverage < 0.5:
-            stability.append("parcial")
-        if ws["n"] < 30:
-            stability.append("baixo_suporte")
-        if ws["p90"] > 3.0 * ws["median"]:
-            stability.append("cauda_longa")
-        status_geom = "+".join(stability) if stability else "estavel"
+            poly = None
 
-        class_m = app_class(ws["median"])
-        class_rule = "largura_medida"
-        if class_m == 30:
-            # nunca prometer 30 m nos pequenos neste PoC
-            class_m = 50
-            class_rule = "fallback_conservador_sem_30m"
-
-        buf, left, right, split_status = split_buffer(poly, class_m, line)
+        # --- classes e buffers (decisão do dono: só 100 m nos grandes;
+        #     pequenos sem classe APP, buffer 25 m apenas exploratório)
+        if poly is None:
+            ws = None
+            coverage = 0.0
+            area_over_len = 0.0
+            status_geom = "sem_agua"
+            class_m = None
+            class_rule = "sem_classe_10m"
+            buffer_m = EXPLORATORY_BUFFER_M
+            buffer_tipo = "sem_agua"
+            buf = left = right = None
+            split_status = "sem_agua"
+        else:
+            mask2 = rasterize([(poly, 1)], out_shape=arr.shape[1:], transform=transform,
+                              fill=0, dtype="uint8").astype(bool)
+            ws = width_stats(mask2, transform, line, pixel_m)
+            coverage = reach_coverage(line, poly)
+            area_over_len = float(poly.area / line.length)
+            stability = []
+            if coverage < 0.5:
+                stability.append("parcial")
+            if ws is not None and ws["n"] < 30:
+                stability.append("baixo_suporte")
+            if ws is not None and ws["p90"] > 3.0 * ws["median"]:
+                stability.append("cauda_longa")
+            status_geom = "+".join(stability) if stability else "estavel"
+            if is_main:
+                legal = app_class(ws["median"]) if ws else None
+                if legal == 100:
+                    class_m = 100
+                    class_rule = "100m_escopo_conservador"
+                else:
+                    class_m = legal
+                    class_rule = f"fora_do_escopo_100m_classe_{legal}"
+                    status_geom += "+fora_do_escopo_100m"
+                buffer_m = 100.0
+                buffer_tipo = "classe_100m_legal"
+            else:
+                class_m = None
+                class_rule = "sem_classe_10m"
+                buffer_m = EXPLORATORY_BUFFER_M
+                buffer_tipo = "exploratorio_25m_nao_legal"
+            if ws is None:
+                status_geom += "+sem_perfis"
+                buf = left = right = None
+                split_status = "sem_perfis"
+            else:
+                buf, left, right, split_status = split_buffer(poly, buffer_m, line)
 
         s2_ids = [i.id for i in items]
         s2_used[rid] = s2_ids
         channel_rows.append({
             "id": rid, "nome": nome, "tipo": tipo, "label": r["label"],
-            "geometry": poly, "area_ha": round(poly.area / 10000.0, 2),
+            "classe_app_m": class_m, "geometry": poly,
+            "area_ha": round(poly.area / 10000.0, 2) if poly is not None else 0.0,
             "coverage": round(coverage, 3), "status_geom": status_geom,
         })
         reach_rows.append({
             "id": rid, "nome": nome, "tipo": tipo, "label": r["label"],
             "length_km": round(line.length / 1000.0, 2),
-            "largura_mediana_m": round(ws["median"], 1),
-            "largura_media_m": round(ws["mean"], 1),
-            "largura_p10_m": round(ws["p10"], 1),
-            "largura_p90_m": round(ws["p90"], 1),
-            "largura_min_m": round(ws["min"], 1),
-            "largura_max_m": round(ws["max"], 1),
-            "n_perfis": ws["n"],
-            "area_ha": round(poly.area / 10000.0, 2),
+            "largura_mediana_m": round(ws["median"], 1) if ws else None,
+            "largura_media_m": round(ws["mean"], 1) if ws else None,
+            "largura_p10_m": round(ws["p10"], 1) if ws else None,
+            "largura_p90_m": round(ws["p90"], 1) if ws else None,
+            "largura_min_m": round(ws["min"], 1) if ws else None,
+            "largura_max_m": round(ws["max"], 1) if ws else None,
+            "n_perfis": ws["n"] if ws else 0,
+            "area_ha": round(poly.area / 10000.0, 2) if poly is not None else 0.0,
             "area_sobre_comprimento_m": round(area_over_len, 1),
             "cobertura_poligono": round(coverage, 3),
             "classe_app_m": class_m,
             "classe_regra": class_rule,
+            "buffer_m": buffer_m,
+            "buffer_tipo": buffer_tipo,
             "status_geom": status_geom,
             "split_status": split_status,
             "data_s2": "2026-08-01",
@@ -547,18 +595,20 @@ def main():
             "geometry": line,
         })
         buffer_rows.append({
-            "id": rid, "nome": nome, "tipo": tipo, "classe_app_m": class_m,
+            "id": rid, "nome": nome, "tipo": tipo,
+            "classe_app_m": class_m, "buffer_m": buffer_m, "buffer_tipo": buffer_tipo,
             "side": "both", "split_status": split_status,
-            "area_ha": round(buf.area / 10000.0, 2), "geometry": buf,
+            "area_ha": round(buf.area / 10000.0, 2) if buf is not None else 0.0,
+            "geometry": buf,
         })
-        if left is not None:
-            left_rows.append({"id": rid, "nome": nome, "classe_app_m": class_m,
-                              "side": "left", "area_ha": round(left.area / 10000.0, 2),
-                              "geometry": left})
-        if right is not None:
-            right_rows.append({"id": rid, "nome": nome, "classe_app_m": class_m,
-                               "side": "right", "area_ha": round(right.area / 10000.0, 2),
-                               "geometry": right})
+        for side, g in (("left", left), ("right", right)):
+            rows = left_rows if side == "left" else right_rows
+            rows.append({
+                "id": rid, "nome": nome, "classe_app_m": class_m,
+                "buffer_m": buffer_m, "buffer_tipo": buffer_tipo,
+                "side": side, "area_ha": round(g.area / 10000.0, 2) if g is not None else 0.0,
+                "geometry": g,
+            })
 
         # RGB para figura (downsample)
         b2 = arr.sel(band="B02").astype(float).values
@@ -579,13 +629,17 @@ def main():
             "rgb": rgb,
             "extent": (float(xs.min()), float(xs.max()), float(ys.min()), float(ys.max())),
             "line": line, "poly": poly, "buf": buf,
-            "left": left, "right": right,
-            "class_m": class_m, "width": ws["median"], "status": status_geom,
+            "left": left, "right": right, "kind": tipo,
+            "class_m": class_m, "width": ws["median"] if ws else None,
+            "status": status_geom, "buffer_m": buffer_m,
         }
-        print(f"{rid} {nome[:22]:22s} w={ws['median']:6.1f} m class={class_m:3d} "
-              f"cov={coverage:.2f} n={ws['n']:4d} {status_geom} split={split_status}", flush=True)
+        w_txt = f"{ws['median']:6.1f}" if ws else "  n/a "
+        c_txt = f"{class_m:3d}" if class_m is not None else "  —"
+        print(f"{rid} {nome[:22]:22s} w={w_txt} m class={c_txt} "
+              f"buf={buffer_m:.0f} cov={coverage:.2f} n={ws['n'] if ws else 0:4d} "
+              f"{status_geom} split={split_status}", flush=True)
 
-    # ------------------------------------------------------------ validation
+    # ------------------------------------------------------------ validation (worker, PAN local)
     val_points, val_profiles = [], []
     if not args.skip_validation:
         for rid, cfg in PAN_WINDOWS.items():
@@ -606,7 +660,6 @@ def main():
             vp = Point(cfg["val_point"])
             pan_bounds = (cfg["cx"] - size, cfg["cy"] - size, cfg["cx"] + size, cfg["cy"] + size)
             rows = margin_errors(line, poly, poly_pan, pan_bounds, step=50.0, half_len=600.0)
-            # segmento de 300 m em torno do ponto de margem nítida
             keep = [x for x in rows if math.hypot(x["px"] - vp.x, x["py"] - vp.y) <= 150.0]
             summ = summarize_errors(keep)
             if summ is None:
@@ -618,7 +671,7 @@ def main():
             val_profiles.extend(rows)
             val_points.append({
                 "id": rid, "nome": row["nome"], "tipo": row["tipo"],
-                "primary": bool(cfg.get("primary", True)),
+                "fonte": "PoC (worker)",
                 "largura_mediana_m": row["largura_mediana_m"],
                 "classe_app_m": row["classe_app_m"],
                 "erro_mediana_m": round(summ["median"], 1),
@@ -647,10 +700,8 @@ def main():
     gpd.GeoDataFrame(reach_rows, crs=31982).to_file(out_gpkg, driver="GPKG", layer="reaches")
     gpd.GeoDataFrame(channel_rows, crs=31982).to_file(out_gpkg, driver="GPKG", layer="channel")
     gpd.GeoDataFrame(buffer_rows, crs=31982).to_file(out_gpkg, driver="GPKG", layer="buffer")
-    if left_rows:
-        gpd.GeoDataFrame(left_rows, crs=31982).to_file(out_gpkg, driver="GPKG", layer="buffer_left")
-    if right_rows:
-        gpd.GeoDataFrame(right_rows, crs=31982).to_file(out_gpkg, driver="GPKG", layer="buffer_right")
+    gpd.GeoDataFrame(left_rows, crs=31982).to_file(out_gpkg, driver="GPKG", layer="buffer_left")
+    gpd.GeoDataFrame(right_rows, crs=31982).to_file(out_gpkg, driver="GPKG", layer="buffer_right")
     if val_points:
         gpd.GeoDataFrame(val_points, crs=31982).to_file(out_gpkg, driver="GPKG", layer="validation_points")
     if val_profiles:
@@ -658,13 +709,19 @@ def main():
         prof = gpd.GeoDataFrame(val_profiles, geometry=geoms, crs=31982)
         prof.drop(columns=["x0", "y0", "x1", "y1"]).to_file(out_gpkg, driver="GPKG", layer="validation_profiles")
 
-    # CSV
+    # CSV principal (10 trechos) + validação do dono por trecho
     df = pd.DataFrame(reach_rows).drop(columns=["geometry"])
+    owner = {v["id"]: v for v in VALIDATION_OWNER}
+    df["validacao_2m_dono_mediana_m"] = df["id"].map(lambda i: owner.get(i, {}).get("mediana_m"))
+    df["validacao_2m_dono_p90_m"] = df["id"].map(lambda i: owner.get(i, {}).get("p90_m"))
+    df["validacao_2m_dono_resultado"] = df["id"].map(lambda i: owner.get(i, {}).get("resultado"))
     if val_points:
         vp = pd.DataFrame(val_points).drop(columns=["geometry"])
         df = df.merge(vp[["id", "erro_mediana_m", "erro_media_m", "erro_p90_m", "erro_max_m", "aceite_15m"]],
                       on="id", how="left")
     df.to_csv(HERE / "poc_geometria_bcrs25.csv", index=False, encoding="utf-8")
+    pd.DataFrame(VALIDATION_OWNER).to_csv(
+        HERE / "poc_geometria_bcrs25_validacao_dono.csv", index=False, encoding="utf-8")
 
     # JSON
     summary = {
@@ -675,36 +732,47 @@ def main():
             "min_water_ha": MIN_WATER_HA,
             "width": "2 x distância medial no polígono, pixels de 10 m; mediana",
             "class_table": [[None if math.isinf(u) else u, s] for u, s in APP_TABLE],
-            "buffer": "polígono do canal .buffer(classe_app_m), duas margens",
-            "validation": "CBERS-4A/WPM PAN 2 m, Otsu, erro por perfil perpendicular",
+            "class_scope": (
+                "Só a classe de 100 m (canais 50-200 m) é usada nos 5 grandes. "
+                "Os 5 pequenos ficam sem classe APP; o buffer de 25 m é "
+                "exploratório e não é faixa legal (nem 30 m nem 50 m)."
+            ),
+            "buffer": "grandes: polígono .buffer(100 m); pequenos: .buffer(25 m) exploratório",
+            "validation": "CBERS-4A/WPM PAN 2 m, Otsu, erro por perfil perpendicular (worker) + teste 2 m do dono",
             "pan_near_m": PAN_NEAR_M,
         },
         "source": SOURCE,
         "s2_scenes_used": s2_used,
         "reaches": df.to_dict(orient="records"),
         "validation": pd.DataFrame(val_points).drop(columns=["geometry"]).to_dict(orient="records") if val_points else [],
+        "validation_owner": VALIDATION_OWNER,
         "fallback": {
             "decision": (
-                "Grandes (5): classe 100 m pela largura medida (72-189 m); "
-                "robusta a erro de margem de ~20 m. Pequenos (5): classe 50 m "
-                "onde há polígono, sem prometer 30 m; R10 é parcial e os "
-                "pequenos validados no PAN falham (R06 mediana 15,1 m; R09 42,9 m). "
-                "Não há gargalo <10 m declarado."
+                "Grandes (5): apenas classe 100 m pela largura medida (72-189 m); "
+                "robusta a erro de margem de ~20 m. Pequenos (5): sem classe APP "
+                "(30/50 m não são mensuráveis em 10 m); buffer de 25 m apenas "
+                "exploratório, não legal. R10 (Estrela) não teve água detectada."
             ),
+            "small_class": "sem classe APP; buffer 25 m exploratório, não legal",
             "threshold_30m": "não usado em nenhum trecho",
+            "threshold_50m": "não usado como classe legal; 25 m é só exploratório",
         },
         "limitations": [
-            "S2 10 m não resolve de forma contínua os 5 arroios pequenos: o polígono cobre "
-            "apenas parte do trecho (cobertura < 50%) e a largura tem baixo suporte.",
-            "A linha BCRS25 às vezes segue a margem, não o eixo; o centro usado na validação "
-            "é derivado do polígono, não da linha.",
-            "A validação PAN é de 2026-07-19 e o S2 de 2026-08-01 (13 dias): a posição da "
-            "margem inclui variação de nível.",
+            "S2 10 m não resolve de forma contínua os 5 arroios pequenos: 4 têm "
+            "máscara fragmentada e 1 (Estrela) não teve água detectada; por isso "
+            "os pequenos não recebem classe APP.",
+            "A linha BCRS25 às vezes segue a margem, não o eixo; o buffer sai do "
+            "polígono, não da linha.",
+            "A validação PAN do worker é de 2026-07-19 e o S2 de 2026-08-01 "
+            "(13 dias): a posição da margem inclui variação de nível.",
+            "O teste 2 m do dono é independente e cobre Taquari, Antas e "
+            "Castelhano; Castelhano falhou (mediana 107 m, p90 123 m).",
             "A BCRS25 v1.0 tem PEC classe C (erro médio 20 m) e foi extraída de RapidEye 5 m.",
         ],
     }
     (HERE / "poc_geometria_bcrs25.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+        json.dumps(clean_json(summary), ensure_ascii=False, indent=2,
+                   default=str, allow_nan=False), encoding="utf-8")
 
     # ------------------------------------------------------------ figure
     import matplotlib
@@ -714,35 +782,48 @@ def main():
 
     ids = [x["id"] for x in reach_rows]
     fig, axes = plt.subplots(2, 5, figsize=(21, 8.2), constrained_layout=True)
+    owner_pts = {v["id"]: v for v in VALIDATION_OWNER}
     for ax, rid in zip(axes.ravel(), ids):
         p = fig_panels[rid]
         ax.imshow(p["rgb"], extent=p["extent"], origin="upper")
-        for g, color, alpha in [(p["buf"], "#2ca02c", 0.18), (p["poly"], "#1f77b4", 0.45)]:
-            geoms = g.geoms if g.geom_type.startswith("Multi") else [g]
-            for gg in geoms:
+        buf_color = "#2ca02c" if p["kind"] == "principal" else "#ff7f0e"
+        if p["buf"] is not None:
+            for gg in (p["buf"].geoms if p["buf"].geom_type.startswith("Multi") else [p["buf"]]):
                 if gg.geom_type == "Polygon":
                     x, y = gg.exterior.xy
-                    ax.fill(x, y, color=color, alpha=alpha, linewidth=0)
-                    ax.plot(x, y, color=color, lw=0.6)
+                    ax.fill(x, y, color=buf_color, alpha=0.15, linewidth=0)
+                    ax.plot(x, y, color=buf_color, lw=0.6, ls="--" if p["kind"] != "principal" else "-")
+        if p["poly"] is not None:
+            for gg in (p["poly"].geoms if p["poly"].geom_type.startswith("Multi") else [p["poly"]]):
+                if gg.geom_type == "Polygon":
+                    x, y = gg.exterior.xy
+                    ax.fill(x, y, color="#1f77b4", alpha=0.45, linewidth=0)
+                    ax.plot(x, y, color="#1f77b4", lw=0.6)
         ax.plot(*p["line"].xy, color="yellow", lw=0.9)
-        for vp in val_points:
-            if vp["id"] == rid and vp.get("primary", True):
-                ax.plot(vp["geometry"].x, vp["geometry"].y, marker="*", color="red",
-                        ms=12, mec="white", mew=0.5)
+        if rid in owner_pts:
+            pt = p["line"].interpolate(0.5, normalized=True)
+            ax.plot(pt.x, pt.y, marker="*", color="red", ms=12, mec="white", mew=0.5)
         ax.set_xlim(p["extent"][0], p["extent"][1])
         ax.set_ylim(p["extent"][2], p["extent"][3])
         ax.set_aspect("equal")
         ax.set_xticks([]); ax.set_yticks([])
-        ax.set_title(f"{rid} {p['width']:.0f} m → {p['class_m']} m\n{p['status']}", fontsize=8)
+        if p["width"] is None:
+            title = f"{rid} sem água detectada\nsem classe APP"
+        elif p["kind"] == "principal":
+            title = f"{rid} {p['width']:.0f} m → 100 m\n{p['status']}"
+        else:
+            title = f"{rid} {p['width']:.0f} m → sem classe APP\nbuffer 25 m exploratório · {p['status']}"
+        ax.set_title(title, fontsize=8)
     handles = [
         Patch(facecolor="#1f77b4", alpha=0.45, label="polígono do canal (S2)"),
-        Patch(facecolor="#2ca02c", alpha=0.18, label="buffer da classe (2 margens)"),
+        Patch(facecolor="#2ca02c", alpha=0.15, label="buffer 100 m (classe legal)"),
+        Patch(facecolor="#ff7f0e", alpha=0.15, label="buffer 25 m exploratório (sem classe)"),
         plt.Line2D([], [], color="yellow", lw=1, label="linha BCRS25"),
-        plt.Line2D([], [], marker="*", color="red", lw=0, ms=10, label="ponto de validação PAN"),
+        plt.Line2D([], [], marker="*", color="red", lw=0, ms=10, label="validação 2 m (dono)"),
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=9)
+    fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=9)
     fig.suptitle(
-        "PoC geometria do canal e classe de APP — BCRS25 / Sentinel-2 2026-08-01 / CBERS-4A PAN 2026-07-19",
+        "PoC geometria do canal e APP — BCRS25 / Sentinel-2 2026-08-01 / CBERS-4A PAN 2026-07-19",
         fontsize=12)
     fig.savefig(HERE / "figura_poc_geometria_bcrs25.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
