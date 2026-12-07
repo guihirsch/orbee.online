@@ -106,7 +106,7 @@ export default function ReachPanel({
                Escolha um trecho
             </p>
             <p className="mt-2 text-sm text-gray-500">
-               Clique em uma linha do mapa para ver o diagnóstico, a técnica
+               Clique em uma linha do mapa para ver a prioridade, a técnica
                sugerida e como agir.
             </p>
          </div>

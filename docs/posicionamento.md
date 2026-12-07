@@ -1,103 +1,121 @@
 # OrBee — posicionamento
 
-**Versão:** 1.0 · **Data:** 6 dez 2026 · **Status:** aprovado
+**Versão:** 2.0 · **Data:** 6 dez 2026 · **Status:** aprovado
 
 ## 1. Em uma frase
 
-A OrBee é a plataforma aberta que mostra, trecho por trecho, onde a mata ciliar precisa de restauração — e transforma apoio em ação verificável, com método aberto e prova pública.
+A OrBee é a plataforma aberta que mostra, trecho por trecho, onde a restauração da mata ciliar tem mais retorno — com método aberto, incerteza declarada e evidência reprodutível. Começamos pela mata ciliar; as demais florestas vêm depois.
 
-**Tagline:** Ver a bacia. Provar a recuperação.
+**Tagline:** Ver a bacia. Priorizar a ação.
 
 ## 2. Por que existe
 
-Satélite mostra onde olhar; não mostra o que está embaixo do dossel. E quem quer ajudar — pessoa, empresa ou governo — não sabe onde a ajuda vira resultado. A OrBee junta as duas pontas: evidência por trecho e contribuição com recibo.
+Satélite mostra onde olhar; não mostra o que está embaixo do dossel. Campo é caro e lento. A OrBee organiza a decisão: onde agir primeiro, com que incerteza e com qual nível de evidência. A validação de campo é uma camada de parceiros, não uma operação da plataforma.
 
 ## 3. Categoria
 
-Plataforma aberta de evidência e contribuição para a mata ciliar.
+Plataforma aberta de prospecção e priorização florestal. A mata ciliar é a primeira vertical; o motor é desenhado para outras florestas.
 
-O monitoramento é a porta, não o produto inteiro. O produto é confiança: saber o que o número vale e o que a contribuição fez.
+Não é um portal de monitoramento nem um operador de campo. É um motor de decisão: ordena trechos, declara incerteza e deixa a evidência auditável.
 
 ## 4. Princípios
 
-1. **Evidência antes do número.** Nenhum score sem nível de evidência declarado.
-2. **Validade local, método replicável.** O Taquari valida o método; cada bacia declara sua validade.
-3. **Contribuição com prova.** Sem necessidade definida e artefato público, não entra.
-4. **Dado sensível fica no território.** Público é agregado; privado é exceção.
-5. **Sem cripto.** Capacidade de IA é trabalho com artefato, não especulação.
-6. **Público por padrão.** Método, dados públicos e resultados abertos; privacidade onde fere pessoa ou propriedade.
+1. **Evidência antes do número.** Cada trecho declara o nível: prospecção, convergência, campo de parceiro ou campo auditado.
+2. **Priorização, não diagnóstico.** Sem campo, a OrBee diz onde olhar primeiro; não diz o que está acontecendo.
+3. **Método replicável, validade local.** O motor é o mesmo; cada bacia declara sua evidência.
+4. **Contribuição com prova.** Recurso, campo, instituição ou capacidade de IA: tudo aponta para uma necessidade e deixa recibo.
+5. **Dado sensível fica no território.**
+6. **Sem cripto.**
+7. **Foco.** Mata ciliar primeiro; outras florestas depois. Não diluir o lançamento.
 
 ## 5. O que o visitante vê
 
-- `/bacias` como home, sem login.
-- Mapa e seletor de bacias; o Taquari é a primeira.
-- Cada trecho com estado, banda e nível de evidência.
-- Página de evidência da bacia: versão do método, data, impressão digital, testes, status de campo, risco de vazamento, score.
-- Necessidades da bacia: campanhas, kits, trechos, tarefas.
-- Recibo público: quem apoiou, o que foi feito, o que voltou.
+- `/bacias`, sem login.
+- Mapa por trecho, ordenado por prioridade e incerteza.
+- Página de evidência: versão do método, data, impressão digital, benchmark, convergência, status de campo.
+- Necessidades: campanhas de parceiros, kits, dados, tarefas de IA.
+- Recibo público: quem contribuiu, o que foi feito, o que voltou.
 
 ## 6. Escada de evidência
 
-| Nível | O que é | O que pode afirmar |
-|---|---|---|
-| Prospecção | satélite apenas | onde olhar primeiro |
-| Pré-validado | alta resolução, alertas, fotointerpretação | indício forte, ainda não campo |
-| Validado em campo | amostra independente, cega, pré-registrada | acurácia local com incerteza |
-| Diagnóstico auditado | repetição + auditoria independente | diagnóstico com histórico |
+| Nível | O que é | Quem opera | O que pode afirmar |
+|---|---|---|---|
+| Prospecção | satélite apenas | OrBee | onde olhar primeiro |
+| Convergência | benchmark com produtos independentes | OrBee | método robusto, sem verdade de campo |
+| Campo de parceiro | amostra independente do parceiro | parceiro | validade local com incerteza |
+| Campo auditado | repetição + auditoria | parceiro + auditor | diagnóstico local |
 
 Cada bacia publica o nível em que está. Nenhum nível se disfarça de outro.
 
-## 7. Formas de ajudar
+## 7. Escopo
+
+**Primeiro a mata ciliar. Depois as demais florestas.**
+
+- Agora: mata ciliar no Taquari.
+- Depois: mata ciliar em outras bacias.
+- Por último: outras florestas, com unidade e regras próprias.
+
+O motor (imagens, séries, incerteza, benchmark, API) é agnóstico. A vertical ripária (buffer, APP, HAND, trecho) é a primeira configuração. Não force o schema ripário nas outras florestas.
+
+## 8. Formas de ajudar
 
 Detalhe de produto; não usar a lista na manchete.
 
-- **Recurso:** custeia campanha, kit, trecho ou capacidade de IA.
-- **Campo:** voluntário treinado, equipe parceira, logística.
+- **Recurso:** custeia dados, capacidade de IA, kit ou uma campanha de parceiro.
+- **Campo:** parceiro com equipe, drone ou laboratório; a OrBee fornece protocolo e registro.
 - **Instituição:** dados, licença, autorização, política pública.
 - **Capacidade de IA:** tarefas com artefato, gate e crédito.
 
-Regra única: toda contribuição aponta para uma necessidade e deixa um recibo. Contribuição sem artefato não conta.
+Regra: toda contribuição aponta para uma necessidade e deixa recibo. Contribuição sem artefato não conta.
 
-## 8. Para quem
+## 9. Para quem
 
-- **Comitê e prefeitura:** onde investir primeiro, com evidência.
-- **Empresa e fundação:** necessidades reais, recibo e resultado; sem greenwashing.
-- **Pesquisador:** dados, método e código para rerodar.
-- **Morador e voluntário:** uma campanha concreta.
-- **Governo:** MRV aberto para PSA e programas de mata ciliar.
+- **Comitê e prefeitura:** onde investir primeiro, com incerteza.
+- **Empresa e fundação:** priorização rastreável; sem greenwashing.
+- **Pesquisador:** dados, método e benchmark para rerodar.
+- **Parceiro de campo:** protocolo, kit e registro para validar.
+- **Governo:** triagem aberta para PSA e programas florestais.
 
-## 9. O que não é
+## 10. O que não é
 
-- Não é marketplace global de restauração.
-- Não é quadro genérico de bounties.
-- Não é página de doação.
-- Não é mapa de satélite que se diz diagnóstico.
+- Não é operador de campo.
+- Não é diagnóstico sem campo.
+- Não é plataforma de todas as florestas no lançamento.
+- Não é marketplace genérico.
 - Não é cripto.
 - Não é promessa de acurácia universal.
 
-## 10. Replicação
+## 11. Replicação
 
-- Primeira campanha no Taquari: 75 trechos (mínimo 60), protocolo pré-registrado, cego.
-- Novas bacias: validação de transferência de 20–30 trechos (proposta), com critério de passar ou expandir.
-- Versão congelada: mudança de método exige nova evidência; adaptação de parâmetro pré-registrada não.
+- O protocolo de 75 trechos (mínimo 60) fica disponível como kit de parceiro; a OrBee não opera a campanha.
+- Novas bacias: benchmark e convergência primeiro; campo de parceiro quando houver parceiro.
+- Versão congelada: mudança de método exige nova evidência.
 
-## 11. Métricas
+## 12. Métricas
 
-- Custo por trecho verificado.
+- Custo por trecho priorizado.
+- Taxa de convergência e estabilidade do ranking.
 - Tokens por artefato aceito.
-- Percentual de necessidades custeadas com recibo.
+- Parceiros de campo ativos.
 - Níveis de evidência por bacia.
 - Não usar downloads, likes ou seguidores como prova.
 
-## 12. Guia de linguagem
+## 13. Guia de linguagem
 
-**Usar:** prospecção, validado em campo, evidência, trecho, necessidade, recibo, apoio.
+**Usar:** prospecção, priorização, convergência, incerteza, campo de parceiro, mata ciliar, outras florestas.
 
-**Evitar:** diagnóstico sem campo; “o satélite prova”; “doação” (preferir contribuição); “marketplace”; “token” para cripto; “compute” na comunicação geral (usar “capacidade de IA” ou “trabalho de agentes”).
+**Evitar:** diagnóstico sem campo; “o satélite prova”; “acurado”; “todas as florestas” no lançamento; “doação” (preferir contribuição); “marketplace”; “token” para cripto; “compute” na comunicação geral (usar “capacidade de IA”).
 
-## 13. Em aberto
+## 14. Mudança em relação à 1.0
 
-- Nome da página de evidência.
-- “Apoio” fica como palavra da manchete (resolvido em 1.0).
-- Como creditar contribuidores e empresas.
+- A 1.0 tratava a validação de campo como operação da OrBee e usava “provar a recuperação”.
+- A 2.0 trata o campo como camada de parceiro e usa “priorizar a ação”.
+- A 2.0 fixa o escopo: mata ciliar primeiro; outras florestas depois.
+- O motor e o benchmark passam a ser o centro do produto.
+
+## 15. Em aberto
+
+- “Florestal” é a categoria certa ou “florestas e paisagens”?
+- Como creditar parceiros de campo.
 - Licença do código e dos derivados públicos.
+- Quando abrir a segunda vertical.

@@ -464,7 +464,7 @@ export default function Bacias() {
             {/* Cabeçalho editorial */}
             <div className="max-w-3xl">
                 <span className="inline-block rounded-full bg-[#2f4538]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-[#2f4538] sm:px-4 sm:text-xs">
-                   Plataforma de bacias{basin === "taquari" ? " · primeira bacia: Taquari" : ""}
+                   Prospecção e priorização{basin === "taquari" ? " · primeira bacia: Taquari" : ""}
                 </span>
                <h1
                   className="mt-3 text-3xl leading-tight text-[#2f4538] sm:text-4xl lg:text-5xl"
@@ -473,10 +473,17 @@ export default function Bacias() {
                   Onde cada real de restauração rende mais
                </h1>
                <p className="mt-2 max-w-xl text-sm leading-relaxed text-gray-600 sm:mt-3 sm:text-[15px]">
-                  Trechos de mata ciliar diagnosticados por satélite e ordenados
+                  Trechos de mata ciliar priorizados por satélite e ordenados
                   por prioridade, com metodologia aberta. Recursos são finitos —
                   o mapa mostra onde agir primeiro.
                </p>
+               <button
+                  type="button"
+                  onClick={openMethods}
+                  className="mt-2 text-left text-xs text-gray-500 underline decoration-dotted underline-offset-2 transition-colors hover:text-[#2f4538] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2f4538]/40 focus-visible:ring-offset-2"
+               >
+                  Nível de evidência: prospecção — satélite, sem validação de campo.
+               </button>
             </div>
 
             {error && (
