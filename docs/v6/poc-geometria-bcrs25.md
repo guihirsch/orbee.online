@@ -325,30 +325,29 @@ recortar as janelas de `PAN_WINDOWS` com `rasterio` (2 m, EPSG:32722).
 
 ### Atesto
 
-O domínio do gate (`atesto-gate-paths.txt`) não inclui `docs/v6/` nem
-`v2_validation/`; a mudança não toca API v2, services/core, jobs, frontend,
-`frontend/public/data`, deploy ou os arquivos do gate. Resultados:
+`docs/v6/` e `v2_validation/` estão fora do domínio de
+`atesto-gate-paths.txt`, mas `docs/atesto/` está dentro: ao criar a evidência,
+o PR passa a exigir proof/review. A evidência fica em
+`docs/atesto/poc-geometria-bcrs25/`:
 
-```text
-$ atesto check
-atesto: FAIL: mais de um artefato com prova (atesto-adoption, atesto-data-gate,
-home-bacias, metodologia-v5, metodologia-v5-t25, posicionamento-2,
-posicionamento-link-card, site-publico-bacias, v4-campo-caveat); use --slug
+```bash
+# prova read-only dos artefatos (não refaz aquisição S2/PAN)
+atesto proof poc-geometria-bcrs25 -- \
+  /tmp/opencode/poc-venv/bin/python v2_validation/poc-geometria-bcrs25/verify_poc.py
 
-$ bin/atesto-gate-required --base origin/main
-exit 1   # diff fora do domínio; evidência não exigida
+# review do PoC
+atesto review poc-geometria-bcrs25 --head HEAD --verdict APPROVED \
+  --reviewer "DeepSeek V4.1 Flash (worker)" \
+  --intent "PoC BCRS25: 10 trechos, 3+1 validações PAN, fallback conservador"
 
-$ python3 tests/test_atesto_config.py &&   python3 tests/test_atesto_gate_required.py &&   python3 tests/test_atesto_postmerge_slugs.py
-7 tests OK; 11 tests OK; 9 tests OK
+# gate local (o repo tem vários artefatos; o slug é obrigatório)
+atesto check --slug poc-geometria-bcrs25
 ```
 
-O `atesto check` local falha por ambiguidade de slug (o repo tem vários
-artefatos), não por esta mudança. O helper do workflow confirma que o diff
-está fora do domínio; o job `gate` do CI imprime “PR fora do domínio de
-risco; evidência não exigida”. Não foi criado proof/review e `atesto.json`
-não foi editado. Se o time quiser evidência mesmo fora do domínio, criar
-`docs/atesto/poc-geometria-bcrs25/` e rodar `atesto check --slug
-poc-geometria-bcrs25`.
+`verify_poc.py` confere 10 reaches/channel/buffer/left/right, classes 5×100 m
+e 5×50 m (nenhum 30 m), 4 pontos de validação (3 primários + R09) e os números
+de erro; a saída fica em `proof-output.txt`. O resultado do `check` e do CI
+fica no corpo do PR. `atesto.json` não foi editado.
 
 ## 9. O que não foi feito
 

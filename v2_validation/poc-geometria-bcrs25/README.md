@@ -61,11 +61,22 @@ figura; os números de validação do JSON/CSV não serão recalculados.
 
 ## Atesto
 
-A pasta não está no domínio de `atesto-gate-paths.txt`; nenhuma mudança toca
-API v2, services/core, jobs, frontend, dados publicados, deploy ou os arquivos
-do gate. `atesto check` deve passar sem proof/review para esta mudança. Se o
-gate exigir, criar `docs/atesto/poc-geometria-bcrs25/` e não editar
-`atesto.json`.
+`docs/v6/` e `v2_validation/` estão fora do domínio de
+`atesto-gate-paths.txt`, mas `docs/atesto/` está dentro. A evidência do PoC
+fica em `docs/atesto/poc-geometria-bcrs25/` (proof + review) e é gerada por:
+
+```bash
+atesto proof poc-geometria-bcrs25 -- \
+  /tmp/opencode/poc-venv/bin/python v2_validation/poc-geometria-bcrs25/verify_poc.py
+atesto review poc-geometria-bcrs25 --head HEAD --verdict APPROVED \
+  --reviewer "DeepSeek V4.1 Flash (worker)" \
+  --intent "PoC BCRS25: 10 trechos, 3+1 validações PAN, fallback conservador"
+atesto check --slug poc-geometria-bcrs25
+```
+
+`verify_poc.py` é read-only: confere 10 reaches/channel/buffer/left/right,
+classes 5×100 m e 5×50 m (nenhum 30 m), 4 pontos de validação (3 primários +
+R09) e os números de erro. Não refaz a aquisição S2/PAN.
 
 ## Privacidade / licença
 
