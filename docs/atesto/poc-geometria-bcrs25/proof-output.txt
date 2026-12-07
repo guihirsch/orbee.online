@@ -1,10 +1,11 @@
-ok reaches              10 EPSG:31982
-ok channel              10 EPSG:31982
-ok buffer               10 EPSG:31982
-ok buffer_left          10 EPSG:31982
-ok buffer_right         10 EPSG:31982
-ok validation_points     4 EPSG:31982
-ok validation_profiles  38 EPSG:31982
-ok validação: R01/R04/R06 primários + R09 extra; máximos > 15 m
-ok classes: 5x100 m, 5x50 m, nenhum 30 m
+ok reaches              10 nonnull=10 EPSG:31982
+ok channel              10 nonnull= 9 EPSG:31982
+ok buffer               10 nonnull= 9 EPSG:31982
+ok buffer_left          10 nonnull= 7 EPSG:31982
+ok buffer_right         10 nonnull= 7 EPSG:31982
+ok validation_points     2 nonnull= 2 EPSG:31982
+ok validation_profiles  24 nonnull=24 EPSG:31982
+ok classes: 5x100 m legais + 5 pequenos sem classe; nenhum 30/50 m
+ok buffers: 5x100 m legais + 4x25 m exploratórios + 1 sem água
+ok teste do dono: Taquari 2,0/20; Antas 2,0/35; Castelhano 107/123
 OK

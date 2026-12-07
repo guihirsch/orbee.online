@@ -4,9 +4,9 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "cd4146dfda19ed4e6250951cbfb92bc1c40f148f",
-  "tree_sha256": "71033dd34c64b314bebdceaea7e1f2339cafa662f4fd4ab351da91c2e4ce1ca4",
-  "intent": "PoC BCRS25: 10 trechos, 3+1 valida\u00e7\u00f5es PAN, fallback conservador; spec v6 e artefatos verificados por verify_poc.py",
+  "head": "eb7012d2853e58f99dff8ad7914c60a1f8f5ad44",
+  "tree_sha256": "e7afcecdd7e60b01200d0f557b5c215d87240934dd4559dd8df4e7f7acbf8f5c",
+  "intent": "PoC BCRS25: 5x100 m, 5 pequenos sem classe, buffer 25 m explorat\u00f3rio; teste 2 m do dono incorporado",
   "verdict": "APPROVED",
   "reviewers": [
     "DeepSeek V4.1 Flash (worker)"
