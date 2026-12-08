@@ -1,0 +1,736 @@
+reach_id,tipo,dist_m,fracao,lado,largura_m,d_manual_m,d_mascara_m,erro_abs_m,excluido_nuvem_sombra,valido,x_epsg32722,y_epsg32722,motivo
+R06,largura,0.0,0.0,,45.66,,,,False,True,426474.3,6740695.1,
+R06,largura,25.0,0.0125,,74.25,,,,False,True,426464.1,6740672.3,
+R06,largura,50.0,0.025,,114.96,,,,False,True,426451.3,6740650.9,
+R06,largura,75.0,0.0375,,167.96,,,,False,True,426434.9,6740632.1,
+R06,largura,100.0,0.05,,116.52,,,,False,True,426421.5,6740611.0,
+R06,largura,125.0,0.0625,,68.63,,,,False,True,426408.0,6740590.0,
+R06,largura,150.0,0.075,,58.42,,,,False,True,426392.6,6740570.4,
+R06,largura,175.0,0.0875,,49.04,,,,False,True,426374.6,6740553.0,
+R06,largura,200.0,0.1,,48.91,,,,False,True,426356.7,6740535.7,
+R06,largura,225.0,0.1125,,55.63,,,,False,True,426338.7,6740518.3,
+R06,largura,250.0,0.125,,49.95,,,,False,True,426320.6,6740501.1,
+R06,largura,275.0,0.1375,,41.75,,,,False,True,426301.6,6740484.9,
+R06,largura,300.0,0.15,,38.77,,,,False,True,426280.5,6740472.2,
+R06,largura,325.0,0.1625,,73.81,,,,False,True,426255.8,6740471.1,
+R06,largura,350.0,0.175,,52.46,,,,False,True,426236.7,6740486.5,
+R06,largura,375.0,0.1875,,39.65,,,,False,True,426223.5,6740507.8,
+R06,largura,400.0,0.2,,41.36,,,,False,True,426208.1,6740527.3,
+R06,largura,425.0,0.2125,,28.5,,,,False,True,426191.2,6740545.7,
+R06,largura,450.0,0.225,,28.86,,,,False,True,426170.2,6740559.3,
+R06,largura,475.0,0.2375,,33.84,,,,False,True,426150.5,6740574.7,
+R06,largura,500.0,0.25,,45.46,,,,False,True,426130.2,6740588.7,
+R06,largura,525.0,0.2625,,33.48,,,,False,True,426106.8,6740597.5,
+R06,largura,550.0,0.275,,29.23,,,,False,True,426083.0,6740605.3,
+R06,largura,575.0,0.2875,,28.04,,,,False,True,426058.8,6740610.4,
+R06,largura,600.0,0.3,,48.24,,,,False,True,426034.0,6740608.8,
+R06,largura,625.0,0.3125,,31.65,,,,False,True,426011.9,6740597.1,
+R06,largura,650.0,0.325,,32.83,,,,False,True,425989.2,6740586.6,
+R06,largura,675.0,0.3375,,35.12,,,,False,True,425966.4,6740576.4,
+R06,largura,700.0,0.35,,30.73,,,,False,True,425943.6,6740566.1,
+R06,largura,725.0,0.3625,,52.68,,,,False,True,425920.8,6740555.8,
+R06,largura,750.0,0.375,,37.31,,,,False,True,425898.0,6740545.5,
+R06,largura,775.0,0.3875,,43.9,,,,False,True,425875.2,6740535.2,
+R06,largura,800.0,0.4,,36.88,,,,False,True,425852.4,6740524.9,
+R06,largura,825.0,0.4125,,35.12,,,,False,True,425829.7,6740514.6,
+R06,largura,850.0,0.425,,41.7,,,,False,True,425806.9,6740504.3,
+R06,largura,875.0,0.4375,,52.68,,,,False,True,425784.1,6740494.0,
+R06,largura,900.0,0.45,,57.07,,,,False,True,425761.3,6740483.7,
+R06,largura,925.0,0.4625,,53.4,,,,False,True,425738.5,6740473.4,
+R06,largura,950.0,0.475,,35.12,,,,False,True,425715.8,6740463.1,
+R06,largura,975.0,0.4875,,35.06,,,,False,True,425693.0,6740452.8,
+R06,largura,1000.0,0.5,,35.09,,,,False,True,425670.1,6740442.8,
+R06,largura,1025.0,0.5125,,32.74,,,,False,True,425647.2,6740432.8,
+R06,largura,1050.0,0.525,,32.19,,,,False,True,425624.0,6740423.4,
+R06,largura,1075.0,0.5375,,32.07,,,,False,True,425600.7,6740414.4,
+R06,largura,1100.0,0.55,,29.3,,,,False,True,425576.9,6740406.8,
+R06,largura,1125.0,0.5625,,73.63,,,,False,True,425553.1,6740399.1,
+R06,largura,1150.0,0.575,,64.79,,,,False,True,425529.9,6740389.7,
+R06,largura,1175.0,0.5875,,34.16,,,,False,True,425506.3,6740382.2,
+R06,largura,1200.0,0.6,,32.16,,,,False,True,425481.4,6740379.7,
+R06,largura,1225.0,0.6125,,34.03,,,,False,True,425456.6,6740377.4,
+R06,largura,1250.0,0.625,,34.49,,,,False,True,425431.9,6740381.6,
+R06,largura,1275.0,0.6375,,40.25,,,,False,True,425408.4,6740389.2,
+R06,largura,1300.0,0.65,,44.81,,,,False,True,425387.1,6740401.7,
+R06,largura,1325.0,0.6625,,65.51,,,,False,True,425372.3,6740421.8,
+R06,largura,1350.0,0.675,,58.37,,,,False,True,425369.2,6740445.4,
+R06,largura,1375.0,0.6875,,60.83,,,,False,True,425380.3,6740467.4,
+R06,largura,1400.0,0.7,,32.88,,,,False,True,425391.1,6740489.9,
+R06,largura,1425.0,0.7125,,35.4,,,,False,True,425398.8,6740513.6,
+R06,largura,1450.0,0.725,,24.45,,,,False,True,425404.1,6740538.0,
+R06,largura,1475.0,0.7375,,24.51,,,,False,True,425409.0,6740562.5,
+R06,largura,1500.0,0.75,,22.46,,,,False,True,425414.1,6740587.0,
+R06,largura,1525.0,0.7625,,26.5,,,,False,True,425419.0,6740611.5,
+R06,largura,1550.0,0.775,,20.57,,,,False,True,425423.9,6740636.1,
+R06,largura,1575.0,0.7875,,20.69,,,,False,True,425430.2,6740660.2,
+R06,largura,1600.0,0.8,,23.07,,,,False,True,425437.6,6740684.1,
+R06,largura,1625.0,0.8125,,45.63,,,,False,True,425445.9,6740707.7,
+R06,largura,1650.0,0.825,,26.24,,,,False,True,425458.1,6740729.4,
+R06,largura,1675.0,0.8375,,43.26,,,,False,True,425472.0,6740750.1,
+R06,largura,1700.0,0.85,,51.65,,,,False,True,425488.2,6740769.2,
+R06,largura,1725.0,0.8625,,33.66,,,,False,True,425504.3,6740788.3,
+R06,largura,1750.0,0.875,,39.35,,,,False,True,425519.3,6740808.0,
+R06,largura,1775.0,0.8875,,28.18,,,,False,True,425539.4,6740822.8,
+R06,largura,1800.0,0.9,,35.45,,,,False,True,425558.2,6740839.3,
+R06,largura,1825.0,0.9125,,77.32,,,,False,True,425572.4,6740859.8,
+R06,largura,1850.0,0.925,,32.08,,,,False,True,425588.9,6740878.5,
+R06,largura,1875.0,0.9375,,27.26,,,,False,True,425602.2,6740899.7,
+R06,largura,1900.0,0.95,,19.49,,,,False,True,425612.0,6740922.7,
+R06,largura,1925.0,0.9625,,29.45,,,,False,True,425623.0,6740945.1,
+R06,largura,1950.0,0.975,,18.06,,,,False,True,425628.6,6740969.4,
+R06,largura,1975.0,0.9875,,137.88,,,,False,True,425629.4,6740994.2,
+R06,largura,2000.0,1.0,,133.83,,,,False,True,425625.2,6741018.9,
+R06,margem,500.0,0.25,left,,38.0,20.23,17.77,False,True,426130.2,6740588.7,
+R06,margem,500.0,0.25,right,,27.0,25.23,1.77,False,True,426130.2,6740588.7,
+R06,margem,1000.0,0.5,left,,35.0,24.87,10.13,False,True,425670.1,6740442.8,
+R06,margem,1000.0,0.5,right,,30.0,10.22,19.78,False,True,425670.1,6740442.8,
+R06,margem,1500.0,0.75,left,,12.0,2.17,9.83,False,True,425414.1,6740587.0,
+R06,margem,1500.0,0.75,right,,18.0,20.29,2.29,False,True,425414.1,6740587.0,
+R07,largura,0.0,0.0,,,,,,True,False,403407.4,6773837.5,nuvem/sombra (CMASK)
+R07,largura,25.0,0.0125,,,,,,True,False,403429.0,6773824.8,nuvem/sombra (CMASK)
+R07,largura,50.0,0.025,,,,,,True,False,403451.8,6773815.1,nuvem/sombra (CMASK)
+R07,largura,75.0,0.0375,,,,,,True,False,403476.0,6773809.0,nuvem/sombra (CMASK)
+R07,largura,100.0,0.05,,,,,,True,False,403500.7,6773804.7,nuvem/sombra (CMASK)
+R07,largura,125.0,0.0625,,,,,,True,False,403525.5,6773806.0,nuvem/sombra (CMASK)
+R07,largura,150.0,0.075,,230.75,,,,False,True,403548.2,6773814.7,
+R07,largura,175.0,0.0875,,237.98,,,,False,True,403561.9,6773832.1,
+R07,largura,200.0,0.1,,218.32,,,,False,True,403560.5,6773857.1,
+R07,largura,225.0,0.1125,,203.84,,,,False,True,403555.6,6773881.4,
+R07,largura,250.0,0.125,,202.16,,,,False,True,403546.5,6773904.6,
+R07,largura,275.0,0.1375,,,,,,True,False,403535.3,6773926.9,nuvem/sombra (CMASK)
+R07,largura,300.0,0.15,,,,,,True,False,403526.9,6773950.4,nuvem/sombra (CMASK)
+R07,largura,325.0,0.1625,,,,,,True,False,403522.0,6773974.9,nuvem/sombra (CMASK)
+R07,largura,350.0,0.175,,,,,,True,False,403517.8,6773999.5,nuvem/sombra (CMASK)
+R07,largura,375.0,0.1875,,,,,,True,False,403517.8,6774024.5,nuvem/sombra (CMASK)
+R07,largura,400.0,0.2,,,,,,True,False,403526.9,6774047.2,nuvem/sombra (CMASK)
+R07,largura,425.0,0.2125,,,,,,True,False,403538.7,6774069.2,nuvem/sombra (CMASK)
+R07,largura,450.0,0.225,,,,,,True,False,403551.5,6774090.7,nuvem/sombra (CMASK)
+R07,largura,475.0,0.2375,,,,,,True,False,403566.7,6774110.5,nuvem/sombra (CMASK)
+R07,largura,500.0,0.25,,,,,,True,False,403586.8,6774125.1,nuvem/sombra (CMASK)
+R07,largura,525.0,0.2625,,,,,,True,False,403609.0,6774136.4,nuvem/sombra (CMASK)
+R07,largura,550.0,0.275,,,,,,True,False,403632.2,6774145.7,nuvem/sombra (CMASK)
+R07,largura,575.0,0.2875,,,,,,True,False,403655.8,6774153.8,nuvem/sombra (CMASK)
+R07,largura,600.0,0.3,,,,,,True,False,403680.3,6774159.0,nuvem/sombra (CMASK)
+R07,largura,625.0,0.3125,,,,,,True,False,403704.5,6774165.3,nuvem/sombra (CMASK)
+R07,largura,650.0,0.325,,,,,,True,False,403727.9,6774173.7,nuvem/sombra (CMASK)
+R07,largura,675.0,0.3375,,,,,,True,False,403750.8,6774183.7,nuvem/sombra (CMASK)
+R07,largura,700.0,0.35,,,,,,True,False,403773.6,6774194.1,nuvem/sombra (CMASK)
+R07,largura,725.0,0.3625,,,,,,True,False,403797.2,6774202.5,nuvem/sombra (CMASK)
+R07,largura,750.0,0.375,,,,,,True,False,403820.2,6774212.1,nuvem/sombra (CMASK)
+R07,largura,775.0,0.3875,,,,,,True,False,403843.8,6774220.1,nuvem/sombra (CMASK)
+R07,largura,800.0,0.4,,,,,,True,False,403868.1,6774225.9,nuvem/sombra (CMASK)
+R07,largura,825.0,0.4125,,,,,,True,False,403892.9,6774229.2,nuvem/sombra (CMASK)
+R07,largura,850.0,0.425,,,,,,True,False,403917.4,6774234.0,nuvem/sombra (CMASK)
+R07,largura,875.0,0.4375,,,,,,True,False,403942.1,6774237.9,nuvem/sombra (CMASK)
+R07,largura,900.0,0.45,,,,,,True,False,403965.9,6774244.3,nuvem/sombra (CMASK)
+R07,largura,925.0,0.4625,,,,,,True,False,403987.7,6774256.4,nuvem/sombra (CMASK)
+R07,largura,950.0,0.475,,278.8,,,,False,True,404007.9,6774270.9,
+R07,largura,975.0,0.4875,,234.69,,,,False,True,404019.2,6774290.8,
+R07,largura,1000.0,0.5,,299.78,,,,False,True,404017.2,6774315.7,
+R07,largura,1025.0,0.5125,,299.39,,,,False,True,404012.9,6774340.3,
+R07,largura,1050.0,0.525,,300.0,,,,False,True,404006.2,6774364.2,
+R07,largura,1075.0,0.5375,,300.0,,,,False,True,403996.6,6774387.3,
+R07,largura,1100.0,0.55,,300.0,,,,False,True,403987.0,6774410.4,
+R07,largura,1125.0,0.5625,,299.2,,,,False,True,403980.3,6774434.2,
+R07,largura,1150.0,0.575,,300.0,,,,False,True,403977.5,6774459.1,
+R07,largura,1175.0,0.5875,,299.68,,,,False,True,403974.8,6774483.9,
+R07,largura,1200.0,0.6,,300.0,,,,False,True,403980.0,6774507.2,
+R07,largura,1225.0,0.6125,,300.0,,,,False,True,403992.0,6774529.1,
+R07,largura,1250.0,0.625,,299.52,,,,False,True,404003.7,6774551.2,
+R07,largura,1275.0,0.6375,,299.0,,,,False,True,404014.9,6774573.6,
+R07,largura,1300.0,0.65,,297.82,,,,False,True,404021.4,6774597.6,
+R07,largura,1325.0,0.6625,,299.96,,,,False,True,404023.8,6774622.4,
+R07,largura,1350.0,0.675,,299.68,,,,False,True,404027.5,6774647.2,
+R07,largura,1375.0,0.6875,,300.0,,,,False,True,404031.4,6774671.8,
+R07,largura,1400.0,0.7,,300.0,,,,False,True,404036.6,6774696.2,
+R07,largura,1425.0,0.7125,,299.98,,,,False,True,404045.6,6774718.7,
+R07,largura,1450.0,0.725,,299.75,,,,False,True,404064.6,6774735.0,
+R07,largura,1475.0,0.7375,,288.06,,,,False,True,404084.6,6774749.9,
+R07,largura,1500.0,0.75,,290.31,,,,False,True,404105.6,6774763.2,
+R07,largura,1525.0,0.7625,,299.89,,,,False,True,404129.8,6774768.1,
+R07,largura,1550.0,0.775,,299.27,,,,False,True,404154.8,6774768.8,
+R07,largura,1575.0,0.7875,,300.0,,,,False,True,404179.7,6774770.3,
+R07,largura,1600.0,0.8,,299.67,,,,False,True,404204.3,6774774.6,
+R07,largura,1625.0,0.8125,,299.29,,,,False,True,404229.1,6774776.7,
+R07,largura,1650.0,0.825,,299.88,,,,False,True,404254.0,6774774.8,
+R07,largura,1675.0,0.8375,,299.96,,,,False,True,404278.9,6774773.4,
+R07,largura,1700.0,0.85,,298.23,,,,False,True,404303.5,6774769.0,
+R07,largura,1725.0,0.8625,,299.94,,,,False,True,404327.7,6774762.8,
+R07,largura,1750.0,0.875,,299.51,,,,False,True,404352.4,6774759.5,
+R07,largura,1775.0,0.8875,,299.99,,,,False,True,404376.9,6774763.3,
+R07,largura,1800.0,0.9,,299.48,,,,False,True,404400.0,6774772.8,
+R07,largura,1825.0,0.9125,,299.68,,,,False,True,404423.0,6774782.4,
+R07,largura,1850.0,0.925,,299.28,,,,False,True,404446.1,6774792.0,
+R07,largura,1875.0,0.9375,,300.0,,,,False,True,404469.1,6774801.9,
+R07,largura,1900.0,0.95,,300.0,,,,False,True,404490.9,6774814.0,
+R07,largura,1925.0,0.9625,,299.96,,,,False,True,404513.5,6774824.8,
+R07,largura,1950.0,0.975,,299.49,,,,False,True,404538.0,6774829.1,
+R07,largura,1975.0,0.9875,,300.0,,,,False,True,404562.9,6774831.9,
+R07,largura,2000.0,1.0,,299.04,,,,False,True,404587.7,6774834.3,
+R07,margem,500.0,0.25,left,,,113.21,,True,False,403586.8,6774125.1,nuvem/sombra (CMASK)
+R07,margem,500.0,0.25,right,,,95.07,,True,False,403586.8,6774125.1,nuvem/sombra (CMASK)
+R07,margem,1000.0,0.5,left,,,150.0,,False,False,404017.2,6774315.7,sem leitura manual ou sem borda da máscara
+R07,margem,1000.0,0.5,right,,,149.78,,False,False,404017.2,6774315.7,sem leitura manual ou sem borda da máscara
+R07,margem,1500.0,0.75,left,,,140.31,,False,False,404105.6,6774763.2,sem leitura manual ou sem borda da máscara
+R07,margem,1500.0,0.75,right,,,150.0,,False,False,404105.6,6774763.2,sem leitura manual ou sem borda da máscara
+R08,largura,0.0,0.0,,,,,,True,False,390409.1,6725008.7,nuvem/sombra (CMASK)
+R08,largura,25.0,0.01,,,,,,True,False,390427.1,6724991.4,nuvem/sombra (CMASK)
+R08,largura,50.0,0.02,,,,,,True,False,390447.0,6724976.6,nuvem/sombra (CMASK)
+R08,largura,75.0,0.03,,,,,,True,False,390468.1,6724963.1,nuvem/sombra (CMASK)
+R08,largura,100.0,0.04,,,,,,True,False,390489.0,6724949.4,nuvem/sombra (CMASK)
+R08,largura,125.0,0.05,,,,,,True,False,390513.1,6724942.8,nuvem/sombra (CMASK)
+R08,largura,150.0,0.06,,,,,,True,False,390537.8,6724944.6,nuvem/sombra (CMASK)
+R08,largura,175.0,0.07,,,,,,True,False,390551.1,6724960.8,nuvem/sombra (CMASK)
+R08,largura,200.0,0.08,,,,,,True,False,390554.4,6724985.2,nuvem/sombra (CMASK)
+R08,largura,225.0,0.09,,,,,,True,False,390551.9,6725010.1,nuvem/sombra (CMASK)
+R08,largura,250.0,0.1,,,,,,True,False,390547.6,6725034.7,nuvem/sombra (CMASK)
+R08,largura,275.0,0.11,,,,,,True,False,390545.3,6725059.6,nuvem/sombra (CMASK)
+R08,largura,300.0,0.12,,,,,,True,False,390555.5,6725080.6,nuvem/sombra (CMASK)
+R08,largura,325.0,0.13,,,,,,True,False,390574.1,6725096.6,nuvem/sombra (CMASK)
+R08,largura,350.0,0.14,,,,,,True,False,390595.9,6725108.9,nuvem/sombra (CMASK)
+R08,largura,375.0,0.15,,,,,,True,False,390617.3,6725121.7,nuvem/sombra (CMASK)
+R08,largura,400.0,0.16,,,,,,True,False,390642.2,6725123.9,nuvem/sombra (CMASK)
+R08,largura,425.0,0.17,,,,,,True,False,390666.3,6725118.5,nuvem/sombra (CMASK)
+R08,largura,450.0,0.18,,,,,,True,False,390689.7,6725109.6,nuvem/sombra (CMASK)
+R08,largura,475.0,0.19,,,,,,True,False,390713.0,6725100.9,nuvem/sombra (CMASK)
+R08,largura,500.0,0.2,,,,,,True,False,390737.2,6725095.9,nuvem/sombra (CMASK)
+R08,largura,525.0,0.21,,,,,,True,False,390761.9,6725100.2,nuvem/sombra (CMASK)
+R08,largura,550.0,0.22,,,,,,True,False,390773.9,6725121.0,nuvem/sombra (CMASK)
+R08,largura,575.0,0.23,,,,,,True,False,390779.5,6725145.1,nuvem/sombra (CMASK)
+R08,largura,600.0,0.24,,,,,,True,False,390781.8,6725170.0,nuvem/sombra (CMASK)
+R08,largura,625.0,0.25,,,,,,True,False,390780.0,6725194.0,nuvem/sombra (CMASK)
+R08,largura,650.0,0.26,,,,,,True,False,390764.6,6725213.8,nuvem/sombra (CMASK)
+R08,largura,675.0,0.27,,,,,,True,False,390741.4,6725222.6,nuvem/sombra (CMASK)
+R08,largura,700.0,0.28,,,,,,True,False,390717.5,6725230.0,nuvem/sombra (CMASK)
+R08,largura,725.0,0.29,,,,,,True,False,390693.4,6725236.8,nuvem/sombra (CMASK)
+R08,largura,750.0,0.3,,,,,,True,False,390669.2,6725243.1,nuvem/sombra (CMASK)
+R08,largura,775.0,0.31,,,,,,True,False,390645.1,6725249.7,nuvem/sombra (CMASK)
+R08,largura,800.0,0.32,,,,,,True,False,390622.5,6725260.2,nuvem/sombra (CMASK)
+R08,largura,825.0,0.33,,,,,,True,False,390611.3,6725280.5,nuvem/sombra (CMASK)
+R08,largura,850.0,0.34,,,,,,True,False,390620.2,6725296.1,nuvem/sombra (CMASK)
+R08,largura,875.0,0.35,,,,,,True,False,390644.3,6725301.9,nuvem/sombra (CMASK)
+R08,largura,900.0,0.36,,,,,,True,False,390669.3,6725303.1,nuvem/sombra (CMASK)
+R08,largura,925.0,0.37,,,,,,True,False,390692.4,6725312.6,nuvem/sombra (CMASK)
+R08,largura,950.0,0.38,,,,,,True,False,390716.4,6725319.7,nuvem/sombra (CMASK)
+R08,largura,975.0,0.39,,,,,,True,False,390740.2,6725327.1,nuvem/sombra (CMASK)
+R08,largura,1000.0,0.4,,,,,,True,False,390763.4,6725336.4,nuvem/sombra (CMASK)
+R08,largura,1025.0,0.41,,,,,,True,False,390785.5,6725348.0,nuvem/sombra (CMASK)
+R08,largura,1050.0,0.42,,,,,,True,False,390808.5,6725357.9,nuvem/sombra (CMASK)
+R08,largura,1075.0,0.43,,,,,,True,False,390830.8,6725369.1,nuvem/sombra (CMASK)
+R08,largura,1100.0,0.44,,,,,,True,False,390850.5,6725384.0,nuvem/sombra (CMASK)
+R08,largura,1125.0,0.45,,,,,,True,False,390867.7,6725402.1,nuvem/sombra (CMASK)
+R08,largura,1150.0,0.46,,,,,,True,False,390883.5,6725421.5,nuvem/sombra (CMASK)
+R08,largura,1175.0,0.47,,,,,,True,False,390891.1,6725445.3,nuvem/sombra (CMASK)
+R08,largura,1200.0,0.48,,,,,,True,False,390896.0,6725469.8,nuvem/sombra (CMASK)
+R08,largura,1225.0,0.49,,,,,,True,False,390905.2,6725492.6,nuvem/sombra (CMASK)
+R08,largura,1250.0,0.5,,,,,,True,False,390922.0,6725505.3,nuvem/sombra (CMASK)
+R08,largura,1275.0,0.51,,,,,,True,False,390944.5,6725498.8,nuvem/sombra (CMASK)
+R08,largura,1300.0,0.52,,,,,,True,False,390948.9,6725474.2,nuvem/sombra (CMASK)
+R08,largura,1325.0,0.53,,,,,,True,False,390955.1,6725451.1,nuvem/sombra (CMASK)
+R08,largura,1350.0,0.54,,,,,,True,False,390962.6,6725427.2,nuvem/sombra (CMASK)
+R08,largura,1375.0,0.55,,,,,,True,False,390966.9,6725402.6,nuvem/sombra (CMASK)
+R08,largura,1400.0,0.56,,,,,,True,False,390977.8,6725380.4,nuvem/sombra (CMASK)
+R08,largura,1425.0,0.57,,,,,,True,False,390984.9,6725357.1,nuvem/sombra (CMASK)
+R08,largura,1450.0,0.58,,,,,,True,False,390989.5,6725332.8,nuvem/sombra (CMASK)
+R08,largura,1475.0,0.59,,,,,,True,False,390999.8,6725310.1,nuvem/sombra (CMASK)
+R08,largura,1500.0,0.6,,,,,,True,False,391013.9,6725289.5,nuvem/sombra (CMASK)
+R08,largura,1525.0,0.61,,,,,,True,False,391030.7,6725271.0,nuvem/sombra (CMASK)
+R08,largura,1550.0,0.62,,,,,,True,False,391050.6,6725273.0,nuvem/sombra (CMASK)
+R08,largura,1575.0,0.63,,,,,,True,False,391064.0,6725290.8,nuvem/sombra (CMASK)
+R08,largura,1600.0,0.64,,,,,,True,False,391064.3,6725315.5,nuvem/sombra (CMASK)
+R08,largura,1625.0,0.65,,,,,,True,False,391056.7,6725339.4,nuvem/sombra (CMASK)
+R08,largura,1650.0,0.66,,,,,,True,False,391050.1,6725363.5,nuvem/sombra (CMASK)
+R08,largura,1675.0,0.67,,,,,,True,False,391042.1,6725387.1,nuvem/sombra (CMASK)
+R08,largura,1700.0,0.68,,,,,,True,False,391038.6,6725411.4,nuvem/sombra (CMASK)
+R08,largura,1725.0,0.69,,,,,,True,False,391043.7,6725435.0,nuvem/sombra (CMASK)
+R08,largura,1750.0,0.7,,,,,,True,False,391058.4,6725455.1,nuvem/sombra (CMASK)
+R08,largura,1775.0,0.71,,,,,,True,False,391079.0,6725469.2,nuvem/sombra (CMASK)
+R08,largura,1800.0,0.72,,,,,,True,False,391102.7,6725476.7,nuvem/sombra (CMASK)
+R08,largura,1825.0,0.73,,,,,,True,False,391127.3,6725477.5,nuvem/sombra (CMASK)
+R08,largura,1850.0,0.74,,,,,,True,False,391150.9,6725471.3,nuvem/sombra (CMASK)
+R08,largura,1875.0,0.75,,,,,,True,False,391171.5,6725457.4,nuvem/sombra (CMASK)
+R08,largura,1900.0,0.76,,,,,,True,False,391187.5,6725438.2,nuvem/sombra (CMASK)
+R08,largura,1925.0,0.77,,,,,,True,False,391195.8,6725414.8,nuvem/sombra (CMASK)
+R08,largura,1950.0,0.78,,,,,,True,False,391198.8,6725390.1,nuvem/sombra (CMASK)
+R08,largura,1975.0,0.79,,,,,,True,False,391197.4,6725365.3,nuvem/sombra (CMASK)
+R08,largura,2000.0,0.8,,,,,,True,False,391189.7,6725342.5,nuvem/sombra (CMASK)
+R08,largura,2025.0,0.81,,,,,,True,False,391171.6,6725325.3,nuvem/sombra (CMASK)
+R08,largura,2050.0,0.82,,,,,,True,False,391159.5,6725303.4,nuvem/sombra (CMASK)
+R08,largura,2075.0,0.83,,,,,,True,False,391164.9,6725280.7,nuvem/sombra (CMASK)
+R08,largura,2100.0,0.84,,,,,,True,False,391183.7,6725270.6,nuvem/sombra (CMASK)
+R08,largura,2125.0,0.85,,,,,,True,False,391208.5,6725268.3,nuvem/sombra (CMASK)
+R08,largura,2150.0,0.86,,,,,,True,False,391233.2,6725264.0,nuvem/sombra (CMASK)
+R08,largura,2175.0,0.87,,,,,,True,False,391257.9,6725260.5,nuvem/sombra (CMASK)
+R08,largura,2200.0,0.88,,,,,,True,False,391282.9,6725259.4,nuvem/sombra (CMASK)
+R08,largura,2225.0,0.89,,,,,,True,False,391307.3,6725264.1,nuvem/sombra (CMASK)
+R08,largura,2250.0,0.9,,,,,,True,False,391320.1,6725281.7,nuvem/sombra (CMASK)
+R08,largura,2275.0,0.91,,,,,,True,False,391327.6,6725305.5,nuvem/sombra (CMASK)
+R08,largura,2300.0,0.92,,,,,,True,False,391334.3,6725329.3,nuvem/sombra (CMASK)
+R08,largura,2325.0,0.93,,,,,,True,False,391334.3,6725354.3,nuvem/sombra (CMASK)
+R08,largura,2350.0,0.94,,,,,,True,False,391325.9,6725377.8,nuvem/sombra (CMASK)
+R08,largura,2375.0,0.95,,,,,,True,False,391315.0,6725400.3,nuvem/sombra (CMASK)
+R08,largura,2400.0,0.96,,,,,,True,False,391302.4,6725421.9,nuvem/sombra (CMASK)
+R08,largura,2425.0,0.97,,,,,,True,False,391290.0,6725443.4,nuvem/sombra (CMASK)
+R08,largura,2450.0,0.98,,,,,,True,False,391281.5,6725466.9,nuvem/sombra (CMASK)
+R08,largura,2475.0,0.99,,,,,,True,False,391286.7,6725491.4,nuvem/sombra (CMASK)
+R08,largura,2500.0,1.0,,,,,,True,False,391300.5,6725511.5,nuvem/sombra (CMASK)
+R08,margem,625.0,0.25,left,,,31.99,,True,False,390780.0,6725194.0,nuvem/sombra (CMASK)
+R08,margem,625.0,0.25,right,,,14.81,,True,False,390780.0,6725194.0,nuvem/sombra (CMASK)
+R08,margem,1250.0,0.5,left,,,29.18,,True,False,390922.0,6725505.3,nuvem/sombra (CMASK)
+R08,margem,1250.0,0.5,right,,,0.26,,True,False,390922.0,6725505.3,nuvem/sombra (CMASK)
+R08,margem,1875.0,0.75,left,,,69.83,,True,False,391171.5,6725457.4,nuvem/sombra (CMASK)
+R08,margem,1875.0,0.75,right,,,133.58,,True,False,391171.5,6725457.4,nuvem/sombra (CMASK)
+R09,largura,0.0,0.0,,299.16,,,,False,True,424085.4,6752568.0,
+R09,largura,25.0,0.0125,,273.95,,,,False,True,424068.4,6752550.1,
+R09,largura,50.0,0.025,,287.31,,,,False,True,424047.6,6752537.5,
+R09,largura,75.0,0.0375,,281.31,,,,False,True,424023.3,6752531.7,
+R09,largura,100.0,0.05,,197.15,,,,False,True,423998.9,6752525.9,
+R09,largura,125.0,0.0625,,193.21,,,,False,True,423974.6,6752520.0,
+R09,largura,150.0,0.075,,200.03,,,,False,True,423950.3,6752514.2,
+R09,largura,175.0,0.0875,,212.13,,,,False,True,423925.8,6752509.7,
+R09,largura,200.0,0.1,,247.45,,,,False,True,423900.9,6752506.8,
+R09,largura,225.0,0.1125,,300.0,,,,False,True,423877.0,6752508.2,
+R09,largura,250.0,0.125,,299.72,,,,False,True,423855.4,6752520.9,
+R09,largura,275.0,0.1375,,299.35,,,,False,True,423836.8,6752537.4,
+R09,largura,300.0,0.15,,294.03,,,,False,True,423818.4,6752554.5,
+R09,largura,325.0,0.1625,,278.06,,,,False,True,423799.6,6752570.8,
+R09,largura,350.0,0.175,,271.8,,,,False,True,423779.4,6752585.6,
+R09,largura,375.0,0.1875,,300.0,,,,False,True,423757.6,6752597.7,
+R09,largura,400.0,0.2,,208.18,,,,False,True,423735.5,6752609.4,
+R09,largura,425.0,0.2125,,253.68,,,,False,True,423718.1,6752626.8,
+R09,largura,450.0,0.225,,253.34,,,,False,True,423706.5,6752648.5,
+R09,largura,475.0,0.2375,,258.64,,,,False,True,423700.5,6752672.6,
+R09,largura,500.0,0.25,,253.32,,,,False,True,423699.2,6752697.5,
+R09,largura,525.0,0.2625,,300.0,,,,False,True,423697.9,6752722.5,
+R09,largura,550.0,0.275,,299.82,,,,False,True,423693.4,6752747.1,
+R09,largura,575.0,0.2875,,298.02,,,,False,True,423686.8,6752771.1,
+R09,largura,600.0,0.3,,298.31,,,,False,True,423678.5,6752794.7,
+R09,largura,625.0,0.3125,,300.0,,,,False,True,423667.8,6752817.2,
+R09,largura,650.0,0.325,,284.1,,,,False,True,423650.8,6752835.5,
+R09,largura,675.0,0.3375,,295.14,,,,False,True,423628.8,6752829.4,
+R09,largura,700.0,0.35,,300.0,,,,False,True,423615.0,6752811.0,
+R09,largura,725.0,0.3625,,300.0,,,,False,True,423607.3,6752787.2,
+R09,largura,750.0,0.375,,300.0,,,,False,True,423598.3,6752764.2,
+R09,largura,775.0,0.3875,,300.0,,,,False,True,423580.7,6752746.5,
+R09,largura,800.0,0.4,,184.3,,,,False,True,423557.3,6752738.8,
+R09,largura,825.0,0.4125,,191.38,,,,False,True,423532.6,6752737.3,
+R09,largura,850.0,0.425,,204.08,,,,False,True,423507.6,6752738.1,
+R09,largura,875.0,0.4375,,203.89,,,,False,True,423482.7,6752737.2,
+R09,largura,900.0,0.45,,206.35,,,,False,True,423458.0,6752733.3,
+R09,largura,925.0,0.4625,,210.11,,,,False,True,423435.1,6752723.2,
+R09,largura,950.0,0.475,,203.87,,,,False,True,423414.0,6752710.0,
+R09,largura,975.0,0.4875,,134.9,,,,False,True,423395.9,6752693.1,
+R09,largura,1000.0,0.5,,234.32,,,,False,True,423385.3,6752672.0,
+R09,largura,1025.0,0.5125,,211.21,,,,False,True,423386.9,6752647.1,
+R09,largura,1050.0,0.525,,108.7,,,,False,True,423392.5,6752622.7,
+R09,largura,1075.0,0.5375,,111.68,,,,False,True,423398.6,6752598.5,
+R09,largura,1100.0,0.55,,133.64,,,,False,True,423403.9,6752574.1,
+R09,largura,1125.0,0.5625,,141.73,,,,False,True,423407.8,6752549.4,
+R09,largura,1150.0,0.575,,142.45,,,,False,True,423411.7,6752524.7,
+R09,largura,1175.0,0.5875,,159.86,,,,False,True,423415.5,6752500.0,
+R09,largura,1200.0,0.6,,98.13,,,,False,True,423419.3,6752475.3,
+R09,largura,1225.0,0.6125,,84.46,,,,False,True,423422.4,6752450.5,
+R09,largura,1250.0,0.625,,121.7,,,,False,True,423426.2,6752425.9,
+R09,largura,1275.0,0.6375,,135.43,,,,False,True,423435.3,6752402.6,
+R09,largura,1300.0,0.65,,30.64,,,,False,True,423445.4,6752379.7,
+R09,largura,1325.0,0.6625,,15.73,,,,False,True,423453.9,6752356.3,
+R09,largura,1350.0,0.675,,22.03,,,,False,True,423457.3,6752331.9,
+R09,largura,1375.0,0.6875,,19.7,,,,False,True,423453.4,6752307.6,
+R09,largura,1400.0,0.7,,146.97,,,,False,True,423443.3,6752284.7,
+R09,largura,1425.0,0.7125,,186.66,,,,False,True,423435.8,6752260.9,
+R09,largura,1450.0,0.725,,155.46,,,,False,True,423427.1,6752237.5,
+R09,largura,1475.0,0.7375,,159.61,,,,False,True,423421.6,6752213.3,
+R09,largura,1500.0,0.75,,104.0,,,,False,True,423419.8,6752188.4,
+R09,largura,1525.0,0.7625,,68.25,,,,False,True,423420.1,6752163.4,
+R09,largura,1550.0,0.775,,68.19,,,,False,True,423422.8,6752138.5,
+R09,largura,1575.0,0.7875,,50.0,,,,False,True,423423.0,6752113.6,
+R09,largura,1600.0,0.8,,52.29,,,,False,True,423421.3,6752088.6,
+R09,largura,1625.0,0.8125,,18.1,,,,False,True,423414.8,6752065.0,
+R09,largura,1650.0,0.825,,12.41,,,,False,True,423404.2,6752042.4,
+R09,largura,1675.0,0.8375,,11.6,,,,False,True,423397.8,6752018.3,
+R09,largura,1700.0,0.85,,17.17,,,,False,True,423388.9,6751994.9,
+R09,largura,1725.0,0.8625,,17.17,,,,False,True,423379.8,6751971.6,
+R09,largura,1750.0,0.875,,16.24,,,,False,True,423368.9,6751949.2,
+R09,largura,1775.0,0.8875,,18.56,,,,False,True,423356.2,6751927.7,
+R09,largura,1800.0,0.9,,34.88,,,,False,True,423343.5,6751906.2,
+R09,largura,1825.0,0.9125,,13.16,,,,False,True,423319.3,6751899.8,
+R09,largura,1850.0,0.925,,18.61,,,,False,True,423295.1,6751903.1,
+R09,largura,1875.0,0.9375,,22.68,,,,False,True,423270.9,6751909.3,
+R09,largura,1900.0,0.95,,22.68,,,,False,True,423246.7,6751915.4,
+R09,largura,1925.0,0.9625,,20.52,,,,False,True,423222.4,6751921.4,
+R09,largura,1950.0,0.975,,14.17,,,,False,True,423197.8,6751925.6,
+R09,largura,1975.0,0.9875,,12.0,,,,False,True,423172.9,6751926.9,
+R09,largura,2000.0,1.0,,18.56,,,,False,True,423149.5,6751921.0,
+R09,margem,500.0,0.25,left,,8.0,103.32,95.32,False,True,423699.2,6752697.5,
+R09,margem,500.0,0.25,right,,3.0,150.0,147.0,False,True,423699.2,6752697.5,
+R09,margem,1000.0,0.5,left,,18.0,84.84,66.84,False,True,423385.3,6752672.0,
+R09,margem,1000.0,0.5,right,,8.0,149.48,141.48,False,True,423385.3,6752672.0,
+R09,margem,1500.0,0.75,left,,20.0,96.19,76.19,False,True,423419.8,6752188.4,
+R09,margem,1500.0,0.75,right,,10.0,7.81,2.19,False,True,423419.8,6752188.4,
+R10,largura,0.0,0.0,,,,,,True,False,418987.8,6735379.0,nuvem/sombra (CMASK)
+R10,largura,25.0,0.0125,,,,,,True,False,418969.2,6735395.5,nuvem/sombra (CMASK)
+R10,largura,50.0,0.025,,,,,,True,False,418946.2,6735404.7,nuvem/sombra (CMASK)
+R10,largura,75.0,0.0375,,,,,,True,False,418921.7,6735409.7,nuvem/sombra (CMASK)
+R10,largura,100.0,0.05,,,,,,True,False,418897.5,6735415.8,nuvem/sombra (CMASK)
+R10,largura,125.0,0.0625,,,,,,True,False,418873.2,6735412.1,nuvem/sombra (CMASK)
+R10,largura,150.0,0.075,,,,,,True,False,418853.3,6735398.3,nuvem/sombra (CMASK)
+R10,largura,175.0,0.0875,,,,,,True,False,418846.6,6735374.8,nuvem/sombra (CMASK)
+R10,largura,200.0,0.1,,,,,,True,False,418843.3,6735350.3,nuvem/sombra (CMASK)
+R10,largura,225.0,0.1125,,,,,,True,False,418841.1,6735325.4,nuvem/sombra (CMASK)
+R10,largura,250.0,0.125,,,,,,True,False,418836.1,6735301.0,nuvem/sombra (CMASK)
+R10,largura,275.0,0.1375,,,,,,True,False,418818.6,6735285.8,nuvem/sombra (CMASK)
+R10,largura,300.0,0.15,,,,,,True,False,418793.9,6735282.7,nuvem/sombra (CMASK)
+R10,largura,325.0,0.1625,,,,,,True,False,418768.9,6735282.2,nuvem/sombra (CMASK)
+R10,largura,350.0,0.175,,,,,,True,False,418745.9,6735273.5,nuvem/sombra (CMASK)
+R10,largura,375.0,0.1875,,,,,,True,False,418723.4,6735262.5,nuvem/sombra (CMASK)
+R10,largura,400.0,0.2,,,,,,True,False,418701.5,6735250.6,nuvem/sombra (CMASK)
+R10,largura,425.0,0.2125,,,,,,True,False,418679.6,6735238.6,nuvem/sombra (CMASK)
+R10,largura,450.0,0.225,,,,,,True,False,418657.7,6735227.3,nuvem/sombra (CMASK)
+R10,largura,475.0,0.2375,,,,,,True,False,418633.3,6735221.7,nuvem/sombra (CMASK)
+R10,largura,500.0,0.25,,,,,,True,False,418609.4,6735214.6,nuvem/sombra (CMASK)
+R10,largura,525.0,0.2625,,,,,,True,False,418585.0,6735213.6,nuvem/sombra (CMASK)
+R10,largura,550.0,0.275,,,,,,True,False,418561.4,6735221.6,nuvem/sombra (CMASK)
+R10,largura,575.0,0.2875,,,,,,True,False,418537.5,6735229.0,nuvem/sombra (CMASK)
+R10,largura,600.0,0.3,,,,,,True,False,418515.9,6735240.4,nuvem/sombra (CMASK)
+R10,largura,625.0,0.3125,,,,,,True,False,418496.4,6735256.1,nuvem/sombra (CMASK)
+R10,largura,650.0,0.325,,,,,,True,False,418480.5,6735274.9,nuvem/sombra (CMASK)
+R10,largura,675.0,0.3375,,,,,,True,False,418468.7,6735296.9,nuvem/sombra (CMASK)
+R10,largura,700.0,0.35,,,,,,True,False,418459.9,6735320.2,nuvem/sombra (CMASK)
+R10,largura,725.0,0.3625,,,,,,True,False,418455.1,6735344.7,nuvem/sombra (CMASK)
+R10,largura,750.0,0.375,,,,,,True,False,418447.0,6735368.3,nuvem/sombra (CMASK)
+R10,largura,775.0,0.3875,,,,,,True,False,418436.1,6735390.8,nuvem/sombra (CMASK)
+R10,largura,800.0,0.4,,,,,,True,False,418424.9,6735413.1,nuvem/sombra (CMASK)
+R10,largura,825.0,0.4125,,,,,,True,False,418417.6,6735436.8,nuvem/sombra (CMASK)
+R10,largura,850.0,0.425,,,,,,True,False,418416.9,6735461.3,nuvem/sombra (CMASK)
+R10,largura,875.0,0.4375,,,,,,True,False,418426.0,6735484.3,nuvem/sombra (CMASK)
+R10,largura,900.0,0.45,,,,,,True,False,418430.8,6735508.8,nuvem/sombra (CMASK)
+R10,largura,925.0,0.4625,,,,,,True,False,418433.0,6735533.7,nuvem/sombra (CMASK)
+R10,largura,950.0,0.475,,,,,,True,False,418433.0,6735558.7,nuvem/sombra (CMASK)
+R10,largura,975.0,0.4875,,,,,,True,False,418427.4,6735582.6,nuvem/sombra (CMASK)
+R10,largura,1000.0,0.5,,,,,,True,False,418412.4,6735602.5,nuvem/sombra (CMASK)
+R10,largura,1025.0,0.5125,,,,,,True,False,418392.9,6735618.0,nuvem/sombra (CMASK)
+R10,largura,1050.0,0.525,,,,,,True,False,418370.6,6735629.2,nuvem/sombra (CMASK)
+R10,largura,1075.0,0.5375,,,,,,True,False,418346.4,6735634.5,nuvem/sombra (CMASK)
+R10,largura,1100.0,0.55,,,,,,True,False,418322.7,6735630.0,nuvem/sombra (CMASK)
+R10,largura,1125.0,0.5625,,,,,,True,False,418302.7,6735615.1,nuvem/sombra (CMASK)
+R10,largura,1150.0,0.575,,,,,,True,False,418284.9,6735597.7,nuvem/sombra (CMASK)
+R10,largura,1175.0,0.5875,,,,,,True,False,418267.8,6735579.6,nuvem/sombra (CMASK)
+R10,largura,1200.0,0.6,,,,,,True,False,418248.5,6735563.7,nuvem/sombra (CMASK)
+R10,largura,1225.0,0.6125,,,,,,True,False,418228.2,6735549.4,nuvem/sombra (CMASK)
+R10,largura,1250.0,0.625,,,,,,True,False,418205.3,6735539.2,nuvem/sombra (CMASK)
+R10,largura,1275.0,0.6375,,,,,,True,False,418183.8,6735526.6,nuvem/sombra (CMASK)
+R10,largura,1300.0,0.65,,,,,,True,False,418160.7,6735518.0,nuvem/sombra (CMASK)
+R10,largura,1325.0,0.6625,,,,,,True,False,418136.1,6735522.0,nuvem/sombra (CMASK)
+R10,largura,1350.0,0.675,,,,,,True,False,418112.3,6735524.3,nuvem/sombra (CMASK)
+R10,largura,1375.0,0.6875,,,,,,True,False,418106.3,6735504.7,nuvem/sombra (CMASK)
+R10,largura,1400.0,0.7,,,,,,True,False,418121.6,6735485.2,nuvem/sombra (CMASK)
+R10,largura,1425.0,0.7125,,,,,,True,False,418140.5,6735469.0,nuvem/sombra (CMASK)
+R10,largura,1450.0,0.725,,,,,,True,False,418161.4,6735455.3,nuvem/sombra (CMASK)
+R10,largura,1475.0,0.7375,,,,,,True,False,418183.8,6735444.7,nuvem/sombra (CMASK)
+R10,largura,1500.0,0.75,,,,,,True,False,418200.8,6735426.7,nuvem/sombra (CMASK)
+R10,largura,1525.0,0.7625,,,,,,True,False,418209.1,6735403.3,nuvem/sombra (CMASK)
+R10,largura,1550.0,0.775,,,,,,True,False,418214.4,6735378.9,nuvem/sombra (CMASK)
+R10,largura,1575.0,0.7875,,,,,,True,False,418219.3,6735354.6,nuvem/sombra (CMASK)
+R10,largura,1600.0,0.8,,,,,,True,False,418216.0,6735330.0,nuvem/sombra (CMASK)
+R10,largura,1625.0,0.8125,,,,,,True,False,418207.8,6735306.4,nuvem/sombra (CMASK)
+R10,largura,1650.0,0.825,,,,,,True,False,418200.1,6735282.8,nuvem/sombra (CMASK)
+R10,largura,1675.0,0.8375,,,,,,True,False,418191.0,6735259.6,nuvem/sombra (CMASK)
+R10,largura,1700.0,0.85,,,,,,True,False,418175.6,6735240.0,nuvem/sombra (CMASK)
+R10,largura,1725.0,0.8625,,,,,,True,False,418156.7,6735223.7,nuvem/sombra (CMASK)
+R10,largura,1750.0,0.875,,,,,,True,False,418136.6,6735209.0,nuvem/sombra (CMASK)
+R10,largura,1775.0,0.8875,,,,,,True,False,418116.5,6735194.1,nuvem/sombra (CMASK)
+R10,largura,1800.0,0.9,,,,,,True,False,418093.5,6735185.1,nuvem/sombra (CMASK)
+R10,largura,1825.0,0.9125,,,,,,True,False,418068.5,6735185.0,nuvem/sombra (CMASK)
+R10,largura,1850.0,0.925,,,,,,True,False,418047.8,6735197.9,nuvem/sombra (CMASK)
+R10,largura,1875.0,0.9375,,,,,,True,False,418026.5,6735209.0,nuvem/sombra (CMASK)
+R10,largura,1900.0,0.95,,,,,,True,False,418001.9,6735212.3,nuvem/sombra (CMASK)
+R10,largura,1925.0,0.9625,,,,,,True,False,417977.4,6735216.8,nuvem/sombra (CMASK)
+R10,largura,1950.0,0.975,,,,,,True,False,417955.0,6735206.1,nuvem/sombra (CMASK)
+R10,largura,1975.0,0.9875,,,,,,True,False,417930.4,6735208.0,nuvem/sombra (CMASK)
+R10,largura,2000.0,1.0,,,,,,True,False,417906.1,6735213.8,nuvem/sombra (CMASK)
+R10,margem,500.0,0.25,left,,,0.67,,True,False,418609.4,6735214.6,nuvem/sombra (CMASK)
+R10,margem,500.0,0.25,right,,,12.21,,True,False,418609.4,6735214.6,nuvem/sombra (CMASK)
+R10,margem,1000.0,0.5,left,,,150.0,,True,False,418412.4,6735602.5,nuvem/sombra (CMASK)
+R10,margem,1000.0,0.5,right,,,150.0,,True,False,418412.4,6735602.5,nuvem/sombra (CMASK)
+R10,margem,1500.0,0.75,left,,,150.0,,True,False,418200.8,6735426.7,nuvem/sombra (CMASK)
+R10,margem,1500.0,0.75,right,,,150.0,,True,False,418200.8,6735426.7,nuvem/sombra (CMASK)
+R11,largura,0.0,0.0,,30.35,,,,False,True,398913.9,6797859.4,
+R11,largura,25.0,0.0203,,4.0,,,,False,True,398938.7,6797856.7,
+R11,largura,50.0,0.0406,,15.35,,,,False,True,398963.7,6797857.8,
+R11,largura,75.0,0.061,,17.04,,,,False,True,398987.2,6797865.8,
+R11,largura,100.0,0.0813,,14.82,,,,False,True,399008.8,6797877.9,
+R11,largura,125.0,0.1016,,50.94,,,,False,True,399030.1,6797890.9,
+R11,largura,150.0,0.1219,,18.33,,,,False,True,399051.9,6797903.1,
+R11,largura,175.0,0.1423,,2.27,,,,False,True,399073.6,6797915.6,
+R11,largura,200.0,0.1626,,44.05,,,,False,True,399095.7,6797927.1,
+R11,largura,225.0,0.1829,,30.07,,,,False,True,399118.2,6797938.0,
+R11,largura,250.0,0.2032,,151.36,,,,False,True,399140.9,6797948.2,
+R11,largura,275.0,0.2235,,14.43,,,,False,True,399163.7,6797958.2,
+R11,largura,300.0,0.2439,,1.57,,,,False,True,399186.5,6797968.3,
+R11,largura,325.0,0.2642,,100.58,,,,False,True,399208.1,6797980.8,
+R11,largura,350.0,0.2845,,23.05,,,,False,True,399227.7,6797996.0,
+R11,largura,375.0,0.3048,,73.86,,,,False,True,399243.7,6798015.2,
+R11,largura,400.0,0.3251,,214.22,,,,False,True,399256.5,6798036.6,
+R11,largura,425.0,0.3455,,107.78,,,,False,True,399271.6,6798056.5,
+R11,largura,450.0,0.3658,,130.33,,,,False,True,399284.4,6798077.9,
+R11,largura,475.0,0.3861,,159.71,,,,False,True,399293.7,6798101.1,
+R11,largura,500.0,0.4064,,163.84,,,,False,True,399302.9,6798124.4,
+R11,largura,525.0,0.4268,,188.48,,,,False,True,399309.2,6798148.2,
+R11,largura,550.0,0.4471,,210.73,,,,False,True,399309.0,6798173.2,
+R11,largura,575.0,0.4674,,212.18,,,,False,True,399303.1,6798197.2,
+R11,largura,600.0,0.4877,,216.68,,,,False,True,399296.0,6798221.2,
+R11,largura,625.0,0.508,,238.12,,,,False,True,399289.0,6798245.2,
+R11,largura,650.0,0.5284,,262.8,,,,False,True,399281.5,6798269.0,
+R11,largura,675.0,0.5487,,261.36,,,,False,True,399271.4,6798291.9,
+R11,largura,700.0,0.569,,273.03,,,,False,True,399262.1,6798315.0,
+R11,largura,725.0,0.5893,,186.16,,,,False,True,399254.0,6798338.7,
+R11,largura,750.0,0.6097,,183.91,,,,False,True,399244.4,6798361.7,
+R11,largura,775.0,0.63,,178.67,,,,False,True,399236.9,6798385.6,
+R11,largura,800.0,0.6503,,182.6,,,,False,True,399228.4,6798409.1,
+R11,largura,825.0,0.6706,,159.53,,,,False,True,399219.9,6798432.6,
+R11,largura,850.0,0.6909,,205.03,,,,False,True,399213.5,6798455.0,
+R11,largura,875.0,0.7113,,203.51,,,,False,True,399205.4,6798478.5,
+R11,largura,900.0,0.7316,,175.17,,,,False,True,399194.8,6798500.9,
+R11,largura,925.0,0.7519,,171.05,,,,False,True,399193.0,6798525.7,
+R11,largura,950.0,0.7722,,179.98,,,,False,True,399195.6,6798550.6,
+R11,largura,975.0,0.7926,,173.8,,,,False,True,399199.5,6798575.2,
+R11,largura,1000.0,0.8129,,175.82,,,,False,True,399206.6,6798599.2,
+R11,largura,1025.0,0.8332,,197.28,,,,False,True,399215.4,6798622.6,
+R11,largura,1050.0,0.8535,,195.65,,,,False,True,399226.8,6798644.8,
+R11,largura,1075.0,0.8738,,175.17,,,,False,True,399240.9,6798665.4,
+R11,largura,1100.0,0.8942,,152.53,,,,False,True,399257.2,6798684.3,
+R11,largura,1125.0,0.9145,,189.76,,,,False,True,399274.2,6798702.6,
+R11,largura,1150.0,0.9348,,203.95,,,,False,True,399289.1,6798722.7,
+R11,largura,1175.0,0.9551,,275.96,,,,False,True,399303.9,6798742.8,
+R11,largura,1200.0,0.9754,,227.21,,,,False,True,399313.8,6798765.4,
+R11,largura,1225.0,0.9958,,159.05,,,,False,True,399320.1,6798789.6,
+R11,margem,307.6,0.25,left,,,14.39,,False,False,399193.2,6797971.6,sem leitura manual ou sem borda da máscara
+R11,margem,307.6,0.25,right,,,50.73,,False,False,399193.2,6797971.6,sem leitura manual ou sem borda da máscara
+R11,margem,615.1,0.5,left,,,80.46,,False,False,399291.6,6798235.6,sem leitura manual ou sem borda da máscara
+R11,margem,615.1,0.5,right,,,149.65,,False,False,399291.6,6798235.6,sem leitura manual ou sem borda da máscara
+R11,margem,922.7,0.75,left,,,23.05,,False,False,399193.0,6798523.4,sem leitura manual ou sem borda da máscara
+R11,margem,922.7,0.75,right,,,150.0,,False,False,399193.0,6798523.4,sem leitura manual ou sem borda da máscara
+R12,largura,0.0,0.0,,163.64,,,,False,True,395840.3,6798824.3,
+R12,largura,25.0,0.0218,,93.98,,,,False,True,395859.8,6798839.8,
+R12,largura,50.0,0.0436,,24.58,,,,False,True,395876.2,6798858.6,
+R12,largura,75.0,0.0654,,5.47,,,,False,True,395895.6,6798874.3,
+R12,largura,100.0,0.0872,,,,,,False,False,395911.7,6798893.1,sem água a <=40 m da linha
+R12,largura,125.0,0.109,,,,,,False,False,395922.6,6798915.5,sem água a <=40 m da linha
+R12,largura,150.0,0.1308,,7.42,,,,False,True,395935.7,6798936.5,
+R12,largura,175.0,0.1526,,19.89,,,,False,True,395949.3,6798957.5,
+R12,largura,200.0,0.1744,,36.8,,,,False,True,395965.8,6798976.2,
+R12,largura,225.0,0.1962,,23.26,,,,False,True,395984.4,6798992.9,
+R12,largura,250.0,0.218,,53.4,,,,False,True,396003.8,6799008.6,
+R12,largura,275.0,0.2398,,39.26,,,,False,True,396022.5,6799025.3,
+R12,largura,300.0,0.2616,,33.78,,,,False,True,396037.7,6799045.0,
+R12,largura,325.0,0.2834,,12.36,,,,False,True,396053.8,6799064.1,
+R12,largura,350.0,0.3052,,1.99,,,,False,True,396065.4,6799086.2,
+R12,largura,375.0,0.327,,6.87,,,,False,True,396077.8,6799107.9,
+R12,largura,400.0,0.3488,,59.23,,,,False,True,396087.7,6799130.8,
+R12,largura,425.0,0.3706,,,,,,False,False,396097.8,6799153.6,sem água a <=40 m da linha
+R12,largura,450.0,0.3924,,34.05,,,,False,True,396108.6,6799176.1,
+R12,largura,475.0,0.4142,,39.25,,,,False,True,396117.4,6799199.4,
+R12,largura,500.0,0.436,,11.51,,,,False,True,396131.3,6799220.1,
+R12,largura,525.0,0.4578,,0.2,,,,False,True,396144.8,6799241.1,
+R12,largura,550.0,0.4796,,18.82,,,,False,True,396157.1,6799262.8,
+R12,largura,575.0,0.5014,,8.74,,,,False,True,396172.4,6799282.6,
+R12,largura,600.0,0.5232,,20.21,,,,False,True,396185.7,6799303.5,
+R12,largura,625.0,0.545,,189.26,,,,False,True,396198.2,6799325.1,
+R12,largura,650.0,0.5668,,298.67,,,,False,True,396213.1,6799345.2,
+R12,largura,675.0,0.5886,,300.0,,,,False,True,396228.6,6799364.7,
+R12,largura,700.0,0.6104,,167.29,,,,False,True,396242.6,6799385.4,
+R12,largura,725.0,0.6323,,145.0,,,,False,True,396254.5,6799407.4,
+R12,largura,750.0,0.6541,,129.75,,,,False,True,396265.7,6799429.6,
+R12,largura,775.0,0.6759,,167.25,,,,False,True,396274.3,6799453.1,
+R12,largura,800.0,0.6977,,148.43,,,,False,True,396281.0,6799477.2,
+R12,largura,825.0,0.7195,,156.97,,,,False,True,396286.8,6799501.5,
+R12,largura,850.0,0.7413,,160.3,,,,False,True,396290.9,6799526.2,
+R12,largura,875.0,0.7631,,116.0,,,,False,True,396292.7,6799551.0,
+R12,largura,900.0,0.7849,,114.17,,,,False,True,396292.5,6799576.0,
+R12,largura,925.0,0.8067,,94.16,,,,False,True,396291.0,6799601.0,
+R12,largura,950.0,0.8285,,84.15,,,,False,True,396289.6,6799625.9,
+R12,largura,975.0,0.8503,,82.31,,,,False,True,396291.3,6799650.5,
+R12,largura,1000.0,0.8721,,15.38,,,,False,True,396303.6,6799672.2,
+R12,largura,1025.0,0.8939,,55.16,,,,False,True,396313.9,6799694.9,
+R12,largura,1050.0,0.9157,,58.05,,,,False,True,396311.5,6799719.6,
+R12,largura,1075.0,0.9375,,67.01,,,,False,True,396305.3,6799743.8,
+R12,largura,1100.0,0.9593,,175.32,,,,False,True,396303.3,6799768.7,
+R12,largura,1125.0,0.9811,,109.63,,,,False,True,396307.6,6799792.7,
+R12,margem,286.7,0.25,left,,,43.77,,False,False,396029.9,6799034.2,sem leitura manual ou sem borda da máscara
+R12,margem,286.7,0.25,right,,,10.83,,False,False,396029.9,6799034.2,sem leitura manual ou sem borda da máscara
+R12,margem,573.3,0.5,left,,,4.41,,False,False,396171.3,6799281.3,sem leitura manual ou sem borda da máscara
+R12,margem,573.3,0.5,right,,,11.07,,False,False,396171.3,6799281.3,sem leitura manual ou sem borda da máscara
+R12,margem,860.0,0.75,left,,,12.59,,False,False,396292.5,6799536.1,sem leitura manual ou sem borda da máscara
+R12,margem,860.0,0.75,right,,,110.07,,False,False,396292.5,6799536.1,sem leitura manual ou sem borda da máscara
+R13,largura,0.0,0.0,,0.59,,,,False,True,396554.7,6798817.7,
+R13,largura,25.0,0.0172,,28.44,,,,False,True,396572.6,6798831.3,
+R13,largura,50.0,0.0343,,52.11,,,,False,True,396589.9,6798849.0,
+R13,largura,75.0,0.0515,,2.15,,,,False,True,396606.3,6798867.8,
+R13,largura,100.0,0.0687,,2.24,,,,False,True,396618.5,6798889.4,
+R13,largura,125.0,0.0858,,0.98,,,,False,True,396633.6,6798909.0,
+R13,largura,150.0,0.103,,19.51,,,,False,True,396644.4,6798931.6,
+R13,largura,175.0,0.1202,,,,,,False,False,396656.7,6798953.3,sem água a <=40 m da linha
+R13,largura,200.0,0.1373,,22.27,,,,False,True,396668.0,6798975.5,
+R13,largura,225.0,0.1545,,1.13,,,,False,True,396679.9,6798997.5,
+R13,largura,250.0,0.1717,,1.05,,,,False,True,396692.5,6799019.1,
+R13,largura,275.0,0.1888,,0.77,,,,False,True,396707.2,6799039.3,
+R13,largura,300.0,0.206,,23.78,,,,False,True,396722.9,6799058.8,
+R13,largura,325.0,0.2232,,29.43,,,,False,True,396739.5,6799077.5,
+R13,largura,350.0,0.2403,,16.22,,,,False,True,396755.9,6799096.4,
+R13,largura,375.0,0.2575,,57.23,,,,False,True,396773.1,6799114.3,
+R13,largura,400.0,0.2747,,12.67,,,,False,True,396788.0,6799134.3,
+R13,largura,425.0,0.2918,,2.6,,,,False,True,396804.9,6799152.7,
+R13,largura,450.0,0.309,,14.93,,,,False,True,396820.1,6799172.5,
+R13,largura,475.0,0.3262,,1.66,,,,False,True,396836.9,6799191.0,
+R13,largura,500.0,0.3433,,22.03,,,,False,True,396853.6,6799209.4,
+R13,largura,525.0,0.3605,,34.35,,,,False,True,396869.4,6799228.7,
+R13,largura,550.0,0.3777,,182.84,,,,False,True,396884.3,6799248.8,
+R13,largura,575.0,0.3948,,149.21,,,,False,True,396899.4,6799268.6,
+R13,largura,600.0,0.412,,41.2,,,,False,True,396914.7,6799288.4,
+R13,largura,625.0,0.4292,,37.09,,,,False,True,396930.6,6799307.6,
+R13,largura,650.0,0.4463,,0.4,,,,False,True,396943.8,6799328.8,
+R13,largura,675.0,0.4635,,81.97,,,,False,True,396956.5,6799350.3,
+R13,largura,700.0,0.4807,,36.16,,,,False,True,396967.2,6799372.8,
+R13,largura,725.0,0.4978,,83.61,,,,False,True,396982.7,6799392.5,
+R13,largura,750.0,0.515,,172.58,,,,False,True,396998.5,6799411.9,
+R13,largura,775.0,0.5322,,150.45,,,,False,True,397013.6,6799431.7,
+R13,largura,800.0,0.5493,,163.54,,,,False,True,397025.5,6799453.7,
+R13,largura,825.0,0.5665,,143.69,,,,False,True,397033.4,6799477.3,
+R13,largura,850.0,0.5837,,180.0,,,,False,True,397036.2,6799502.0,
+R13,largura,875.0,0.6008,,112.02,,,,False,True,397035.8,6799527.0,
+R13,largura,900.0,0.618,,96.02,,,,False,True,397035.3,6799552.0,
+R13,largura,925.0,0.6352,,92.31,,,,False,True,397034.9,6799577.0,
+R13,largura,950.0,0.6524,,91.24,,,,False,True,397030.8,6799601.7,
+R13,largura,975.0,0.6695,,110.16,,,,False,True,397027.0,6799626.4,
+R13,largura,1000.0,0.6867,,130.6,,,,False,True,397024.8,6799651.1,
+R13,largura,1025.0,0.7039,,133.24,,,,False,True,397020.0,6799675.6,
+R13,largura,1050.0,0.721,,132.34,,,,False,True,397016.9,6799700.4,
+R13,largura,1075.0,0.7382,,150.0,,,,False,True,397016.4,6799725.3,
+R13,largura,1100.0,0.7554,,150.38,,,,False,True,397016.4,6799750.3,
+R13,largura,1125.0,0.7725,,144.73,,,,False,True,397019.2,6799775.1,
+R13,largura,1150.0,0.7897,,140.0,,,,False,True,397020.3,6799800.1,
+R13,largura,1175.0,0.8069,,77.02,,,,False,True,397015.8,6799824.5,
+R13,largura,1200.0,0.824,,12.0,,,,False,True,397013.7,6799849.3,
+R13,largura,1225.0,0.8412,,2.01,,,,False,True,397014.0,6799874.3,
+R13,largura,1250.0,0.8584,,1.05,,,,False,True,397019.4,6799898.5,
+R13,largura,1275.0,0.8755,,31.1,,,,False,True,397024.6,6799922.9,
+R13,largura,1300.0,0.8927,,22.36,,,,False,True,397033.6,6799946.2,
+R13,largura,1325.0,0.9099,,23.41,,,,False,True,397044.4,6799968.6,
+R13,largura,1350.0,0.927,,42.01,,,,False,True,397048.1,6799993.1,
+R13,largura,1375.0,0.9442,,24.0,,,,False,True,397048.1,6800018.1,
+R13,largura,1400.0,0.9614,,94.01,,,,False,True,397047.9,6800043.1,
+R13,largura,1425.0,0.9785,,170.01,,,,False,True,397047.6,6800068.1,
+R13,largura,1450.0,0.9957,,266.02,,,,False,True,397047.2,6800093.1,
+R13,margem,364.1,0.25,left,,,4.31,,False,False,396765.0,6799107.0,sem leitura manual ou sem borda da máscara
+R13,margem,364.1,0.25,right,,,1.52,,False,False,396765.0,6799107.0,sem leitura manual ou sem borda da máscara
+R13,margem,728.1,0.5,left,,,18.51,,False,False,396984.6,6799395.0,sem leitura manual ou sem borda da máscara
+R13,margem,728.1,0.5,right,,,1.8,,False,False,396984.6,6799395.0,sem leitura manual ou sem borda da máscara
+R13,margem,1092.2,0.75,left,,,2.38,,False,False,397016.4,6799742.5,sem leitura manual ou sem borda da máscara
+R13,margem,1092.2,0.75,right,,,149.62,,False,False,397016.4,6799742.5,sem leitura manual ou sem borda da máscara
+R14,largura,0.0,0.0,,164.92,,,,False,True,399906.1,6799630.7,
+R14,largura,25.0,0.0249,,131.23,,,,False,True,399911.5,6799655.1,
+R14,largura,50.0,0.0498,,4.06,,,,False,True,399915.6,6799679.8,
+R14,largura,75.0,0.0747,,124.0,,,,False,True,399918.0,6799704.6,
+R14,largura,100.0,0.0996,,1.38,,,,False,True,399923.0,6799728.9,
+R14,largura,125.0,0.1245,,10.05,,,,False,True,399928.3,6799753.1,
+R14,largura,150.0,0.1494,,156.0,,,,False,True,399931.2,6799777.9,
+R14,largura,175.0,0.1743,,154.0,,,,False,True,399931.2,6799802.9,
+R14,largura,200.0,0.1992,,158.15,,,,False,True,399930.4,6799827.8,
+R14,largura,225.0,0.2241,,12.9,,,,False,True,399922.2,6799851.2,
+R14,largura,250.0,0.2489,,114.24,,,,False,True,399910.2,6799873.1,
+R14,largura,275.0,0.2738,,149.34,,,,False,True,399903.8,6799897.0,
+R14,largura,300.0,0.2987,,156.71,,,,False,True,399902.7,6799921.9,
+R14,largura,325.0,0.3236,,152.56,,,,False,True,399908.5,6799946.1,
+R14,largura,350.0,0.3485,,101.08,,,,False,True,399915.4,6799970.1,
+R14,largura,375.0,0.3734,,13.82,,,,False,True,399924.8,6799993.1,
+R14,largura,400.0,0.3983,,8.4,,,,False,True,399930.3,6800017.5,
+R14,largura,425.0,0.4232,,19.79,,,,False,True,399937.9,6800041.3,
+R14,largura,450.0,0.4481,,43.69,,,,False,True,399945.5,6800065.1,
+R14,largura,475.0,0.473,,150.52,,,,False,True,399951.7,6800089.1,
+R14,largura,500.0,0.4979,,130.6,,,,False,True,399948.1,6800113.5,
+R14,largura,525.0,0.5228,,121.21,,,,False,True,399939.1,6800136.6,
+R14,largura,550.0,0.5477,,158.16,,,,False,True,399925.4,6800157.4,
+R14,largura,575.0,0.5726,,175.21,,,,False,True,399915.7,6800180.4,
+R14,largura,600.0,0.5975,,188.71,,,,False,True,399912.7,6800205.1,
+R14,largura,625.0,0.6224,,204.1,,,,False,True,399915.9,6800229.7,
+R14,largura,650.0,0.6473,,194.61,,,,False,True,399920.3,6800254.3,
+R14,largura,675.0,0.6722,,182.0,,,,False,True,399922.0,6800279.2,
+R14,largura,700.0,0.6971,,42.12,,,,False,True,399921.4,6800304.1,
+R14,largura,725.0,0.722,,144.31,,,,False,True,399916.8,6800328.6,
+R14,largura,750.0,0.7468,,140.19,,,,False,True,399910.8,6800352.9,
+R14,largura,775.0,0.7717,,167.26,,,,False,True,399904.6,6800377.1,
+R14,largura,800.0,0.7966,,172.29,,,,False,True,399889.5,6800396.6,
+R14,largura,825.0,0.8215,,157.13,,,,False,True,399869.1,6800410.9,
+R14,largura,850.0,0.8464,,158.7,,,,False,True,399846.6,6800421.6,
+R14,largura,875.0,0.8713,,157.55,,,,False,True,399823.7,6800431.3,
+R14,largura,900.0,0.8962,,152.89,,,,False,True,399799.1,6800435.0,
+R14,largura,925.0,0.9211,,6.18,,,,False,True,399774.5,6800439.5,
+R14,largura,950.0,0.946,,6.16,,,,False,True,399750.3,6800445.6,
+R14,largura,975.0,0.9709,,11.76,,,,False,True,399728.7,6800457.2,
+R14,largura,1000.0,0.9958,,91.16,,,,False,True,399710.3,6800474.2,
+R14,margem,251.1,0.25,left,,,1.94,,False,False,399909.8,6799874.0,sem leitura manual ou sem borda da máscara
+R14,margem,251.1,0.25,right,,,111.09,,False,False,399909.8,6799874.0,sem leitura manual ou sem borda da máscara
+R14,margem,502.1,0.5,left,,,20.26,,False,False,399947.5,6800115.5,sem leitura manual ou sem borda da máscara
+R14,margem,502.1,0.5,right,,,19.13,,False,False,399947.5,6800115.5,sem leitura manual ou sem borda da máscara
+R14,margem,753.2,0.75,left,,,16.5,,False,False,399910.0,6800356.0,sem leitura manual ou sem borda da máscara
+R14,margem,753.2,0.75,right,,,12.37,,False,False,399910.0,6800356.0,sem leitura manual ou sem borda da máscara
+R15,largura,0.0,0.0,,152.05,,,,False,True,395213.9,6800975.0,
+R15,largura,25.0,0.0188,,300.0,,,,False,True,395225.3,6800952.7,
+R15,largura,50.0,0.0375,,298.94,,,,False,True,395239.8,6800932.5,
+R15,largura,75.0,0.0563,,300.0,,,,False,True,395256.1,6800913.6,
+R15,largura,100.0,0.0751,,300.0,,,,False,True,395267.7,6800891.6,
+R15,largura,125.0,0.0938,,299.66,,,,False,True,395282.7,6800871.6,
+R15,largura,150.0,0.1126,,300.0,,,,False,True,395298.7,6800852.5,
+R15,largura,175.0,0.1314,,299.96,,,,False,True,395311.5,6800831.1,
+R15,largura,200.0,0.1501,,299.98,,,,False,True,395327.6,6800812.1,
+R15,largura,225.0,0.1689,,300.0,,,,False,True,395345.8,6800794.9,
+R15,largura,250.0,0.1877,,299.88,,,,False,True,395364.5,6800778.3,
+R15,largura,275.0,0.2064,,300.0,,,,False,True,395379.6,6800758.7,
+R15,largura,300.0,0.2252,,299.7,,,,False,True,395386.5,6800734.8,
+R15,largura,325.0,0.244,,300.0,,,,False,True,395389.8,6800710.1,
+R15,largura,350.0,0.2627,,299.02,,,,False,True,395393.7,6800685.5,
+R15,largura,375.0,0.2815,,299.9,,,,False,True,395405.2,6800663.5,
+R15,largura,400.0,0.3003,,299.3,,,,False,True,395421.6,6800644.7,
+R15,largura,425.0,0.319,,300.0,,,,False,True,395442.8,6800632.0,
+R15,largura,450.0,0.3378,,299.62,,,,False,True,395461.9,6800615.9,
+R15,largura,475.0,0.3566,,296.3,,,,False,True,395478.8,6800597.7,
+R15,largura,500.0,0.3753,,300.0,,,,False,True,395491.2,6800576.0,
+R15,largura,525.0,0.3941,,175.64,,,,False,True,395504.0,6800554.6,
+R15,largura,550.0,0.4129,,174.46,,,,False,True,395518.2,6800534.0,
+R15,largura,575.0,0.4316,,185.68,,,,False,True,395528.1,6800511.1,
+R15,largura,600.0,0.4504,,173.45,,,,False,True,395531.4,6800486.7,
+R15,largura,625.0,0.4692,,164.32,,,,False,True,395534.0,6800461.9,
+R15,largura,650.0,0.4879,,160.81,,,,False,True,395544.8,6800439.7,
+R15,largura,675.0,0.5067,,173.39,,,,False,True,395562.9,6800423.2,
+R15,largura,700.0,0.5255,,164.63,,,,False,True,395587.1,6800418.3,
+R15,largura,725.0,0.5442,,175.42,,,,False,True,395611.1,6800411.6,
+R15,largura,750.0,0.563,,175.01,,,,False,True,395633.1,6800400.0,
+R15,largura,775.0,0.5818,,185.43,,,,False,True,395655.6,6800389.6,
+R15,largura,800.0,0.6005,,172.32,,,,False,True,395676.6,6800377.0,
+R15,largura,825.0,0.6193,,169.68,,,,False,True,395696.3,6800361.7,
+R15,largura,850.0,0.6381,,180.73,,,,False,True,395715.5,6800345.6,
+R15,largura,875.0,0.6568,,174.47,,,,False,True,395723.3,6800321.9,
+R15,largura,900.0,0.6756,,159.54,,,,False,True,395732.7,6800298.8,
+R15,largura,925.0,0.6944,,160.31,,,,False,True,395744.0,6800276.7,
+R15,largura,950.0,0.7131,,150.39,,,,False,True,395760.7,6800258.3,
+R15,largura,975.0,0.7319,,155.86,,,,False,True,395783.2,6800247.4,
+R15,largura,1000.0,0.7507,,162.59,,,,False,True,395807.2,6800240.6,
+R15,largura,1025.0,0.7694,,163.45,,,,False,True,395829.2,6800229.3,
+R15,largura,1050.0,0.7882,,147.11,,,,False,True,395850.0,6800215.6,
+R15,largura,1075.0,0.807,,166.83,,,,False,True,395872.2,6800204.3,
+R15,largura,1100.0,0.8257,,169.9,,,,False,True,395896.9,6800201.9,
+R15,largura,1125.0,0.8445,,190.22,,,,False,True,395921.0,6800195.5,
+R15,largura,1150.0,0.8633,,151.3,,,,False,True,395942.2,6800182.8,
+R15,largura,1175.0,0.882,,34.77,,,,False,True,395951.7,6800160.0,
+R15,largura,1200.0,0.9008,,1.19,,,,False,True,395958.6,6800136.0,
+R15,largura,1225.0,0.9196,,16.02,,,,False,True,395962.7,6800111.5,
+R15,largura,1250.0,0.9383,,54.28,,,,False,True,395964.8,6800086.6,
+R15,largura,1275.0,0.9571,,0.52,,,,False,True,395965.9,6800061.7,
+R15,largura,1300.0,0.9759,,16.5,,,,False,True,395965.5,6800037.0,
+R15,largura,1325.0,0.9946,,60.37,,,,False,True,395974.9,6800013.8,
+R15,margem,333.0,0.25,left,,,150.0,,False,False,395390.6,6800702.1,sem leitura manual ou sem borda da máscara
+R15,margem,333.0,0.25,right,,,149.46,,False,False,395390.6,6800702.1,sem leitura manual ou sem borda da máscara
+R15,margem,666.1,0.5,left,,,150.0,,False,False,395555.0,6800427.4,sem leitura manual ou sem borda da máscara
+R15,margem,666.1,0.5,right,,,16.66,,False,False,395555.0,6800427.4,sem leitura manual ou sem borda da máscara
+R15,margem,999.1,0.75,left,,,150.0,,False,False,395806.3,6800240.8,sem leitura manual ou sem borda da máscara
+R15,margem,999.1,0.75,right,,,11.15,,False,False,395806.3,6800240.8,sem leitura manual ou sem borda da máscara

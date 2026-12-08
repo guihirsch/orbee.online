@@ -236,6 +236,33 @@ Toda linha do artefato de 144 trechos carrega:
   confiança é declarada e os trechos de baixa confiança são revisáveis.
 - Sem fonte/data/confiança, o trecho volta para `desconhecido` (R5).
 
+### 7.2 Teste 2 m nos cursos pequenos (2026-12-08)
+
+O teste pré-registrado da seção 9 foi executado na cena PAN
+`CBERS_4A_WPM_20260719_207_150_L4` (2026-07-19): **0 de 10** trechos
+passaram (critério: cobertura ≥ 80%, erro mediano de margem < 10 m e
+p90 < 15 m, com ≥ 8/10 para o teste passar). Relatório completo em
+[`teste-2m-pequenos.md`](teste-2m-pequenos.md); artefatos em
+`v2_validation/teste-2m-pequenos/`.
+
+- **Nuvem na cena:** R08 Castelhano (fração CMASK 1,000) e R10 Estrela
+  (0,975) ficaram sem estação válida; R07 Coqueiro perdeu 80/201
+  estações e os três transectos de margem à sombra difusa.
+- **Dossel fechado:** nos 5 adicionais (ordem 1–2, primeiros fids
+  estáveis sem nuvem densa), nenhum fio d'água é distinguível no PAN —
+  margens sem leitura, sem valores inventados.
+- **Máscara Otsu no corredor de 150 m** classifica cobertura escura
+  (floresta/sombra), não água, no mosaico urbano/florestal de R09
+  (erro mediano de margem 85,8 m). Nem R06 Boa Vista (céu limpo,
+  pastagem) fechou: cobertura 100%, largura mediana 36,9 m, mas p90 do
+  erro de margem 18,8 m ≥ 15 m.
+- **Decisão (ramo de falha):** mantém-se o escopo conservador —
+  pequenos sem classe APP, buffer de 25 m exploratório, gargalos só
+  acima de ~50 m. Os números mergeados não mudam (seção 2; regime
+  140/4/0 e áreas APP da seção 2.1). Pela mediana da máscara, só R12
+  (58,0 m) cai na faixa secundária 40–60 m — como as medianas florestais
+  medem mancha de cobertura, a faixa 40–60 m continua pendente.
+
 ## 8. O que muda em relação à v5
 
 | v5 | v6 (esta spec) |
@@ -252,9 +279,11 @@ Toda linha do artefato de 144 trechos carrega:
 - Integração no build publicado, mapa, frontend e deploy: **fora**; nada foi
   alterado ou publicado.
 - Priorização, pesos, bandas, confiança e sensibilidade: **inalterados**.
-- Pequenos (< 50 m): sem classe APP; testar 2 m em uma amostra de 10 cursos
-  pequenos e/ou validação de campo. Resolver a faixa 40–60 m, onde 50↔100 m
-  muda a área em 2×.
+- Pequenos (< 50 m): sem classe APP. O teste 2 m em 10 cursos pequenos
+  (2026-12-08, seção 7.2) **falhou (0 de 10)** — nuvem na cena, dossel
+  fechado nos adicionais e máscara Otsu do corredor classificando
+  cobertura escura. Resta validação de campo (opcional, não executada)
+  para resolver a faixa 40–60 m, onde 50↔100 m muda a área em 2×.
 - **Base Hídrica (SEMA):** consultada em 2026-12-08 no FeatureServer
   público (`.../DRHS/Trecho_drenagem_IN_SEMA_06_2026/FeatureServer/0`;
   camada atualizada em 2026-08, campo `regime`). O serviço não declara

@@ -38,6 +38,8 @@ Comparação da borda do polígono de 10 m com o pancromático CBERS-4A de 2 m, 
 
 O teste de 2 m confirma: a máscara de 10 m reproduz a margem nos rios largos e **perde o canal** nos pequenos.
 
+**Teste 2 m nos cursos pequenos (2026-12-08):** a pendência de testar o PAN 2 m como fonte de máscara em 10 cursos pequenos foi executada e **falhou — 0 de 10 trechos passaram** no critério pré-registrado (cobertura ≥ 80%, erro mediano de margem < 10 m, p90 < 15 m; ≥ 8/10 para passar). A cena de 2026-07-19 está nublada sobre o Castelhano/Estrela/Coqueiro, os cinco adicionais (cabeceiras de ordem 1–2 sob dossel fechado) não têm fio d'água legível no PAN, e a máscara Otsu no corredor de 150 m classifica floresta/sombra como água no mosaico florestal/urbano. Detalhes em [`teste-2m-pequenos.md`](teste-2m-pequenos.md).
+
 ## Consequências para o produto
 
 - A área de APP do rio principal usa **100 m por margem**; é cerca de 3× a área do buffer de 30 m.
@@ -47,7 +49,7 @@ O teste de 2 m confirma: a máscara de 10 m reproduz a margem nos rios largos e 
 
 ## Em aberto
 
-- Testar 2 m em uma amostra de 10 cursos pequenos.
+- ~~Testar 2 m em uma amostra de 10 cursos pequenos~~ — testado em 2026-12-08 e **falhou (0 de 10)**; ver [`teste-2m-pequenos.md`](teste-2m-pequenos.md). O escopo conservador (pequenos sem classe, buffer 25 m exploratório, gargalos só > ~50 m) continua valendo.
 - Calibrar o limiar da máscara por cena (água turva e sombra).
 - Resolver a classe de canais entre 40 e 60 m, onde 50↔100 m muda a área em 2×.
 

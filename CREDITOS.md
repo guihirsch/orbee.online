@@ -50,7 +50,9 @@ Formato do Termo de Compromisso de Uso (para o ZIP da BCRS25):
   não redistribuir a camada bruta.
 - Só a tabela derivada de atributos (regime por trecho) entra no repo.
 - **Pendente:** confirmação oficial da SEMA sobre o licenciamento da camada.
-  Não há declaração CC para esta camada.
+  Não há declaração CC para esta camada. Reverificado em 2026-12-08: a
+  metadata do serviço continua sem `licenseInfo` (ver
+  `docs/v6/teste-2m-pequenos.md`).
 
 ## Imagens
 
