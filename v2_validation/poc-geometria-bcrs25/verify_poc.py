@@ -21,11 +21,18 @@ CSV = HERE / "poc_geometria_bcrs25.csv"
 CSV_OWNER = HERE / "poc_geometria_bcrs25_validacao_dono.csv"
 JSON = HERE / "poc_geometria_bcrs25.json"
 FIG = HERE / "figura_poc_geometria_bcrs25.png"
+REGIME_CSV = HERE / "poc_regime_144.csv"
+REGIME_JSON = HERE / "poc_regime_144.json"
 GEOMETRIA = ROOT / "docs/v6/geometria.md"
+SPEC = ROOT / "docs/v6/00-spec.md"
+REPORT = ROOT / "docs/v6/poc-geometria-bcrs25.md"
 
 
 def main() -> None:
-    for path in (GPKG, CSV, CSV_OWNER, JSON, FIG, GEOMETRIA):
+    for path in (
+        GPKG, CSV, CSV_OWNER, JSON, FIG, REGIME_CSV, REGIME_JSON,
+        GEOMETRIA, SPEC, REPORT,
+    ):
         assert path.exists(), f"ausente: {path}"
     assert FIG.stat().st_size > 500_000, "figura ausente/pequena"
 
@@ -94,6 +101,68 @@ def main() -> None:
         assert abs(vals[rid]["erro_mediana_m"] - med) < 0.2, (rid, vals[rid])
         assert abs(vals[rid]["erro_max_m"] - mx) < 0.2, (rid, vals[rid])
 
+    # Filtro de regime (IN SEMA 06/2026): 144 trechos da v4.
+    reg = pd.read_csv(REGIME_CSV)
+    assert len(reg) == 144, f"regime: {len(reg)} != 144"
+    assert reg.id.nunique() == 144, "regime: ids duplicados"
+    assert set(reg.regime_status) <= {
+        "perene", "intermitente", "efemero", "desconhecido",
+        "permanente_ou_temporario",
+    }, set(reg.regime_status)
+    assert set(reg.regime_source) == {"base_hidrica_sema"}, set(reg.regime_source)
+    assert set(reg.app_devida) <= {"sim", "nao", "pendente"}, set(reg.app_devida)
+    assert set(reg.regime_confidence) <= {"alta", "media", "baixa"}
+    assert reg.regime_date.eq("2026-12-08").all(), "regime_date != 2026-12-08"
+    assert reg[reg.app_devida == "sim"].regime_status.eq(
+        "permanente_ou_temporario").all()
+    assert reg[reg.app_devida == "pendente"].regime_status.eq(
+        "desconhecido").all()
+    assert reg[reg.app_devida == "nao"].regime_status.eq("efemero").all()
+    assert (reg.app_devida_ha + reg.app_potencial_ha + reg.app_efemero_ha
+            - reg.app_base_ha).abs().max() < 0.011, "regime: área não fecha"
+    unknown_ids = set(reg[reg.regime_status == "desconhecido"].id)
+    assert unknown_ids == {
+        "reach_6a888cfc28", "reach_42e089c6ad",
+        "reach_8925310867", "reach_344a2809b6",
+    }, unknown_ids
+
+    rd = json.loads(REGIME_JSON.read_text(encoding="utf-8"))
+    assert rd["schema"] == "poc_regime_144/v1"
+    assert rd["n_reaches"] == 144 and len(rd["reaches"]) == 144
+    s = rd["summary"]
+    assert s["n_permanente_ou_temporario"] == 140, s
+    assert s["n_desconhecido"] == 4, s
+    assert s["n_efemero"] == 0, s
+    assert s["n_mixed"] == 4, s
+    assert s["app_base_ha"] == 2614.95, s
+    assert s["app_devida_ha"] == 2534.95, s
+    assert s["app_potencial_ha"] == 80.0, s
+    assert s["app_efemero_ha"] == 0.0, s
+    assert s["area_check_ha"] == 2614.95, s
+    assert rd["source"]["field"] == "regime"
+    assert rd["source"]["layer"] == "Trecho_drenagem_IN_SEMA_06_2026"
+    assert rd["source"]["service"].startswith(
+        "https://geoportal.sema.rs.gov.br/server/rest/services/DRHS/")
+    assert rd["source"]["query"]["http_status"] == 200
+    assert rd["source"]["query"]["accessed_at"].startswith("2026-12-08")
+    assert rd["coverage_gap"]["uncovered_features"] == 25, rd["coverage_gap"]
+    assert rd["poc_10"]["n_100m"] == 5 and rd["poc_10"]["n_sem_classe"] == 5
+
+    spec = SPEC.read_text(encoding="utf-8")
+    for term in (
+        "R1", "R2", "R3", "R4", "R5", "IN SEMA 06/2026",
+        "regime_status", "regime_source", "regime_date",
+        "regime_confidence", "app_devida", "app_potencial_ha",
+    ):
+        assert term in spec, f"spec sem {term!r}"
+    report = REPORT.read_text(encoding="utf-8")
+    assert "Filtro de regime" in report or "filtro de regime" in report
+    assert "2534,95" in report or "2534.95" in report
+    assert "80,00" in report or "80.00" in report
+
+    print("ok regime: 144 trechos; 140 permanente/temporário, 4 desconhecido, 0 efêmero")
+    print("ok APP devida 2534,95 ha vs potencial 80,00 ha (base v4 2614,95 ha)")
+    print("ok filtro anterior à classe: 5x100 m + 5 sem classe inalterados")
     print("ok classes: 5x100 m legais + 5 pequenos sem classe; nenhum 30/50 m")
     print("ok buffers: 5x100 m legais + 4x25 m exploratórios + 1 sem água")
     print("ok teste do dono: Taquari 2,0/20; Antas 2,0/35; Castelhano 107/123")

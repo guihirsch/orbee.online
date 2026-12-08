@@ -9,6 +9,12 @@ spec v6 [`docs/v6/00-spec.md`](../../docs/v6/00-spec.md) e na decisão
 pequenos **sem classe APP**, com buffer **25 m exploratório** (não legal).
 Nenhum 30 m ou 50 m legal. R10 (Estrela) não teve água detectada.
 
+**Filtro de regime (IN SEMA 06/2026):** aplicado aos **144 trechos da v4**
+antes da classe. Resultado: **140 Permanente/Temporário, 4 desconhecidos,
+0 efêmeros**; APP devida **2534,95 ha** vs potencial **80,00 ha** sobre a
+base APP da v4 (2614,95 ha, buffer de 200 m). A classe dos 10 trechos do PoC
+não mudou.
+
 ## Arquivos
 
 | Arquivo | Conteúdo |
@@ -19,8 +25,11 @@ Nenhum 30 m ou 50 m legal. R10 (Estrela) não teve água detectada.
 | `poc_geometria_bcrs25_validacao_dono.csv` | teste 2 m independente: Taquari 2,0/20; Antas 2,0/35; Castelhano 107/123 |
 | `poc_geometria_bcrs25.json` | método, fontes, cenas, resultados, `validation_owner`, limitações |
 | `figura_poc_geometria_bcrs25.png` | 10 painéis; verde = 100 m legal, laranja tracejado = 25 m exploratório |
+| `poc_regime_144.csv` | 144 trechos da v4 com regime, fonte/data/confiança, APP devida/potencial |
+| `poc_regime_144.json` | método, consulta à Base Hídrica, resumo, lacunas de cobertura e 144 linhas |
 | `build_poc.py` | pipeline S2 → canal → largura → classe/buffer → validação PAN |
 | `fetch_bcrs.py` | gera `reaches_input.gpkg` a partir do shapefile BCRS25 |
+| `compute_regime.py` | consulta o campo `Regime` da Base Hídrica e grava os 144 trechos |
 | `verify_poc.py` | verificação read-only usada como prova Atesto |
 
 ## Dados externos (não versionados)
@@ -29,6 +38,12 @@ Nenhum 30 m ou 50 m legal. R10 (Estrela) não teve água detectada.
   `http://ww2.fepam.rs.gov.br/bcrs25/Secao_1_Hidrografia.zip`.
   Licença: Termo de Compromisso de Uso SEMA-RS (crédito obrigatório; vedada
   comercialização sem autorização). O shapefile tem ~1,7 GB comprimido.
+- **Base Hídrica SEMA — regime (2026-08)** — camada
+  `Trecho_drenagem_IN_SEMA_06_2026`, campo `regime`
+  (`Permanente ou Temporário` / `Desconhecido`), no FeatureServer
+  `https://geoportal.sema.rs.gov.br/server/rest/services/DRHS/Trecho_drenagem_IN_SEMA_06_2026/FeatureServer/0`.
+  Consulta de 2026-12-08; a camada bruta não é versionada. O serviço não
+  declara `licenseInfo`; a BCRS25 mantém o Termo de Compromisso de Uso.
 - **Sentinel-2 L2A** — 2026-08-01, Planetary Computer STAC (Copernicus).
 - **CBERS-4A/WPM PAN 2 m** — 2026-07-19, cena
   `CBERS_4A_WPM_20260719_207_150_L4`, INPE BDC STAC (CC BY 4.0).
@@ -53,6 +68,9 @@ python build_poc.py \
   --raw-dir /caminho/para/poc-geometria-bcrs25 \
   --pan-dir /caminho/para/poc-geometria-bcrs25/work
 
+# 3) regime (consulta a Base Hídrica; cache fora do repo)
+python compute_regime.py
+
 # 4) verificação e gate
 python verify_poc.py
 atesto check --slug poc-geometria-bcrs25
@@ -71,6 +89,11 @@ do dono é incorporado como números fornecidos em `poc_geometria_bcrs25_validac
 - Teste do dono: Taquari 2,0/20 e Antas 2,0/35 aprovados; Castelhano
   107/123 falhou.
 - Validação do worker: Taquari 6,0/15,1 m; Forqueta 9,1/17,0 m (mediana/máximo).
+- Regime (144 trechos da v4): 140 Permanente/Temporário, 4 desconhecidos,
+  0 efêmeros; APP devida 2534,95 ha vs potencial 80,00 ha (base 2614,95 ha).
+  Os 4 desconhecidos são trechos que cruzam segmento `Desconhecido`; ficam
+  pendentes por inteiro. A cobertura deixa 25 segmentos nomeados Rio Taquari
+  (11,02 km) fora dos 144.
 
 ## Atesto
 
@@ -88,12 +111,16 @@ atesto check --slug poc-geometria-bcrs25
 ```
 
 `verify_poc.py` é read-only: confere 5×100 m + 5 sem classe, buffers 100/25 m,
-ausência de 30/50 m legais, 2 validações do worker e os 3 números do teste do
-dono. Não refaz a aquisição S2/PAN.
+ausência de 30/50 m legais, 2 validações do worker, os 3 números do teste do
+dono e o regime dos 144 (140/4/0, áreas, fonte/data/confiança, cobertura e
+10 trechos do PoC inalterados). Não refaz a aquisição S2/PAN nem a consulta
+à Base Hídrica.
 
 ## Privacidade / licença
 
 Não há credencial, token ou dado sensível nos artefatos. A BCRS25 não é CC;
 os derivados versionados são pequenos (10 linhas e polígonos) e mantêm o
 crédito à SEMA-RS. A PAN CBERS é CC BY 4.0; a figura é derivada e cita a
-fonte no relatório.
+fonte no relatório. A Base Hídrica da SEMA não é versionada: o repo guarda
+só a tabela derivada de atributos dos 144 trechos; o serviço não declara
+licença e a BCRS25 mantém o Termo de Compromisso de Uso.

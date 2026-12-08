@@ -13,6 +13,13 @@ cursos pequenos **sem classe APP** e com buffer apenas exploratório. O teste
 [`geometria.md`](geometria.md) (branch `docs/v6-geometria`, `ba8b1cb0`) estão
 incorporados.
 
+O **adendo de regime (IN SEMA 06/2026)** está aplicado: o campo `Regime` da
+Base Hídrica é consultado **antes** da classe; `Permanente ou Temporário`
+segue para a classe por largura, `Desconhecido` é APP potencial/pendente e
+`Efêmero comprovado` não tem APP. Nos 144 trechos da v4, o resultado é
+**140 Permanente/Temporário, 4 desconhecidos e 0 efêmeros**; a classe dos 10
+trechos do PoC não muda (5×100 m + 5 sem classe).
+
 ## 1. Resultado em uma página
 
 **5 rios principais — classe legal de 100 m:**
@@ -59,6 +66,7 @@ R08 Castelhano).*
 | Dado | Versão / data | Resolução | Licença | Papel |
 |---|---|---|---|---|
 | BCRS25 — `Trecho_Drenagem` | v1.0, 2018 (DBF 2018-04) | 1:25.000 (RapidEye 5 m, 2011–2014) | Termo de Compromisso de Uso SEMA-RS; crédito obrigatório; vedada comercialização sem autorização | linha e nome do rio; seleção |
+| Base Hídrica SEMA — `Trecho_drenagem_IN_SEMA_06_2026` | 2026-08 (consulta 2026-12-08) | 1:25.000 (BCRS25) | serviço público sem `licenseInfo`; BCRS25 com Termo de Compromisso | campo `Regime` por trecho (permanente/temporário ou desconhecido) |
 | Sentinel-2 L2A | 2026-08-01 | 10 m | Copernicus (acesso livre) | máscara de água e polígono |
 | CBERS-4A/WPM PAN | 2026-07-19 | 2 m | CC BY 4.0 (INPE BDC) | validação da margem (worker) |
 | CBERS-4A/MUX L4-SR | 2026-07-19 (207_150) | 8 m | CC BY 4.0 (INPE BDC) | avaliado; 48,2% de nuvem, não usado |
@@ -74,12 +82,27 @@ R08 Castelhano).*
 - PAN: INPE BDC STAC, coleção `CB4A-WPM-L4-DN-1`, cena
   `CBERS_4A_WPM_20260719_207_150_L4`, banda `BAND0`, EPSG:32722,
   `https://data.inpe.br/bdc/data/CB4A-WPM-L4-DN/2026_07/CBERS_4A_WPM_RAW_2026_07_19.13_02_04_ETC2/207_150_0/4_BC_UTM_WGS84/CBERS_4A_WPM_20260719_207_150_L4_BAND0.tif`.
+- Base Hídrica: portal
+  `https://geoportal.sema.rs.gov.br/portal/apps/instant/sidebar/index.html?appid=9f11701565a947bc9cbc3484fe30d07d`,
+  serviço
+  `https://geoportal.sema.rs.gov.br/server/rest/services/DRHS/Trecho_drenagem_IN_SEMA_06_2026/FeatureServer/0`
+  (camada `Trecho_drenagem_IN_SEMA_06_2026`, campo `regime`).
 
 **Licença da BCRS25.** O portal `dados.rs.gov.br` declara “licença não
 especificada” e anexa o Termo de Compromisso de Uso da SEMA-RS: uso permitido
 em projetos, vedada locação/comercialização sem autorização expressa e crédito
 obrigatório à SEMA-RS. Não é CC. Confirmar com o time antes de redistribuir a
 base ou derivados em produto público.
+
+**Base Hídrica (regime).** A consulta de 2026-12-08 ao FeatureServer da SEMA
+devolveu 1.894 feições na janela dos 144 trechos; o campo `regime` tem dois
+valores: `Permanente ou Temporário` e `Desconhecido`. O serviço não declara
+licença e omite o intermediário Thawte TLS RSA CA G1; a consulta foi
+verificada com o intermediário baixado da AIA. A camada bruta não é
+versionada: o repositório guarda só a tabela derivada de atributos. A NT DRHS
+001/2023 registra a regra da base (ordem 1–2 = `Desconhecido`, ordem >= 3 =
+`Permanente ou Temporário`) e que `Desconhecido` não define regime nem
+caracteriza efêmero.
 
 **Escala/acurácia.** BCRS25 1:25.000, PEC classe C (erro médio admitido 20 m),
 linha extraída de RapidEye 5 m (mosaicos de 2013). A linha pode seguir a
@@ -141,6 +164,26 @@ Duas fontes independentes:
    perpendiculares à linha de centro, erro `|d_S2 − d_PAN|` em segmento de
    300 m de margem nítida (12 perfis, 6 por lado).
 
+### 3.6 Filtro de regime
+
+- Universo: os **144 trechos da v4** (segmentos de 500 m do Rio Taquari),
+  lidos de `frontend/public/data/basins/taquari/v4/reaches.geojson` em
+  somente leitura e projetados para EPSG:31982.
+- Consulta: FeatureServer da SEMA, janela do conjunto + 0,01°, campos
+  `objectid`, `nome` e `regime`; 1.894 feições retornadas em 2026-12-08.
+- Correspondência: amostragem a cada 10 m do trecho; para cada ponto, o
+  segmento nomeado `Rio Taquari` mais próximo. Conta-se o regime por ponto.
+  Se **qualquer** ponto cair em `Desconhecido`, o trecho inteiro fica
+  `desconhecido`/`pendente`; a APP devida não é rateada.
+- Confiança: `alta` com >= 95% dos pontos no regime, distância média <= 20 m
+  e máxima <= 50 m; `media` com >= 80%, média <= 50 m e máxima <= 100 m;
+  `baixa` nos demais casos ou em trecho misto.
+- APP: a base é o `area_ha` da v4 (buffer ripário de 200 m). O filtro só
+  separa devida/potencial; a classe legal dos 10 trechos do PoC não é
+  recalculada.
+- Script: `v2_validation/poc-geometria-bcrs25/compute_regime.py`; saídas
+  `poc_regime_144.csv` e `poc_regime_144.json`.
+
 ## 4. Validação — números
 
 **Teste 2 m independente do dono:**
@@ -186,7 +229,101 @@ o canal nos pequenos.
    priorização nem dados consumidos pelo site. A integração no build v6 fica
    pendente de decisão do time.
 
-## 6. Limitações e incerteza
+## 6. Filtro de regime (IN SEMA 06/2026)
+
+### 6.1 Regras aplicadas
+
+O filtro é **anterior** à classe de APP; ele decide se o trecho é curso
+d'água para fins de APP. A classe por largura só se aplica depois.
+
+- **R1.** Para cada trecho, consultar o campo `Regime` da Base Hídrica da SEMA.
+- **R2.** `Permanente ou Temporário`: segue para a classe de APP por largura
+  medida.
+- **R3.** `Desconhecido`: não entra como APP devida; entra como APP potencial,
+  `regime_status="desconhecido"` e pendência de estudo/campo.
+- **R4.** `Efêmero comprovado` (estudo conforme a IN 06/2026): sem APP. A
+  classificação vale só para o trecho analisado, nunca para o rio inteiro
+  (Art. 5º).
+- **R5.** Toda classificação carrega fonte, data e confiança. Sem isso, volta
+  para `desconhecido`.
+
+A Base Hídrica usa o valor combinado `Permanente ou Temporário` (não separa
+perene de intermitente); ele é registrado como
+`regime_status="permanente_ou_temporario"` e não é desdobrado sem estudo.
+A NT DRHS 001/2023 registra a regra da base: ordem 1–2 = `Desconhecido`,
+ordem >= 3 = `Permanente ou Temporário`; `Desconhecido` não define regime nem
+caracteriza efêmero.
+
+### 6.2 Fonte e acesso
+
+| Item | Valor |
+|---|---|
+| Fonte | Base Hídrica SEMA — Trecho de Drenagem sem canais artificiais (BCRS25 1:25.000) |
+| Portal | `https://geoportal.sema.rs.gov.br/portal/apps/instant/sidebar/index.html?appid=9f11701565a947bc9cbc3484fe30d07d` |
+| Serviço | `https://geoportal.sema.rs.gov.br/server/rest/services/DRHS/Trecho_drenagem_IN_SEMA_06_2026/FeatureServer/0` |
+| Campo | `regime` |
+| Valores | `Permanente ou Temporário`, `Desconhecido` |
+| Camada | atualizada em 2026-08; 1.342.671 feições no serviço |
+| Consulta | 2026-12-08, HTTP 200, 1.894 feições na janela, 800.294 bytes |
+| Licença | serviço sem `licenseInfo`; BCRS25 com Termo de Compromisso de Uso SEMA-RS |
+
+O servidor não envia o intermediário Thawte TLS RSA CA G1; a consulta foi
+verificada com o intermediário baixado da AIA. A camada bruta não é
+versionada: o repositório guarda só a tabela derivada de atributos.
+
+### 6.3 Resultado nos 144 trechos
+
+| Regime | n | `app_devida` | Área |
+|---|---:|---|---:|
+| `Permanente ou Temporário` | **140** | `sim` | 2534,95 ha |
+| `Desconhecido` (misto) | **4** | `pendente` | 80,00 ha |
+| `Efêmero comprovado` | **0** | `nao` | 0,00 ha |
+| **Total** | **144** | | **2614,95 ha** |
+
+Confiança: **98 alta, 33 média, 13 baixa**. Os 4 desconhecidos são trechos
+que cruzam segmento `Desconhecido`; a área deles é tratada como potencial
+por inteiro (não se rateia a APP devida):
+
+| Trecho | Permanente | Desconhecido | Distância média | Área | `app_devida` |
+|---|---:|---:|---:|---:|---|
+| `reach_6a888cfc28` | 80,4% | 19,6% | 20,0 m | 20,00 ha | `pendente` |
+| `reach_42e089c6ad` | 94,1% | 5,9% | 9,2 m | 20,00 ha | `pendente` |
+| `reach_8925310867` | 86,3% | 13,7% | 25,7 m | 20,00 ha | `pendente` |
+| `reach_344a2809b6` | 51,0% | 49,0% | 58,8 m | 20,00 ha | `pendente` |
+
+A tabela completa, com fonte, data, confiança, distâncias e `objectid` da
+Base Hídrica, está em `poc_regime_144.csv` e `poc_regime_144.json`.
+
+### 6.4 APP devida vs APP potencial
+
+A base APP é o `area_ha` da v4 (buffer ripário de 200 m já publicado), **não**
+a faixa legal do art. 4º, I. O filtro só separa devida/potencial; não
+recalcula a classe:
+
+- **APP devida:** 140 trechos `Permanente ou Temporário` → **2534,95 ha**.
+- **APP potencial:** 4 trechos `Desconhecido` → **80,00 ha**.
+- **Efêmero:** 0,00 ha (nenhum caso comprovado).
+- **Base total:** 2614,95 ha.
+
+O resultado não altera a classe dos 10 trechos do PoC: 5 rios principais
+continuam com **100 m** e 5 pequenos continuam **sem classe** (buffer 25 m
+exploratório). O filtro é anterior à classe; a área de 144 trechos é uma
+base existente da v4, não a faixa legal medida no PoC.
+
+### 6.5 Cobertura e limites
+
+- Dos 104 segmentos nomeados `Rio Taquari` na janela consultada (77,42 km),
+  **79 são cobertos** pelos 144 trechos e **25 não são** (11,02 km): 19
+  `Permanente ou Temporário` e 6 `Desconhecido` (2,84 km). A tabela de 144
+  não representa o rio inteiro; a cobertura é pendência declarada.
+- A linha BCRS25 pode estar deslocada da linha do trecho: a distância média
+  chegou a 90,6 m e a máxima a 167,2 m. Por isso há 13 trechos com confiança
+  baixa; eles continuam classificados pela fonte, mas são revisáveis.
+- O campo `Regime` não separa perene de intermitente e não classifica
+  efêmero. Efêmero exige estudo específico da IN 06/2026, válido só para o
+  trecho analisado.
+
+## 7. Limitações e incerteza
 
 - **Pequenos:** S2 10 m não resolve de forma contínua; 4 máscaras
   fragmentadas (0,23–1,23 ha) e 1 sem água. O teste 2 m do dono no Castelhano
@@ -205,7 +342,7 @@ o canal nos pequenos.
 - **Licença:** BCRS25 com Termo de Compromisso de Uso (não CC); verificar
   antes de redistribuir.
 
-## 7. Reprodutibilidade
+## 8. Reprodutibilidade
 
 ### Arquivos entregues
 
@@ -220,7 +357,13 @@ o canal nos pequenos.
 - `figura_poc_geometria_bcrs25.png` — 10 painéis; verde = 100 m legal,
   laranja tracejado = 25 m exploratório.
 - `reaches_input.gpkg` — 10 linhas de entrada derivadas da BCRS25.
-- `build_poc.py`, `fetch_bcrs.py`, `verify_poc.py`.
+- `poc_regime_144.csv` — 144 trechos da v4 com `regime_status`,
+  `regime_source`, `regime_date`, `regime_confidence`, `app_devida`,
+  `app_devida_ha`, `app_potencial_ha`, distâncias e `objectid` da Base
+  Hídrica.
+- `poc_regime_144.json` — método, fonte/consulta da Base Hídrica, resumo,
+  lacunas de cobertura, checagem dos 10 trechos do PoC e as 144 linhas.
+- `build_poc.py`, `fetch_bcrs.py`, `compute_regime.py`, `verify_poc.py`.
 
 ### Comandos
 
@@ -241,7 +384,10 @@ python v2_validation/poc-geometria-bcrs25/fetch_bcrs.py \
   --raw-dir /caminho/para/poc-geometria-bcrs25 \
   --pan-dir /caminho/para/poc-geometria-bcrs25/work
 
-# 3) verificação e gate
+# 3) filtro de regime (144 trechos; consulta a Base Hídrica da SEMA)
+/tmp/opencode/poc-venv/bin/python v2_validation/poc-geometria-bcrs25/compute_regime.py
+
+# 4) verificação e gate
 /tmp/opencode/poc-venv/bin/python v2_validation/poc-geometria-bcrs25/verify_poc.py
 atesto check --slug poc-geometria-bcrs25
 ```
@@ -254,13 +400,23 @@ como números fornecidos (não reexecutado neste repo).
 
 A evidência fica em `docs/atesto/poc-geometria-bcrs25/` (proof + review). O
 `verify_poc.py` confere 5×100 m + 5 sem classe, buffers 100/25 m, ausência de
-30/50 m legais, 2 validações do worker e os 3 números do teste do dono. O
-resultado do `atesto check --slug` e do CI fica no corpo do PR #38.
+30/50 m legais, 2 validações do worker e os 3 números do teste do dono. Para
+o regime, confere 144 trechos, 140 Permanente/Temporário, 4 desconhecidos,
+0 efêmeros, a área devida/potencial, a fonte/data/confiança e a checagem de
+que os 10 trechos do PoC não mudaram. O resultado do `atesto check --slug` e
+do CI fica no corpo do PR #38.
 
-## 8. O que não foi feito
+## 9. O que não foi feito
 
 - Sem merge, push para `main` ou deploy.
 - Sem alteração no mapa público, frontend, DNS/TLS, `frontend/public/data` ou
   no método de priorização.
 - Sem classe APP nos pequenos; sem 30 m e sem 50 m legal.
 - Sem validação de campo; o erro é contra a PAN 2 m, não GNSS/RTK.
+- **Regime:** a consulta cobre os 144 trechos da v4; 25 segmentos nomeados
+  `Rio Taquari` (11,02 km) ficam fora da tabela, 4 trechos mistos ficam
+  pendentes e não há efêmero comprovado. Resolver cobertura e mistos por
+  estudo/campo conforme a IN 06/2026.
+- **Base Hídrica bruta:** não versionada; a licença do serviço não está
+  declarada e a BCRS25 tem Termo de Compromisso de Uso. Só a tabela derivada
+  de atributos entra no repo.
