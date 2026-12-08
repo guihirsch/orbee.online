@@ -1,0 +1,14 @@
+ok reaches              10 nonnull=10 EPSG:31982
+ok channel              10 nonnull= 9 EPSG:31982
+ok buffer               10 nonnull= 9 EPSG:31982
+ok buffer_left          10 nonnull= 7 EPSG:31982
+ok buffer_right         10 nonnull= 7 EPSG:31982
+ok validation_points     2 nonnull= 2 EPSG:31982
+ok validation_profiles  24 nonnull=24 EPSG:31982
+ok regime: 144 trechos; 140 permanente/temporário, 4 desconhecido, 0 efêmero
+ok APP devida 2534,95 ha vs potencial 80,00 ha (base v4 2614,95 ha)
+ok filtro anterior à classe: 5x100 m + 5 sem classe inalterados
+ok classes: 5x100 m legais + 5 pequenos sem classe; nenhum 30/50 m
+ok buffers: 5x100 m legais + 4x25 m exploratórios + 1 sem água
+ok teste do dono: Taquari 2,0/20; Antas 2,0/35; Castelhano 107/123
+OK

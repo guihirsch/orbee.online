@@ -1,0 +1,4 @@
+id,trecho,largura_aprox_m,mediana_m,p90_m,resultado,fonte
+R01,Taquari (canal ~200 m),200,2.0,20.0,aprovado,teste 2 m independente do dono
+R03,Antas (canal ~140 m),140,2.0,35.0,aprovado,teste 2 m independente do dono
+R08,Castelhano (canal ~36 m),36,107.0,123.0,falhou,teste 2 m independente do dono
