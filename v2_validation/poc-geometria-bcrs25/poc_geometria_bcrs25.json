@@ -52,7 +52,7 @@
       "scale": "1:25.000",
       "source_imagery": "RapidEye 5 m, orto nível 3A, 2011–2014; mosaicos de 2013",
       "pec": "Classe C (erro médio admitido 20 m na escala 1:25.000)",
-      "license": "Termo de Compromisso de Uso SEMA-RS: uso em projetos permitido, vedada comercialização sem autorização; crédito obrigatório 'Fonte: SEMA-RS. BCRS25 v1.0, 2018'.",
+      "license": "BCRS25: CC BY-NC 4.0 BR (IEDE/RS) para as camadas de hidrografia da SEMA + Termo de Compromisso de Uso SEMA-RS (ZIP): uso em projetos permitido, vedada comercialização sem autorização escrita; crédito obrigatório 'Fonte: SEMA-RS. BCRS25 v1.0, 2018'. Base Hídrica da SEMA (campo Regime): sem licenseInfo, uso não comercial com crédito, camada bruta não redistribuída; licenciamento pendente.",
       "downloaded": "2026-12-07"
     },
     "s2": {

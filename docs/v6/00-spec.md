@@ -24,7 +24,7 @@ Grande do Sul, 1:25.000, SEMA/FEPAM), no lugar da 1:50.000 (UFRGS/DSG).
 | Insumo | RapidEye 5 m, orto nível 3A, 2011–2014; mosaicos de 2013 |
 | CRS | SIRGAS 2000, coordenadas geográficas |
 | Acurácia | PEC classe C; erro médio admitido de 20 m na escala |
-| Licença | Termo de Compromisso de Uso SEMA-RS: uso em projetos, vedada comercialização sem autorização, crédito obrigatório |
+| Licença | CC BY-NC 4.0 BR declarada no catálogo IEDE/RS para as camadas de hidrografia da SEMA; Termo de Compromisso de Uso SEMA-RS no ZIP: uso em projetos, vedada comercialização sem autorização, crédito obrigatório; base bruta não redistribuída |
 | Limitação | a linha pode seguir a margem, não o eixo; `larguraMed` não é calha |
 
 A BCRS25 fornece a **linha** (`Trecho_Drenagem`) e o nome do rio. A **Base
@@ -258,13 +258,17 @@ Toda linha do artefato de 144 trechos carrega:
 - **Base Hídrica (SEMA):** consultada em 2026-12-08 no FeatureServer
   público (`.../DRHS/Trecho_drenagem_IN_SEMA_06_2026/FeatureServer/0`;
   camada atualizada em 2026-08, campo `regime`). O serviço não declara
-  licença e omite o intermediário TLS; a consulta foi verificada com o
-  intermediário Thawte. Confirmar termo de uso e estabilidade do serviço
+  `licenseInfo`; usar com crédito, sem uso comercial, sem redistribuir a
+  camada bruta, e registrar o licenciamento como pendente de confirmação da
+  SEMA. O servidor omite o intermediário TLS; a consulta foi verificada com
+  o intermediário Thawte. Confirmar termo de uso e estabilidade do serviço
   antes de automatizar.
-- **Licença da BCRS25:** Termo de Compromisso de Uso SEMA-RS; verificar com
-  o time antes de redistribuir a base ou derivados em produto público. O
-  artefato versionado do regime é uma tabela de atributos (144 linhas), não
-  a camada geométrica.
+- **Licença da BCRS25:** CC BY-NC 4.0 BR declarada no catálogo IEDE/RS para
+  as camadas de hidrografia da SEMA, além do Termo de Compromisso de Uso
+  SEMA-RS no ZIP; uso não comercial com crédito. Verificar com o time antes
+  de redistribuir a base bruta ou derivados em produto público; detalhes em
+  [`CREDITOS.md`](../../CREDITOS.md). O artefato versionado do regime é uma
+  tabela de atributos (144 linhas), não a camada geométrica.
 - **LiDAR federal:** cobertura exata no Taquari não confirmada; se
   disponível, refinar a máscara dos pequenos e a largura/APP.
 - **Cobertura dos 144:** 25 segmentos nomeados `Rio Taquari` na janela

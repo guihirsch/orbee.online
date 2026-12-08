@@ -36,14 +36,16 @@ não mudou.
 
 - **BCRS25 v1.0 (2018)** — `Trecho_Drenagem`, 1:25.000, SEMA/FEPAM.
   `http://ww2.fepam.rs.gov.br/bcrs25/Secao_1_Hidrografia.zip`.
-  Licença: Termo de Compromisso de Uso SEMA-RS (crédito obrigatório; vedada
-  comercialização sem autorização). O shapefile tem ~1,7 GB comprimido.
+  Licença: CC BY-NC 4.0 BR (IEDE/RS) + Termo de Compromisso de Uso SEMA-RS
+  (crédito obrigatório; vedada comercialização sem autorização); base bruta
+  não redistribuída. O shapefile tem ~1,7 GB comprimido.
 - **Base Hídrica SEMA — regime (2026-08)** — camada
   `Trecho_drenagem_IN_SEMA_06_2026`, campo `regime`
   (`Permanente ou Temporário` / `Desconhecido`), no FeatureServer
   `https://geoportal.sema.rs.gov.br/server/rest/services/DRHS/Trecho_drenagem_IN_SEMA_06_2026/FeatureServer/0`.
   Consulta de 2026-12-08; a camada bruta não é versionada. O serviço não
-  declara `licenseInfo`; a BCRS25 mantém o Termo de Compromisso de Uso.
+  declara `licenseInfo`: uso não comercial com crédito, sem redistribuir a
+  camada bruta, licenciamento pendente de confirmação da SEMA.
 - **Sentinel-2 L2A** — 2026-08-01, Planetary Computer STAC (Copernicus).
 - **CBERS-4A/WPM PAN 2 m** — 2026-07-19, cena
   `CBERS_4A_WPM_20260719_207_150_L4`, INPE BDC STAC (CC BY 4.0).
@@ -118,9 +120,13 @@ dono e o regime dos 144 (140/4/0, áreas, fonte/data/confiança, cobertura e
 
 ## Privacidade / licença
 
-Não há credencial, token ou dado sensível nos artefatos. A BCRS25 não é CC;
-os derivados versionados são pequenos (10 linhas e polígonos) e mantêm o
-crédito à SEMA-RS. A PAN CBERS é CC BY 4.0; a figura é derivada e cita a
-fonte no relatório. A Base Hídrica da SEMA não é versionada: o repo guarda
-só a tabela derivada de atributos dos 144 trechos; o serviço não declara
-licença e a BCRS25 mantém o Termo de Compromisso de Uso.
+Não há credencial, token ou dado sensível nos artefatos. A BCRS25 tem
+CC BY-NC 4.0 BR (IEDE/RS) + Termo de Compromisso de Uso SEMA-RS: uso não
+comercial com crédito e base bruta não redistribuída. Os derivados
+versionados são pequenos (10 linhas e polígonos) e mantêm o crédito à
+SEMA-RS. A PAN CBERS é CC BY 4.0 e o Sentinel-2 é Copernicus; a figura é
+derivada e cita a fonte no relatório. A Base Hídrica da SEMA não é
+versionada: o repo guarda só a tabela derivada de atributos dos 144 trechos;
+o serviço não declara `licenseInfo`, o uso é não comercial com crédito e o
+licenciamento está pendente. Textos, links e regra de uso em
+[`CREDITOS.md`](../../CREDITOS.md).

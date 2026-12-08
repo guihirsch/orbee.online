@@ -65,8 +65,8 @@ R08 Castelhano).*
 
 | Dado | Versão / data | Resolução | Licença | Papel |
 |---|---|---|---|---|
-| BCRS25 — `Trecho_Drenagem` | v1.0, 2018 (DBF 2018-04) | 1:25.000 (RapidEye 5 m, 2011–2014) | Termo de Compromisso de Uso SEMA-RS; crédito obrigatório; vedada comercialização sem autorização | linha e nome do rio; seleção |
-| Base Hídrica SEMA — `Trecho_drenagem_IN_SEMA_06_2026` | 2026-08 (consulta 2026-12-08) | 1:25.000 (BCRS25) | serviço público sem `licenseInfo`; BCRS25 com Termo de Compromisso | campo `Regime` por trecho (permanente/temporário ou desconhecido) |
+| BCRS25 — `Trecho_Drenagem` | v1.0, 2018 (DBF 2018-04) | 1:25.000 (RapidEye 5 m, 2011–2014) | CC BY-NC 4.0 BR (IEDE/RS) + Termo de Compromisso de Uso SEMA-RS; crédito obrigatório; vedada comercialização sem autorização | linha e nome do rio; seleção |
+| Base Hídrica SEMA — `Trecho_drenagem_IN_SEMA_06_2026` | 2026-08 (consulta 2026-12-08) | 1:25.000 (BCRS25) | serviço sem `licenseInfo`: uso não comercial com crédito, sem redistribuir a camada bruta; licenciamento pendente | campo `Regime` por trecho (permanente/temporário ou desconhecido) |
 | Sentinel-2 L2A | 2026-08-01 | 10 m | Copernicus (acesso livre) | máscara de água e polígono |
 | CBERS-4A/WPM PAN | 2026-07-19 | 2 m | CC BY 4.0 (INPE BDC) | validação da margem (worker) |
 | CBERS-4A/MUX L4-SR | 2026-07-19 (207_150) | 8 m | CC BY 4.0 (INPE BDC) | avaliado; 48,2% de nuvem, não usado |
@@ -88,21 +88,28 @@ R08 Castelhano).*
   `https://geoportal.sema.rs.gov.br/server/rest/services/DRHS/Trecho_drenagem_IN_SEMA_06_2026/FeatureServer/0`
   (camada `Trecho_drenagem_IN_SEMA_06_2026`, campo `regime`).
 
-**Licença da BCRS25.** O portal `dados.rs.gov.br` declara “licença não
-especificada” e anexa o Termo de Compromisso de Uso da SEMA-RS: uso permitido
-em projetos, vedada locação/comercialização sem autorização expressa e crédito
-obrigatório à SEMA-RS. Não é CC. Confirmar com o time antes de redistribuir a
-base ou derivados em produto público.
+**Licença da BCRS25.** O catálogo IEDE/RS declara **CC BY-NC 4.0 BR** para as
+camadas de hidrografia da SEMA: uso não comercial, com crédito; permite
+remixar, adaptar e criar derivados, que não precisam da mesma licença, mas não
+podem ter uso comercial. O ZIP da BCRS25 anexa o Termo de Compromisso de Uso
+da SEMA-RS: uso permitido em projetos, vedada locação/comercialização sem
+autorização expressa e crédito obrigatório à SEMA-RS. A página do
+`dados.rs.gov.br` declara “License not specified” e `isopen: false`, metadado
+menos específico; prevalecem o IEDE para os serviços e o Termo para o ZIP. A
+base bruta não é redistribuída; confirmar com o time antes de redistribuir
+derivados em produto público. Textos e links em
+[`CREDITOS.md`](../../CREDITOS.md).
 
 **Base Hídrica (regime).** A consulta de 2026-12-08 ao FeatureServer da SEMA
 devolveu 1.894 feições na janela dos 144 trechos; o campo `regime` tem dois
 valores: `Permanente ou Temporário` e `Desconhecido`. O serviço não declara
-licença e omite o intermediário Thawte TLS RSA CA G1; a consulta foi
-verificada com o intermediário baixado da AIA. A camada bruta não é
-versionada: o repositório guarda só a tabela derivada de atributos. A NT DRHS
-001/2023 registra a regra da base (ordem 1–2 = `Desconhecido`, ordem >= 3 =
-`Permanente ou Temporário`) e que `Desconhecido` não define regime nem
-caracteriza efêmero.
+`licenseInfo`: usar com crédito, sem uso comercial, e não redistribuir a
+camada bruta; o licenciamento está pendente de confirmação da SEMA. O servidor
+omite o intermediário Thawte TLS RSA CA G1; a consulta foi verificada com o
+intermediário baixado da AIA. A camada bruta não é versionada: o repositório
+guarda só a tabela derivada de atributos. A NT DRHS 001/2023 registra a regra
+da base (ordem 1–2 = `Desconhecido`, ordem >= 3 = `Permanente ou Temporário`)
+e que `Desconhecido` não define regime nem caracteriza efêmero.
 
 **Escala/acurácia.** BCRS25 1:25.000, PEC classe C (erro médio admitido 20 m),
 linha extraída de RapidEye 5 m (mosaicos de 2013). A linha pode seguir a
@@ -265,7 +272,7 @@ caracteriza efêmero.
 | Valores | `Permanente ou Temporário`, `Desconhecido` |
 | Camada | atualizada em 2026-08; 1.342.671 feições no serviço |
 | Consulta | 2026-12-08, HTTP 200, 1.894 feições na janela, 800.294 bytes |
-| Licença | serviço sem `licenseInfo`; BCRS25 com Termo de Compromisso de Uso SEMA-RS |
+| Licença | serviço sem `licenseInfo`: uso não comercial com crédito, sem redistribuir a camada bruta, licenciamento pendente; BCRS25 CC BY-NC 4.0 BR (IEDE) + Termo de Compromisso de Uso SEMA-RS |
 
 O servidor não envia o intermediário Thawte TLS RSA CA G1; a consulta foi
 verificada com o intermediário baixado da AIA. A camada bruta não é
@@ -339,8 +346,11 @@ base existente da v4, não a faixa legal medida no PoC.
   digitalização manual; limiar/janela documentados, incerteza ~2–4 m.
 - **Datum:** PAN em EPSG:32722 (WGS84), polígonos em EPSG:31982 (SIRGAS
   2000); diferença < 1 m na região.
-- **Licença:** BCRS25 com Termo de Compromisso de Uso (não CC); verificar
-  antes de redistribuir.
+- **Licença:** BCRS25 com CC BY-NC 4.0 BR (IEDE) + Termo de Compromisso de
+  Uso SEMA-RS; uso não comercial com crédito e base bruta não redistribuída.
+  A Base Hídrica não declara `licenseInfo`; licenciamento pendente, uso não
+  comercial com crédito e sem redistribuir a camada bruta. Detalhes em
+  [`CREDITOS.md`](../../CREDITOS.md).
 
 ## 8. Reprodutibilidade
 
@@ -417,6 +427,8 @@ do CI fica no corpo do PR #38.
   `Rio Taquari` (11,02 km) ficam fora da tabela, 4 trechos mistos ficam
   pendentes e não há efêmero comprovado. Resolver cobertura e mistos por
   estudo/campo conforme a IN 06/2026.
-- **Base Hídrica bruta:** não versionada; a licença do serviço não está
-  declarada e a BCRS25 tem Termo de Compromisso de Uso. Só a tabela derivada
-  de atributos entra no repo.
+- **Base Hídrica bruta:** não versionada; o serviço não declara `licenseInfo`
+  e o licenciamento está pendente de confirmação da SEMA. Uso não comercial
+  com crédito, sem redistribuir a camada bruta; só a tabela derivada de
+  atributos entra no repo. A BCRS25 tem CC BY-NC 4.0 BR (IEDE) + Termo de
+  Compromisso de Uso.

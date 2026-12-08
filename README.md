@@ -218,6 +218,17 @@ Os jobs batch ficam em `backend/jobs/` e não rodam no processo web. Eles geram
 por bacia/versão. O detalhamento e os comandos estão em
 [`backend/jobs/README.md`](backend/jobs/README.md).
 
+## Créditos e licenças
+
+> Fonte: SEMA-RS/FEPAM. Base Cartográfica do Estado do Rio Grande do Sul,
+> escala 1:25.000 – BCRS25, versão 1.0, 2018. Licença CC BY-NC 4.0 BR.
+
+A BCRS25 é usada com crédito, sem uso comercial; a base bruta não é
+redistribuída. A Base Hídrica da SEMA (campo `Regime`) não declara
+`licenseInfo` e está pendente de confirmação; só a tabela derivada de
+atributos entra no repo. Detalhes, Termo de Compromisso, links, imagens e
+regra de uso: [`CREDITOS.md`](CREDITOS.md).
+
 ## Deploy
 
 O portal estático é publicado no GitHub Pages pelo workflow

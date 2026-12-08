@@ -19,7 +19,8 @@ Método (detalhado em docs/v6/poc-geometria-bcrs25.md):
 
 Entradas externas (não versionadas; ver README):
   - BCRS25: http://ww2.fepam.rs.gov.br/bcrs25/Secao_1_Hidrografia.zip
-    (v1.0, 2018; Termo de Compromisso de Uso SEMA-RS; crédito obrigatório)
+    (v1.0, 2018; CC BY-NC 4.0 BR no IEDE/RS + Termo de Compromisso de Uso
+    SEMA-RS; crédito obrigatório; base bruta não redistribuída)
   - Sentinel-2 L2A: Microsoft Planetary Computer STAC (Copernicus)
   - CBERS-4A/WPM PAN 2 m: INPE BDC STAC, CB4A-WPM-L4-DN-1 (CC BY 4.0)
 
@@ -91,9 +92,13 @@ SOURCE = {
         "source_imagery": "RapidEye 5 m, orto nível 3A, 2011–2014; mosaicos de 2013",
         "pec": "Classe C (erro médio admitido 20 m na escala 1:25.000)",
         "license": (
-            "Termo de Compromisso de Uso SEMA-RS: uso em projetos permitido, "
-            "vedada comercialização sem autorização; crédito obrigatório "
-            "'Fonte: SEMA-RS. BCRS25 v1.0, 2018'."
+            "BCRS25: CC BY-NC 4.0 BR (IEDE/RS) para as camadas de hidrografia "
+            "da SEMA + Termo de Compromisso de Uso SEMA-RS (ZIP): uso em "
+            "projetos permitido, vedada comercialização sem autorização "
+            "escrita; crédito obrigatório 'Fonte: SEMA-RS. BCRS25 v1.0, "
+            "2018'. Base Hídrica da SEMA (campo Regime): sem licenseInfo, "
+            "uso não comercial com crédito, camada bruta não redistribuída; "
+            "licenciamento pendente."
         ),
         "downloaded": "2026-12-07",
     },

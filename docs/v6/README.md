@@ -31,8 +31,13 @@ congelada e a v4 continua `latest`.
 
 - A v6 só congela depois de revisão do time e, se o resultado operacional
   mudar, de nova validação; o PoC não congela a v6.
-- A BCRS25 tem Termo de Compromisso de Uso (SEMA-RS), não licença CC:
-  confirmar com o time antes de redistribuir a base ou derivados.
+- A BCRS25 tem licença **CC BY-NC 4.0 BR** declarada no catálogo IEDE/RS
+  para as camadas de hidrografia da SEMA, além do Termo de Compromisso de Uso
+  do ZIP: uso não comercial com crédito. Não redistribuir a base bruta;
+  confirmar com o time antes de redistribuir derivados em produto público.
+  Detalhes em [`CREDITOS.md`](../../CREDITOS.md).
 - A Base Hídrica da SEMA (campo `Regime`) não é versionada; só a tabela
-  derivada de atributos entra no repo. O serviço não declara `licenseInfo`.
+  derivada de atributos entra no repo. O serviço não declara `licenseInfo`;
+  usar com crédito, sem uso comercial, e registrar o licenciamento como
+  pendente.
 - Não editar `docs/v5/` para “corrigir” a v5; a mudança de base e método é v6.

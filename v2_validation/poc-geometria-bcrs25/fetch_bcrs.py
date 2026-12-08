@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Gera reaches_input.gpkg a partir da BCRS25 (Trecho_Drenagem v1.0, 2018).
 
-A BCRS25 é pública no portal da SEMA/FEPAM, mas não tem licença CC:
-Termo de Compromisso de Uso (uso em projetos, vedada comercialização sem
-autorização, crédito obrigatório). Fonte:
+A BCRS25 é pública no portal da SEMA/FEPAM e tem CC BY-NC 4.0 BR
+(IEDE/RS) para as camadas de hidrografia, além do Termo de Compromisso de
+Uso (uso em projetos, vedada comercialização sem autorização, crédito
+obrigatório; base bruta não redistribuída). Fonte:
 http://ww2.fepam.rs.gov.br/bcrs25/Secao_1_Hidrografia.zip
 
 O zip tem ~1,7 GB; a camada Trecho_Drenagem é a maior. Para reproduzir:
