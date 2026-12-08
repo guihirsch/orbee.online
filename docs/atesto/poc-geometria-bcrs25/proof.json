@@ -5,21 +5,21 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "eb7012d2853e58f99dff8ad7914c60a1f8f5ad44",
-  "tree_sha256": "e7afcecdd7e60b01200d0f557b5c215d87240934dd4559dd8df4e7f7acbf8f5c",
+  "head": "ef8e180ce516fab7e0f7dd079f9da301674663d3",
+  "tree_sha256": "f6e7620733eac611a168bf5341cd3482a743fa16b575af50551a30b151fd0144",
   "dirty": false,
   "dirty_paths": [],
   "command": [
     "/tmp/opencode/poc-venv/bin/python",
     "v2_validation/poc-geometria-bcrs25/verify_poc.py"
   ],
-  "started_at": "2026-12-07T18:28:18.893017+00:00",
-  "finished_at": "2026-12-07T18:28:19.459451+00:00",
+  "started_at": "2026-12-08T13:29:20.337905+00:00",
+  "finished_at": "2026-12-08T13:29:21.096539+00:00",
   "exit": 0,
   "output": {
     "path": "proof-output.txt",
-    "bytes": 545,
-    "sha256": "0afca41c6a90f1938364a18ba4fe9d0bf79f22e702067a155f96040ca98e231d",
+    "bytes": 757,
+    "sha256": "8c3ae3cedb9e8a6f0407493c73f9d969318d9861a999d6d9e436cb31e9de57a1",
     "truncated": false
   }
 }

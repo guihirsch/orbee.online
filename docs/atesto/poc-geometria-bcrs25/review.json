@@ -4,9 +4,9 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "eb7012d2853e58f99dff8ad7914c60a1f8f5ad44",
-  "tree_sha256": "e7afcecdd7e60b01200d0f557b5c215d87240934dd4559dd8df4e7f7acbf8f5c",
-  "intent": "PoC BCRS25: 5x100 m, 5 pequenos sem classe, buffer 25 m explorat\u00f3rio; teste 2 m do dono incorporado",
+  "head": "ef8e180ce516fab7e0f7dd079f9da301674663d3",
+  "tree_sha256": "f6e7620733eac611a168bf5341cd3482a743fa16b575af50551a30b151fd0144",
+  "intent": "Filtro de regime IN SEMA 06/2026 nos 144 trechos da v4: 140 permanente/tempor\u00e1rio, 4 desconhecidos, 0 ef\u00eameros; APP devida 2534,95 ha vs potencial 80,00 ha; 10 trechos do PoC inalterados",
   "verdict": "APPROVED",
   "reviewers": [
     "DeepSeek V4.1 Flash (worker)"
