@@ -4,9 +4,9 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "ef8e180ce516fab7e0f7dd079f9da301674663d3",
-  "tree_sha256": "f6e7620733eac611a168bf5341cd3482a743fa16b575af50551a30b151fd0144",
-  "intent": "Filtro de regime IN SEMA 06/2026 nos 144 trechos da v4: 140 permanente/tempor\u00e1rio, 4 desconhecidos, 0 ef\u00eameros; APP devida 2534,95 ha vs potencial 80,00 ha; 10 trechos do PoC inalterados",
+  "head": "95f79265465f8171382109e46d6accd64be4189e",
+  "tree_sha256": "35f39c8d3edb84ff422c019029ebf3bcae25f50ef277487d4339f2c16c13df86",
+  "intent": "Cr\u00e9ditos e licen\u00e7as da BCRS25: CC BY-NC 4.0 BR (IEDE) + Termo de Compromisso SEMA-RS; Base H\u00eddrica sem licenseInfo, uso n\u00e3o comercial com cr\u00e9dito e licenciamento pendente; resultados do PoC inalterados",
   "verdict": "APPROVED",
   "reviewers": [
     "DeepSeek V4.1 Flash (worker)"
