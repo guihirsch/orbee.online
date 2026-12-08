@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "05725299fcb5bdf8df0c71497a50b893cd58616c",
+  "tree_sha256": "b5558c315d2c295c46bf54468e92761882c3cb07f033fcb8bde0ff836b661883",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "/tmp/opencode/poc-venv/bin/python",
+    "v2_validation/teste-2m-pequenos/verify_teste2m.py"
+  ],
+  "started_at": "2026-12-08T20:41:11.873149+00:00",
+  "finished_at": "2026-12-08T20:41:12.806920+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 480,
+    "sha256": "f5aa8510e4868259a33142322f3013388578027c31cc37749a351a04ffcc13e7",
+    "truncated": false
+  }
+}

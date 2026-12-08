@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "05725299fcb5bdf8df0c71497a50b893cd58616c",
+  "tree_sha256": "b5558c315d2c295c46bf54468e92761882c3cb07f033fcb8bde0ff836b661883",
+  "intent": "Teste 2 m CBERS-4A nos cursos pequenos: lista congelada antes das mascaras, criterio pre-registrado recomputado 0/10 (falhou), escopo conservador mantido; numeros mergeados do PoC/regime inalterados; sem raster versionado",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "Muse Ember 1.1 Free (worker)"
+  ],
+  "findings": []
+}
