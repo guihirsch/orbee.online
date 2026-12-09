@@ -1,0 +1,9 @@
+ok camada reaches          10 EPSG:31982
+ok camada channel          10 EPSG:31982
+ok camada margin_points    60 EPSG:31982
+ok camada margin_profiles  60 EPSG:31982
+ok lista congelada: R06-R10 + fids 568/595/607/620/632; varredura completa
+ok critério recomputado: 0/10 passaram; teste falhou; faixa 40-60 m = R12
+ok margens: 60 transectos, 12 leituras válidas (R06/R09); demais sem leitura documentada
+ok PoC/regime mergeados inalterados (5x100 m; 140/4/0; 2534,95/80,00 ha)
+OK

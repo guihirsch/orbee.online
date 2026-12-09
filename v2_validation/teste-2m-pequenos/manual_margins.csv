@@ -1,0 +1,61 @@
+reach_id,fracao,lado,d_manual_m,obs
+R06,0.25,left,38,faixa escura lisa do canal visível nos dois lados da estação
+R06,0.25,right,27,faixa escura lisa do canal visível nos dois lados da estação
+R06,0.50,left,35,faixa escura lisa do canal visível nos dois lados da estação
+R06,0.50,right,30,faixa escura lisa do canal visível nos dois lados da estação
+R06,0.75,left,12,faixa escura lisa do canal visível nos dois lados da estação
+R06,0.75,right,18,faixa escura lisa do canal visível nos dois lados da estação
+R07,0.25,left,,sem leitura: nuvem/sombra difusa sobre o transecto; canal não distinguível
+R07,0.25,right,,sem leitura: nuvem/sombra difusa sobre o transecto; canal não distinguível
+R07,0.50,left,,sem leitura: sombra de nuvem sobre o transecto; canal não distinguível
+R07,0.50,right,,sem leitura: sombra de nuvem sobre o transecto; canal não distinguível
+R07,0.75,left,,sem leitura: sombra de nuvem sobre o transecto; canal não distinguível
+R07,0.75,right,,sem leitura: sombra de nuvem sobre o transecto; canal não distinguível
+R08,0.25,left,,sem leitura: cobertura total de nuvem (CMASK 255)
+R08,0.25,right,,sem leitura: cobertura total de nuvem (CMASK 255)
+R08,0.50,left,,sem leitura: cobertura total de nuvem (CMASK 255)
+R08,0.50,right,,sem leitura: cobertura total de nuvem (CMASK 255)
+R08,0.75,left,,sem leitura: cobertura total de nuvem (CMASK 255)
+R08,0.75,right,,sem leitura: cobertura total de nuvem (CMASK 255)
+R09,0.25,left,8,faixa escura estreita do canal; estação sobre a margem leste
+R09,0.25,right,3,faixa escura estreita do canal; estação sobre a margem leste
+R09,0.50,left,18,faixa escura do canal visível nos dois lados da estação
+R09,0.50,right,8,faixa escura do canal visível nos dois lados da estação
+R09,0.75,left,20,faixa escura do canal visível nos dois lados da estação
+R09,0.75,right,10,faixa escura do canal visível nos dois lados da estação
+R10,0.25,left,,sem leitura: nuvem sobre o transecto; canal não visível
+R10,0.25,right,,sem leitura: nuvem sobre o transecto; canal não visível
+R10,0.50,left,,sem leitura: nuvem/sombra sobre o transecto; canal não visível
+R10,0.50,right,,sem leitura: nuvem/sombra sobre o transecto; canal não visível
+R10,0.75,left,,sem leitura: nuvem sobre o transecto; canal não visível
+R10,0.75,right,,sem leitura: nuvem sobre o transecto; canal não visível
+R11,0.25,left,,sem leitura: dossel florestal fechado; nenhum fio d'água distinguível no PAN
+R11,0.25,right,,sem leitura: dossel florestal fechado; nenhum fio d'água distinguível no PAN
+R11,0.50,left,,sem leitura: dossel/sombra florestal; margem de água não distinguível
+R11,0.50,right,,sem leitura: dossel/sombra florestal; margem de água não distinguível
+R11,0.75,left,,sem leitura: dossel florestal; canal não distinguível
+R11,0.75,right,,sem leitura: dossel florestal; canal não distinguível
+R12,0.25,left,,sem leitura: dossel florestal fechado; nenhum fio d'água distinguível no PAN
+R12,0.25,right,,sem leitura: dossel florestal fechado; nenhum fio d'água distinguível no PAN
+R12,0.50,left,,sem leitura: dossel florestal fechado; nenhum fio d'água distinguível no PAN
+R12,0.50,right,,sem leitura: dossel florestal fechado; nenhum fio d'água distinguível no PAN
+R12,0.75,left,,sem leitura: dossel florestal fechado; nenhum fio d'água distinguível no PAN
+R12,0.75,right,,sem leitura: dossel florestal fechado; nenhum fio d'água distinguível no PAN
+R13,0.25,left,,sem leitura: dossel florestal; canal não distinguível no PAN
+R13,0.25,right,,sem leitura: dossel florestal; canal não distinguível no PAN
+R13,0.50,left,,sem leitura: dossel florestal; canal não distinguível no PAN
+R13,0.50,right,,sem leitura: dossel florestal; canal não distinguível no PAN
+R13,0.75,left,,sem leitura: borda de floresta/campo na estação; margem de água não distinguível
+R13,0.75,right,,sem leitura: borda de floresta/campo na estação; margem de água não distinguível
+R14,0.25,left,,sem leitura: dossel florestal; canal não distinguível no PAN
+R14,0.25,right,,sem leitura: dossel florestal; canal não distinguível no PAN
+R14,0.50,left,,sem leitura: dossel florestal; canal não distinguível no PAN
+R14,0.50,right,,sem leitura: dossel florestal; canal não distinguível no PAN
+R14,0.75,left,,sem leitura: borda de floresta/campo na estação; margem de água não distinguível
+R14,0.75,right,,sem leitura: borda de floresta/campo na estação; margem de água não distinguível
+R15,0.25,left,,sem leitura: dossel florestal fechado; nenhum fio d'água distinguível no PAN
+R15,0.25,right,,sem leitura: dossel florestal fechado; nenhum fio d'água distinguível no PAN
+R15,0.50,left,,sem leitura: borda de floresta/campo na estação; margem de água não distinguível
+R15,0.50,right,,sem leitura: borda de floresta/campo na estação; margem de água não distinguível
+R15,0.75,left,,sem leitura: borda de floresta/campo na estação; margem de água não distinguível
+R15,0.75,right,,sem leitura: borda de floresta/campo na estação; margem de água não distinguível

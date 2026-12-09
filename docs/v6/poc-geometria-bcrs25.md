@@ -432,3 +432,21 @@ do CI fica no corpo do PR #38.
   com crédito, sem redistribuir a camada bruta; só a tabela derivada de
   atributos entra no repo. A BCRS25 tem CC BY-NC 4.0 BR (IEDE) + Termo de
   Compromisso de Uso.
+
+## 10. Adendo — teste 2 m nos cursos pequenos (2026-12-08)
+
+O teste pré-registrado (CBERS-4A/WPM PAN 2 m, cena
+`CBERS_4A_WPM_20260719_207_150_L4`) foi executado nos 5 pequenos do PoC
+(R06–R10) mais 5 adicionais determinísticos (ordem Strahler 1–2,
+≥ 1 km, na pegada PAN, sem sobrepor o PoC, por id estável crescente):
+**0 de 10 trechos passaram** (cobertura ≥ 80% + erro de margem mediano
+< 10 m e p90 < 15 m; ≥ 8/10 para passar). Causas: nuvem total sobre
+R08/R10 na cena (CMASK), margens ilegíveis sob sombra em R07 e sob o
+dossel florestal nos cinco adicionais, e máscara Otsu do corredor de
+150 m classificando floresta/sombra como água (erro mediano 85,8 m em
+R09). Relatório e artefatos em [`teste-2m-pequenos.md`](teste-2m-pequenos.md)
+e `v2_validation/teste-2m-pequenos/`. Vale o ramo de falha: **escopo
+conservador mantido** (pequenos sem classe APP, buffer 25 m exploratório,
+gargalos só > ~50 m). **Nada muda neste PoC:** 5×100 m nos principais,
+5 pequenos sem classe na máscara de 10 m, regime 140/4/0 e áreas APP
+devida/potencial de 2534,95/80,00 ha permanecem como mergeados.
