@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "11ef866b77c4d6d3e81006bdd7fab4da15410ac8",
+  "tree_sha256": "c6fffe935db52c4d07d4a6cda6d8daedef37b48094578523f9189c201b5f1423",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "/tmp/opencode/poc-venv/bin/python",
+    "v2_validation/fase1-500/verify_fase1.py"
+  ],
+  "started_at": "2026-12-10T10:05:54.943379+00:00",
+  "finished_at": "2026-12-10T10:05:55.224869+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 503,
+    "sha256": "f77b0bbe0d80d3f848b75bcc5daaf668d3797fa8c93ca70966a920b38203a139",
+    "truncated": false
+  }
+}

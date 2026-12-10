@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "11ef866b77c4d6d3e81006bdd7fab4da15410ac8",
+  "tree_sha256": "c6fffe935db52c4d07d4a6cda6d8daedef37b48094578523f9189c201b5f1423",
+  "intent": "Fase 1 conservadora 500 trechos: lista congelada Etapa1 (80+420, sha dd541184), gates Q1/Q2 Etapa2, 284 com classe / 216 sem classe por motivo, 144 intactos, sem merge/deploy",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "Muse Ember 1.1 Free (worker)"
+  ],
+  "findings": []
+}
