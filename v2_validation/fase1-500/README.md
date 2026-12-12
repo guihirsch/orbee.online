@@ -34,26 +34,52 @@ a entrega da Fase 1 é tabular (CSV/JSON); o polígono do canal é usado
 internamente para a largura e descartado. Rationale registrada no
 relatório (500 polígonos não aumentam a conferência tabular).
 
-## Rodar
+## Prova (offline, só pandas)
 
-Ambiente (fora do repo, como no PoC):
+`verify_fase1.py` lê apenas os artefatos versionados (as CSVs da pasta e as
+CSVs do PoC), sem rede e sem stack geoespacial. Reproduzir a prova:
 
 ```bash
-uv venv /tmp/opencode/poc-venv --python 3.13
-uv pip install --python /tmp/opencode/poc-venv/bin/python \
+uv venv ~/.cache/orbee-fase1/venv --python 3.13
+uv pip install --python ~/.cache/orbee-fase1/venv/bin/python \
+  -r v2_validation/fase1-500/requirements-verify.txt
+~/.cache/orbee-fase1/venv/bin/python v2_validation/fase1-500/verify_fase1.py   # OK
+```
+
+É o mesmo comando que o Atesto executou como prova (`docs/atesto/fase1-500/`).
+
+## Regenerar (Etapas 1–3)
+
+Precisa de rede e de cache externo — não roda apenas com o repositório:
+
+```bash
+uv venv ~/.cache/orbee-fase1/venv-full --python 3.13
+uv pip install --python ~/.cache/orbee-fase1/venv-full/bin/python \
   numpy rasterio geopandas shapely pyproj pyogrio pystac-client \
   planetary-computer stackstac rioxarray xarray dask scipy scikit-image \
   matplotlib pandas requests
 ```
+
+Use cache durável fora de `/tmp` (os diretórios de trabalho de 10/12 já
+sumiram; a regeneração falha sem eles):
+
+- **BCRS25** (padrão de `--raw-dir`): `~/.cache/orbee-poc-bcrs25/raw/Secao_1_Hidrografia/`.
+- **Base Hídrica SEMA:** `--bh-tiles-dir ~/.cache/orbee-fase1/bh_tiles --fetch-bh`
+  rebaixa os 96 ladrilhos (o padrão do script aponta para `/tmp`). O geoportal
+  da SEMA-RS entrega cadeia TLS incompleta (falha de `local issuer
+  certificate`); por isso o script baixa com contexto sem verificação —
+  risco aceito só para esse download público, registrado aqui.
+- **Sentinel-2:** Planetary Computer (Copernicus), consultado a cada execução.
 
 Entradas externas (não versionadas):
 
 - **BCRS25** shapefiles locais (cache de 2026-12-07):
   `~/.cache/orbee-poc-bcrs25/raw/Secao_1_Hidrografia/` (`Trecho_Drenagem_Ordem`,
   `Bacia_Hidrografica`). Licença no relatório/§Licença abaixo.
-- **Base Hídrica SEMA** (campo `regime`): cache de 96 ladrilhos em
-  `/tmp/opencode/fase1-exploracao/bh_tiles/` (HTTP 200 em 2026-12-08,
-  reconferidos byte-idênticos em 2026-12-10) ou `--fetch-bh`.
+- **Base Hídrica SEMA** (campo `regime`): 96 ladrilhos (baixados em
+  2026-12-08, reconferidos byte-idênticos em 2026-12-10). O cache de trabalho
+  em `/tmp` já não existe; rebaixe com `--fetch-bh` para um diretório durável
+  (`~/.cache/orbee-fase1/bh_tiles`).
 - **Sentinel-2 L2A**: Planetary Computer STAC (Copernicus), estação seca
   2026-06-01/2026-08-31, melhor cena (menor nuvem) por tile MGRS;
   fallback de borda = mediana de 2026-08-01/02 (caminho do PoC).
