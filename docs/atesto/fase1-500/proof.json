@@ -5,16 +5,16 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "ee0d8713d74b2c4882c499187235c94080d2af24",
-  "tree_sha256": "d725eff775059390cffc64a05c60d4d0f4edb4ca17d13b1857399a65b80ddcfe",
+  "head": "a227773217d2eec0f117f5ce39fa4cd42926cfc3",
+  "tree_sha256": "7bc6d38cbc57acc216ec581c2f15d4ca41f98125de3dd7e33bdff6f32dfefacb",
   "dirty": false,
   "dirty_paths": [],
   "command": [
-    "/home/ghirsch/.cache/orbee-fase1/venv/bin/python",
-    "v2_validation/fase1-500/verify_fase1.py"
+    "bash",
+    "v2_validation/fase1-500/prova.sh"
   ],
-  "started_at": "2026-12-12T15:07:41.539008+00:00",
-  "finished_at": "2026-12-12T15:07:42.194022+00:00",
+  "started_at": "2026-12-12T20:47:22.903584+00:00",
+  "finished_at": "2026-12-12T20:47:23.556888+00:00",
   "exit": 0,
   "output": {
     "path": "proof-output.txt",
