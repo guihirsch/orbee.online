@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Se usar este método ou este conjunto de dados, cite como abaixo."
+type: software
+title: "OrBee v6 — geometria do canal, regime e classe de APP na bacia Taquari-Antas (RS)"
+abstract: >-
+  Método aberto e conservador para estimar largura de canal e classe de Área de
+  Preservação Permanente (APP) a partir de máscara de água Sentinel-2 L2A de 10 m
+  sobre a hidrografia BCRS25 1:25.000, com filtro de regime da Base Hídrica da
+  SEMA (IN 06/2026). Inclui 500 trechos da bacia Taquari-Antas com largura,
+  classe, confiança e proveniência, validação contra imagem pancromática de 2 m
+  em cinco trechos e resultado negativo pré-registrado (0/10) para canais com
+  menos de 50 m. A largura medida é a superfície d'água no período seco, tratada
+  como proxy da calha do leito regular, não como determinação legal.
+authors:
+  - family-names: Hirsch
+    given-names: Guilherme
+    affiliation: "OrBee"
+version: 6.0.0
+date-released: 2026-12-12
+repository-code: "https://github.com/guihirsch/orbee.online"
+url: "https://guihirsch.github.io/orbee.online/bacias"
+keywords:
+  - Área de Preservação Permanente
+  - APP
+  - largura de rio
+  - Sentinel-2
+  - BCRS25
+  - Taquari-Antas
+  - sensoriamento remoto
+  - OrBee

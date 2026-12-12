@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "gerado_em": "2026-12-12T13:33:01+00:00",
+  "gerado_por": "v2_validation/fase1-500/build_numeros.py",
+  "fonte_verdade": "artefatos versionados (CSVs/JSON) desta arvore",
+  "fase1": {
+    "n": 500,
+    "tiers": {
+      "Tier1": 420,
+      "Tier0": 80
+    },
+    "km_total": 515.814,
+    "km_tier0": 75.72,
+    "km_tier1": 440.1,
+    "classes": {
+      "com_classe": 284,
+      "100": 227,
+      "200": 56,
+      "500": 1
+    },
+    "sem_classe": {
+      "total": 216,
+      "por_regra": {
+        "sem_classe_largura_menor_50_conservador_D10": 165,
+        "sem_classe_sem_agua": 33,
+        "sem_classe_regime_desconhecido_potencial": 8,
+        "sem_classe_suporte_insuficiente_cobertura_n": 7,
+        "sem_classe_sem_perfis": 3
+      }
+    },
+    "tier_ordem": {
+      "Tier0|ord1": {
+        "n": 7,
+        "classe_100": 0,
+        "classe_200": 0,
+        "classe_500": 0,
+        "sem_classe": 7
+      },
+      "Tier0|ord2": {
+        "n": 1,
+        "classe_100": 0,
+        "classe_200": 0,
+        "classe_500": 0,
+        "sem_classe": 1
+      },
+      "Tier0|ord3": {
+        "n": 1,
+        "classe_100": 0,
+        "classe_200": 1,
+        "classe_500": 0,
+        "sem_classe": 0
+      },
+      "Tier0|ord9": {
+        "n": 71,
+        "classe_100": 50,
+        "classe_200": 21,
+        "classe_500": 0,
+        "sem_classe": 0
+      },
+      "Tier1|ord6": {
+        "n": 44,
+        "classe_100": 0,
+        "classe_200": 0,
+        "classe_500": 0,
+        "sem_classe": 44
+      },
+      "Tier1|ord7": {
+        "n": 240,
+        "classe_100": 89,
+        "classe_200": 0,
+        "classe_500": 0,
+        "sem_classe": 151
+      },
+      "Tier1|ord8": {
+        "n": 33,
+        "classe_100": 20,
+        "classe_200": 0,
+        "classe_500": 0,
+        "sem_classe": 13
+      },
+      "Tier1|ord9": {
+        "n": 103,
+        "classe_100": 68,
+        "classe_200": 34,
+        "classe_500": 1,
+        "sem_classe": 0
+      }
+    },
+    "sensibilidade_so100": {
+      "nota": "alternativa so-100 contada apenas como sensibilidade; classe atribuida segue a tabela legal",
+      "n_mediana_ge200": 58,
+      "n_mediana_ge600": 1,
+      "ids_ge200": [
+        "F1T0-0-0",
+        "F1T0-0-1",
+        "F1T0-2-0",
+        "F1T0-4-0",
+        "F1T0-6-3",
+        "F1T0-6-9",
+        "F1T0-6-10",
+        "F1T0-6-11",
+        "F1T0-6-13",
+        "F1T0-6-17",
+        "F1T0-6-18",
+        "F1T0-6-19",
+        "F1T0-6-20",
+        "F1T0-6-21",
+        "F1T0-6-22",
+        "F1T0-6-23",
+        "F1T0-6-24",
+        "F1T0-8-2",
+        "F1T0-9-7",
+        "F1T0-10-7",
+        "F1T0-16-0",
+        "F1T0-17-0",
+        "F1T0-18-0",
+        "F1-669556-0",
+        "F1-669787-0",
+        "F1-669787-1",
+        "F1-669787-2",
+        "F1-669942-0",
+        "F1-670108-0",
+        "F1-670255-0",
+        "F1-670396-0",
+        "F1-670396-1",
+        "F1-670411-0",
+        "F1-670411-1",
+        "F1-670412-0",
+        "F1-670477-0",
+        "F1-670477-1",
+        "F1-670477-2",
+        "F1-670777-0",
+        "F1-671126-0",
+        "F1-671126-1",
+        "F1-671507-0",
+        "F1-671507-1",
+        "F1-671507-2",
+        "F1-671708-0",
+        "F1-672127-0",
+        "F1-672127-2",
+        "F1-676956-1",
+        "F1-676959-0",
+        "F1-677055-0",
+        "F1-677153-0",
+        "F1-746951-0",
+        "F1-746953-1",
+        "F1-746956-0",
+        "F1-746956-1",
+        "F1-746957-1",
+        "F1-746957-2",
+        "F1-756415-0"
+      ],
+      "ids_ge600": [
+        "F1-669556-0"
+      ]
+    },
+    "cobertura": {
+      "ge_0_999": 320,
+      "lt_0_5": 82
+    },
+    "scl_invalida_corredor": {
+      "media": 0.065,
+      "mediana": 0.0,
+      "gt_0_5": 7
+    },
+    "flags": {
+      "espelho_possivel": 19,
+      "area_divergente_mediana": 21,
+      "cauda_longa": 1,
+      "nuvem_corredor": 5,
+      "fora_do_escopo_100m": 57
+    },
+    "tiles": {
+      "22JCN": 103,
+      "22JDN": 167,
+      "22JDM": 17,
+      "22JDP": 98,
+      "22JCP": 64,
+      "22JEP": 51
+    },
+    "processamento": {
+      "fallback_poc_mediana_2026-08-01": 199,
+      "22JCN": 103,
+      "22JDP": 98,
+      "22JCP": 64,
+      "22JDM": 17,
+      "22JDN": 17,
+      "22JEP": 2
+    },
+    "datas": {
+      "2026-08-01": 316,
+      "2026-08-09": 103,
+      "2026-07-15": 64,
+      "2026-06-25": 17
+    },
+    "fallback_ids": 199,
+    "regime": {
+      "status": {
+        "permanente_ou_temporario": 492,
+        "desconhecido": 8
+      },
+      "confianca": {
+        "alta": 492,
+        "baixa": 8
+      },
+      "dist_media_m": 1.8,
+      "dist_max_m": 9.8
+    },
+    "exclusoes_ordem12": {
+      "n": 9047,
+      "ordem1": 7007,
+      "ordem2": 2040
+    },
+    "lista_congelada": {
+      "n": 500,
+      "sha256": "dd5411847ed9ffa71bfb66895b65118617973f7c266b440d24346bb6339e57de",
+      "tier0": 80,
+      "tier1": 420,
+      "km": 515.814
+    }
+  },
+  "poc": {
+    "n": 10,
+    "principais": {
+      "ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "medianas_m": {
+        "R01": 188.7,
+        "R02": 145.6,
+        "R03": 116.6,
+        "R04": 72.1,
+        "R05": 188.7
+      },
+      "n_perfis": {
+        "R01": 562,
+        "R02": 449,
+        "R03": 476,
+        "R04": 461,
+        "R05": 479
+      },
+      "classe_comum": 100
+    },
+    "pequenos": {
+      "ids": [
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10"
+      ],
+      "media_diagnostica_m": 28.3,
+      "com_classe": 0,
+      "buffer_exploratorio_m": 25
+    },
+    "validacao_2m_dono": [
+      {
+        "id": "R01",
+        "trecho": "Taquari (canal ~200 m)",
+        "largura_aprox_m": 200,
+        "mediana_m": 2.0,
+        "p90_m": 20.0,
+        "resultado": "aprovado",
+        "fonte": "teste 2 m independente do dono"
+      },
+      {
+        "id": "R03",
+        "trecho": "Antas (canal ~140 m)",
+        "largura_aprox_m": 140,
+        "mediana_m": 2.0,
+        "p90_m": 35.0,
+        "resultado": "aprovado",
+        "fonte": "teste 2 m independente do dono"
+      },
+      {
+        "id": "R08",
+        "trecho": "Castelhano (canal ~36 m)",
+        "largura_aprox_m": 36,
+        "mediana_m": 107.0,
+        "p90_m": 123.0,
+        "resultado": "falhou",
+        "fonte": "teste 2 m independente do dono"
+      }
+    ],
+    "validacao_2m_worker": [
+      {
+        "id": "R01",
+        "nome": "Rio Taquari",
+        "tipo": "principal",
+        "fonte": "PoC (worker)",
+        "largura_mediana_m": 188.7,
+        "classe_app_m": 100,
+        "erro_mediana_m": 6.0,
+        "erro_media_m": 7.2,
+        "erro_p90_m": 13.2,
+        "erro_max_m": 15.1,
+        "erro_rmse_m": 8.6,
+        "bias_m": -6.0,
+        "n_perfis": 12,
+        "aceite_15m": false,
+        "aceite_mediana_15m": true,
+        "pan_threshold": 197.9,
+        "pan_water_ha": 81.12,
+        "data_s2": "2026-08-01",
+        "data_cbers": "2026-07-19",
+        "cbers_scene": "CBERS_4A_WPM_20260719_207_150_L4"
+      },
+      {
+        "id": "R04",
+        "nome": "Rio Forqueta",
+        "tipo": "principal",
+        "fonte": "PoC (worker)",
+        "largura_mediana_m": 72.1,
+        "classe_app_m": 100,
+        "erro_mediana_m": 9.1,
+        "erro_media_m": 8.7,
+        "erro_p90_m": 16.5,
+        "erro_max_m": 17.0,
+        "erro_rmse_m": 10.5,
+        "bias_m": 3.0,
+        "n_perfis": 12,
+        "aceite_15m": false,
+        "aceite_mediana_15m": true,
+        "pan_threshold": 248.8,
+        "pan_water_ha": 17.24,
+        "data_s2": "2026-08-01",
+        "data_cbers": "2026-07-19",
+        "cbers_scene": "CBERS_4A_WPM_20260719_207_150_L4"
+      }
+    ]
+  },
+  "regime_144": {
+    "n": 144,
+    "status": {
+      "permanente_ou_temporario": 140,
+      "desconhecido": 4
+    },
+    "confianca": {
+      "alta": 98,
+      "media": 33,
+      "baixa": 13
+    },
+    "app_devida_ha": 2534.95,
+    "app_potencial_ha": 80.0,
+    "app_base_ha": 2614.95,
+    "nota": "base APP da v4 (buffer de 200 m), nao faixa legal do art. 4o"
+  },
+  "arquivos": {
+    "fase1_500.csv": "e4b813cf18fbfd07f71326bad0226ac4b9465b7b7f0e159191c51b6139d4a029",
+    "fase1_500.json": "c51f8bd3b7011d7aa7d1b7ca02e26189f7707f73504d74b5ea08aabca897972f",
+    "fase1_lista_congelada.csv": "dd5411847ed9ffa71bfb66895b65118617973f7c266b440d24346bb6339e57de",
+    "cadastro_exclusoes_ordem12.csv": "4d22ee48996dd010ce4346421d5d2969e2373b00f0c7a044082966310231ebb6",
+    "poc_geometria_bcrs25.csv": "f6774d98493bf39f25f16e32d8003bc026ef5eda7ce8b2a159456555462b913b",
+    "poc_regime_144.csv": "f023b819ad58d9e20c318940ee796e57d854479616b0d9dc94433deb5bd145fa"
+  }
+}

@@ -1,43 +1,116 @@
-# Metodologia v6 — índice
+# v6 — geometria do canal, regime e classe de APP
 
-**Status:** decisão técnica da Fase 1 aplicada ao PoC; v6 não congelada.
-**Issue guarda-chuva:** #31 · **PR draft do PoC:** #38 · **Branch:**
-`guihirsch/poc-geometria-bcrs25` · **Tracking Orca:** item 72.
+**Versão:** 6.0 (candidata) · **Base:** `main` @ `b980f54b` · **Atualizado:** 12/12/2026
+**Status:** a v6 **não está congelada**; v5 segue candidata congelada e v4 é a `latest`.
+**Recorte:** bacia Taquari-Antas (RS), BCRS25 1:25.000, Sentinel-2 L2A 10 m.
 
-Esta pasta reúne a spec v6, a decisão de geometria, o adendo de regime
-(IN SEMA 06/2026) e o PoC que a fundamenta. Nada aqui altera score,
-priorização, mapa público, frontend ou deploy; a v5 continua a candidata
-congelada e a v4 continua `latest`.
+---
 
-| Documento | Conteúdo |
-|---|---|
-| [`geometria.md`](geometria.md) | Decisão de geometria (origem: branch `docs/v6-geometria`, `ba8b1cb0`): BCRS25, polígono do canal, buffer por margem, só 100 m nos grandes, pequenos sem classe, teste 2 m do dono |
-| [`00-spec.md`](00-spec.md) | Spec v6 candidata que aplica a decisão: filtro de regime (IN SEMA 06/2026) antes da classe, 100 m nos grandes, pequenos sem classe, buffer 25 m exploratório, incerteza e testes |
-| [`poc-geometria-bcrs25.md`](poc-geometria-bcrs25.md) | PoC em 10 trechos + regime nos 144 da v4: método, resultados, teste 2 m do dono + validação do worker, APP devida/potencial, fallback, limitações |
+## Objetivos e públicos
 
-## Entregáveis do PoC
+Esta pasta é a documentação científica e técnica da v6. Ela existe para quatro
+públicos, com quatro perguntas diferentes — e cada um tem um caminho de leitura
+próprio.
 
-- `v2_validation/poc-geometria-bcrs25/poc_geometria_bcrs25.gpkg`
-- `v2_validation/poc-geometria-bcrs25/poc_geometria_bcrs25.csv`
-- `v2_validation/poc-geometria-bcrs25/poc_geometria_bcrs25_validacao_dono.csv`
-- `v2_validation/poc-geometria-bcrs25/poc_geometria_bcrs25.json`
-- `v2_validation/poc-geometria-bcrs25/figura_poc_geometria_bcrs25.png`
-- `v2_validation/poc-geometria-bcrs25/poc_regime_144.csv`
-- `v2_validation/poc-geometria-bcrs25/poc_regime_144.json`
-- `v2_validation/poc-geometria-bcrs25/build_poc.py`, `fetch_bcrs.py`, `compute_regime.py`, `verify_poc.py`
-- `docs/atesto/poc-geometria-bcrs25/` (proof + review)
+| Objetivo | Público | Pergunta que ele faz | Comece por |
+|---|---|---|---|
+| Reexecutar o método | desenvolvedor, analista | "como eu rodo isso e confiro?" | [`00-spec.md`](00-spec.md) → [`04-reprodutibilidade.md`](04-reprodutibilidade.md) |
+| Auditar os números | revisor, parceiro técnico | "de onde saiu esse número?" | [`02-validacao.md`](02-validacao.md) → [`numeros.json`](numeros.json) → [`evidencia.json`](evidencia.json) |
+| Reusar o dado | pesquisador, parceiro | "posso usar? como cito?" | [`03-dataset.md`](03-dataset.md) → [`CITATION.cff`](../../CITATION.cff) |
+| Divulgar | imprensa, gestor, editor | "o que vocês provaram?" | [`paper/README.md`](paper/README.md) → [`05-linguagem.md`](05-linguagem.md) |
 
-## Regras de mudança
+## Caminhos de leitura
 
-- A v6 só congela depois de revisão do time e, se o resultado operacional
-  mudar, de nova validação; o PoC não congela a v6.
-- A BCRS25 tem licença **CC BY-NC 4.0 BR** declarada no catálogo IEDE/RS
-  para as camadas de hidrografia da SEMA, além do Termo de Compromisso de Uso
-  do ZIP: uso não comercial com crédito. Não redistribuir a base bruta;
-  confirmar com o time antes de redistribuir derivados em produto público.
-  Detalhes em [`CREDITOS.md`](../../CREDITOS.md).
-- A Base Hídrica da SEMA (campo `Regime`) não é versionada; só a tabela
-  derivada de atributos entra no repo. O serviço não declara `licenseInfo`;
-  usar com crédito, sem uso comercial, e registrar o licenciamento como
-  pendente.
-- Não editar `docs/v5/` para “corrigir” a v5; a mudança de base e método é v6.
+**Quero reexecutar.** `00-spec.md` (norma: mensurando, parâmetros, gates,
+requisitos `REQ-*`) → `04-reprodutibilidade.md` (ambiente, comandos, hashes, o
+que não roda hoje) → `v2_validation/fase1-500/verify_fase1.py`.
+
+**Quero auditar.** `02-validacao.md` (resultados, rodada adversarial, ameaças à
+validade) → `numeros.json` (todo número agregado, gerado dos CSVs) →
+`evidencia.json` (cada afirmação → comando → hash) → `revisao/` (dossiê da
+auditoria de 12/12/2026).
+
+**Quero citar ou reusar.** `03-dataset.md` (arquivos, dicionário de variáveis,
+proveniência, licenças, como citar) → `CITATION.cff`.
+
+**Quero entender a contribuição.** `paper/README.md` (esqueleto do manuscrito,
+perguntas de pesquisa, o que já dá para afirmar e o que não dá) →
+`05-linguagem.md` (como falar do trabalho sem overclaim).
+
+## O que esta documentação é — e o que não é
+
+**É:** a norma do método, o registro de decisões, o relatório de validação, a
+descrição do dado e a receita de reprodução. Tudo datado e ligado a um commit.
+
+**Não é:** priorização de trechos; determinação legal de APP; validação de
+campo; estimativa para a bacia inteira. A amostra dos 500 é **intencional**
+(ordem Strahler e janela do Taquari), então os números descrevem os 500, não
+são estimativas populacionais da bacia.
+
+## Estrutura
+
+```
+docs/v6/
+  README.md              este mapa: objetivos, públicos, caminhos, manutenção
+  00-spec.md             NORMA: mensurando, definições, parâmetros, gates (REQ-*)
+  01-decisoes.md         log de decisões: escopo (2026-12-07) e D1–D12 (2026-12-10)
+  02-validacao.md        relatório empírico: resultados, rodada adversarial, ameaças à validade
+  03-dataset.md          data descriptor: arquivos, dicionário, proveniência, licenças, citação
+  04-reprodutibilidade.md ambiente, comandos, hashes, o que ainda não reproduz
+  05-linguagem.md        como divulgar sem overclaim (para texto público)
+  numeros.json           registro único dos números agregados (gerado)
+  evidencia.json         manifesto: afirmação → comando → hash (gerado)
+  paper/                 esqueleto do manuscrito (IMRaD)
+  revisao/               dossiês de revisão/auditoria interna, datados
+  geometria.md           decisão de geometria de 2026-12-07 (origem)
+  poc-geometria-bcrs25.md, teste-2m-pequenos.md, fase1-500.md   relatórios de origem (2026-12-07/10)
+```
+
+Os quatro últimos são **relatórios de origem**: ficam para proveniência e
+detalhe histórico. A leitura consolidada é a de `02-validacao.md`; quando
+houver divergência, valem `numeros.json` + artefatos.
+
+## Fonte de verdade
+
+1. **Números agregados:** [`numeros.json`](numeros.json), gerado por
+   `v2_validation/fase1-500/build_numeros.py` a partir dos CSVs versionados.
+   Nenhum número agregado deve ser digitado à mão em dois lugares.
+2. **Evidência:** [`evidencia.json`](evidencia.json), gerado por
+   `build_evidencia.py`; cada entrada liga afirmação, comando e hash do artefato.
+3. **Dados:** `v2_validation/` (o que é versionado e o que não é está em
+   `03-dataset.md`).
+
+Regra de manutenção: documento que contradiz `numeros.json` está errado —
+regenere o JSON, corrija o documento e registre a mudança.
+
+## Resultado negativo é resultado
+
+Três achados negativos são parte central da v6, não nota de rodapé:
+
+- **0 de 10** cursos pequenos passaram no teste pré-registrado de PAN 2 m
+  (2026-12-08) — a máscara de 10 m e o PAN não resolvem canais < 50 m de forma
+  contínua.
+- **216 de 500** trechos ficaram **sem classe legal**, por motivo declarado
+  (165 por mediana < 50 m).
+- O **Castelhano** falhou na validação 2 m (erro mediano de 107 m), enquanto
+  Taquari e Antas passaram com 2,0 m.
+
+Publicar isso é o que sustenta a credibilidade do resto.
+
+## Pendências que travam publicação (não travam leitura)
+
+| Pendência | Efeito | Onde está registrada |
+|---|---|---|
+| Base Hídrica SEMA sem `licenseInfo` | impede publicar a camada bruta e trava parte dos derivados | `03-dataset.md`, D11 |
+| Repositório sem `LICENSE` de código | impede dizer sob que termos o código é reusável | `03-dataset.md` |
+| DOI não emitido | falta o identificador citável; `CITATION.cff`/`.zenodo.json` estão preparados | `03-dataset.md` |
+| Regeneração depende de cache/rede | a prova roda offline; o lote não | `04-reprodutibilidade.md` |
+
+## Manutenção
+
+- Mudou o código? Atualize `00-spec.md` (requisito `REQ-*`), rode o verify e
+  regenere `evidencia.json`.
+- Mudou um número? Regenere `numeros.json`; não edite tabela à mão.
+- Nova decisão? Registre em `01-decisoes.md` com data, motivo e consequência.
+- Nova revisão? Crie `revisao/AAAA-MM-DD-<assunto>.md` e cite os IDs `V6-*` do
+  dossiê correspondente.
