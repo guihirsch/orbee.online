@@ -34,6 +34,8 @@ def main() -> None:
     poc_json = json.loads((POC / "poc_geometria_bcrs25.json").read_text(encoding="utf-8"))
 
     cls = df["classe_app_m"]
+    sub = df[df["classe_app_m"].notna()].copy()
+    instaveis = int((sub["classe_estavel_1px"] == False).sum())
     por_tier_ordem = {}
     for (tier, ordem), g in df.groupby(["tier", "ordem"]):
         por_tier_ordem[f"{tier}|ord{int(ordem)}"] = {
@@ -67,6 +69,68 @@ def main() -> None:
             },
             "tier_ordem": por_tier_ordem,
             "sensibilidade_so100": summ["sensibilidade_so100"],
+            "instabilidade_classe": {
+                "com_classe": int(len(sub)),
+                "estaveis": int((sub["classe_estavel_1px"] == True).sum()),
+                "instaveis": instaveis,
+                "instaveis_pct": round(instaveis / len(sub) * 100, 1),
+                "perdem_classe_com_menos_10m": int(
+                    ((sub["classe_app_m"] == 100) & (sub["largura_mediana_m"] - 10 < 50)).sum()
+                ),
+                "viram_200_com_mais_10m": int(
+                    ((sub["classe_app_m"] == 100) & (sub["largura_mediana_m"] + 10 >= 200)).sum()
+                ),
+                "viram_100_com_menos_10m": int(
+                    ((sub["classe_app_m"] == 200) & (sub["largura_mediana_m"] - 10 < 200)).sum()
+                ),
+            },
+            "fronteiras": {
+                "a_10m_de_50": int(((df["largura_mediana_m"] - 50).abs() <= 10).sum()),
+                "abaixo_50": int((df["largura_mediana_m"] < 50).sum()),
+                "entre_40_e_50": int(((df["largura_mediana_m"] >= 40) & (df["largura_mediana_m"] < 50)).sum()),
+                "acima_50": int(((df["largura_mediana_m"] >= 50) & ((df["largura_mediana_m"] - 50).abs() <= 10)).sum()),
+                "a_10m_de_200": int(((df["largura_mediana_m"] - 200).abs() <= 10).sum()),
+                "exatamente_200": int((df["largura_mediana_m"] == 200.0).sum()),
+                "margem_ate_10m": int((df["margem_classe_m"] <= 10).sum()),
+            },
+            "cobertura_por_ordem": {
+                f"ord{int(o)}": {
+                    "n": int(len(g)),
+                    "com_classe": int(g["classe_app_m"].notna().sum()),
+                    "taxa_pct": round(float(g["classe_app_m"].notna().mean() * 100), 1),
+                    "largura_mediana_m": round(float(g["largura_mediana_m"].median()), 1),
+                }
+                for o, g in df.groupby("ordem")
+            },
+            "cobertura_comprimento": {
+                "total_km": round(float(df["length_m"].sum() / 1000), 3),
+                "com_classe_km": round(float(sub["length_m"].sum() / 1000), 3),
+                "com_classe_pct": round(float(sub["length_m"].sum() / df["length_m"].sum() * 100), 1),
+            },
+            "app_nominal": {
+                "convencao": "classe x comprimento x 2 margens; sem descontar confluencias nem extremidades",
+                "ha_2_margens": round(float(2 * (sub["classe_app_m"] * sub["length_m"]).sum() / 1e4), 1),
+                "ha_1_margem": round(float((sub["classe_app_m"] * sub["length_m"]).sum() / 1e4), 1),
+                "por_classe": {
+                    str(int(c)): {
+                        "n": int(len(g)),
+                        "km": round(float(g["length_m"].sum() / 1000), 1),
+                        "ha_2_margens": round(float(2 * (g["classe_app_m"] * g["length_m"]).sum() / 1e4), 1),
+                    }
+                    for c, g in sub.groupby("classe_app_m")
+                },
+            },
+            "fallback_estratificado": {
+                f"{'fallback' if fb else 'cena'}|{faixa}": {
+                    "n": int(len(g)),
+                    "com_classe": int(g["classe_app_m"].notna().sum()),
+                    "taxa_pct": round(float(g["classe_app_m"].notna().mean() * 100), 1),
+                }
+                for (fb, faixa), g in df.assign(
+                    _fb=df["s2_tile_mgrs"].fillna("").str.startswith("fallback"),
+                    _faixa=pd.cut(df["largura_mediana_m"], [0, 50, 100, 200, 600, 1e9], right=False),
+                ).groupby(["_fb", "_faixa"], observed=True)
+            },
             "cobertura": {
                 "ge_0_999": int((df["cobertura_poligono"] >= 0.999).sum()),
                 "lt_0_5": int((df["cobertura_poligono"] < 0.5).sum()),
@@ -133,12 +197,12 @@ def main() -> None:
             "nota": "base APP da v4 (buffer de 200 m), nao faixa legal do art. 4o",
         },
         "arquivos": {
-            "fase1_500.csv": sha256(HERE / "fase1_500.csv"),
-            "fase1_500.json": sha256(HERE / "fase1_500.json"),
-            "fase1_lista_congelada.csv": sha256(HERE / "fase1_lista_congelada.csv"),
-            "cadastro_exclusoes_ordem12.csv": sha256(HERE / "cadastro_exclusoes_ordem12.csv"),
-            "poc_geometria_bcrs25.csv": sha256(POC / "poc_geometria_bcrs25.csv"),
-            "poc_regime_144.csv": sha256(POC / "poc_regime_144.csv"),
+            "v2_validation/fase1-500/fase1_500.csv": sha256(HERE / "fase1_500.csv"),
+            "v2_validation/fase1-500/fase1_500.json": sha256(HERE / "fase1_500.json"),
+            "v2_validation/fase1-500/fase1_lista_congelada.csv": sha256(HERE / "fase1_lista_congelada.csv"),
+            "v2_validation/fase1-500/cadastro_exclusoes_ordem12.csv": sha256(HERE / "cadastro_exclusoes_ordem12.csv"),
+            "v2_validation/poc-geometria-bcrs25/poc_geometria_bcrs25.csv": sha256(POC / "poc_geometria_bcrs25.csv"),
+            "v2_validation/poc-geometria-bcrs25/poc_regime_144.csv": sha256(POC / "poc_regime_144.csv"),
         },
     }
 

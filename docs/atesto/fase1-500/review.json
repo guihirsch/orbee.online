@@ -4,12 +4,12 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "ee0d8713d74b2c4882c499187235c94080d2af24",
-  "tree_sha256": "d725eff775059390cffc64a05c60d4d0f4edb4ca17d13b1857399a65b80ddcfe",
-  "intent": "Licencas da v6 verificadas em fonte primaria; codigo MIT; PEC-PCD C1 corrigido; DOI em dois estagios (restrito ate autorizacao da SEMA)",
+  "head": "a227773217d2eec0f117f5ce39fa4cd42926cfc3",
+  "tree_sha256": "7bc6d38cbc57acc216ec581c2f15d4ca41f98125de3dd7e33bdff6f32dfefacb",
+  "intent": "v6.1: corrige E6, adiciona margem/estabilidade, APP nominal, cobertura por ordem, prova.sh e --allow-squash",
   "verdict": "APPROVED",
   "reviewers": [
-    "Orbee Coordena\u00e7\u00e3o (coordenador)"
+    "Orbee Coordena\u00e7\u00e3o"
   ],
   "findings": []
 }

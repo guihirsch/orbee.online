@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "gerado_em": "2026-12-12T13:32:44+00:00",
+  "gerado_em": "2026-12-12T20:47:08+00:00",
   "gerado_por": "v2_validation/fase1-500/build_evidencia.py",
   "nota": "Prova de consistencia e reproducao, nao de verdade externa: verifica que os numeros decorrem dos artefatos e dos gates declarados.",
   "entradas": [
@@ -22,7 +22,7 @@
       "artefatos": [
         {
           "caminho": "v2_validation/fase1-500/fase1_500.csv",
-          "sha256": "e4b813cf18fbfd07f71326bad0226ac4b9465b7b7f0e159191c51b6139d4a029"
+          "sha256": "5ca6f16f197456dea01087fb158c002b1227a54a7b16976e64b01899694558a2"
         },
         {
           "caminho": "v2_validation/fase1-500/fase1_lista_congelada.csv",
@@ -37,7 +37,7 @@
       "artefatos": [
         {
           "caminho": "v2_validation/fase1-500/fase1_500.csv",
-          "sha256": "e4b813cf18fbfd07f71326bad0226ac4b9465b7b7f0e159191c51b6139d4a029"
+          "sha256": "5ca6f16f197456dea01087fb158c002b1227a54a7b16976e64b01899694558a2"
         }
       ]
     },
@@ -78,7 +78,51 @@
       "artefatos": [
         {
           "caminho": "docs/v6/numeros.json",
-          "sha256": "ee40bb8597dedc9d1c34c0a643798169dc66eb478c8a00343ac4100a8ad78134"
+          "sha256": "3f5424566ee4b6739bb16f590efd0c8f9e7e59be54dae44fad06cd3d933a19e0"
+        }
+      ]
+    },
+    {
+      "id": "E7",
+      "afirmacao": "A classe estimada muda com +-10 m (1 px) em 60 dos 284 trechos com classe (21,1%).",
+      "comando": "python v2_validation/fase1-500/build_numeros.py",
+      "artefatos": [
+        {
+          "caminho": "docs/v6/numeros.json",
+          "sha256": "3f5424566ee4b6739bb16f590efd0c8f9e7e59be54dae44fad06cd3d933a19e0"
+        }
+      ]
+    },
+    {
+      "id": "E8",
+      "afirmacao": "A area nominal de APP dos 284 trechos e 7.083,0 ha em duas margens (convencao classe x comprimento x 2).",
+      "comando": "python v2_validation/fase1-500/build_numeros.py",
+      "artefatos": [
+        {
+          "caminho": "docs/v6/numeros.json",
+          "sha256": "3f5424566ee4b6739bb16f590efd0c8f9e7e59be54dae44fad06cd3d933a19e0"
+        }
+      ]
+    },
+    {
+      "id": "E9",
+      "afirmacao": "A cobertura de classe por ordem e 100% na ordem 9, 60,6% na 8, 37,1% na 7 e 0% na 6.",
+      "comando": "python v2_validation/fase1-500/build_numeros.py",
+      "artefatos": [
+        {
+          "caminho": "docs/v6/numeros.json",
+          "sha256": "3f5424566ee4b6739bb16f590efd0c8f9e7e59be54dae44fad06cd3d933a19e0"
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "afirmacao": "292,5 km dos 515,814 km (56,7%) do lote tem classe estimada.",
+      "comando": "python v2_validation/fase1-500/build_numeros.py",
+      "artefatos": [
+        {
+          "caminho": "docs/v6/numeros.json",
+          "sha256": "3f5424566ee4b6739bb16f590efd0c8f9e7e59be54dae44fad06cd3d933a19e0"
         }
       ]
     }

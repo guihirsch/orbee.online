@@ -34,6 +34,7 @@ priorização.
 | REQ-12 | Números agregados vêm de `numeros.json`, gerado dos CSVs; documento que contradiz o JSON é erro de documento. | `README.md` |
 | REQ-13 | O lote deve ser cruzado com a camada "Trecho de drenagem sem canais artificiais" da SEMA; canal artificial (Art. 9º, §2º da IN 06/2026) não recebe classe. **Checagem pendente** (sem o cache da base em 12/12). | §2.1 |
 | REQ-14 | A largura usa **uma cena seca por tile**. A análise multitemporal do Art. 10, § único da IN é **limitação declarada** desta versão; a mediana plurianual de estiagens fica para a v6.1. | §2.1, `02-validacao.md` |
+| REQ-15 | Todo trecho com classe carrega `margem_classe_m` e `classe_estavel_1px`; a documentação declara a instabilidade de 21,1% a 1 px. | §5, `02-validacao.md` §4.5 |
 
 ## 1. Base de hidrografia
 
@@ -136,7 +137,7 @@ A mediana plurianual de estiagens é o caminho para a v6.1.
 No recorte de 144 trechos da v4 (todos no Rio Taquari), a consulta de
 2026-12-08 resultou em **140 `permanente_ou_temporario`**, **4
 `desconhecido`** (trechos que cruzam segmento desconhecido) e **0 efêmero
-comprovado**. A APP devida ficou em **2534,95 ha** e a potencial em
+comprovado**. A área ripária de referência (v4) ficou em **2534,95 ha** e a potencial em
 **80,00 ha**, sobre a base APP existente de 2614,95 ha (buffer de 200 m da
 v4; ver seção 5). A tabela por trecho está em
 `v2_validation/poc-geometria-bcrs25/poc_regime_144.csv`.

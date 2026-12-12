@@ -1,6 +1,6 @@
 # 04 — Reprodutibilidade
 
-**Base:** `main` @ `b980f54b` · **Data:** 12/12/2026
+**Base:** `main` @ `67fa03dc` (v6.1) · **Data:** 12/12/2026
 
 A v6 tem **dois níveis de reprodução**, com exigências diferentes. Confundir os
 dois é o erro mais comum: a prova é offline e leve; a regeneração do lote não é.
@@ -13,19 +13,24 @@ dois é o erro mais comum: a prova é offline e leve; a regeneração do lote n�
 ## 1. Prova (offline, só pandas)
 
 ```bash
-uv venv ~/.cache/orbee-fase1/venv --python 3.13
-uv pip install --python ~/.cache/orbee-fase1/venv/bin/python \
-  -r v2_validation/fase1-500/requirements-verify.txt
-~/.cache/orbee-fase1/venv/bin/python v2_validation/fase1-500/verify_fase1.py
-~/.cache/orbee-fase1/venv/bin/python v2_validation/poc-geometria-bcrs25/verify_poc.py   # precisa de geopandas
+# prova (offline, só pandas) — cria/usa venv durável
+bash v2_validation/fase1-500/prova.sh
+
+# prova do PoC (precisa de geopandas no ambiente)
+~/.cache/orbee-fase1/venv-full/bin/python v2_validation/poc-geometria-bcrs25/verify_poc.py
+
+# evidência tree-bound no main depois de squash
+atesto check --slug fase1-500 --allow-squash
 ```
 
 Resultado esperado: `OK` no fim, com 500 trechos (80/420), 284 com classe, os
-216 sem classe por motivo e os 144 intactos. As provas `E1–E5` de
-[`evidencia.json`](evidencia.json) usam esses dois comandos.
+216 sem classe por motivo e os 144 intactos. As provas `E1–E10` de
+[`evidencia.json`](evidencia.json) usam esses comandos. Sem `--allow-squash`,
+o `atesto check` em `main` falha porque o head do `proof.json` não é ancestral
+do commit de squash — a árvore está certa, o modo é que muda.
 
 Testado em 12/12/2026: Python 3.13.13, pandas 3.1.2 (venv da prova) e
-geopandas 1.2.1 (venv do PoC).
+geopandas 1.2.1 (venv do PoC); `prova.sh` testado também em venv novo.
 
 ## 2. Regeneração (Etapas 1–3)
 
@@ -94,25 +99,32 @@ herdam essa licença. Detalhe em `03-dataset.md` §5.
 ## 5. Hashes e verificação
 
 Os hashes dos artefatos que sustentam os números estão em
-[`numeros.json`](numeros.json) (`arquivos`) e em [`evidencia.json`](evidencia.json)
+[`numeros.json`](numeros.json) (`arquivos`, com **caminhos relativos ao
+repositório**, não só nomes de arquivo) e em [`evidencia.json`](evidencia.json)
 (`artefatos[].sha256`). O hash da lista congelada é
 `dd5411847ed9ffa71bfb66895b65118617973f7c266b440d24346bb6339e57de` e é
-recalculado pelo `verify_fase1.py`.
+recalculado pelo `verify_fase1.py`. O E6 foi corrigido no v6.1: o hash de
+`numeros.json` em `evidencia.json` agora confere com o arquivo.
 
 ## 6. Registro de evidência (Atesto)
 
-- Prova: `docs/atesto/fase1-500/proof.json` (comando + `tree_sha256`).
+- Prova: `docs/atesto/fase1-500/proof.json` (comando portátil
+  `bash v2_validation/fase1-500/prova.sh` + `tree_sha256`).
 - Revisão: `docs/atesto/fase1-500/review.json`.
 - Gate: `.github/workflows/atesto-gate.yml` (exige prova em PR que toca o
   domínio de `atesto-gate-paths.txt`).
 - Limite: a evidência é **tree-bound** — qualquer commit muda a árvore e exige
-  reemissão (`atesto proof` + `atesto review`).
+  reemissão (`atesto proof` + `atesto review`). Regra prática: **todo commit
+  exige re-prova**, inclusive documentação.
+- Em `main` depois de squash, use `atesto check --slug fase1-500
+  --allow-squash`; sem a flag o check falha por ancestralidade, não por árvore.
 
 ## 7. Checklist para quem vai reproduzir
 
-- [ ] Instalar o ambiente da prova (só pandas) e rodar `verify_fase1.py`.
+- [ ] Rodar `bash v2_validation/fase1-500/prova.sh` (cria o venv e roda o verify).
 - [ ] Conferir o hash da lista congelada contra `numeros.json`.
 - [ ] Rodar `build_numeros.py` e comparar com `numeros.json` (deve ser idêntico,
-      exceto `gerado_em`).
+      exceto `gerado_em`); conferir o E6 em `evidencia.json`.
+- [ ] Rodar `atesto check --slug fase1-500 --allow-squash` em `main`.
 - [ ] Para regenerar: baixar a Base Hídrica com `--fetch-bh` para cache durável.
 - [ ] Conferir a licença da Base Hídrica antes de redistribuir qualquer derivado.

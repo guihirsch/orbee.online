@@ -1,6 +1,6 @@
 # v6 — geometria do canal, regime e classe de APP
 
-**Versão:** 6.0 (candidata) · **Base:** `main` @ `b980f54b` · **Atualizado:** 12/12/2026
+**Versão:** 6.1 (candidata) · **Base:** `main` @ `67fa03dc` · **Atualizado:** 12/12/2026
 **Status:** a v6 **não está congelada**; v5 segue candidata congelada e v4 é a `latest`.
 **Recorte:** bacia Taquari-Antas (RS), BCRS25 1:25.000, Sentinel-2 L2A 10 m.
 
@@ -53,7 +53,7 @@ são estimativas populacionais da bacia.
 docs/v6/
   README.md              este mapa: objetivos, públicos, caminhos, manutenção
   00-spec.md             NORMA: mensurando, definições, parâmetros, gates (REQ-*)
-  01-decisoes.md         log de decisões: escopo (2026-12-07) e D1–D12 (2026-12-10)
+  01-decisoes.md         log de decisões: E (escopo), D (Fase 1), G (gates), C (infra)
   02-validacao.md        relatório empírico: resultados, rodada adversarial, ameaças à validade
   03-dataset.md          data descriptor: arquivos, dicionário, proveniência, licenças, citação
   04-reprodutibilidade.md ambiente, comandos, hashes, o que ainda não reproduz
@@ -94,6 +94,11 @@ Três achados negativos são parte central da v6, não nota de rodapé:
   (165 por mediana < 50 m).
 - O **Castelhano** falhou na validação 2 m (erro mediano de 107 m), enquanto
   Taquari e Antas passaram com 2,0 m.
+- **60 de 284** classes (21,1%) mudam com um erro de um pixel; **188** trechos
+  estão a ±10 m do piso de 50 m. A classe é estimativa com instabilidade
+  declarada, não valor pontual.
+- A cobertura de classe é **100% na ordem 9, 61% na 8, 37% na 7 e 0% na 6** —
+  o total de 56,8% esconde o gradiente.
 
 Publicar isso é o que sustenta a credibilidade do resto.
 
@@ -119,6 +124,9 @@ acima. O depósito DOI usa `other-nc` e começa restrito (`03-dataset.md` §7).
 | Regeneração depende de cache/rede | a prova roda offline; o lote não | `04-reprodutibilidade.md` |
 | Canais artificiais não checados (Art. 9º, §2º) | impede tratar o lote como APP até o cruzamento | `00-spec.md` REQ-13, C8 |
 | Multitemporal não implementada (Art. 10, § único) | limitação declarada; mediana plurianual fica para a v6.1 | `00-spec.md` REQ-14, C7 |
+| Classe instável a 1 px (21,1%) | ler como estimativa; usar `margem_classe_m`/`classe_estavel_1px` | `02-validacao.md` §4.5, C9 |
+| Dois estimadores (cena × fallback) | declarar no relatório; comparar estratificado | `02-validacao.md` §4.8, C10 |
+| Rationale de 18 parâmetros | dívida de método; não bloqueia a v6 | `01-decisoes.md` §4 |
 
 ## Manutenção
 

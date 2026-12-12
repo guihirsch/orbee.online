@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "gerado_em": "2026-12-12T13:33:01+00:00",
+  "gerado_em": "2026-12-12T20:47:08+00:00",
   "gerado_por": "v2_validation/fase1-500/build_numeros.py",
   "fonte_verdade": "artefatos versionados (CSVs/JSON) desta arvore",
   "fase1": {
@@ -153,6 +153,142 @@
       "ids_ge600": [
         "F1-669556-0"
       ]
+    },
+    "instabilidade_classe": {
+      "com_classe": 284,
+      "estaveis": 224,
+      "instaveis": 60,
+      "instaveis_pct": 21.1,
+      "perdem_classe_com_menos_10m": 37,
+      "viram_200_com_mais_10m": 11,
+      "viram_100_com_menos_10m": 12
+    },
+    "fronteiras": {
+      "a_10m_de_50": 188,
+      "abaixo_50": 165,
+      "entre_40_e_50": 123,
+      "acima_50": 65,
+      "a_10m_de_200": 23,
+      "exatamente_200": 5,
+      "margem_ate_10m": 211
+    },
+    "cobertura_por_ordem": {
+      "ord1": {
+        "n": 7,
+        "com_classe": 0,
+        "taxa_pct": 0.0,
+        "largura_mediana_m": 174.3
+      },
+      "ord2": {
+        "n": 1,
+        "com_classe": 0,
+        "taxa_pct": 0.0,
+        "largura_mediana_m": 188.7
+      },
+      "ord3": {
+        "n": 1,
+        "com_classe": 1,
+        "taxa_pct": 100.0,
+        "largura_mediana_m": 216.3
+      },
+      "ord6": {
+        "n": 44,
+        "com_classe": 0,
+        "taxa_pct": 0.0,
+        "largura_mediana_m": 28.3
+      },
+      "ord7": {
+        "n": 240,
+        "com_classe": 89,
+        "taxa_pct": 37.1,
+        "largura_mediana_m": 44.7
+      },
+      "ord8": {
+        "n": 33,
+        "com_classe": 20,
+        "taxa_pct": 60.6,
+        "largura_mediana_m": 56.6
+      },
+      "ord9": {
+        "n": 174,
+        "com_classe": 174,
+        "taxa_pct": 100.0,
+        "largura_mediana_m": 175.8
+      }
+    },
+    "cobertura_comprimento": {
+      "total_km": 515.814,
+      "com_classe_km": 292.493,
+      "com_classe_pct": 56.7
+    },
+    "app_nominal": {
+      "convencao": "classe x comprimento x 2 margens; sem descontar confluencias nem extremidades",
+      "ha_2_margens": 7083.0,
+      "ha_1_margem": 3541.5,
+      "por_classe": {
+        "100": {
+          "n": 227,
+          "km": 234.1,
+          "ha_2_margens": 4682.4
+        },
+        "200": {
+          "n": 56,
+          "km": 57.3,
+          "ha_2_margens": 2291.2
+        },
+        "500": {
+          "n": 1,
+          "km": 1.1,
+          "ha_2_margens": 109.5
+        }
+      }
+    },
+    "fallback_estratificado": {
+      "cena|[0.0, 50.0)": {
+        "n": 126,
+        "com_classe": 0,
+        "taxa_pct": 0.0
+      },
+      "cena|[50.0, 100.0)": {
+        "n": 65,
+        "com_classe": 62,
+        "taxa_pct": 95.4
+      },
+      "cena|[100.0, 200.0)": {
+        "n": 34,
+        "com_classe": 30,
+        "taxa_pct": 88.2
+      },
+      "cena|[200.0, 600.0)": {
+        "n": 39,
+        "com_classe": 39,
+        "taxa_pct": 100.0
+      },
+      "cena|[600.0, 1000000000.0)": {
+        "n": 1,
+        "com_classe": 1,
+        "taxa_pct": 100.0
+      },
+      "fallback|[0.0, 50.0)": {
+        "n": 39,
+        "com_classe": 0,
+        "taxa_pct": 0.0
+      },
+      "fallback|[50.0, 100.0)": {
+        "n": 40,
+        "com_classe": 35,
+        "taxa_pct": 87.5
+      },
+      "fallback|[100.0, 200.0)": {
+        "n": 102,
+        "com_classe": 100,
+        "taxa_pct": 98.0
+      },
+      "fallback|[200.0, 600.0)": {
+        "n": 18,
+        "com_classe": 17,
+        "taxa_pct": 94.4
+      }
     },
     "cobertura": {
       "ge_0_999": 320,
@@ -350,11 +486,11 @@
     "nota": "base APP da v4 (buffer de 200 m), nao faixa legal do art. 4o"
   },
   "arquivos": {
-    "fase1_500.csv": "e4b813cf18fbfd07f71326bad0226ac4b9465b7b7f0e159191c51b6139d4a029",
-    "fase1_500.json": "c51f8bd3b7011d7aa7d1b7ca02e26189f7707f73504d74b5ea08aabca897972f",
-    "fase1_lista_congelada.csv": "dd5411847ed9ffa71bfb66895b65118617973f7c266b440d24346bb6339e57de",
-    "cadastro_exclusoes_ordem12.csv": "4d22ee48996dd010ce4346421d5d2969e2373b00f0c7a044082966310231ebb6",
-    "poc_geometria_bcrs25.csv": "f6774d98493bf39f25f16e32d8003bc026ef5eda7ce8b2a159456555462b913b",
-    "poc_regime_144.csv": "f023b819ad58d9e20c318940ee796e57d854479616b0d9dc94433deb5bd145fa"
+    "v2_validation/fase1-500/fase1_500.csv": "5ca6f16f197456dea01087fb158c002b1227a54a7b16976e64b01899694558a2",
+    "v2_validation/fase1-500/fase1_500.json": "c51f8bd3b7011d7aa7d1b7ca02e26189f7707f73504d74b5ea08aabca897972f",
+    "v2_validation/fase1-500/fase1_lista_congelada.csv": "dd5411847ed9ffa71bfb66895b65118617973f7c266b440d24346bb6339e57de",
+    "v2_validation/fase1-500/cadastro_exclusoes_ordem12.csv": "4d22ee48996dd010ce4346421d5d2969e2373b00f0c7a044082966310231ebb6",
+    "v2_validation/poc-geometria-bcrs25/poc_geometria_bcrs25.csv": "f6774d98493bf39f25f16e32d8003bc026ef5eda7ce8b2a159456555462b913b",
+    "v2_validation/poc-geometria-bcrs25/poc_regime_144.csv": "f023b819ad58d9e20c318940ee796e57d854479616b0d9dc94433deb5bd145fa"
   }
 }

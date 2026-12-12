@@ -378,9 +378,10 @@ base existente da v4, não a faixa legal medida no PoC.
 ### Comandos
 
 ```bash
-# dependências (venv fora do repo)
-uv venv /tmp/opencode/poc-venv --python 3.13
-uv pip install --python /tmp/opencode/poc-venv/bin/python \
+# dependências (venv durável fora do repo; /tmp some entre sessões)
+POC_VENV="${POC_VENV:-$HOME/.cache/orbee-poc/venv}"
+uv venv "$POC_VENV" --python 3.13
+uv pip install --python "$POC_VENV/bin/python" \
   numpy rasterio geopandas shapely pyproj pyogrio pystac-client \
   planetary-computer stackstac rioxarray xarray dask scipy scikit-image \
   matplotlib pandas requests tqdm remotezip
@@ -390,16 +391,16 @@ python v2_validation/poc-geometria-bcrs25/fetch_bcrs.py \
   --raw-dir /caminho/para/poc-geometria-bcrs25
 
 # 2) PoC (S2 via STAC; PAN local em --pan-dir)
-/tmp/opencode/poc-venv/bin/python v2_validation/poc-geometria-bcrs25/build_poc.py \
+"$POC_VENV/bin/python" v2_validation/poc-geometria-bcrs25/build_poc.py \
   --raw-dir /caminho/para/poc-geometria-bcrs25 \
   --pan-dir /caminho/para/poc-geometria-bcrs25/work
 
 # 3) filtro de regime (144 trechos; consulta a Base Hídrica da SEMA)
-/tmp/opencode/poc-venv/bin/python v2_validation/poc-geometria-bcrs25/compute_regime.py
+"$POC_VENV/bin/python" v2_validation/poc-geometria-bcrs25/compute_regime.py
 
-# 4) verificação e gate
-/tmp/opencode/poc-venv/bin/python v2_validation/poc-geometria-bcrs25/verify_poc.py
-atesto check --slug poc-geometria-bcrs25
+# 4) verificação e gate (em main depois de squash, use --allow-squash)
+"$POC_VENV/bin/python" v2_validation/poc-geometria-bcrs25/verify_poc.py
+atesto check --slug poc-geometria-bcrs25 --allow-squash
 ```
 
 As janelas PAN de 2 m não são versionadas; o script lê `pan_*.npy` do

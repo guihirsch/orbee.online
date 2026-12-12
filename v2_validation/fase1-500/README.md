@@ -12,7 +12,7 @@ conservadores (nunca abaixo de 50 m de mediana, nunca com regime
 desconhecido, nunca com cobertura < 0,5 ou n < 30); **216 sem classe**
 (165 mediana < 50 m, 36 sem água/sem perfis, 8 regime desconhecido,
 7 suporte insuficiente). Os 144 mergeados permanecem intactos
-(140/4/0; APP devida 2.534,95 ha / potencial 80,00 ha).
+(140/4/0; área ripária de referência 2.534,95 ha / potencial 80,00 ha).
 
 ## Arquivos
 
@@ -20,10 +20,11 @@ desconhecido, nunca com cobertura < 0,5 ou n < 30); **216 sem classe**
 |---|---|
 | `select_reaches.py` | Etapa 1 congelante: universo, corte 1 km, Tier 0 fundido, Tier 1, regime herdado/verificado por trecho, cadastro de exclusões ordem 1–2 |
 | `build_fase1.py` | Etapa 2/3: melhor cena seca por tile S2 (fallback mediana 2026-08-01 nas bordas), máscara, largura mediana/p10/p90/n, classe conservadora com gates |
-| `verify_fase1.py` | Verificação read-only (prova Atesto): gates de classe, ids/hash vs lista congelada, 144 intactos |
+| `verify_fase1.py` | Verificação read-only (prova Atesto): gates de classe, ids/hash vs lista congelada, margem/estabilidade a 1 px, 144 intactos |
+| `prova.sh` | Prova offline em venv durável (cria/usa `~/.cache/orbee-fase1/venv`) |
 | `make_map.py` | Figura de conferência (mapa dos 500 por tier/ordem) |
 | `fase1_lista_congelada.csv` | **Lista dos 500 congelada na Etapa 1** (antes de máscara): reach_id, tier, fid pai, subidx, ordem, nome, comprimento, regimes, SHA-1 do WKT. SHA-256 `dd5411847ed9ffa71bfb66895b65118617973f7c266b440d24346bb6339e57de` |
-| `fase1_500.csv` | 500 trechos: largura medida, classe devida (`classe_app_m`/`app_devida`), buffer nominal, regime/fonte/data/confiança, incerteza por trecho |
+| `fase1_500.csv` | 500 trechos: largura medida, classe estimada (`classe_app_m`/`app_devida`), `margem_classe_m`, `classe_estavel_1px`, buffer nominal, regime/fonte/data/confiança, incerteza por trecho |
 | `fase1_500.json` | Resumo do lote: cenas por tile, contagens, sensibilidade só-100 (mediana ≥200: 58; ≥600: 1) |
 | `cadastro_exclusoes_ordem12.csv` | 9.047 pais ordem 1–2 ≥1 km **fora** dos 500 (D12), com `motivo_exclusao` |
 | `reaches_input.gpkg` | Linhas dos 500 congelados (EPSG:31982), camada `reaches` — pequeno (624 KB), derivado da BCRS25; versionado como no PoC |
@@ -40,13 +41,10 @@ relatório (500 polígonos não aumentam a conferência tabular).
 CSVs do PoC), sem rede e sem stack geoespacial. Reproduzir a prova:
 
 ```bash
-uv venv ~/.cache/orbee-fase1/venv --python 3.13
-uv pip install --python ~/.cache/orbee-fase1/venv/bin/python \
-  -r v2_validation/fase1-500/requirements-verify.txt
-~/.cache/orbee-fase1/venv/bin/python v2_validation/fase1-500/verify_fase1.py   # OK
+bash v2_validation/fase1-500/prova.sh   # cria/usa venv e roda o verify; OK
 ```
 
-É o mesmo comando que o Atesto executou como prova (`docs/atesto/fase1-500/`).
+É o comando portátil que o Atesto executa como prova (`docs/atesto/fase1-500/`).
 
 ## Regenerar (Etapas 1–3)
 
@@ -86,15 +84,15 @@ Entradas externas (não versionadas):
 
 ```bash
 # 1) ETAPA 1 — congela a lista ANTES de qualquer mascara
-python select_reaches.py --out-dir /tmp/opencode/fase1-impl
+python select_reaches.py --out-dir ~/.cache/orbee-fase1/fase1-impl
 
 # 2) ETAPA 2 — amostra de conferencia (10 trechos)
-python build_fase1.py --frozen-dir /tmp/opencode/fase1-impl \
-  --out-dir /tmp/opencode/fase1-impl/amostra --out-prefix amostra \
+python build_fase1.py --frozen-dir ~/.cache/orbee-fase1/fase1-impl \
+  --out-dir ~/.cache/orbee-fase1/fase1-impl/amostra --out-prefix amostra \
   --only-ids F1T0-6-10,F1T0-1-0,F1T0-16-0,F1T0-4-0,F1-669556-0,F1-676896-0,F1-674233-0,F1-4555-0,F1-39629-0,F1-671507-0
 
 # 3) ETAPA 3 — lote dos 500 congelados (mesmos ids/hash)
-python build_fase1.py --frozen-dir /tmp/opencode/fase1-impl --out-prefix lote500
+python build_fase1.py --frozen-dir ~/.cache/orbee-fase1/fase1-impl --out-prefix lote500
 
 # 4) figura + verificacao
 python make_map.py
