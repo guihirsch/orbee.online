@@ -1,0 +1,4 @@
+ok lista congelada: 500 (Tier0=80, Tier1=420), soma=515.814 km, sha256=dd5411847ed9...
+ok resultados: n=500 com_classe=284 classes=[100.0, 200.0, 500.0] sem_classe_por_regra={'sem_classe_largura_menor_50_conservador_D10': 165, 'sem_classe_sem_agua': 33, 'sem_classe_regime_desconhecido_potencial': 8, 'sem_classe_suporte_insuficiente_cobertura_n': 7, 'sem_classe_sem_perfis': 3}
+ok 144 intactos: regime 140/4/0; APP devida 2534,95 ha, potencial 80,00 ha (base 2614,95 ha); PoC 5x100 m + 5 sem classe
+OK

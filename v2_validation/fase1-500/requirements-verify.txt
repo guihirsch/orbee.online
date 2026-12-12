@@ -1,0 +1,2 @@
+# Prova offline do verify_fase1.py (não precisa da stack geoespacial).
+pandas>=2.2

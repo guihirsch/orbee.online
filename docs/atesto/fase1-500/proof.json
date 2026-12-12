@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "c52cc7e3078154ad6f814996cd7b9bb952729e62",
+  "tree_sha256": "ebbf31e7bb7fc09377c595230c942e53399e65d97e15995e13c2fea62e4ed26e",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "/home/ghirsch/.cache/orbee-fase1/venv/bin/python",
+    "v2_validation/fase1-500/verify_fase1.py"
+  ],
+  "started_at": "2026-12-12T11:40:04.308279+00:00",
+  "finished_at": "2026-12-12T11:40:05.023334+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 503,
+    "sha256": "f77b0bbe0d80d3f848b75bcc5daaf668d3797fa8c93ca70966a920b38203a139",
+    "truncated": false
+  }
+}

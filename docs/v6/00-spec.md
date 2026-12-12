@@ -311,3 +311,53 @@ p90 < 15 m, com ≥ 8/10 para o teste passar). Relatório completo em
   específico da IN 06/2026 e vale só para o trecho analisado (Art. 5º).
 - A spec v6 completa (regeneração, S1/EVI, APP legal no crosscheck CAR)
   continua no #31; este documento cobre só geometria, regime e APP.
+
+## 10. Fase 1 conservadora — 500 trechos (2026-12-10)
+
+Relatório completo: [`fase1-500.md`](fase1-500.md); artefatos em
+`v2_validation/fase1-500/`. Plano item 82, reconferência 89, teste D7 90,
+aprovação D1–D12 (item 92). PR draft, sem merge/deploy/publicação; os
+números dos 144 (§2.1) permanecem intactos.
+
+- **Regra congelada (Etapa 1, antes de qualquer máscara):** universo
+  BCRS25 `Trecho_Drenagem_Ordem` ∩ `Bacia_Hidrografica` Taquari-Antas
+  (EPSG:31982, comprimento cheio); pais ≥ 1 km = 12.097 (ordem 1–2: 9.047;
+  ordem ≥ 3: 3.050; pool cortado 4.321). Corte de 1 km (resto ≥ 500 m
+  separa, < 500 m funde; nunca entre segmentos); id `F1-<fid>-<subidx>` +
+  SHA-1 do WKT. Tier 0 = linha fundida Rio Taquari na janela dos 144
+  (19 componentes, 75,72 km → 80 reaches, incl. 4 curtos < 500 m);
+  Tier 1 = ordem ≥ 3, Strahler decrescente/fid/subidx, dedup 20 m vs.
+  Tier 0 (32 pais excluídos) → 420. Total **500**, soma **515,814 km**,
+  SHA-256 da lista `dd541184…9e57de`. Regime por trecho: herdado do pai
+  + verificado (amostragem 10 m, pontos interiores; qualquer
+  Desconhecido ⇒ desconhecido), divergência marcada (D6).
+- **D7:** SEMA G040 é geometricamente idêntica à BCRS25 (Δ simétrica
+  0,000 km²; 0/500 ids mudam) — manter a BCRS25 é usar a mesma
+  delimitação oficial estadual. ANA é só contexto (51 ids da foz do
+  Jacuí se adotada; não adotada).
+- **Classe (gates da Etapa 2):** sem água/sem perfis → regime ≠
+  Permanente/Temporário → Tier 0 ordem 1–2 → mediana < 50 m → suporte
+  (cobertura < 0,5 ou n < 30) → tabela legal do art. 4º, I para
+  medianas ≥ 50 m ([50,200)→100, [200,600)→200, ≥600→500), buffer =
+  classe, `fora_do_escopo_100m` quando ≠ 100. O ramo ≥ 200 m é
+  **recalculado/declarado** conforme a seção 5 (não se força 100 m);
+  divergência consciente vs. o código do PoC (buffer fixo 100 m no ramo
+  fora do escopo, nunca exercitado nos 5 principais). A alternativa
+  só-100 conta apenas como sensibilidade (medianas ≥ 200 m: 58;
+  ≥ 600 m: 1), nunca como classe atribuída. Resultado do lote:
+  284 com classe (227×100, 56×200, 1×500); 216 sem classe
+  (165 < 50 m, 36 sem água/perfis, 8 desconhecido, 7 suporte).
+- **Exclusões (D12):** os 9.047 pais ordem 1–2 ≥ 1 km ficam fora dos 500,
+  cadastrados em `cadastro_exclusoes_ordem12.csv` com
+  `motivo_exclusao=ordem_1_2_fora_fase1_conservadora_D12`.
+- **Incerteza por trecho:** cobertura do polígono, `n_perfis`, SCL
+  inválida no corredor, cena/data/nuvem por tile e flags
+  `espelho_possivel` (área/comprimento ≥ 600 m; 19 trechos) e
+  `area_divergente_mediana` (área/comprimento > 2,5× a mediana; 21), que
+  vedam confiança alta de largura. Cobertura de imagem: melhor cena
+  seca por tile (D8) em 6 tiles MGRS ocupados pelos 500 (22JDN 167,
+  22JCN 103, 22JDP 98, 22JCP 64, 22JEP 51, 22JDM 17), com fallback
+  mediana 2026-08-01 do PoC em 199 trechos de borda de órbita.
+- **Pendências:** licenças SEMA/ANA para publicação (D11); sem classe
+  < 50 m e sem gargalo até ~50 m (D10); CBERS só amostral (D9, nenhuma
+  nova neste lote); sem integração ao build publicado/frontend/deploy.
