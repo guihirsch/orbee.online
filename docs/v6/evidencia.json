@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "gerado_em": "2026-12-12T13:32:44+00:00",
+  "gerado_por": "v2_validation/fase1-500/build_evidencia.py",
+  "nota": "Prova de consistencia e reproducao, nao de verdade externa: verifica que os numeros decorrem dos artefatos e dos gates declarados.",
+  "entradas": [
+    {
+      "id": "E1",
+      "afirmacao": "A lista dos 500 foi congelada antes do lote e o hash SHA-256 confere.",
+      "comando": "python v2_validation/fase1-500/verify_fase1.py",
+      "artefatos": [
+        {
+          "caminho": "v2_validation/fase1-500/fase1_lista_congelada.csv",
+          "sha256": "dd5411847ed9ffa71bfb66895b65118617973f7c266b440d24346bb6339e57de"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "afirmacao": "O lote tem 500 trechos (80 Tier0 + 420 Tier1), ids e hashes WKT identicos a lista.",
+      "comando": "python v2_validation/fase1-500/verify_fase1.py",
+      "artefatos": [
+        {
+          "caminho": "v2_validation/fase1-500/fase1_500.csv",
+          "sha256": "e4b813cf18fbfd07f71326bad0226ac4b9465b7b7f0e159191c51b6139d4a029"
+        },
+        {
+          "caminho": "v2_validation/fase1-500/fase1_lista_congelada.csv",
+          "sha256": "dd5411847ed9ffa71bfb66895b65118617973f7c266b440d24346bb6339e57de"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "afirmacao": "Nenhuma classe legal foi atribuida com mediana < 50 m, cobertura < 0,5 ou n < 30.",
+      "comando": "python v2_validation/fase1-500/verify_fase1.py",
+      "artefatos": [
+        {
+          "caminho": "v2_validation/fase1-500/fase1_500.csv",
+          "sha256": "e4b813cf18fbfd07f71326bad0226ac4b9465b7b7f0e159191c51b6139d4a029"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "afirmacao": "Os 144 trechos da v4 permanecem intactos (140/4/0; APP 2534,95/80,00 ha; 5x100 m).",
+      "comando": "python v2_validation/poc-geometria-bcrs25/verify_poc.py",
+      "artefatos": [
+        {
+          "caminho": "v2_validation/poc-geometria-bcrs25/poc_regime_144.csv",
+          "sha256": "f023b819ad58d9e20c318940ee796e57d854479616b0d9dc94433deb5bd145fa"
+        },
+        {
+          "caminho": "v2_validation/poc-geometria-bcrs25/poc_regime_144.json",
+          "sha256": "a5decf8dd98cd6e44f5c9dfb02d5abd7613ed318dfd65814c5790a61475c766b"
+        },
+        {
+          "caminho": "v2_validation/poc-geometria-bcrs25/poc_geometria_bcrs25.csv",
+          "sha256": "f6774d98493bf39f25f16e32d8003bc026ef5eda7ce8b2a159456555462b913b"
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "afirmacao": "O teste 2 m independente reprovou o Castelhano e aprovou Taquari e Antas.",
+      "comando": "python v2_validation/poc-geometria-bcrs25/verify_poc.py",
+      "artefatos": [
+        {
+          "caminho": "v2_validation/poc-geometria-bcrs25/poc_geometria_bcrs25.json",
+          "sha256": "4ca098aea6cabd81663497a269cc87e0088237f439aea02ce871bd9458b96095"
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "afirmacao": "Os numeros agregados da Fase 1 sao recalculados a partir dos CSVs.",
+      "comando": "python v2_validation/fase1-500/build_numeros.py",
+      "artefatos": [
+        {
+          "caminho": "docs/v6/numeros.json",
+          "sha256": "ee40bb8597dedc9d1c34c0a643798169dc66eb478c8a00343ac4100a8ad78134"
+        }
+      ]
+    }
+  ]
+}

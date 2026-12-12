@@ -1,0 +1,33 @@
+{
+  "title": "OrBee v6 — geometria do canal, regime e classe de APP na bacia Taquari-Antas (RS)",
+  "description": "Método aberto e conservador para estimar largura de canal e classe de APP com Sentinel-2 L2A 10 m sobre a hidrografia BCRS25 1:25.000, com filtro de regime da Base Hídrica SEMA (IN 06/2026). Inclui 500 trechos da bacia Taquari-Antas com largura, classe, confiança e proveniência, validação contra PAN 2 m em cinco trechos e resultado negativo pré-registrado (0/10) para canais < 50 m. A largura medida é a superfície d'água no período seco, proxy da calha do leito regular, não determinação legal.",
+  "upload_type": "dataset",
+  "publication_date": "2026-12-12",
+  "version": "6.0.0",
+  "language": "por",
+  "creators": [
+    {
+      "name": "Hirsch, Guilherme",
+      "affiliation": "OrBee"
+    }
+  ],
+  "keywords": [
+    "Área de Preservação Permanente",
+    "APP",
+    "largura de rio",
+    "Sentinel-2",
+    "BCRS25",
+    "Taquari-Antas",
+    "sensoriamento remoto",
+    "OrBee"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/guihirsch/orbee.online",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "access_right": "restricted",
+  "notes": "Depósito ainda NÃO realizado. Bloqueios: (1) Base Hídrica SEMA sem licenseInfo — derivado de regime não pode ser publicado como dado aberto; (2) repositório sem LICENSE de código; (3) definir escopo do depósito (apenas derivados CSV/JSON/PNG ou também o GPKG do PoC). Resolver antes de trocar access_right."
+}

@@ -1,5 +1,10 @@
 # Spec v6 — geometria do canal, APP e incerteza (candidata)
 
+> **Documento normativo.** Aqui ficam definições, parâmetros e gates. Resultados,
+> evidência e ameaças à validade estão em [`02-validacao.md`](02-validacao.md);
+> todo número agregado vem de [`numeros.json`](numeros.json). Requisitos com ID
+> (`REQ-*`) na seção 0.
+
 **Status:** decisão técnica da Fase 1 aplicada ao PoC; v6 não congelada.
 **Base:** branch `guihirsch/poc-geometria-bcrs25` · **Decisão de geometria:**
 [`geometria.md`](geometria.md) (branch `docs/v6-geometria`, commit `ba8b1cb0`)
@@ -10,6 +15,23 @@ Esta spec cobre **apenas** a geometria do canal, o filtro de regime
 (IN SEMA 06/2026) e a classe de APP. Não altera pesos, bandas, confiança,
 priorização, mapa público, frontend, deploy, DNS/TLS ou o método de
 priorização.
+
+## 0. Requisitos (REQ-*)
+
+| ID | Requisito | Seção |
+|---|---|---|
+| REQ-01 | A hidrografia primária é a BCRS25 1:25.000; a linha serve à seleção e ao corredor, não como eixo do buffer. | §1 |
+| REQ-02 | O regime da Base Hídrica SEMA é filtro **anterior** à classe: perm/temp segue; desconhecido é potencial/pendente; efêmero comprovado não tem APP. | §2, §2.1 |
+| REQ-03 | A máscara de água usa S2 L2A 10 m, SCL {4,5,6,7}, MNDWI > 0 ou NDWI > 0,05, morfologia de 1 px e componentes ≥ 0,1 ha no corredor. | §3 |
+| REQ-04 | A largura é 2 × distância medial no esqueleto, excluindo 60 m nas pontas; reporta mediana, média, p10, p90, mín, máx e n. | §4 |
+| REQ-05 | A classe legal segue o art. 4º, I; **nunca** abaixo de 50 m de mediana; gates de suporte: cobertura ≥ 0,5 e n ≥ 30. | §5 |
+| REQ-06 | O buffer deriva do polígono do canal: igual à classe quando há classe; 25 m exploratório (não legal) quando não há. | §6 |
+| REQ-07 | Toda linha carrega fonte, data e confiança de regime e de largura; flags de espelho, área divergente, cauda longa e nuvem. | §7 |
+| REQ-08 | A unidade de seleção é o sub-trecho de 1 km; a lista é congelada antes de qualquer máscara, com hash SHA-256 e SHA-1 por trecho. | §10 |
+| REQ-09 | A cena é a melhor cena seca por tile MGRS; borda de órbita usa fallback de mediana declarado. | §10 |
+| REQ-10 | O acesso à Base Hídrica SEMA usa cache durável; o serviço tem cadeia TLS incompleta e o risco é declarado, não oculto. | §2.1, `04-reprodutibilidade.md` |
+| REQ-11 | A prova é executável e offline sobre os artefatos versionados; qualquer commit invalida a evidência Atesto (tree-bound). | `04-reprodutibilidade.md` |
+| REQ-12 | Números agregados vêm de `numeros.json`, gerado dos CSVs; documento que contradiz o JSON é erro de documento. | `README.md` |
 
 ## 1. Base de hidrografia
 
