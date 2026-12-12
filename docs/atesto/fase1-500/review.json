@@ -4,12 +4,12 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "11ef866b77c4d6d3e81006bdd7fab4da15410ac8",
-  "tree_sha256": "c6fffe935db52c4d07d4a6cda6d8daedef37b48094578523f9189c201b5f1423",
-  "intent": "Fase 1 conservadora 500 trechos: lista congelada Etapa1 (80+420, sha dd541184), gates Q1/Q2 Etapa2, 284 com classe / 216 sem classe por motivo, 144 intactos, sem merge/deploy",
+  "head": "c52cc7e3078154ad6f814996cd7b9bb952729e62",
+  "tree_sha256": "ebbf31e7bb7fc09377c595230c942e53399e65d97e15995e13c2fea62e4ed26e",
+  "intent": "Fase 1 conservadora 500 trechos: lista congelada Etapa 1 (80+420, sha dd541184), gates Q1/Q2 Etapa 2, 284 com classe / 216 sem classe por motivo, 144 intactos, prova reproduz\u00edvel s\u00f3 com pandas; sem merge/deploy",
   "verdict": "APPROVED",
   "reviewers": [
-    "Muse Ember 1.1 Free (worker)"
+    "Orbee Coordena\u00e7\u00e3o (coordenador)"
   ],
   "findings": []
 }
