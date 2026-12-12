@@ -18,7 +18,10 @@ limite.** Se faltar um desses quatro, a frase não sai.
 | "provamos que o método funciona" | "o método foi verificado nos gates e validado em 5 trechos contra 2 m" | prova é de consistência; validade é empírica e amostral |
 | "0/10 é uma falha do projeto" | "0/10 é o resultado pré-registrado: 10 m não resolve canais < 50 m" | resultado negativo é achado, não fracasso |
 | "cobrimos a bacia" | "cobrimos 500 trechos selecionados na bacia" | amostra intencional, não censo |
-| "APP devida de 2.534,95 ha" | "2.534,95 ha na base APP da v4 (buffer de 200 m), separadas por regime" | essa área não é a faixa legal do art. 4º |
+| "APP devida de 2.534,95 ha" | "2.534,95 ha de área ripária de referência (buffer de 200 m da v4), separadas por regime" | essa área não é a faixa legal do art. 4º |
+| "esses trechos não têm APP" | "esses trechos ficaram sem classe — o método não mediu; cursos intermitentes têm APP" | 33 trechos sem água na cena seca não são "sem APP"; o Anexo I da IN proíbe tratar ausência pontual como efêmero |
+| "parecer técnico" | "análise preliminar subsidiária, que não vincula decisão" | Art. 20 exige ART/CREA para parecer; Art. 21 dá caráter subsidiário |
+| "seguimos a IN 06/2026" | "consultamos a base que a IN manda consultar e fazemos análise preliminar; não executamos o estudo de caracterização" | a IN regula estudo de campo/piezômetro, não medição de largura |
 | "dado aberto" | "dado derivado disponível sob CC BY-NC, com restrição da Base Hídrica" | licença da camada SEMA pendente |
 | "IA que decide onde restaurar" | "método que estima classe de APP para apoiar priorização" | priorização não está validada |
 

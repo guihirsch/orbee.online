@@ -48,7 +48,16 @@ gates), resultados (284/500 com classe; 216 sem; 0/10 nos pequenos), conclusão
 ### 1. Introdução
 
 - APP e o Código Florestal (art. 4º, I; leito regular no art. 3º, XIX).
-- IN SEMA 06/2026 e a Base Hídrica: regime como filtro.
+- IN SEMA 06/2026: norma **procedimental** que manda consultar a Base Hídrica
+  (Anexo I) e disciplina o estudo de caracterização de regime (campo,
+  piezômetro, parecer com ART). O artigo **não executa** esse estudo: consome
+  a classificação publicada e faz análise preliminar subsidiária (Art. 7º,
+  §1º; caráter não vinculante no Art. 21).
+- **Controvérsia:** a IN é contestada por entidades técnicas (Assema/RS) e
+  por nota do Observatório Florestal, que alertam para classificação indevida
+  de intermitentes como efêmeros no Pampa. O artigo cita a norma como
+  referência vigente, não como endosso científico; a base legal primária é a
+  Lei 12.651.
 - Lacuna: medir largura de canal em escala de bacia com imagem aberta e
   declarar incerteza; a maioria dos mapas de APP usa buffer fixo ou base vetorial.
 - Objetivo e RQs.

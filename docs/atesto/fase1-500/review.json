@@ -4,9 +4,9 @@
     "name": "atesto",
     "version": "0.3.1"
   },
-  "head": "971c41b9baa3855148dd1c34a2d0b620865209fa",
-  "tree_sha256": "c42711ce77b5566c279f36660c95e62c487e599221a197e164f303d951600d57",
-  "intent": "Documentacao v6 em 3 camadas: norma, evidencia e publicacao; numeros gerados, manifesto de evidencia e reprodutibilidade; sem mudanca de dado ou classe",
+  "head": "2df440c63d146eab1f2c0326eb14d07d795adddf",
+  "tree_sha256": "51210d1036ec0a4d598c2b19d3f254c4f6c298f8746cb8166b6e38ec247f5594",
+  "intent": "Enquadramento legal da v6 na IN 06/2026: consumidor da base, analise preliminar subsidiaria, limitacao multitemporal declarada e checagem de canais artificiais pendente; sem mudanca de dado",
   "verdict": "APPROVED",
   "reviewers": [
     "Orbee Coordena\u00e7\u00e3o (coordenador)"

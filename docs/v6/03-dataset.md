@@ -170,6 +170,11 @@ não três passos técnicos:
   aleatórios; não é estimativa para a bacia.
 - **Proxy óptico:** a largura é a superfície d'água em cena seca, não o leito
   regular (ver `02-validacao.md` §1).
+- **Sem classe ≠ sem APP:** 33 trechos sem água na cena seca podem ser cursos
+  intermitentes, que têm APP; o método não mediu, não absolveu.
+- **Canais artificiais:** o lote foi selecionado na BCRS25, que não exclui
+  canal artificial; o cruzamento com a camada "sem canais artificiais" da SEMA
+  está pendente (Art. 9º, §2º da IN).
 - **Sem validação de campo** e sem 2 m em toda a faixa de largura.
 - **216 trechos sem classe** por limite de resolução/conservadorismo.
 - **Não integrado** ao build publicado, mapa, frontend ou deploy.

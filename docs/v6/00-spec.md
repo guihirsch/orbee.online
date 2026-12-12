@@ -32,6 +32,8 @@ priorização.
 | REQ-10 | O acesso à Base Hídrica SEMA usa cache durável; o serviço tem cadeia TLS incompleta e o risco é declarado, não oculto. | §2.1, `04-reprodutibilidade.md` |
 | REQ-11 | A prova é executável e offline sobre os artefatos versionados; qualquer commit invalida a evidência Atesto (tree-bound). | `04-reprodutibilidade.md` |
 | REQ-12 | Números agregados vêm de `numeros.json`, gerado dos CSVs; documento que contradiz o JSON é erro de documento. | `README.md` |
+| REQ-13 | O lote deve ser cruzado com a camada "Trecho de drenagem sem canais artificiais" da SEMA; canal artificial (Art. 9º, §2º da IN 06/2026) não recebe classe. **Checagem pendente** (sem o cache da base em 12/12). | §2.1 |
+| REQ-14 | A largura usa **uma cena seca por tile**. A análise multitemporal do Art. 10, § único da IN é **limitação declarada** desta versão; a mediana plurianual de estiagens fica para a v6.1. | §2.1, `02-validacao.md` |
 
 ## 1. Base de hidrografia
 
@@ -58,6 +60,12 @@ linha e não do `larguraMed`.
 
 ## 2. Decisão de escopo (dono, 2026-12-07)
 
+**A v6 não realiza o estudo de caracterização da IN 06/2026.** Ela **consome**
+a classificação de regime já publicada pela SEMA — a consulta prévia que o
+Anexo I da IN manda fazer — e faz uma **análise preliminar subsidiária**
+(Art. 7º, §1º), que pode usar imagens de satélite. O estudo da IN (campo,
+piezômetro, parecer com ART) é de outro produto e de outro profissional.
+
 **Filtro de regime antes da classe.** Cada trecho consulta o campo `Regime`
 da Base Hídrica da SEMA. Só `Permanente ou Temporário` segue para a classe
 por largura; `Desconhecido` é APP potencial/pendente; `Efêmero comprovado`
@@ -81,11 +89,23 @@ por largura; `Desconhecido` é APP potencial/pendente; `Efêmero comprovado`
 
 ### 2.1 Filtro de regime (IN SEMA 06/2026)
 
-A IN SEMA nº 06/2026 (Art. 19, I, e Anexo I) manda consultar a Base Hídrica
-disponibilizada no site da SEMA, no Trecho de Drenagem sem canais artificiais,
-onde fica o campo `Regime`. O filtro é **anterior** à classe de APP: ele
-decide se o trecho é curso d'água para fins de APP; a classe por largura só
-se aplica depois.
+A consulta prévia à Base Hídrica é exigida pelo **Anexo I** da IN 06/2026:
+antes de definir procedimentos, consulta-se o "Trecho de drenagem sem canais
+artificiais" no site da SEMA e verifica-se o campo `Regime`. A **BCRS25** é
+fonte oficial listada no **Art. 19, I**. A IN não é executada por nós: o
+estudo de caracterização (campo, piezômetro, parecer com ART — Art. 20) é de
+outro produto. O que fazemos é **análise preliminar subsidiária** com imagens
+(Art. 7º, §1º), e o resultado tem caráter **subsidiário**, não vinculante
+(Art. 21).
+
+O filtro é **anterior** à classe de APP: ele decide se o trecho é curso
+d'água para fins de APP; a classe por largura só se aplica depois.
+
+**Canal artificial (Art. 9º, §2º).** A IN não se aplica a canais de origem
+artificial, salvo se resultarem de intervenção em curso natural. A camada da
+SEMA já exclui canais artificiais; a BCRS25 usada na seleção não. O lote dos
+500 precisa ser cruzado com a camada "sem canais artificiais" antes de ser
+tratado como APP (REQ-13, pendente).
 
 - **R1.** Para cada trecho, consultar o campo `Regime` da Base Hídrica da SEMA.
 - **R2.** `Permanente ou Temporário`: segue para a classe de APP por largura
@@ -102,9 +122,16 @@ A Base Hídrica publicada em 2026 tem dois valores no campo `Regime`:
 `Permanente ou Temporário` e `Desconhecido`. Ela **não separa** perene de
 intermitente; o valor combinado é registrado como
 `regime_status="permanente_ou_temporario"` e não é desdobrado sem estudo.
-A Nota Técnica DRHS nº 001/2023 registra a regra da base: ordem 1–2 =
-`Desconhecido`, ordem >= 3 = `Permanente ou Temporário`; `Desconhecido` não
-define regime nem caracteriza efêmero.
+A Nota Técnica DRHS nº 001/2023 registra a regra da base — ordem 1–2 =
+`Desconhecido`, ordem >= 3 = `Permanente ou Temporário` —, que é **regra
+operacional da base, não da IN**: o Anexo I da IN apenas diz que, quando o
+trecho é `Desconhecido`, a autoridade pode exigir o estudo de caracterização.
+
+**Multitemporal (Art. 10, § único).** A IN exige, na análise de periodicidade,
+imagens de diferentes períodos e estações. A v6 usa **uma cena seca por
+tile**; isso não é descumprimento (não classificamos regime), mas é
+**limitação de largura** e está declarada em `02-validacao.md` (REQ-14).
+A mediana plurianual de estiagens é o caminho para a v6.1.
 
 No recorte de 144 trechos da v4 (todos no Rio Taquari), a consulta de
 2026-12-08 resultou em **140 `permanente_ou_temporario`**, **4
