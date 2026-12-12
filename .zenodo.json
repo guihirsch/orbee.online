@@ -1,10 +1,11 @@
 {
   "title": "OrBee v6 — geometria do canal, regime e classe de APP na bacia Taquari-Antas (RS)",
-  "description": "Método aberto e conservador para estimar largura de canal e classe de APP com Sentinel-2 L2A 10 m sobre a hidrografia BCRS25 1:25.000, com filtro de regime da Base Hídrica SEMA (IN 06/2026). Inclui 500 trechos da bacia Taquari-Antas com largura, classe, confiança e proveniência, validação contra PAN 2 m em cinco trechos e resultado negativo pré-registrado (0/10) para canais < 50 m. A largura medida é a superfície d'água no período seco, proxy da calha do leito regular, não determinação legal.",
+  "description": "Método aberto e conservador para estimar largura de canal e classe de APP com Sentinel-2 L2A 10 m sobre a hidrografia BCRS25 1:25.000, com filtro de regime da Base Hídrica SEMA (IN 06/2026). Inclui 500 trechos da bacia Taquari-Antas com largura, classe, confiança e proveniência, validação contra PAN 2 m em cinco trechos e resultado negativo pré-registrado (0/10) para canais < 50 m. A largura medida é a superfície d'água no período seco, proxy da calha do leito regular, não determinação legal. Código sob MIT; derivados da BCRS25 sob CC BY-NC 4.0; colunas de regime aguardam autorização da SEMA.",
   "upload_type": "dataset",
   "publication_date": "2026-12-12",
   "version": "6.0.0",
   "language": "por",
+  "license": "other-nc",
   "creators": [
     {
       "name": "Hirsch, Guilherme",
@@ -29,5 +30,5 @@
     }
   ],
   "access_right": "restricted",
-  "notes": "Depósito ainda NÃO realizado. Bloqueios: (1) Base Hídrica SEMA sem licenseInfo — derivado de regime não pode ser publicado como dado aberto; (2) repositório sem LICENSE de código; (3) definir escopo do depósito (apenas derivados CSV/JSON/PNG ou também o GPKG do PoC). Resolver antes de trocar access_right."
+  "notes": "Depósito ainda NÃO realizado. Estratégia em dois estágios: (1) restrito agora, para DOI citável sem redistribuir a tabela de regime; (2) aberto após autorização escrita da SEMA para as colunas de regime (serviço sem licenseInfo). O código do repositório é MIT; derivados da BCRS25 são CC BY-NC 4.0 BR. Definir o escopo do depósito (apenas derivados CSV/JSON/PNG ou também o GPKG do PoC) antes de trocar access_right."
 }

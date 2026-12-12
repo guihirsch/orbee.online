@@ -169,9 +169,14 @@ declarada, não conformidade alegada.
 
 **Interna.** Limiares fixos (MNDWI/NDWI), morfologia de 1 px, corredor de
 60/100 m e exclusão de 60 m nas pontas são escolhas que podem mudar o resultado;
-não foram testadas em análise de sensibilidade. A linha BCRS25 tem PEC C
+não foram testadas em análise de sensibilidade. A linha BCRS25 tem PEC-PCD C1
 (~20 m) e pode correr na margem; o corredor herda esse deslocamento. Canais
 artificiais (Art. 9º, §2º da IN) ainda não foram excluídos do lote (REQ-13).
+
+Nota de correção: os relatórios históricos (`poc-geometria-bcrs25.md`,
+`teste-2m-pequenos.md`) dizem "PEC classe C"; a fonte primária (documentação
+técnica da BCRS25, p. 9) diz **PEC-PCD Classe C1**, que corresponde à classe B
+do Decreto 89.817/1984 — 0,8 mm na escala, 20 m a 1:25.000.
 
 **Externa.** A amostra dos 500 é intencional (ordem Strahler + janela do
 Taquari): os números descrevem os 500, não a bacia. A validação 2 m cobre 5

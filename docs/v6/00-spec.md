@@ -47,7 +47,7 @@ Grande do Sul, 1:25.000, SEMA/FEPAM), no lugar da 1:50.000 (UFRGS/DSG).
 | Escala | 1:25.000 |
 | Insumo | RapidEye 5 m, orto nível 3A, 2011–2014; mosaicos de 2013 |
 | CRS | SIRGAS 2000, coordenadas geográficas |
-| Acurácia | PEC classe C; erro médio admitido de 20 m na escala |
+| Acurácia | PEC-PCD Classe C1; erro médio admitido de 20 m a 1:25.000 |
 | Licença | CC BY-NC 4.0 BR declarada no catálogo IEDE/RS para as camadas de hidrografia da SEMA; Termo de Compromisso de Uso SEMA-RS no ZIP: uso em projetos, vedada comercialização sem autorização, crédito obrigatório; base bruta não redistribuída |
 | Limitação | a linha pode seguir a margem, não o eixo; `larguraMed` não é calha |
 
@@ -241,7 +241,7 @@ buffer_left/right = buffer.difference(channel_polygon), dividido pela
 
 | Fonte | Incerteza | Efeito |
 |---|---|---|
-| BCRS25 PEC C | ~20 m (erro médio) | posição da linha; não do polígono |
+| BCRS25 PEC-PCD C1 | ~20 m (erro médio) | posição da linha; não do polígono |
 | S2 10 m | 1 pixel = 10 m | borda do polígono e largura |
 | Composição/SCL | nuvem residual, sombra | falsos negativos em rio estreito |
 | Data S2 × data CBERS | 13 dias no PoC | nível do rio e posição da margem |
@@ -280,7 +280,7 @@ Toda linha do artefato de 144 trechos carrega:
   `objectid` e a fonte ficam no CSV/JSON.
 - Se qualquer amostra do trecho cair em segmento `Desconhecido`, o trecho
   inteiro fica `desconhecido`/`pendente`; a APP devida não é rateada.
-- A linha BCRS25 pode estar deslocada da linha do trecho (PEC C ~20 m;
+- A linha BCRS25 pode estar deslocada da linha do trecho (PEC-PCD C1 ~20 m;
   neste recorte a distância média chegou a ~90 m em um trecho). Por isso a
   confiança é declarada e os trechos de baixa confiança são revisáveis.
 - Sem fonte/data/confiança, o trecho volta para `desconhecido` (R5).

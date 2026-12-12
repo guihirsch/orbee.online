@@ -8,7 +8,7 @@ desenho que precisam ser justificadas no método e testadas na validação.
 
 | ID | Decisão | Motivo | Consequência |
 |---|---|---|---|
-| E1 | Base de hidrografia passa a ser a **BCRS25 1:25.000** | escala melhor que a 1:50.000 e base oficial do Estado | linha pode seguir a margem; PEC C ~20 m |
+| E1 | Base de hidrografia passa a ser a **BCRS25 1:25.000** | escala melhor que a 1:50.000 e base oficial do Estado | linha pode seguir a margem; PEC-PCD C1 ~20 m |
 | E2 | O buffer sai do **polígono do canal**, não da linha | a linha não é o eixo (ex.: Antas a ~30 m do centro) | exige máscara de água; buffer por margem |
 | E3 | Classe de APP pela **largura medida**, não pelo `larguraMed` | no Taquari o atributo marca 623 m (planície/espelho), não a calha | `larguraMed` aposentado para classe |
 | E4 | Escopo conservador: **só 100 m** nos grandes; **pequenos sem classe**; buffer 25 m exploratório; gargalos só > ~50 m | 10 m não mede < 50 m de forma contínua; 25 m não coincide com faixa legal | 216/500 sem classe; buffer exploratório declarado |

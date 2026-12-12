@@ -74,6 +74,11 @@ certificate`); o script baixa com contexto sem verificação
 (`select_reaches.py`, função `fetch_bh_tiles`). Risco aceito apenas para esse
 download público e declarado aqui (REQ-10).
 
+**Licenças dos insumos:** BCRS25 sob CC BY-NC 4.0 BR (não comercial, com
+crédito); Base Hídrica SEMA **sem licença declarada** (publicação pendente);
+Sentinel-2 e CBERS-4A abertos. O código do repositório é MIT; os dados não
+herdam essa licença. Detalhe em `03-dataset.md` §5.
+
 ## 4. O que não reproduz hoje
 
 1. **Base Hídrica:** sem o cache, a Etapa 1 depende de `--fetch-bh` e da

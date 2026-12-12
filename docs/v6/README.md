@@ -97,13 +97,25 @@ Três achados negativos são parte central da v6, não nota de rodapé:
 
 Publicar isso é o que sustenta a credibilidade do resto.
 
+## Licenças
+
+| Artefato | Licença | Fonte |
+|---|---|---|
+| Código | **MIT** | `LICENSE` na raiz |
+| Derivados da BCRS25 (tabelas, mapa, GPKG) | CC BY-NC 4.0 BR, com crédito | metadado IEDE `C07544A4-098A-483B-8684-2CF752E5D068` + Termo SEMA-RS |
+| Tabela de regime (Base Hídrica SEMA) | **pendente** — uso interno com crédito; publicação aguarda autorização | serviço sem `licenseInfo` (12/12/2026) |
+| Sentinel-2 | Copernicus, acesso livre | Legal Notice ESA/EU |
+| CBERS-4A | CC BY 4.0 | STAC INPE BDC |
+
+Licença mista: o `LICENSE` cobre **apenas o código**; os dados seguem a tabela
+acima. O depósito DOI usa `other-nc` e começa restrito (`03-dataset.md` §7).
+
 ## Pendências que travam publicação (não travam leitura)
 
 | Pendência | Efeito | Onde está registrada |
 |---|---|---|
-| Base Hídrica SEMA sem `licenseInfo` | impede publicar a camada bruta e trava parte dos derivados | `03-dataset.md`, D11 |
-| Repositório sem `LICENSE` de código | impede dizer sob que termos o código é reusável | `03-dataset.md` |
-| DOI não emitido | falta o identificador citável; `CITATION.cff`/`.zenodo.json` estão preparados | `03-dataset.md` |
+| Base Hídrica SEMA sem `licenseInfo` | impede publicar a tabela de regime como dado aberto; depósito fica restrito até autorização | `03-dataset.md`, D11 |
+| DOI em dois estágios | restrito agora (citável), aberto após a SEMA; `.zenodo.json` pronto | `03-dataset.md` §7 |
 | Regeneração depende de cache/rede | a prova roda offline; o lote não | `04-reprodutibilidade.md` |
 | Canais artificiais não checados (Art. 9º, §2º) | impede tratar o lote como APP até o cruzamento | `00-spec.md` REQ-13, C8 |
 | Multitemporal não implementada (Art. 10, § único) | limitação declarada; mediana plurianual fica para a v6.1 | `00-spec.md` REQ-14, C7 |

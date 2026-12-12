@@ -17,6 +17,7 @@ authors:
     affiliation: "OrBee"
 version: 6.0.0
 date-released: 2026-12-12
+license: MIT
 repository-code: "https://github.com/guihirsch/orbee.online"
 url: "https://guihirsch.github.io/orbee.online/bacias"
 keywords:
