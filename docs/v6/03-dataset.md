@@ -35,11 +35,16 @@ PAN 2 m e caches de trabalho. A proveniência delas está na seção 2.
 
 | Fonte | Versão / data | Papel no conjunto | Licença |
 |---|---|---|---|
-| BCRS25 — `Trecho_Drenagem_Ordem`, `Bacia_Hidrografica` | v1.0 (2018), SEMA/FEPAM, 1:25.000 | linha, nome do rio, seleção e bacia | CC BY-NC 4.0 BR + Termo de Compromisso SEMA-RS |
+| BCRS25 — `Trecho_Drenagem_Ordem`, `Bacia_Hidrografica` | v1.0 (2018), SEMA/FEPAM, 1:25.000; PEC-PCD Classe C1 (erro médio 20 m) | linha, nome do rio, seleção e bacia | CC BY-NC 4.0 BR + Termo de Compromisso SEMA-RS |
 | Base Hídrica SEMA — `Trecho_drenagem_IN_SEMA_06_2026` | camada 2026-08; consulta 2026-12-08 | campo `regime` por trecho | **sem `licenseInfo`** — licenciamento pendente |
 | Sentinel-2 L2A | cenas jun–ago/2026 (ver colunas `s2_scene`, `data_largura`) | máscara de água, polígono, largura | Copernicus, acesso livre |
 | CBERS-4A/WPM PAN 2 m | 2026-07-19, cena `207_150` | validação da margem | CC BY 4.0 (INPE BDC) |
 | Polígono ANA | — | **não adotado**; só contraste no teste D7 | não usado no produto |
+
+**Possível upgrade posicional (v6.1):** o IEDE publica a camada
+"Hidrografia: Trecho de Drenagem RF1" com **PEC Classe A** (ortoimagens de
+35 cm, 2019). Se a bacia Taquari-Antas se sobrepuser à RF1, é uma fonte melhor
+que a BCRS25 (PEC-PCD C1, 20 m) — **sobreposição não verificada**.
 
 ## 3. Dicionário de variáveis (`fase1_500.csv`)
 
@@ -135,13 +140,13 @@ validação contra verdade independente (2 m, LiDAR ou campo).
 
 | Artefato | Situação | O que permite |
 |---|---|---|
-| BCRS25 (bruta) | CC BY-NC 4.0 BR (IEDE/RS) + Termo SEMA-RS | uso não comercial com crédito; base bruta **não** redistribuída |
+| BCRS25 (bruta) | CC BY-NC 4.0 BR (IEDE/RS, metadado `C07544A4-098A-483B-8684-2CF752E5D068`) + Termo SEMA-RS | uso não comercial com crédito; base bruta **não** redistribuída |
 | Derivados da BCRS25 (tabelas, mapa) | derivados de CC BY-NC | publicar com crédito, sem uso comercial |
-| Base Hídrica SEMA (tabela de regime derivada) | **pendente** — serviço sem `licenseInfo` | usar com crédito, sem redistribuir a camada bruta, até confirmação |
+| Base Hídrica SEMA (tabela de regime derivada) | **pendente** — serviço sem `licenseInfo` (consultado em 12/12/2026) | usar com crédito, sem redistribuir a camada bruta, até autorização escrita |
 | Sentinel-2 | Copernicus | livre, com crédito "Copernicus" |
 | CBERS-4A | CC BY 4.0 (INPE) | livre, com crédito |
-| Código do repositório | **sem LICENSE** | decisão pendente do dono |
-| Conjunto de dados derivado | depende das licenças acima | só publicar depois de resolver a Base Hídrica e o código |
+| Código do repositório | **MIT** (a partir de 12/12/2026) | reuso livre com crédito e sem garantia; dados têm licença própria |
+| Conjunto de dados derivado | CC BY-NC 4.0 para o que deriva da BCRS25; colunas de regime dependem da SEMA | depósito restrito até a resposta da SEMA (ver §7) |
 
 ## 6. Como citar
 
@@ -152,17 +157,22 @@ emitido, cite como:
 > Taquari-Antas (RS), Brasil* (versão 6.0, candidata). Repositório
 > `github.com/guihirsch/orbee.online`, commit `b980f54b`. Acesso em DD/MM/AAAA.
 
-## 7. Preparação do DOI (pendente)
+## 7. Preparação do DOI (dois estágios)
 
-`.zenodo.json` está preparado com título, criadores, tipo (`dataset`), versão e
-identificadores relacionados. Para depositar e obter DOI faltam três decisões,
-não três passos técnicos:
+`.zenodo.json` está preparado com título, criadores, tipo (`dataset`), versão,
+licença (`other-nc`) e identificadores relacionados. A estratégia é em dois
+estágios:
 
-1. **Licença da Base Hídrica** — sem ela, a tabela de regime não pode ser
-   publicada como dado aberto (D11).
-2. **Licença do código** — o repositório não tem `LICENSE`.
-3. **Escopo do depósito** — só derivados pequenos (CSV/JSON/mapa) ou também o
-   GPKG do PoC.
+1. **Agora — depósito restrito.** Metadados públicos, dado sob solicitação, DOI
+   emitido. O trabalho fica citável sem redistribuir a tabela derivada da Base
+   Hídrica, cuja licença não está declarada (D11).
+2. **Depois da autorização da SEMA — acesso aberto.** Com resposta escrita,
+   trocar `access_right` para `open` e manter a licença não comercial.
+
+Pendências que não são técnicas: autorização da SEMA para as colunas de regime
+(ofício preparado em 12/12/2026, fora do repositório) e definição do escopo do
+depósito (só derivados pequenos ou também o GPKG do PoC). O código já está sob
+MIT.
 
 ## 8. Limitações do conjunto
 
