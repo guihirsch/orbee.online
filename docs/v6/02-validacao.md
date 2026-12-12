@@ -1,6 +1,6 @@
 # 02 — Relatório de validação (v6)
 
-**Base:** `main` @ `b980f54b` · **Números:** [`numeros.json`](numeros.json) (gerado dos CSVs) · **Evidência:** [`evidencia.json`](evidencia.json) · **Data da consolidação:** 12/12/2026
+**Base:** `main` @ `67fa03dc` (v6.1) · **Números:** [`numeros.json`](numeros.json) (gerado dos CSVs) · **Evidência:** [`evidencia.json`](evidencia.json) · **Data da consolidação:** 12/12/2026
 
 Este relatório consolida a parte empírica da v6: o que foi medido, como foi
 verificado, o que tentou derrubar cada afirmação e o que continua frágil. Ele
@@ -84,6 +84,11 @@ Detalhe normativo em [`00-spec.md`](00-spec.md); implementação em
 | Worker (Otsu PAN) | Taquari (188,7 m) | 6,0 m (máx. 15,1) | 13,2 m | mediana ok; máximo marginal |
 | Worker (Otsu PAN) | Forqueta (72,1 m) | 9,1 m (máx. 17,0) | 16,5 m | mediana ok; p90/máx. acima |
 
+**Dois protocolos, não uma amostra única.** Os 5 trechos são **3 do teste do
+dono** (PAN independente) + **2 do worker** (Otsu no PAN), com métodos e datas
+diferentes. O Taquari aparece nos dois com 2,0 m e 6,0 m; não é contradição —
+é protocolo diferente. Não somar como se fosse uma amostra homogênea.
+
 **Teste pré-registrado nos pequenos (2026-12-08): 0 de 10 aprovados**
 (critério: cobertura ≥ 80%, erro mediano < 10 m, p90 < 15 m; ≥ 8/10 para
 passar). Causas: nuvem total em R08/R10, margens ilegíveis sob sombra/dossel e
@@ -96,7 +101,7 @@ máscara Otsu classificando floresta/sombra como água (erro mediano 85,8 m em R
 | permanente ou temporário | 140 |
 | desconhecido | 4 |
 | efêmero comprovado | 0 |
-| APP devida (base v4, buffer 200 m) | 2.534,95 ha |
+| área ripária de referência (v4, buffer 200 m) | 2.534,95 ha |
 | APP potencial | 80,00 ha |
 | base total | 2.614,95 ha |
 
@@ -132,6 +137,77 @@ Cenas: 6 tiles de atribuição (22JDN 167, 22JCN 103, 22JDP 98, 22JCP 64, 22JEP 
 22JDM 17); processamento efetivo 301 trechos pela cena do tile + 199 pelo
 fallback de mediana de 2026-08-01 (borda de órbita).
 
+### 4.5 Estabilidade da classe a 1 pixel (v6.1)
+
+A classe é derivada da mediana; um erro de ±10 m (1 pixel Sentinel-2) pode
+mudar a faixa legal. O CSV traz `margem_classe_m` (distância à fronteira mais
+próxima) e `classe_estavel_1px` (a classe sobrevive a ±10 m).
+
+| Situação | n |
+|---|---:|
+| com classe | 284 |
+| **mudam de classe com ±10 m** | **60 (21,1%)** |
+| classe 100 que perde a classe com −10 m (mediana 50–60 m) | 37 |
+| classe 100 que vira 200 com +10 m (190–200 m) | 11 |
+| classe 200 que vira 100 com −10 m (200–210 m) | 12 |
+| medianas exatamente em 200,0 m | 5 |
+
+Há **188 trechos a ±10 m do piso de 50 m** (123 entre 40 e 50 m, sem classe;
+65 entre 50 e 60 m, com classe) e **23 a ±10 m de 200 m**. O piso de 50 m é
+uma decisão conservadora (D10), não uma medida: 123 trechos entre 40 e 50 m
+são falso negativo sistemático. A classe deve ser lida como **estimativa com
+instabilidade declarada**, não como valor preciso.
+
+### 4.6 Cobertura por ordem e por comprimento
+
+| Ordem | n | Com classe | Taxa | Largura mediana |
+|---|---:|---:|---:|---:|
+| 9 | 174 | 174 | **100%** | 175,8 m |
+| 8 | 33 | 20 | **60,6%** | 56,6 m |
+| 7 | 240 | 89 | **37,1%** | 44,7 m |
+| 6 | 44 | 0 | **0%** | 28,3 m |
+| 1–2 | 8 | 0 | 0% | 174–189 m (regime desconhecido) |
+| 3 | 1 | 1 | 100% | 216,3 m |
+
+A taxa de 56,8% por contagem esconde o gradiente: o método cobre todo o
+rio principal e nenhum canal de ordem 6. Por comprimento, **292,493 km de
+515,814 km (56,7%)** têm classe. A sensibilidade só-100 tem 58 medianas
+≥ 200 m, mas 57 classes ≥ 200 m: a diferença é `F1T0-16-0` (220,5 m,
+regime desconhecido, sem classe por regime, não por largura).
+
+### 4.7 Área nominal de APP (convenção explícita)
+
+| Classe | n | km | Área nominal (2 margens) |
+|---|---:|---:|---:|
+| 100 m | 227 | 234,1 | 4.682,4 ha |
+| 200 m | 56 | 57,3 | 2.291,2 ha |
+| 500 m | 1 | 1,1 | 109,5 ha |
+| **Total** | **284** | **292,5** | **7.083,0 ha** |
+
+Convenção: **classe × comprimento × 2 margens**, sem descontar sobreposições
+de confluência nem extremidades; um lado = 3.541,5 ha. Não é a base v4 dos 144
+(buffer de 200 m) e não deve ser comparada diretamente a ela. Arredondamentos
+podem diferir 0,1 ha na soma por classe.
+
+### 4.8 Fallback × cena: composição, não viés
+
+| Faixa de mediana | Cena do tile | Fallback |
+|---|---:|---:|
+| < 50 m | 0/126 (0%) | 0/39 (0%) |
+| 50–100 m | 62/65 (95,4%) | 35/40 (87,5%) |
+| 100–200 m | 30/34 (88,2%) | 100/102 (98,0%) |
+| 200–600 m | 39/39 (100%) | 17/18 (94,4%) |
+| ≥ 600 m | 1/1 (100%) | — |
+
+A taxa agregada (44% × 76%) é **efeito de composição** (o fallback tem 102
+trechos em 100–200 m contra 34 do tile). Estratificado, não há evidência de
+que o fallback classifique melhor. O estimador diferente continua sendo um
+ponto a declarar.
+
+Entre os classificados, 18 têm área divergente da mediana e 19 têm
+`espelho_possivel`; a classe vem da mediana e a confiança nunca é alta nesses
+casos. Eles entram na lista de revisão manual (§7 de `fase1-500.md`).
+
 ## 5. Manifesto de evidência
 
 Cada entrada liga a afirmação ao comando que a verifica e ao hash do artefato
@@ -145,6 +221,10 @@ Cada entrada liga a afirmação ao comando que a verifica e ao hash do artefato
 | E4 | 144 intactos (140/4/0; 2.534,95/80,00 ha; 5×100 m) | `python v2_validation/poc-geometria-bcrs25/verify_poc.py` |
 | E5 | teste 2 m: Castelhano reprovado; Taquari/Antas aprovados | idem |
 | E6 | agregados recalculados dos CSVs | `python v2_validation/fase1-500/build_numeros.py` |
+| E7 | classe instável a 1 px em 60/284 (21,1%) | idem |
+| E8 | área nominal de APP: 7.083,0 ha (2 margens) | idem |
+| E9 | cobertura por ordem: 100/60,6/37,1/0% | idem |
+| E10 | cobertura por comprimento: 292,493/515,814 km (56,7%) | idem |
 
 ## 6. Rodada adversarial (12/12/2026)
 
@@ -184,9 +264,12 @@ trechos (3 do dono + 2 do worker) e uma cena de 2026-07-19; não é uma amostra
 probabilística por faixa de largura.
 
 **Estatística.** A mediana por trecho não tem intervalo de confiança
-registrado; não há teste de sensibilidade à fronteira de classe (um trecho com
-mediana 200,0 m está exatamente no limite 100↔200 m, onde um erro de 10 m dobra
-a área).
+registrado. O teste de fronteira foi feito na v6.1: **60/284 (21,1%)** mudam
+de classe com ±10 m; **37** perdem a classe com −10 m (mediana 50–60 m);
+**11** viram 200 com +10 m; **12** viram 100 com −10 m; **5** estão
+exatamente em 200,0 m. Há **188** trechos a ±10 m do piso de 50 m. O CSV
+traz `margem_classe_m` e `classe_estavel_1px`; a classe é estimativa com
+instabilidade declarada, não valor pontual.
 
 **Conclusão.** "Classe estimada" não é "APP devida"; o filtro de regime usa uma
 classificação administrativa (SEMA) como prior, não uma medição hidrológica
@@ -196,11 +279,19 @@ própria. O produto é análise preliminar subsidiária, não parecer técnico
 ## 8. O que está provado, limitado e não verificado
 
 - **Provado (consistência e reprodução):** os números agregados saem dos CSVs;
-  os gates de classe são aplicados; os 144 não mudaram; a prova roda offline.
-- **Limitado:** acurácia contra 2 m (5 trechos); cobertura de imagem (82 trechos
-  com < 0,5); validade externa (amostra intencional); mensurando (proxy).
-- **Não verificado:** verdade de campo/GNSS; estabilidade dos limiares; se o
-  gap dos 25 segmentos cobre todo o Taquari; licenciamento da Base Hídrica.
+  os gates de classe são aplicados; os 144 não mudaram; a prova roda offline em
+  venv novo (`prova.sh`); a instabilidade de 21,1%, a área nominal de 7.083 ha,
+  a cobertura por ordem e por comprimento são recalculadas por `build_numeros.py`;
+  o `atesto check --allow-squash` confirma a árvore em `main`.
+- **Limitado:** acurácia contra 2 m (3+2 protocolos, não amostra única);
+  cobertura de imagem (82 trechos com < 0,5); validade externa (amostra
+  intencional); mensurando (proxy); classe instável a 1 px em 21,1%; 188
+  trechos a ±10 m do piso de 50 m; fallback como efeito de composição; trecho
+  de 500 m da foz pendente de revisão manual.
+- **Não verificado:** verdade de campo/GNSS; rationale dos 18 parâmetros;
+  multitemporal (C7); canais artificiais (C8); se o gap dos 25 segmentos cobre
+  todo o Taquari; licenciamento da Base Hídrica (SEMA); regeneração completa
+  das Etapas 1–3 nesta data.
 
 ## 9. Reprodução
 
@@ -208,7 +299,6 @@ Ambiente, comandos e o que não roda hoje: [`04-reprodutibilidade.md`](04-reprod
 Prova rápida (offline, só pandas):
 
 ```bash
-uv venv ~/.cache/orbee-fase1/venv --python 3.13
-uv pip install --python ~/.cache/orbee-fase1/venv/bin/python -r v2_validation/fase1-500/requirements-verify.txt
-~/.cache/orbee-fase1/venv/bin/python v2_validation/fase1-500/verify_fase1.py
+bash v2_validation/fase1-500/prova.sh
+# cria/usa ~/.cache/orbee-fase1/venv e roda o verify (só pandas)
 ```

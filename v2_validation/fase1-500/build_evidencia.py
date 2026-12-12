@@ -63,6 +63,30 @@ ENTRIES = [
         "comando": "python v2_validation/fase1-500/build_numeros.py",
         "artefatos": ["docs/v6/numeros.json"],
     },
+    {
+        "id": "E7",
+        "afirmacao": "A classe estimada muda com +-10 m (1 px) em 60 dos 284 trechos com classe (21,1%).",
+        "comando": "python v2_validation/fase1-500/build_numeros.py",
+        "artefatos": ["docs/v6/numeros.json"],
+    },
+    {
+        "id": "E8",
+        "afirmacao": "A area nominal de APP dos 284 trechos e 7.083,0 ha em duas margens (convencao classe x comprimento x 2).",
+        "comando": "python v2_validation/fase1-500/build_numeros.py",
+        "artefatos": ["docs/v6/numeros.json"],
+    },
+    {
+        "id": "E9",
+        "afirmacao": "A cobertura de classe por ordem e 100% na ordem 9, 60,6% na 8, 37,1% na 7 e 0% na 6.",
+        "comando": "python v2_validation/fase1-500/build_numeros.py",
+        "artefatos": ["docs/v6/numeros.json"],
+    },
+    {
+        "id": "E10",
+        "afirmacao": "292,5 km dos 515,814 km (56,7%) do lote tem classe estimada.",
+        "comando": "python v2_validation/fase1-500/build_numeros.py",
+        "artefatos": ["docs/v6/numeros.json"],
+    },
 ]
 
 

@@ -58,7 +58,9 @@ def check_results(df: pd.DataFrame, frozen: pd.DataFrame, *, full: bool) -> None
         "reach_id", "tier", "fid_pai", "subidx", "ordem", "nome", "length_m",
         "regime_status", "regime_source", "regime_date", "regime_confidence",
         "largura_mediana_m", "largura_p10_m", "largura_p90_m", "n_perfis",
-        "cobertura_poligono", "classe_app_m", "classe_regra", "buffer_m",
+        "cobertura_poligono", "classe_app_m", "classe_regra",
+        "margem_classe_m", "classe_estavel_1px",
+        "buffer_m",
         "buffer_tipo", "app_devida", "status_geom", "largura_confianca",
         "fonte_largura", "data_largura",
     ]
@@ -81,6 +83,17 @@ def check_results(df: pd.DataFrame, frozen: pd.DataFrame, *, full: bool) -> None
         if r["classe_app_m"] >= 200:
             assert "fora_do_escopo_100m" in str(r["status_geom"]), r["reach_id"]
     assert (sub["regime_status"] == "permanente_ou_temporario").all(), "classe fora de Permanente/Temporario"
+    # margem e estabilidade a 1 pixel (derivadas da mediana; nao mudam a classe)
+    for _, r in df[df["largura_mediana_m"].notna()].iterrows():
+        exp = round(min(abs(float(r["largura_mediana_m"]) - b) for b in (50.0, 200.0, 600.0)), 1)
+        assert abs(float(r["margem_classe_m"]) - exp) < 0.05, f"margem divergente: {r['reach_id']}"
+    for _, r in sub.iterrows():
+        w = float(r["largura_mediana_m"])
+        c = int(r["classe_app_m"])
+        exp = legal_class(w - 10.0) == c == legal_class(w + 10.0)
+        assert bool(r["classe_estavel_1px"]) == exp, f"estabilidade divergente: {r['reach_id']}"
+    instavel = int((sub["classe_estavel_1px"] == False).sum())
+    assert instavel == 60, f"instaveis a 1 px != 60: {instavel}"
     t0o12 = df[(df["tier"] == "Tier0") & (df["ordem"] <= 2)]
     assert t0o12["classe_app_m"].isna().all(), "Tier0 ordem1-2 com classe"
     # sem classe: buffer exploratorio 25 (ou sem_agua) e nunca app_devida=sim

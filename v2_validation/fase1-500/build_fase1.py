@@ -475,6 +475,14 @@ def main() -> None:
             "cobertura_poligono": round(geom_res["coverage"], 3),
             "classe_app_m": class_m,
             "classe_regra": class_rule,
+            "margem_classe_m": (
+                round(min(abs(ws["median"] - b) for b in (50.0, 200.0, 600.0)), 1)
+                if ws is not None else None
+            ),
+            "classe_estavel_1px": (
+                bool(class_m == app_class(ws["median"] - 10.0) == app_class(ws["median"] + 10.0))
+                if class_m is not None and ws is not None else None
+            ),
             "buffer_m": buffer_m,
             "buffer_tipo": buffer_tipo,
             "app_devida": app_devida,

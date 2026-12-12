@@ -7,7 +7,7 @@ Taquari-Antas, RS*
 
 **Autoria provisória:** Guilherme Hirsch (OrBee) — coautoria a definir
 (hidrologia, direito ambiental, sensoriamento remoto).
-**Dados e código:** `github.com/guihirsch/orbee.online`, commit `b980f54b`; DOI
+**Dados e código:** `github.com/guihirsch/orbee.online`, commit `67fa03dc`; DOI
 pendente (`03-dataset.md`).
 
 ---
@@ -15,12 +15,14 @@ pendente (`03-dataset.md`).
 ## 1. Perguntas de pesquisa
 
 - **RQ1.** Em que fração dos trechos a classe legal de APP é estimável com
-  imagem óptica de 10 m sob gates conservadores? → 284/500 (56,8%) no lote.
+  imagem óptica de 10 m sob gates conservadores? → 284/500 (56,8%), com
+  gradiente por ordem: 100% na 9, 60,6% na 8, 37,1% na 7, 0% na 6.
 - **RQ2.** Qual o erro da largura medida contra referência de 2 m, por faixa de
-  largura? → 2,0–9,1 m de mediana em 5 canais largos; 107 m no canal de ~36 m;
-  0/10 no teste pré-registrado dos pequenos.
+  largura? → 2,0–9,1 m de mediana em canais largos (3 do dono + 2 do worker);
+  107 m no canal de ~36 m; 0/10 no teste pré-registrado dos pequenos.
 - **RQ3.** O filtro de regime altera de forma material a área de APP estimada?
-  → nos 144, separa 2.534,95 ha devidas de 80,00 ha potenciais (base v4).
+  → nos 144, separa 2.534,95 ha de área ripária de referência de 80,00 ha
+  potenciais (base v4).
 
 ## 2. Contribuições que o artigo pode reivindicar
 
@@ -80,22 +82,25 @@ gates), resultados (284/500 com classe; 216 sem; 0/10 nos pequenos), conclusão
 - Seleção: universo, corte de 1 km, tiers, deduplicação.
 - Regime: R1–R5, amostragem, confiança.
 - Máscara e largura: parâmetros, esqueleto, exclusão de pontas.
-- Classe: tabela legal, gates Q1/Q2, buffer.
+- Classe: tabela legal, gates G1/G2, buffer.
 - Incerteza e flags.
-- **Desenho de validação atual** (5 trechos + 0/10) e **desenho que falta**
+- **Desenho de validação atual** (3+2 trechos + 0/10) e **desenho que falta**
   (amostra probabilística estratificada por largura, referência 2 m/LiDAR).
 
 ### 4. Resultados
 
 - PoC (10 trechos) e validação 2 m.
 - 144 (regime e APP).
-- 500 (classes, sem classe, sensibilidade, flags, cenas).
+- 500 (classes, sem classe, sensibilidade, flags, cenas); instabilidade de
+  21,1% a 1 px; área nominal de 7.083,0 ha em 2 margens; cobertura por ordem.
 - Resultado negativo dos pequenos.
 
 ### 5. Discussão
 
 - O que o proxy óptico mede e o que não mede (leito regular).
 - Onde 10 m basta (50–200 m) e onde não basta (< 50 m; fronteiras 200/600 m).
+- A classe muda com 1 px em 21% dos trechos; o piso de 50 m tem 188 trechos
+  a ±10 m.
 - Efeito de limiares fixos e de data única; proposta de mediana plurianual.
 - Validade externa: amostra intencional; o que generaliza e o que não.
 
@@ -115,7 +120,7 @@ gates), resultados (284/500 com classe; 216 sem; 0/10 nos pequenos), conclusão
 |---|---|---|
 | Amostra de validação probabilística + referência independente | sustenta RQ2 | decisão de recursos e acesso a 2 m/LiDAR |
 | Licença da Base Hídrica SEMA | permite publicar o derivado de regime | SEMA / decisão (Q14) |
-| Licença de código | permite reuso | decisão do dono |
+| Licença de código | permite reuso | resolvida: MIT desde 12/12/2026 |
 | DOI (Zenodo) | citação | depósito após licenças |
 | Revisão de literatura de APP no Brasil | evita lacuna na introdução | pesquisa bibliográfica |
 | Coautoria jurídica (leitura da IN e do art. 4º) | evita erro normativo | parceria |

@@ -1,6 +1,6 @@
 # 03 — Descriptor do conjunto de dados (v6)
 
-**Base:** `main` @ `b980f54b` · **Versão do conjunto:** 6.0 (candidata) · **Data:** 12/12/2026
+**Base:** `main` @ `67fa03dc` (v6.1) · **Versão do conjunto:** 6.1 (candidata) · **Data:** 12/12/2026
 **Escopo:** bacia Taquari-Antas (RS) · **Unidade:** sub-trecho de 1 km (Tier 1) ou componente fundido (Tier 0)
 
 Este documento descreve o que existe, o que significa cada variável, de onde
@@ -13,7 +13,7 @@ reusá-lo.
 
 | Arquivo | Conteúdo | Linhas / tamanho |
 |---|---|---:|
-| `v2_validation/fase1-500/fase1_500.csv` | lote final: 500 trechos com largura, classe e incerteza | 500 linhas × 41 colunas |
+| `v2_validation/fase1-500/fase1_500.csv` | lote final: 500 trechos com largura, classe e incerteza | 500 linhas × 43 colunas |
 | `v2_validation/fase1-500/fase1_500.json` | resumo do lote: cenas por tile, contagens, sensibilidade | — |
 | `v2_validation/fase1-500/fase1_lista_congelada.csv` | lista congelada **antes** de qualquer máscara (ids, tier, ordem, regime, SHA-1 do WKT) | 500 linhas |
 | `v2_validation/fase1-500/cadastro_exclusoes_ordem12.csv` | pais de ordem 1–2 ≥ 1 km fora dos 500, com motivo | 9.047 linhas |
@@ -22,6 +22,7 @@ reusá-lo.
 | `v2_validation/fase1-500/select_reaches.py` | Etapa 1: seleção e congelamento | 532 linhas |
 | `v2_validation/fase1-500/build_fase1.py` | Etapas 2–3: máscara, largura, classe | 553 linhas |
 | `v2_validation/fase1-500/verify_fase1.py` | verificação read-only dos gates e dos 144 | 155 linhas |
+| `v2_validation/fase1-500/prova.sh` | prova offline em venv durável (cria/usa `~/.cache/orbee-fase1/venv`) | 14 linhas |
 | `v2_validation/fase1-500/build_numeros.py` | gera `numeros.json` | — |
 | `v2_validation/fase1-500/build_evidencia.py` | gera `evidencia.json` | — |
 | `v2_validation/fase1-500/make_map.py` | figura de conferência | 88 linhas |
@@ -100,6 +101,8 @@ que a BCRS25 (PEC-PCD C1, 20 m) — **sobreposição não verificada**.
 |---|---|---|
 | `classe_app_m` | metros | 100, 200 ou 500 (tabela legal) ou vazio (sem classe) |
 | `classe_regra` | texto | regra aplicada (código legível: `classe_100m_legal_largura_medida`, `sem_classe_*`) |
+| `margem_classe_m` | metros | distância da mediana à fronteira legal mais próxima (50, 200 ou 600 m); vazio sem mediana |
+| `classe_estavel_1px` | booleano | `TRUE` se a classe sobrevive a ±10 m; `FALSE` se muda; vazio sem classe |
 | `buffer_m` | metros | largura do buffer (igual à classe quando há classe; 25 m exploratório quando não) |
 | `buffer_tipo` | texto | `classe_<n>m_legal` ou `exploratorio_25m_nao_legal` / `sem_agua` |
 | `app_devida` | texto | `sim` (regime conhecido + classe) ou `pendente` |
@@ -127,7 +130,8 @@ que a BCRS25 (PEC-PCD C1, 20 m) — **sobreposição não verificada**.
 ## 4. Controle de qualidade
 
 - `verify_fase1.py` recalcula os gates, confere ids/hashes contra a lista
-  congelada e lê os 144 (prova `E1–E3`).
+  congelada, lê os 144 e confere `margem_classe_m`/`classe_estavel_1px`
+  (prova `E1–E3` e `E7`).
 - `verify_poc.py` confere o PoC e os 144 (provas `E4–E5`).
 - `build_numeros.py` recalcula todos os agregados a partir dos CSVs; qualquer
   divergência entre documento e `numeros.json` é erro de documento.
@@ -154,8 +158,8 @@ Arquivo preparado: [`CITATION.cff`](../../CITATION.cff). Enquanto o DOI não for
 emitido, cite como:
 
 > OrBee (2026). *OrBee v6 — geometria do canal, regime e classe de APP na bacia
-> Taquari-Antas (RS), Brasil* (versão 6.0, candidata). Repositório
-> `github.com/guihirsch/orbee.online`, commit `b980f54b`. Acesso em DD/MM/AAAA.
+> Taquari-Antas (RS), Brasil* (versão 6.1, candidata). Repositório
+> `github.com/guihirsch/orbee.online`, commit `67fa03dc` (v6.1). Acesso em DD/MM/AAAA.
 
 ## 7. Preparação do DOI (dois estágios)
 
@@ -187,4 +191,11 @@ MIT.
   está pendente (Art. 9º, §2º da IN).
 - **Sem validação de campo** e sem 2 m em toda a faixa de largura.
 - **216 trechos sem classe** por limite de resolução/conservadorismo.
+- **Classe instável a 1 px:** 60/284 (21,1%) mudam de classe com ±10 m; 188
+  estão a ±10 m do piso de 50 m. Use `margem_classe_m` e `classe_estavel_1px`.
+- **Dois estimadores:** 301 trechos pela cena do tile e 199 pelo fallback;
+  a taxa agregada é composição, não viés (estratificado em `02-validacao.md`).
+- **Área nominal de APP:** 7.083,0 ha em 2 margens (classe × comprimento × 2);
+  não é a base v4 dos 144.
+- **Validação 2 m:** 3 trechos do dono + 2 do worker, protocolos distintos.
 - **Não integrado** ao build publicado, mapa, frontend ou deploy.
