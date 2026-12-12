@@ -40,6 +40,9 @@ desenho que precisam ser justificadas no método e testadas na validação.
 | C3 | `evidencia.json` liga afirmação a comando e hash | prova precisa ser reexecutável, não narrativa | manifesto com IDs `E*` |
 | C4 | **Rodada adversarial** registrada em `02-validacao.md` | o que tenta derrubar a afirmação vale tanto quanto a prova | achados de 12/12 incorporados |
 | C5 | Resultado negativo em primeiro plano | 0/10 e 216/500 são achados, não falhas | aparece no README e no paper |
+| C6 | **Consumidor da base, não executor da IN**: a v6 consulta o `Regime` publicado (Anexo I) e faz análise preliminar subsidiária (Art. 7º, §1º) | a IN regula estudo de caracterização, não medição de largura | o produto não é parecer (Art. 20) e não vincula decisão (Art. 21) |
+| C7 | **Multitemporal é limitação declarada**, não requisito desta versão | a IN exige multitemporal para periodicidade (Art. 10, § único); a largura usa uma cena seca | mediana plurianual de estiagens fica para a v6.1 (REQ-14) |
+| C8 | **Checar canais artificiais** antes de tratar o lote como APP | Art. 9º, §2º exclui canal artificial; a BCRS25 não exclui | cruzamento com a camada "sem canais artificiais" pendente (REQ-13) |
 
 ## Como registrar uma decisão nova
 

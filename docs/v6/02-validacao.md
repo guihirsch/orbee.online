@@ -26,6 +26,22 @@ como **estimativa de calha por proxy óptico**, não como determinação legal.
 Melhoria candidata (não implementada): mediana plurianual de estiagens
 (2019–2026) como definição operacional de "leito regular".
 
+**Enquadramento na IN 06/2026.** A v6 **não realiza** o estudo de
+caracterização de regime: consome a classificação já publicada pela SEMA
+(consulta prévia do Anexo I) e faz **análise preliminar subsidiária** com
+imagens (Art. 7º, §1º). O resultado tem caráter subsidiário e não vincula
+decisão administrativa (Art. 21); não é parecer técnico e não tem ART
+(Art. 20). A análise multitemporal exigida para periodicidade (Art. 10,
+§ único) **não é feita** aqui: a largura usa uma cena seca por tile — é
+limitação declarada (REQ-14), não classificação de regime.
+
+**O que "sem classe" não significa.** "Sem classe" quer dizer que o método
+não estimou a faixa legal — **não** que o trecho não tenha APP. Cursos
+intermitentes têm APP pelo art. 4º, I; os 33 trechos "sem água" na cena seca
+podem ser exatamente isso. O Anexo I da IN reforça: ausência pontual de água
+em imagem/vistoria isolada não caracteriza efêmero. Nenhum trecho desta base
+foi classificado como efêmero.
+
 ## 2. Perguntas de pesquisa
 
 - **RQ1 (cobertura):** em que fração dos trechos a classe legal é estimável com
@@ -147,12 +163,15 @@ Tentativas de derrubar as afirmações antes de publicá-las:
 
 **Construto (mensurando).** A largura da superfície d'água não é o leito
 regular; a defasagem depende do nível no dia da cena. A mediana de perfis reduz
-ruído, não o viés de data.
+ruído, não o viés de data. A IN exige abordagem multitemporal para
+periodicidade (Art. 10, § único); a v6 usa uma cena seca por tile — limitação
+declarada, não conformidade alegada.
 
 **Interna.** Limiares fixos (MNDWI/NDWI), morfologia de 1 px, corredor de
 60/100 m e exclusão de 60 m nas pontas são escolhas que podem mudar o resultado;
 não foram testadas em análise de sensibilidade. A linha BCRS25 tem PEC C
-(~20 m) e pode correr na margem; o corredor herda esse deslocamento.
+(~20 m) e pode correr na margem; o corredor herda esse deslocamento. Canais
+artificiais (Art. 9º, §2º da IN) ainda não foram excluídos do lote (REQ-13).
 
 **Externa.** A amostra dos 500 é intencional (ordem Strahler + janela do
 Taquari): os números descrevem os 500, não a bacia. A validação 2 m cobre 5
@@ -166,7 +185,8 @@ a área).
 
 **Conclusão.** "Classe estimada" não é "APP devida"; o filtro de regime usa uma
 classificação administrativa (SEMA) como prior, não uma medição hidrológica
-própria.
+própria. O produto é análise preliminar subsidiária, não parecer técnico
+(Art. 20/21 da IN), e "sem classe" não significa "sem APP".
 
 ## 8. O que está provado, limitado e não verificado
 

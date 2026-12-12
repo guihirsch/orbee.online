@@ -105,6 +105,8 @@ Publicar isso é o que sustenta a credibilidade do resto.
 | Repositório sem `LICENSE` de código | impede dizer sob que termos o código é reusável | `03-dataset.md` |
 | DOI não emitido | falta o identificador citável; `CITATION.cff`/`.zenodo.json` estão preparados | `03-dataset.md` |
 | Regeneração depende de cache/rede | a prova roda offline; o lote não | `04-reprodutibilidade.md` |
+| Canais artificiais não checados (Art. 9º, §2º) | impede tratar o lote como APP até o cruzamento | `00-spec.md` REQ-13, C8 |
+| Multitemporal não implementada (Art. 10, § único) | limitação declarada; mediana plurianual fica para a v6.1 | `00-spec.md` REQ-14, C7 |
 
 ## Manutenção
 
