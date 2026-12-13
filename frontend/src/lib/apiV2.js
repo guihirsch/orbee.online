@@ -11,7 +11,7 @@
 const V1_FALLBACK = "http://localhost:8000/api/v1";
 
 export const V2_STATIC = (import.meta.env.VITE_V2_STATIC ?? "") === "1";
-// Mesma origem: respeita o base do Vite ("/" em dev, "/orbee.online/" no Pages).
+// Mesma origem: respeita o base do Vite ("/" em dev e no Pages com domínio próprio).
 export const V2_DATA_BASE = (
    import.meta.env.VITE_V2_DATA ?? `${import.meta.env.BASE_URL}data/basins`
 ).replace(/\/$/, "");

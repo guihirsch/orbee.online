@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "3b172ffceba5efb8b1545d370bacdeab707d0157",
+  "tree_sha256": "4fbac69069dcd8f9730477f9e82ec890ac56eb7f596813a404d6294c9be2b1eb",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "bash",
+    "/tmp/opencode/proof-dominio-proprio.sh"
+  ],
+  "started_at": "2026-12-07T09:28:34.631218+00:00",
+  "finished_at": "2026-12-07T09:29:15.225832+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 3670,
+    "sha256": "4175e16b4178a77a3410b3db9a1b946066b9a775313aa5c21da30e290a51513b",
+    "truncated": false
+  }
+}

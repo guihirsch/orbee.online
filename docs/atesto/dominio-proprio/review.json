@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "3b172ffceba5efb8b1545d370bacdeab707d0157",
+  "tree_sha256": "4fbac69069dcd8f9730477f9e82ec890ac56eb7f596813a404d6294c9be2b1eb",
+  "intent": "Prepara o portal para o dom\u00ednio pr\u00f3prio orbee.online na raiz: build do GitHub Pages com --base=/ e fallbacks 404.html//bacias/index.html id\u00eanticos ao index.html, metas og:url/og:image/twitter:image em https://orbee.online, site.webmanifest e \u00edcones absolutos na raiz, coment\u00e1rio do base do Vite atualizado. Preserva os links do GitHub para c\u00f3digo/docs e n\u00e3o toca em dados, m\u00e9todo, mapa, backend, DNS/TLS, atesto.json nem atesto-gate-paths.txt. Build est\u00e1tico, fallbacks, grep de refer\u00eancias, PNG 1200x630, servidor est\u00e1tico na raiz e renderiza\u00e7\u00e3o desktop/mobile verificados.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "Orbee Bot"
+  ],
+  "findings": []
+}
