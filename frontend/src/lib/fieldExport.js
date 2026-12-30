@@ -199,9 +199,9 @@ export function fieldGPX(feature, fieldReach, meta) {
 
    const lines = [
       '<?xml version="1.0" encoding="UTF-8"?>',
-      '<gpx version="1.1" creator="OrBee.Online" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">',
+      '<gpx version="1.1" creator="Orbee" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">',
       "  <metadata>",
-      `    <name>${escapeXml(`OrBee trecho ${id}`)}</name>`,
+      `    <name>${escapeXml(`Orbee trecho ${id}`)}</name>`,
       `    <desc>${desc}</desc>`,
       `    <time>${escapeXml(now)}</time>`,
       "  </metadata>",

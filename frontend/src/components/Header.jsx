@@ -8,7 +8,7 @@ const Header = () => {
             <Link
                to="/bacias"
                className="flex items-center gap-1"
-               aria-label="OrBee — página de bacias"
+               aria-label="Orbee — página de bacias"
             >
                <svg
                   xmlns="http://www.w3.org/2000/svg"
