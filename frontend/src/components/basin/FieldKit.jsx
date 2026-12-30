@@ -76,7 +76,7 @@ export default function FieldKit({ feature, field, fieldMeta, onClose }) {
             <div className="flex items-start justify-between gap-3">
                <div>
                   <p className="text-[11px] font-semibold uppercase tracking-widest text-[#2f4538]/60">
-                     OrBee · kit de campo
+                     Orbee · kit de campo
                   </p>
                   <h2
                      id="field-kit-title"
