@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "command",
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "7ecc1ecaa60a32cc2045db9df7e9993de6e80f2a",
+  "tree_sha256": "29e8f72d8cbc9b0b76b32c40032425580eab29de4dc347e39627e7124e93f2f4",
+  "dirty": false,
+  "dirty_paths": [],
+  "command": [
+    "bash",
+    "/tmp/opencode/proof-grafia-orbee.sh"
+  ],
+  "started_at": "2026-12-30T18:34:11.120236+00:00",
+  "finished_at": "2026-12-30T18:34:21.077479+00:00",
+  "exit": 0,
+  "output": {
+    "path": "proof-output.txt",
+    "bytes": 1705,
+    "sha256": "abae8b175e57b4385d150f9b46a3b5525e605a50647feff33f605fea1ad07727",
+    "truncated": false
+  }
+}

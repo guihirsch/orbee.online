@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "atesto",
+    "version": "0.3.1"
+  },
+  "head": "7ecc1ecaa60a32cc2045db9df7e9993de6e80f2a",
+  "tree_sha256": "29e8f72d8cbc9b0b76b32c40032425580eab29de4dc347e39627e7124e93f2f4",
+  "intent": "Corrige apenas a grafia da marca para Orbee no frontend: t\u00edtulo e metas Open Graph/Twitter, aria-labels de cabe\u00e7alho e rodap\u00e9, r\u00f3tulo do kit de campo e creator/nome do trecho no GPX. Sem mudan\u00e7a de layout, dados, API ou comportamento.",
+  "verdict": "APPROVED",
+  "reviewers": [
+    "Orbee Coordena\u00e7\u00e3o"
+  ],
+  "findings": []
+}
